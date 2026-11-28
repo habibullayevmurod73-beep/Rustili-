@@ -191,8 +191,32 @@ nav.tabs button.on{color:var(--pri);background:var(--priSoft)}
 nav.tabs button.on span{filter:none;opacity:1}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-140px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:99;transition:transform .3s;max-width:92%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
-.fade{animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade{animation:pageIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.fade > *{animation:pageIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.fade > *:nth-child(2){animation-delay:.04s}.fade > *:nth-child(3){animation-delay:.08s}.fade > *:nth-child(4){animation-delay:.12s}.fade > *:nth-child(5){animation-delay:.16s}.fade > *:nth-child(6){animation-delay:.2s}
+.burst{position:fixed;z-index:97;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;font-style:normal;font-size:20px;left:-10px;top:-12px;animation:bst .85s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes bst{0%{transform:translate(0,0) scale(.3)}30%{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6)) scale(1.2)}100%{transform:translate(var(--x),calc(var(--y) + 30px)) scale(.4) rotate(200deg);opacity:0}}
+.xpf{position:fixed;z-index:98;pointer-events:none;font-weight:900;color:#f59e0b;font-size:18px;transform:translateX(-50%);text-shadow:0 2px 0 #fff;animation:xpf 1s ease-out forwards}
+@keyframes xpf{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-40px)}}
+nav.tabs button.on span{animation:tabPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tabPop{40%{transform:translateY(-6px) scale(1.25)}}
+.hero:before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.13);top:-80px;left:-60px;animation:blob 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes blob{to{transform:translate(90px,40px) scale(1.35)}}
+.btn,.item,.tile,.chip,.opt{transition:transform .12s, box-shadow .2s}
+.item:active,.tile:active{transform:scale(.97)}
+.opt.right{animation:optOk .5s}
+@keyframes optOk{40%{transform:scale(1.04)}}
+.qchat{display:flex;align-items:flex-end;gap:10px;margin:16px 0 12px;animation:pageIn .4s}
+.qchat .av{font-size:36px;flex:none}
+.qchat .bb{background:var(--card);border-radius:20px 20px 20px 6px;box-shadow:var(--shadow);padding:12px 14px;flex:1}
+.qchat .bb small{display:block;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.qchat .bb b{display:block;font-size:20px;line-height:1.3;margin:2px 0}
+.qchat .bb em{font-style:normal;color:var(--muted);font-size:14px}
+.gapslot2{display:inline-block;min-width:70px;padding:0 8px;border-radius:10px;border:2px dashed var(--pri);color:var(--pri);background:var(--priSoft)}
+.gapslot2.ok{border:2px solid var(--ok);background:var(--okSoft);color:var(--ok)}
+.qgap{font-size:22px;font-weight:800;text-align:center;margin:16px 0 4px;line-height:1.4;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -296,8 +320,22 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 function confetti(){
   const c = document.createElement("div"); c.className = "confetti";
   const cols = ["#4f46e5","#7c3aed","#16a34a","#f59e0b","#ef4444","#06b6d4"];
-  for (let i = 0; i < 40; i++) { const e = document.createElement("i"); e.style.left = Math.random() * 100 + "%"; e.style.background = rnd(cols); e.style.animationDelay = Math.random() * .5 + "s"; e.style.animationDuration = 1.2 + Math.random() + "s"; c.appendChild(e); }
+  for (let i = 0; i < 40; i++) { const e = document.createElement("i"); e.style.left = Math.random() * 100 + "%"; e.style.background = rnd(cols); if (Math.random() < .4) e.style.borderRadius = "50%"; e.style.width = 6 + Math.random() * 8 + "px"; e.style.animationDelay = Math.random() * .5 + "s"; e.style.animationDuration = 1.2 + Math.random() + "s"; c.appendChild(e); }
   document.body.appendChild(c); setTimeout(() => c.remove(), 2800);
+}
+// Yulduzcha portlashi (toʻgʻri javob effekti)
+function burst(el, chars){
+  if (!el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect(), box = document.createElement("div"), cs = [...(chars || "⭐✨🌟💫")];
+  box.className = "burst"; box.style.left = (r.left + r.width / 2) + "px"; box.style.top = (r.top + r.height / 2) + "px";
+  for (let i = 0; i < 12; i++) { const s = document.createElement("i"), a = Math.PI * 2 * i / 12 + Math.random() * .4, d = 60 + Math.random() * 70; s.style.setProperty("--x", Math.cos(a) * d + "px"); s.style.setProperty("--y", Math.sin(a) * d + "px"); s.style.animationDelay = Math.random() * .08 + "s"; s.textContent = cs[i % cs.length]; box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1000);
+}
+function xpPop(txt){
+  const pills = $$("header.top .pill"), t = pills[pills.length - 1];
+  const r = t ? t.getBoundingClientRect() : { left: Math.min(innerWidth, 560) - 50, top: 14, width: 40 };
+  const d = document.createElement("div"); d.className = "xpf"; d.textContent = txt; d.style.left = (r.left + r.width / 2) + "px"; d.style.top = (r.top + 34) + "px";
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
 }
 // Lotin yozuvida oʻqilishi (taxminiy yordamchi)
 const TRX = { "что":"shto", "чтобы":"shtobi", "его":"yevo", "сегодня":"sevodnya", "конечно":"koneshno", "скучно":"skushno", "ничего":"nichevo", "кого":"kovo", "чего":"chevo", "много":"mnogo", "строго":"strogo", "дорого":"dorogo" };
@@ -642,7 +680,7 @@ function runQuiz(items, title, onEnd, back){
   const head = () => `<div class="pbar" style="margin:6px 0 4px"><i style="width:${idx / items.length * 100}%"></i></div><div class="row" style="justify-content:space-between"><span class="muted small">${idx + 1} / ${items.length}</span><span class="muted small">✅ ${score}</span></div>`;
   const mark = (it, ok) => {
     it._ok = ok;
-    S.answered++; if (ok) { S.correct++; score++; addXp(2); combo++; if ([3, 5, 7, 10, 15].includes(combo)) toast(`🔥 ${combo} ta ketma-ket toʻgʻri!`); } else { combo = 0; mistakes.push(it); save(); }
+    S.answered++; if (ok) { S.correct++; score++; addXp(2); xpPop("+2 XP"); combo++; if ([3, 5, 7, 10, 15].includes(combo)) toast(`🔥 ${combo} ta ketma-ket toʻgʻri!`); } else { combo = 0; mistakes.push(it); save(); }
     beep(ok);
     if (it.ru && BYRU[it.ru]) { if (!ok) srsGrade(it.ru, 0); else if (!S.srs[it.ru]) { S.srs[it.ru] = { b:1, d: now() + 864e5 }; save(); } }
   };
@@ -711,6 +749,7 @@ function runQuiz(items, title, onEnd, back){
       $("#chk").onclick = () => {
         const ok = norm(chosen.map(k => tiles[k].w).join(" ")) === norm(it.ru);
         mark(it, ok); speak(it.ru);
+        if (ok) burst($("#ans"), "✨⭐🌟");
         $("#fb").innerHTML = ok ? `<div class="fb ok">✅ Barakalla!<small>${esc(it.ru)}</small></div>` : `<div class="fb no">❌ Toʻgʻrisi: <b>${esc(it.ru)}</b></div>`;
         $("#chk").remove(); done();
       };
@@ -718,19 +757,23 @@ function runQuiz(items, title, onEnd, back){
     }
     page(title, `${head()}
       ${it.say ? `<div class="q">${esc(it.q || "Tinglang")}</div><div class="center"><button class="spk bigplay" data-say="${esc(it.say)}">🔊</button><button class="chip" data-say="${esc(it.say)}" data-slow="1">🐢 Sekin</button></div>`
-        : `<div class="q">${esc(it.q)}</div>${it.ru && it.q === it.ru ? trHTML(it.ru, "center") : ""}`}
+        : it.chat ? `<div class="qchat"><span class="av">${it.chat.icon}</span><div class="bb"><small>${esc(it.chat.who)} · ${esc(it.chat.t)}</small><b>${esc(it.q)}</b>${trHTML(it.q)}<em>${esc(it.sub2 || "")}</em></div><button class="spk" data-say="${esc(it.q)}">🔊</button></div>`
+        : it.gap ? `<div class="qgap">${esc(it.q).replace("____", '<span class="gapslot2">____</span>')}</div>`
+        : `<div class="q">${esc(it.q)}</div>${it.ru && it.q === it.ru ? trHTML(it.ru, "center") : it.sayQ ? trHTML(it.q, "center") + `<div class="center"><button class="chip" data-say="${esc(it.q)}">🔊 Tinglash</button></div>` : ""}`}
       ${it.sub ? `<div class="qs">${esc(it.sub)}</div>` : ""}
       <div id="opts">${it.opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
       <div id="fb"></div><div id="nx"></div>`, back);
     if (it.say) setTimeout(() => speak(it.say), 300);
+    if (it.sayQ) setTimeout(() => speak(it.sayQ), 300);
     $("#opts").onclick = e => {
       const b = e.target.closest(".opt"); if (!b || $("#opts").dataset.done) return;
       $("#opts").dataset.done = 1;
       const ok = b.dataset.o === it.a;
       $$("#opts .opt").forEach(x => { if (x.dataset.o === it.a) x.classList.add("right"); });
-      if (!ok) b.classList.add("wrong", "shake");
+      if (!ok) b.classList.add("wrong", "shake"); else burst(b, "✨⭐");
       mark(it, ok);
-      if (it.ru && !it.say) speak(it.ru);
+      if (it.ru && !it.say) speak(it.ru); else if (it.sayAfter) speak(it.sayAfter);
+      if (it.gap) { const g = $(".gapslot2"); if (g) { g.textContent = it.a; g.classList.add("ok"); } }
       const note = it.note ? `<small>${esc(it.note)}</small>` : "";
       $("#fb").innerHTML = ok ? `<div class="fb ok">✅ ${rnd(["Barakalla!","Zoʻr!","Toʻgʻri!","Ajoyib!","Отлично!","Молодец!"])}${note}</div>` : `<div class="fb no">❌ Toʻgʻri javob: ${esc(it.a)}${note}</div>`;
       done();
@@ -860,6 +903,9 @@ const MODES = [
   ["smart","🧠","Aqlli mashq","Zaif joylaringizga moslashgan aralash savollar", 1],
   ["speak","🎤","Talaffuz","Gapiring — ilova tekshiradi", 1],
   ["build","🧱","Gap tuzish","Soʻzlardan toʻgʻri gap yigʻing", 0],
+  ["reply","💬","Suhbatda javob","Gapga mos javobni tanlang", 0],
+  ["gapfill","🧩","Tushib qolgan soʻz","Gapni toʻldiring", 0],
+  ["sent2uz","📝","Gap tarjimasi","Ruscha gapni tushuning", 0],
   ["dict","🎧","Diktant","Eshitganingizni yozing", 1],
   ["match","🧩","Juftlash","Vaqtga qarshi oʻyin", 1],
   ["ru2uz","🇷🇺","Rus → Oʻzbek","Soʻz maʼnosini toping", 1],
@@ -890,6 +936,20 @@ function conjItem(){
   const [p, k] = rnd(PRONS);
   return { kind:"choice", q:`${p} ___`, sub:`${v[0]} — ${v[1]}`, a:forms[k], opts:shuffle([forms[k], ...pick(uniq(forms).filter(f => f !== forms[k]), 3)]), note:`${v[0]}: ${forms.join(", ")}` };
 }
+const clean = w => w.replace(/[.,!?«»:—]/g, "");
+function replyItem(){
+  const d = rnd(DIALOGS), k = Math.random() * (d.l.length - 1) | 0, q = d.l[k], a = d.l[k + 1];
+  const others = pick(uniq(DIALOGS.flatMap(x => x.l.map(l => l[1]))).filter(t => t !== a[1] && t !== q[1]), 3);
+  return { kind:"choice", chat:{ who:d.roles[q[0]], icon:d.i, t:d.t }, q:q[1], sub2:q[2], sub:"Qanday javob berasiz?", sayQ:q[1], a:a[1], opts:shuffle([a[1], ...others]), note:a[2], sayAfter:a[1] };
+}
+function gapItem(){
+  const s = rnd(SENTS.filter(x => x.ru.split(" ").filter(w => clean(w).length >= 3).length >= 2)), ws = s.ru.split(" ");
+  const [ans, i] = rnd(ws.map((w, j) => [clean(w), j]).filter(([w]) => w.length >= 3));
+  const pool = uniq(SENTS.flatMap(x => x.ru.split(" ").map(clean))).filter(w => w.length >= 3 && Math.abs(w.length - ans.length) <= 3 && w.toLowerCase() !== ans.toLowerCase() && /^[а-яё]/.test(w));
+  const fix = w => i === 0 ? w[0].toUpperCase() + w.slice(1) : w;
+  return { kind:"choice", gap:true, q:ws.map((w, j) => j === i ? w.replace(ans, "____") : w).join(" "), sub:s.uz, a:ans, opts:shuffle([ans, ...pick(pool, 3).map(fix)]), note:s.ru, sayAfter:s.ru };
+}
+function sentTrItem(){ const s = rnd(SENTS); return { kind:"choice", q:s.ru, sayQ:s.ru, sub:"Tarjimasi qaysi?", a:s.uz, opts:shuffle([s.uz, ...pick(uniq(SENTS.filter(x => x !== s).map(x => x.uz)), 3)]) }; }
 const caseItem = c => (c = c || rnd(CASES), { kind:"choice", q:c[0], sub:c[4], a:c[1], opts:shuffle([c[1], c[2], c[3]]), note:`Kelishik: ${c[5]}` });
 function wordItem(m, w, pool){
   const distract = key => { let src = pool.filter(x => x !== w && x[key] !== w[key]); if (src.length < 3) src = VOCAB.filter(x => x !== w && x[key] !== w[key] && x.cat === w.cat); if (src.length < 3) src = VOCAB.filter(x => x !== w && x[key] !== w[key]); return pick(src, 3).map(x => x[key]); };
@@ -911,12 +971,15 @@ function startQuiz(mode, cat, back){
   if (mode === "abc") items = pick(ABC, N).map(l => ({ kind:"choice", q:l[0], sub:"Bu harf qanday oʻqiladi?", a:l[1], opts:shuffle([l[1], ...pick(ABC.filter(x => x !== l), 3).map(x => x[1])]), note:`${l[2]} — ${l[3]}` }));
   else if (mode === "conj") for (let i = 0; i < N; i++) items.push(conjItem());
   else if (mode === "cases") items = pick(CASES, N).map(caseItem);
+  else if (mode === "reply") for (let i = 0; i < N; i++) items.push(replyItem());
+  else if (mode === "gapfill") for (let i = 0; i < N; i++) items.push(gapItem());
+  else if (mode === "sent2uz") for (let i = 0; i < N; i++) items.push(sentTrItem());
   else if (mode === "build") items = pick(SENTS.filter(s => s.ru.split(" ").length >= 3), N).map(s => ({ kind:"build", ru:s.ru, uz:s.uz }));
   else if (mode === "speak") items = shuffle(pick(pool, 5).map(w => wordItem("speak", w, pool)).concat(pick(SENTS.filter(s => s.ru.split(" ").length <= 5), 5).map(s => ({ kind:"speak", ru:s.ru, uz:s.uz }))));
   else if (mode === "smart") {
     pick(weakWords(pool).slice(0, 25), 5).forEach(w => items.push(wordItem(rnd(["ru2uz","uz2ru","listen","type","dict"]), w, pool)));
     pick(SENTS.filter(s => s.ru.split(" ").length >= 3), 2).forEach(s => items.push({ kind:"build", ru:s.ru, uz:s.uz }));
-    items.push(conjItem(), caseItem());
+    items.push(conjItem(), caseItem(), replyItem(), gapItem());
     items.push(SR ? Object.assign({ kind:"speak" }, rnd(SENTS.filter(s => s.ru.split(" ").length <= 4))) : wordItem("listen", rnd(pool), pool));
     items = shuffle(items);
   }

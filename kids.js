@@ -64,15 +64,16 @@ const PAINT_PAL = ["красный","оранжевый","жёлтый","зел�
 const KCOL = Object.fromEntries(KID_CATS.find(c => c.id === "colors").items.map(c => [c.ru, c.col]));
 
 /* ---------- Sarguzasht xaritasi ---------- */
-const KGM = { pick:["🖼️","Rasmni top"], balloons:["🎈","Sharlar"], memory:["🧠","Xotira"], count:["🔢","Sanash"], fish:["🎣","Baliq ovi"], paint:["🎨","Boʻyash"], train:["🚂","Poyezd"], sounds:["🐾","Kim nima deydi?"], frog:["🐸","Qurbaqa"], letters:["🔤","Harflar"], speak:["🎤","Ayt-chi!"], chest:["🎁","Sandiq"], dict:["📖","Rasmli lugʻat"] };
+const KGM = { pick:["🖼️","Rasmni top"], balloons:["🎈","Sharlar"], memory:["🧠","Xotira"], count:["🔢","Sanash"], fish:["🎣","Baliq ovi"], paint:["🎨","Boʻyash"], train:["🚂","Poyezd"], sounds:["🐾","Kim nima deydi?"], frog:["🐸","Qurbaqa"], letters:["🔤","Harflar"], speak:["🎤","Ayt-chi!"], chest:["🎁","Sandiq"], dict:["📖","Rasmli lugʻat"], sent:["🚃","Gap poyezdi"], gap:["🧩","Tushib qolgan soʻz"], tf:["👍","Toʻgʻrimi?"], chat:["💬","Suhbat"], parrot:["🦜","Toʻtiqush"] };
 const KMAP = [
  { g:"pick", c:"animals" }, { g:"balloons", c:"colors" }, { g:"memory", c:"fruits" }, { g:"count" }, { g:"chest" },
  { g:"fish", c:"animals" }, { g:"paint", s:0 }, { g:"train", c:"transport" }, { g:"sounds" }, { g:"chest" },
- { g:"frog", c:"food" }, { g:"pick", c:"family" }, { g:"balloons", c:"numbers" }, { g:"letters" }, { g:"chest" },
- { g:"fish", c:"nature" }, { g:"memory", c:"home" }, { g:"paint", s:1 }, { g:"train", c:"fruits" }, { g:"chest" },
- { g:"frog", c:"body" }, { g:"speak", c:"animals" }, { g:"balloons", c:"fruits" }, { g:"pick", c:"nature" }, { g:"chest" }
+ { g:"frog", c:"food" }, { g:"pick", c:"family" }, { g:"tf" }, { g:"letters" }, { g:"chest" },
+ { g:"fish", c:"nature" }, { g:"memory", c:"home" }, { g:"paint", s:1 }, { g:"sent" }, { g:"chest" },
+ { g:"frog", c:"body" }, { g:"speak", c:"animals" }, { g:"chat" }, { g:"gap" }, { g:"chest" },
+ { g:"sent" }, { g:"tf" }, { g:"gap" }, { g:"parrot" }, { g:"chat" }, { g:"chest" }
 ];
-const KISLANDS = [["🌴","Hayvonlar oroli"],["🍭","Shirinliklar oʻlkasi"],["🏰","Sehrli qalʼa"],["🌋","Vulqon toʻgʻi"],["🌈","Kamalak osmoni"]];
+const KISLANDS = [["🌴","Hayvonlar oroli"],["🍭","Shirinliklar oʻlkasi"],["🏰","Sehrli qalʼa"],["🌋","Vulqon toʻgʻi"],["🌈","Kamalak osmoni"],["💬","Gaplar shahri"]];
 
 /* ---------- Bezak (CSS) ---------- */
 (() => { const st = document.createElement("style"); st.textContent = `
@@ -276,7 +277,7 @@ const K = () => { const k = S.kids = S.kids || {}; k.stars = k.stars || 0; k.gam
 const masc = () => KID_MASCOTS[K().m] || KID_MASCOTS[0];
 let kidRun = 0, kCombo = 0;
 const kAlive = id => !!document.querySelector(`.kz[data-run="${id}"]`);
-const pic = it => it.col ? `<span class="kcol" style="background:${it.col}"></span>` : it.num ? `<span class="knum">${it.num}</span>` : `<span class="kemo">${it.e}</span>`;
+const pic = it => it.col ? `<span class="kcol" style="background:${it.col}"></span>` : it.num ? `<span class="knum">${it.num}</span>` : `<span class="kemo${it.e.length > 4 ? " sm" : ""}">${it.e}</span>`;
 const kprog = (r, n) => `<div class="kprog">${Array.from({ length:n }, (_, i) => `<i class="${i < r ? "on" : i === r ? "cur" : ""}">${i < r ? "⭐" : ""}</i>`).join("")}</div>`;
 const kAsk = (ask, say) => `<div class="kask"><div class="kmas">${masc()[0]}</div><div class="kbub">${ask}</div>${say ? `<button class="kspk" data-say="${esc(say)}">🔊</button>` : ""}</div>`;
 const kPool = c => !c || c === "mix" ? KID_ALL : KID_CATS.find(x => x.id === c).items;
@@ -327,7 +328,7 @@ function kChoice(cfg){
       if (R.ok ? R.ok(o) : o === R.t) {
         $$(".kopt").forEach(x => x.disabled = true); if (first) good++;
         const extra = cfg.onRight ? cfg.onRight(b, o, R) || 0 : (b.classList.add("ok"), b.insertAdjacentHTML("beforeend", o.ru ? `<em>${esc(o.ru)}</em>` : ""), 0);
-        kidCorrect(R.praise !== undefined ? R.praise : o.ru, first);
+        kidCorrect(R.praise !== undefined ? R.praise : o.ru, first); burst(b);
         r++; setTimeout(() => kAlive(id) && next(), 1700 + extra);
       } else { first = false; const ws = R.wrongSay || cfg.wrongSay; kidWrong(b, ws ? ws(o) : "Это " + o.ru); }
     });
@@ -337,7 +338,8 @@ function kChoice(cfg){
 
 /* ---------- Bolalar bosh sahifasi ---------- */
 const KFREE = [["pick","linear-gradient(135deg,#f472b6,#fb7185)",1],["balloons","linear-gradient(135deg,#38bdf8,#22d3ee)",1],["fish","linear-gradient(135deg,#0ea5e9,#2563eb)",1],["frog","linear-gradient(135deg,#4ade80,#16a34a)",1],["train","linear-gradient(135deg,#f87171,#f59e0b)",1],["memory","linear-gradient(135deg,#a78bfa,#ec4899)",1],["paint","linear-gradient(135deg,#facc15,#f472b6,#60a5fa)",0],["count","linear-gradient(135deg,#34d399,#10b981)",0],["letters","linear-gradient(135deg,#fb923c,#f43f5e)",0],["sounds","linear-gradient(135deg,#facc15,#f97316)",0],["speak","linear-gradient(135deg,#ef4444,#f97316)",1],["dict","linear-gradient(135deg,#60a5fa,#8b5cf6)",1]];
-const KG = () => ({ pick:kidPick, balloons:kidBalloons, memory:kidMemory, count:kidCount, fish:kidFish, paint:kidPaint, train:kidTrain, sounds:kidSounds, frog:kidFrog, letters:kidLetters, speak:kidSpeak, dict:kidDict });
+const KSENTG = [["sent","linear-gradient(135deg,#f97316,#ef4444)"],["gap","linear-gradient(135deg,#8b5cf6,#6366f1)"],["tf","linear-gradient(135deg,#22c55e,#0ea5e9)"],["chat","linear-gradient(135deg,#ec4899,#a855f7)"],["parrot","linear-gradient(135deg,#84cc16,#10b981)"],["speak","linear-gradient(135deg,#ef4444,#f97316)"]];
+const KG = () => ({ pick:kidPick, balloons:kidBalloons, memory:kidMemory, count:kidCount, fish:kidFish, paint:kidPaint, train:kidTrain, sounds:kidSounds, frog:kidFrog, letters:kidLetters, speak:kidSpeak, dict:kidDict, sent:kidSent, gap:kidGap, tf:kidTF, chat:kidChat, parrot:kidParrot });
 const kTitle = g => `${KGM[g][0]} ${KGM[g][1]}`;
 function kRun(g, pool, back, onDone, extra){ KG()[g](pool, kTitle(g), back, onDone, extra); }
 function kidsHome(){
@@ -348,7 +350,9 @@ function kidsHome(){
   ${k.gift !== today() ? `<button class="kgift" id="kgB"><span>🎁</span><div class="grow">Kunlik sovgʻa tayyor!<div style="font-weight:600;font-size:13px">Bos va och!</div></div>›</button>` : ""}
   <button class="kmapcta" id="kmapB"><div class="grow"><b>Sarguzasht xaritasi</b>${mapDone}/${KMAP.length} bosqich · ⭐ ${Object.values(k.map).reduce((a, b) => a + b, 0)}<div class="pbar"><i style="width:${mapDone / KMAP.length * 100}%"></i></div></div><span style="font-size:26px">›</span></button>
   <div class="kstat"><div>⭐ <b>${k.stars}</b><small>yulduz</small></div><div>🎁 <b>${got}</b><small>stiker</small></div><div>🎯 <b>${10 - k.stars % 10}</b><small>yangi stikergacha</small></div></div>
-  <div class="sec-t">🎮 Erkin oʻyinlar</div>
+  <div class="sec-t ksec">💬 Gap oʻyinlari <span class="knew">YANGI</span></div>
+  <div class="kgrid k3">${KSENTG.map(([g, bg]) => `<button class="kcard" style="background:${bg}" data-ks="${g}"><span>${KGM[g][0]}</span><b>${KGM[g][1]}</b></button>`).join("")}</div>
+  <div class="sec-t">🎮 Soʻz oʻyinlari</div>
   <div class="kgrid k3">${KFREE.map(([g, bg]) => `<button class="kcard" style="background:${bg}" data-kf="${g}"><span>${KGM[g][0]}</span><b>${KGM[g][1]}</b></button>`).join("")}</div>
   <button class="kcard" id="kalB" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;gap:12px;justify-content:center"><span style="font-size:36px;display:inline">🏆</span><b style="margin:0">Stikerlar albomi · ${got}/${KID_STICKERS.length}</b></button>
   <div class="tip small" style="margin-top:14px">👨‍👩‍👧 <b>Ota-onalar uchun:</b> hamma soʻz ovoz bilan aytiladi — oʻqishni bilmagan bola ham oʻynay oladi. «Sarguzasht xaritasi»dan ketma-ket oʻynash eng yaxshi yoʻl: oʻyinlar osondan qiyinga qarab boradi. Soʻzlarni bola bilan birga ovoz chiqarib takrorlang!</div>
@@ -357,6 +361,7 @@ function kidsHome(){
   const g = $("#kgB"); if (g) g.onclick = () => openChest("Kunlik sovgʻa!", 3 + (Math.random() * 4 | 0), () => { K().gift = today(); save(); kidsHome(); });
   $("#kmapB").onclick = () => { ksnd("pop"); kidMap(); };
   $("#kalB").onclick = kidAlbum;
+  $$("[data-ks]").forEach(b => b.onclick = () => { ksnd("pop"); kRun(b.dataset.ks, null, kidsHome); });
   $$("[data-kf]").forEach(b => b.onclick = () => { ksnd("pop"); const g = b.dataset.kf, f = KFREE.find(x => x[0] === g); if (f[2]) kidChoose(g); else kRun(g, null, kidsHome); });
   if (!S.kidsHi) { S.kidsHi = 1; save(); setTimeout(() => speak(`Привет! Я — ${m[1]}! Давай играть!`), 400); }
 }
@@ -397,7 +402,7 @@ function kidMap(){
   const sum = Object.values(k.map).reduce((a, b) => a + b, 0);
   const dec = ["🌳","🌷","🍄","🌲","🐞","🌻","🦋","⛰️","🌴","🐿️","🌼","🪨"];
   let decor = ""; for (let i = 0; i < KMAP.length * 1.6; i++) { const y = 40 + i * (total - 80) / (KMAP.length * 1.6), x = (i * 37) % 2 ? 4 + (i * 13) % 14 : 82 + (i * 7) % 12; decor += `<span class="kdec" style="left:${x}%;top:${y}px">${dec[i % dec.length]}</span>`; }
-  const isl = [0, 5, 10, 15, 20].map((s, j) => `<div class="kisl" style="top:${pts[s][1] - 112}px">${KISLANDS[j][0]} ${KISLANDS[j][1]}</div>`).join("");
+  const isl = [0, 5, 10, 15, 20, 25].map((s, j) => `<div class="kisl" style="top:${pts[s][1] - 112}px">${KISLANDS[j][0]} ${KISLANDS[j][1]}</div>`).join("");
   page("🗺️ Sarguzasht", `<div class="kz">
   <div class="kmapbar"><span>⭐ ${sum} / ${KMAP.length * 3}</span><span>${KMAP.filter((_, i) => k.map[i]).length}/${KMAP.length} bosqich</span></div>
   <div class="kmap" id="kmap" style="height:${total}px">
@@ -531,7 +536,7 @@ function kidMemory(pool, title, back, onDone){
     moves++; $("#mv").textContent = `Urinish: ${moves}`;
     const [a, c] = open; open = [];
     if (cards[a] === cards[c]) {
-      setTimeout(() => { els[a].classList.add("done"); els[c].classList.add("done"); kidCorrect(cards[a].ru); }, 400);
+      setTimeout(() => { els[a].classList.add("done"); els[c].classList.add("done"); kidCorrect(cards[a].ru); burst(els[a]); burst(els[c]); }, 400);
       matched++;
       if (matched === items.length) setTimeout(() => kAlive(id) && kidFinish(title, Math.max(1, Math.min(6, 15 - moves)), 6, () => kidMemory(pool, title, back, onDone), back, onDone), 2000);
     } else { lock = true; setTimeout(() => { els[a].classList.remove("on"); els[c].classList.remove("on"); lock = false; }, 1100); }
@@ -559,7 +564,7 @@ function kidPaint(_, title, back, onDone, sceneIdx){
     if (c === col) {
       $$(`.kpaint .r-${reg}`).forEach(e => { e.style.fill = KCOL[c]; e.classList.remove("hl"); });
       $$(".pal button").forEach(x => x.classList.remove("hint"));
-      if (!wrong) good++;
+      if (!wrong) good++; burst(b, "🎨✨⭐");
       kidCorrect(`${noun} — ${col}`, !wrong); s++; setTimeout(() => kAlive(id) && step(), 1500);
     } else { wrong++; kidWrong(b, "Это " + c); if (wrong >= 2) $(`.pal [data-c="${col}"]`).classList.add("hint"); }
   });
@@ -601,14 +606,14 @@ function kidSounds(_, title, back, onDone){
 }
 
 /* ---------- 🎤 Ayt-chi! ---------- */
-function kidSpeak(pool, title, back, onDone){
+function kidSpeak(pool, title, back, onDone, sent){
   pool = (pool || KID_ALL).filter(x => x.e);
   if (pool.length < 6) pool = KID_ALL;
   const id = ++kidRun, N = 6, T = pick(pool, N); let r = 0, good = 0; kCombo = 0;
   const next = () => {
     if (r >= N) return kidFinish(title, good, N, () => kidSpeak(pool, title, back, onDone), back, onDone);
     const t = T[r]; let tries = 0, done = false;
-    page(title, `<div class="kz" data-run="${id}">${kprog(r, N)}${kAsk(`Ayt-chi: <b>«${esc(t.ru)}»</b>`, t.ru)}
+    page(title, `<div class="kz" data-run="${id}">${kprog(r, N)}${kAsk(sent ? `Men kabi takrorla: <b>«${esc(t.ru)}»</b>` : `Ayt-chi: <b>«${esc(t.ru)}»</b>`, t.ru)}
       <div class="kpic" style="max-width:220px;margin:0 auto;aspect-ratio:1">${pic(t)}<div class="lbl">${esc(t.ru)}<small>${esc(t.uz)}</small></div></div>
       ${SR ? `<button class="kmic" id="kmic">🎤</button><div id="kout"></div>` : `<div class="kbig"><button id="ky">✅ Aytdim!</button></div>`}
       <button class="kskip" id="kskip">Oʻtkazib yuborish ›</button></div>`, back);
@@ -624,7 +629,7 @@ function kidSpeak(pool, title, back, onDone){
         const alts = await recognize(); let best = 0, heard = alts[0] || "";
         alts.forEach(a => { const v = sim(a, t.ru); if (v > best) { best = v; heard = a; } });
         tries++;
-        if (best >= .6) { out.innerHTML = `<div class="fb ok center">✅ «${esc(heard)}»</div>`; fin(true); }
+        if (best >= (sent ? .55 : .6)) { out.innerHTML = `<div class="fb ok center">✅ «${esc(heard)}»</div>`; fin(true); }
         else { out.innerHTML = `<div class="fb no center">🔁 «${esc(heard)}» — yana bir bor!</div>`; kidWrong(null, t.ru); if (tries >= 3) setTimeout(() => fin(false), 1200); }
       } catch(err) { out.innerHTML = `<div class="fb no center">🎙 ${err === "not-allowed" || err === "service-not-allowed" ? "Mikrofonga ruxsat bering" : "Eshitilmadi, yana bos!"}</div>`; }
       mic.classList.remove("rec");
@@ -642,3 +647,201 @@ function kidAlbum(){
   <div class="kalb">${KID_STICKERS.map((s, i) => `<div class="${i < got ? "" : "lock"}">${i < got ? s : "🔒"}</div>`).join("")}</div></div>`, kidsHome);
   $$(".kalb div:not(.lock)").forEach(d => d.onclick = () => { d.style.animation = "none"; void d.offsetWidth; d.style.animation = "kjump .5s"; ksnd("pop"); });
 }
+
+/* ============================================================
+   💬 GAP OʻYINLARI (bolalar uchun)
+   ============================================================ */
+const KID_SENT = [
+ ["🐱","Это кошка.","Bu mushuk."],["🐶🏃","Собака бежит.","It yuguryapti."],["🍎❤️","Я люблю яблоки.","Men olmani yaxshi koʻraman."],
+ ["👧📚","Девочка читает книгу.","Qiz kitob oʻqiyapti."],["👦⚽","Мальчик играет в мяч.","Bola toʻp oʻynayapti."],["☀️","Солнце светит.","Quyosh charaqlayapti."],
+ ["🌧️","Идёт дождь.","Yomgʻir yogʻyapti."],["❄️⛄","Идёт снег.","Qor yogʻyapti."],["🐟💧","Рыба плавает.","Baliq suzyapti."],
+ ["🐦🌳","Птица на дереве.","Qush daraxtda."],["👩🎂","Мама печёт торт.","Oyim tort pishiryapti."],["👨🚗","Папа ведёт машину.","Dadam mashina haydayapti."],
+ ["🐻🍯","Медведь ест мёд.","Ayiq asal yeyapti."],["🐰🥕","Заяц ест морковь.","Quyon sabzi yeyapti."],["🐮🥛","Корова даёт молоко.","Sigir sut beradi."],
+ ["👶😴","Малыш спит.","Chaqaloq uxlayapti."],["🌸","Цветок красивый.","Gul chiroyli."],["🐘","Слон большой.","Fil katta."],
+ ["🐭","Мышь маленькая.","Sichqon kichkina."],["🍵","Чай горячий.","Choy issiq."],["🍦","Мороженое холодное.","Muzqaymoq sovuq."],
+ ["🚀🌙","Ракета летит к луне.","Raketa oyga uchyapti."],["🐸💦","Лягушка прыгает.","Qurbaqa sakrayapti."],["🏠","Это мой дом.","Bu mening uyim."],
+ ["🐱🧶","Кошка играет.","Mushuk oʻynayapti."],["🦁💪","Лев очень сильный.","Sher juda kuchli."],["🍞","Я ем хлеб.","Men non yeyapman."],
+ ["💧","Я пью воду.","Men suv ichyapman."],["🚌🏫","Мы едем в школу.","Biz maktabga ketyapmiz."],["🌙⭐","Ночью светят звёзды.","Kechasi yulduzlar charaqlaydi."],
+ ["👵🧦","Бабушка вяжет носки.","Buvim paypoq toʻqiyapti."],["🐢","Черепаха идёт медленно.","Toshbaqa sekin yuradi."],["🐴","Лошадь бежит быстро.","Ot tez chopadi."],
+ ["🎈🎁","У меня есть подарок.","Mening sovgʻam bor."],["🌈","Радуга очень красивая.","Kamalak juda chiroyli."],["🐝🌻","Пчела летит к цветку.","Ari gulga uchyapti."]
+].map(([e, ru, uz]) => ({ e, ru, uz }));
+const KCHAT = [
+ ["Привет!","Salom!",["Привет!","Пока!","Спасибо!"]],
+ ["Как тебя зовут?","Isming nima?",["Меня зовут {name}.","Мне пять лет.","Это кошка."]],
+ ["Сколько тебе лет?","Necha yoshdasan?",["Мне шесть лет.","Меня зовут Миша.","Я ем хлеб."]],
+ ["Как дела?","Ishlar qalay?",["Хорошо, спасибо!","Это собака.","Идёт снег."]],
+ ["Ты любишь мороженое? 🍦","Muzqaymoqni yaxshi koʻrasanmi?",["Да, люблю!","Это мама.","Пока!"]],
+ ["Кто это? 🐶","Bu kim?",["Это собака.","Это кошка.","Это рыба."]],
+ ["Какого цвета яблоко? 🍎","Olma qanday rangda?",["Красное.","Синее.","Чёрное."]],
+ ["Что ты пьёшь? 🥛","Nima ichyapsan?",["Я пью молоко.","Я ем торт.","Я сплю."]],
+ ["Где рыба? 🐟","Baliq qayerda?",["Рыба в воде.","Рыба на дереве.","Рыба в небе."]],
+ ["Сколько здесь? 🍌🍌🍌","Bu yerda nechta?",["Три.","Пять.","Один."]],
+ ["Что делает мальчик? 👦⚽","Bola nima qilyapti?",["Мальчик играет.","Мальчик спит.","Мальчик плачет."]],
+ ["Ты хочешь играть?","Oʻynashni xohlaysanmi?",["Да, хочу!","Это дом.","Синий."]],
+ ["Какая сегодня погода? ☀️","Bugun havo qanday?",["Сегодня тепло.","Это слон.","Мне семь лет."]],
+ ["Кого ты любишь? 👩","Kimni yaxshi koʻrasan?",["Я люблю маму.","Я пью чай.","Идёт дождь."]],
+ ["Пока! До завтра!","Xayr! Ertagacha!",["Пока! До завтра!","Привет!","Сколько?"]]
+];
+const kWords = ru => ru.replace(/[.,!?«»—:]/g, "").split(/\s+/).filter(Boolean);
+
+/* ---------- 🚃 Gap poyezdi ---------- */
+function kidSent(_, title, back, onDone){
+  const id = ++kidRun, N = 5, T = pick(KID_SENT.filter(s => { const n = kWords(s.ru).length; return n >= 3 && n <= 5; }), N); let r = 0, good = 0; kCombo = 0;
+  const next = () => {
+    if (r >= N) return kidFinish(title, good, N, () => kidSent(_, title, back, onDone), back, onDone);
+    const s = T[r], ws = kWords(s.ru); let tiles = shuffle(ws.map((w, k) => ({ w, k }))); if (tiles.every((t, k) => t.k === k)) tiles.reverse();
+    let pos = 0, errs = 0;
+    page(title, `<div class="kz" data-run="${id}">${kprog(r, N)}${kAsk(`Gapni yigʻ: <b>${esc(s.uz)}</b>`, s.ru)}
+      <div class="kscene">${s.e}</div>
+      <div class="track strk"><div class="train rt" id="train"><span class="eng flip">🚂</span><span class="smoke r">💨</span></div><div class="rails"></div></div>
+      <div class="wpool">${tiles.map((t, i) => `<button class="wtile" data-i="${i}" style="animation-delay:${i * .08}s">${esc(t.w)}</button>`).join("")}</div></div>`, back);
+    setTimeout(() => kAlive(id) && speak(s.ru), 400);
+    $$(".wtile").forEach(b => b.onclick = () => {
+      if (b.classList.contains("used")) return;
+      const t = tiles[+b.dataset.i];
+      if (t.w === ws[pos]) {
+        b.classList.add("used"); burst(b, "✨⭐"); ksnd("coin"); speak(t.w);
+        $("#train .eng").insertAdjacentHTML("beforebegin", `<span class="wag wword new">${esc(t.w)}</span>`);
+        pos++;
+        if (pos === ws.length) {
+          if (!errs) good++; r++;
+          setTimeout(() => { if (!kAlive(id)) return; kidCorrect(s.ru, !errs); $("#train").classList.add("go"); }, 500);
+          setTimeout(() => kAlive(id) && next(), 3600);
+        }
+      } else { errs++; kidWrong(b); }
+    });
+  };
+  next();
+}
+
+/* ---------- 🧩 Tushib qolgan soʻz ---------- */
+function kidGap(_, title, back, onDone){
+  const N = 6, T = pick(KID_SENT.filter(s => kWords(s.ru).length >= 2), N);
+  const longest = s => kWords(s.ru).reduce((a, w) => w.length > a.length ? w : a, "");
+  kChoice({ title, back, onDone, N, again: () => kidGap(_, title, back, onDone),
+    round: r => { const s = T[r], ans = longest(s), others = shuffle(uniq(KID_SENT.filter(x => x !== s).map(longest).filter(w => w.toLowerCase() !== ans.toLowerCase()))).slice(0, 2);
+      const opts = shuffle([{ ru:ans }, ...others.map(w => ({ ru:w }))]), t = opts.find(o => o.ru === ans);
+      const shown = esc(s.ru).replace(esc(ans), `<span class="gapslot" id="slot">❓</span>`);
+      return { t, opts, say:s.ru, praise:s.ru, ask:`Qaysi soʻz yetishmayapti? <small class="muted">(${esc(s.uz)})</small>`, wrongSay: o => o.ru + "? Нет!",
+        html:`<div class="kscene sm">${s.e}</div><div class="ksent">${shown}</div><div class="kopts k3">${opts.map((o, i) => `<button class="wcard kopt" data-i="${i}">${esc(o.ru)}</button>`).join("")}</div>` }; },
+    onRight: (b, o) => {
+      const slot = $("#slot"), br = b.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+      b.style.transition = "transform .5s cubic-bezier(.3,1.4,.5,1)"; b.style.zIndex = 5;
+      b.style.transform = `translate(${sr.left - br.left + (sr.width - br.width) / 2}px,${sr.top - br.top + (sr.height - br.height) / 2}px) scale(.85)`;
+      setTimeout(() => { slot.textContent = o.ru; slot.classList.add("ok"); b.style.opacity = 0; burst(slot); }, 480);
+      return 500;
+    } });
+}
+
+/* ---------- 👍 Toʻgʻrimi? ---------- */
+function kidTF(_, title, back, onDone){
+  const N = 8;
+  const mk = () => {
+    const truth = Math.random() < .5;
+    if (Math.random() < .5) { const it = rnd(KID_ALL), other = rnd(KID_ALL.filter(x => x !== it)), shown = truth ? it : other;
+      return { truth, pic:pic(shown), ru:`Это ${it.ru}.`, fix:`Нет! Это ${shown.ru}.`, uz:`Bu — ${shown.uz}` }; }
+    const s = rnd(KID_SENT), o = rnd(KID_SENT.filter(x => x !== s)), shownS = truth ? s : o;
+    return { truth, pic:`<span class="kemo sm">${s.e}</span>`, ru:shownS.ru, fix:`Нет! ${s.ru}`, uz:s.uz };
+  };
+  const Q = Array.from({ length:N }, mk);
+  kChoice({ title, back, onDone, N, again: () => kidTF(_, title, back, onDone),
+    round: r => { const q = Q[r], opts = [{ v:true, ru:"Да" }, { v:false, ru:"Нет" }];
+      return { t:null, opts, ok: o => o.v === q.truth, say:q.ru, praise: q.truth ? `Да! ${q.ru}` : q.fix, ask:"Rasm va gap mos keladimi?", wrongSay: () => q.truth ? `Да! ${q.ru}` : q.fix,
+        html:`<div class="tfcard"><div class="tfpic">${q.pic}</div><div class="tfsay">«${esc(q.ru)}»</div><div class="tfuz" id="tfuz">${esc(q.uz)}</div></div>
+          <div class="kopts"><button class="tfb tyes kopt" data-i="0">👍<b>Да</b><small>Ha, toʻgʻri</small></button><button class="tfb tno kopt" data-i="1">👎<b>Нет</b><small>Yoʻq, xato</small></button></div>` }; },
+    onRight: b => { b.classList.add("ok"); const u = $("#tfuz"); if (u) u.classList.add("on"); return 600; } });
+}
+
+/* ---------- 💬 Suhbat ---------- */
+function kidChat(_, title, back, onDone){
+  const id = ++kidRun, name = S.name || "Аля";
+  const script = KCHAT.slice(0, 4).concat(pick(KCHAT.slice(4, KCHAT.length - 1), 3), [KCHAT[KCHAT.length - 1]]);
+  let r = 0, good = 0; kCombo = 0;
+  const m = masc();
+  page(title, `<div class="kz" data-run="${id}"><div class="chatw" id="chat"></div><div id="copts"></div></div>`, back);
+  const chat = $("#chat");
+  const add = (html, cls) => { chat.insertAdjacentHTML("beforeend", html); const el = chat.lastElementChild; el.scrollIntoView({ behavior:"smooth", block:"end" }); return el; };
+  const turn = () => {
+    if (!kAlive(id)) return;
+    if (r >= script.length) return setTimeout(() => kAlive(id) && kidFinish(title, good, script.length, () => kidChat(_, title, back, onDone), back, onDone), 1200);
+    const [q, qu, ans] = script[r], correct = ans[0].replace("{name}", name);
+    const typing = add(`<div class="cmsg them"><span class="cav">${m[0]}</span><div class="cb typing"><i></i><i></i><i></i></div></div>`);
+    setTimeout(() => {
+      if (!kAlive(id)) return;
+      typing.querySelector(".cb").outerHTML = `<div class="cb"><b>${esc(q)}</b><small>${esc(qu)}</small></div>`;
+      typing.scrollIntoView({ behavior:"smooth", block:"end" });
+      speak(q); ksnd("flip");
+      let sel = null, first = true;
+      const opts = shuffle(ans.map(a => a.replace("{name}", name)));
+      $("#copts").innerHTML = `<div class="sec-t" style="margin-top:8px">Javob tanla 👇</div>${opts.map((o, i) => `<button class="copt" data-i="${i}" style="animation-delay:${i * .1}s">🔊 ${esc(o)}</button>`).join("")}<button class="kbig1" id="csend" disabled>Yuborish ➤</button>`;
+      $$(".copt").forEach(b => b.onclick = () => { $$(".copt").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = opts[+b.dataset.i]; speak(sel); $("#csend").disabled = false; });
+      $("#csend").onclick = () => {
+        if (!sel) return;
+        const mine = add(`<div class="cmsg me"><div class="cb">${esc(sel)}</div><span class="cav">🧒</span></div>`);
+        if (sel === correct) { $("#copts").innerHTML = ""; if (first) good++; kidCorrect(null, first); burst(mine.querySelector(".cb"), "💬⭐✨"); r++; setTimeout(turn, 1300); }
+        else { first = false; kidWrong(mine.querySelector(".cb")); setTimeout(() => { mine.classList.add("gone"); setTimeout(() => mine.remove(), 300); const hm = add(`<div class="cmsg them"><span class="cav">${m[0]}</span><div class="cb">🤔 Хм… Yana oʻylab koʻr!</div></div>`); setTimeout(() => { hm.classList.add("gone"); setTimeout(() => hm.remove(), 300); }, 1800); }, 500); sel = null; $("#csend").disabled = true; $$(".copt").forEach(x => x.classList.remove("sel")); }
+      };
+    }, 900);
+  };
+  turn();
+}
+
+/* ---------- 🦜 Toʻtiqush (gapni takrorlash) ---------- */
+function kidParrot(_, title, back, onDone){ kidSpeak(KID_SENT, title, back, onDone, true); }
+
+/* ---------- Bezak ---------- */
+(() => { const st = document.createElement("style"); st.textContent = `
+.kemo.sm{font-size:52px;letter-spacing:4px}
+.kscene{font-size:64px;text-align:center;line-height:1.1;letter-spacing:6px;margin:4px 0 8px;animation:kbob 2.4s ease-in-out infinite}
+.kscene.sm{font-size:50px}
+.strk{height:110px}
+.train.rt{left:auto;right:8px}
+.train.rt.go{animation:kgoR 2.4s ease-in forwards}
+@keyframes kgoR{to{transform:translateX(120vw)}}
+.eng.flip{transform:scaleX(-1);animation:none}
+.smoke.r{left:auto;right:24px}
+.wag.wword{width:auto;min-width:40px;padding:0 8px;height:38px;color:#fff;font-weight:900;font-size:14px;white-space:nowrap}
+.wpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.wtile{padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:0 5px 0 var(--line),var(--shadow);font-weight:900;font-size:20px;animation:kin .4s backwards;color:var(--text)}
+.wtile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.wtile.used{visibility:hidden}
+.wtile.no{animation:kwob .45s}
+.ksent{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px 14px;font-size:24px;font-weight:900;text-align:center;line-height:1.6;margin-bottom:12px}
+.gapslot{display:inline-block;min-width:90px;padding:0 10px;border-radius:12px;border:3px dashed var(--pri);color:var(--pri);background:var(--priSoft);animation:kpulse 1.2s infinite}
+.gapslot.ok{border:3px solid #22c55e;background:#dcfce7;color:#15803d;animation:kjump .5s}
+.wcard{background:var(--card);border-radius:20px;box-shadow:0 5px 0 var(--line),var(--shadow);padding:16px 6px;font-weight:900;font-size:17px;border:3px solid transparent;position:relative;color:var(--text);animation:kin .4s backwards}
+.wcard.no{animation:kwob .45s}
+.tfcard{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:16px;text-align:center;margin-bottom:12px;animation:kin .4s}
+.tfpic{font-size:80px;line-height:1.1;min-height:96px;display:grid;place-items:center}
+.tfpic .kemo{font-size:80px}.tfpic .kemo.sm{font-size:56px}.tfpic .kcol{width:90px}.tfpic .knum{font-size:80px}
+.tfsay{font-size:24px;font-weight:900;color:var(--pri);margin-top:8px}
+.tfuz{font-size:15px;color:var(--muted);font-weight:700;opacity:0;transition:opacity .4s;margin-top:4px}
+.tfuz.on{opacity:1}
+.tfb{border-radius:26px;padding:16px 6px;color:#fff;font-size:44px;display:flex;flex-direction:column;align-items:center;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.tfb b{font-size:22px}.tfb small{font-size:12px;font-weight:700;opacity:.9}
+.tfb.tyes{background:linear-gradient(135deg,#4ade80,#16a34a)}.tfb.tno{background:linear-gradient(135deg,#fb7185,#e11d48)}
+.tfb:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tfb.ok{animation:kjump .5s;outline:4px solid #fde047}
+.tfb.no{animation:kwob .45s}
+.chatw{min-height:42vh;display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.cmsg{display:flex;align-items:flex-end;gap:8px;animation:kmsg .35s cubic-bezier(.2,1.3,.5,1)}
+.cmsg.me{justify-content:flex-end}
+.cmsg.gone{opacity:0;transform:scale(.8);transition:.3s}
+@keyframes kmsg{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.cav{font-size:34px;flex:none}
+.cb{max-width:76%;padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);font-size:17px}
+.cb b{display:block;font-size:19px}
+.cb small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.them .cb{border-bottom-left-radius:6px}
+.me .cb{background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;font-weight:800;border-bottom-right-radius:6px}
+.cb.typing{display:flex;gap:5px;padding:16px}
+.cb.typing i{width:9px;height:9px;border-radius:50%;background:var(--muted);animation:ktype 1s infinite}
+.cb.typing i:nth-child(2){animation-delay:.15s}.cb.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ktype{50%{transform:translateY(-6px);opacity:.4}}
+.copt{display:block;width:100%;text-align:left;padding:13px 16px;margin:8px 0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-weight:800;font-size:17px;border:3px solid transparent;animation:kin .35s backwards;color:var(--text)}
+.copt.sel{border-color:var(--pri);background:var(--priSoft)}
+.kbig1{display:block;width:100%;margin-top:6px;padding:16px;border-radius:22px;font-weight:900;font-size:18px;color:#fff;background:linear-gradient(135deg,#22c55e,#14b8a6);box-shadow:0 6px 16px rgba(34,197,94,.35)}
+.kbig1:disabled{opacity:.4}
+.ksec{display:flex;align-items:center;gap:8px}
+.knew{background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;animation:kpulse 1.2s infinite;letter-spacing:.5px}
+`; document.head.appendChild(st); })();

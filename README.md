@@ -12,6 +12,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
 - 🔥 Seriya, XP, darajalar, kunlik reja va maqsad, haftalik grafik, **20 ta yutuq**
 - 🧸 **Bolalar boʻlimi**: 🗺️ 25 bosqichli **sarguzasht xaritasi**, 12 ta animatsiyali oʻyin (rasmni top, sharlar, 🎣 baliq ovi, 🐸 qurbaqa sakrashi, 🚂 poyezd, 🎨 boʻyash, xotira, sanash, harflar, hayvon ovozlari, 🎤 ayt-chi, rasmli lugʻat), 8 ta qahramon, kunlik sovgʻa sandigʻi, yulduz va stikerlar
+- 💬 **Gap oʻyinlari**: bolalar uchun — gap poyezdi, tushib qolgan soʻz, «Toʻgʻrimi?», qahramon bilan suhbat, toʻtiqush; kattalar uchun — suhbatda javob, tushib qolgan soʻz, gap tarjimasi
 - 🎯 Darajani aniqlash testi, tanishuv oynasi, yangi daraja tabrigi, «ketma-ket toʻgʻri» seriyalari
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
 - 🌗 Yorugʻ / qorongʻi mavzu
