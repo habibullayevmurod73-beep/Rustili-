@@ -1,19 +1,33 @@
 # Rus tili — Oʻrganamiz 🇷🇺
 
-Rus tilini oʻzbek tilida noldan oʻrganish uchun telefon ilovasi (PWA).
+Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 📘 **16 ta dars** — oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, kelishiklar, zamonlar, sifatlar, doʻkon, shahar, vaqt
-- 🃏 **Aqlli kartalar** — 265+ soʻz, takrorlash tizimi (SRS) soʻzni unutishingizdan oldin qayta koʻrsatadi
-- 🎯 **6 xil mashq** — tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), harflar, aralash
-- 🔤 **Alifbo** — 33 harf, talaffuz va misollar
-- 🔊 Har bir soʻz va gapni tinglash, 🐢 sekin rejim
-- 🔥 Kunlik seriya, XP, darajalar, kunlik maqsad
-- 🌗 Yorugʻ / qorongʻi mavzu, internetsiz ishlaydi
+- 📘 **32 ta dars** (A1 → A2 → B1): oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
+- 🎭 **9 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
+- 📖 **6 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
+- 🃏 **~490 soʻz, 24 mavzu**, aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
+- 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash, kelishiklar, harflar
+- 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
+- 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
+- 🔥 Seriya, XP, darajalar, kunlik reja va maqsad, haftalik grafik, **20 ta yutuq**
+- 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
+- 🌗 Yorugʻ / qorongʻi mavzu
+
+## Fayllar
+| Fayl | Vazifasi |
+|---|---|
+| `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
+| `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
+| `manifest.json`, `sw.js`, `icon-*.png` | Telefonga oʻrnatish va internetsiz ishlash uchun |
 
 ## Telefonga oʻrnatish
-1. GitHub'da: **Settings → Pages → Branch** boʻlimida ushbu branchni tanlang va **Save** bosing.
-2. Bir-ikki daqiqadan soʻng sayt manzili chiqadi: `https://<username>.github.io/Rustili-/`
-3. Shu manzilni telefonda oching:
-   - **Android (Chrome):** ⋮ menyu → «Bosh ekranga qoʻshish» / «Ilovani oʻrnatish»
+1. Repozitoriyani ochiq qiling: **Settings → General → Danger Zone → Change visibility → Public**.
+2. **Settings → Pages → Branch** boʻlimida ilova turgan branchni va `/ (root)` papkani tanlab, **Save** bosing.
+3. 1–2 daqiqadan soʻng sayt manzili chiqadi: `https://<username>.github.io/Rustili-/`
+4. Shu manzilni telefonda oching:
+   - **Android (Chrome):** ⋮ menyu → «Ilovani oʻrnatish» / «Bosh ekranga qoʻshish»
    - **iPhone (Safari):** Ulashish ⬆️ → «На экран Домой / Add to Home Screen»
+
+> 🔊 Ovoz chiqmasa — telefon sozlamalaridagi «Matnni nutqqa aylantirish» (Text-to-speech) boʻlimidan rus tilini yuklab oling.
+> 🎤 Talaffuz tekshiruvi Android'da Chrome, iPhone'da Safari brauzerida ishlaydi.
