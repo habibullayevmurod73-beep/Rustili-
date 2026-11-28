@@ -17,6 +17,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - ⚡ **Blits** (60 soniyalik tezkor oʻyin, kombo va rekord) va 🎧 **Avto-tinglash** (qoʻl tegizmasdan soʻz va gaplarni eshitib oʻrganish)
 - 🏎️ Bolalar uchun **Poyga** va 🧺 **Tutib ol** oʻyinlari, xaritada «Poyga vodiysi» oroli
 - ⚔️ **Duel** — ikki kishi bellashuvi: 📱 bitta telefonda (ekran ikkiga boʻlinadi) yoki 🔗 kod/havola orqali (ikkala telefonda aynan bir xil savollar, natijalar solishtiriladi); bolalar va kattalar uchun
+- 🆔 **ID bilan kirish va 🌐 jonli duel**: doʻstingizni ID orqali qoʻshasiz, duel soʻrovi yuborasiz, u qabul qilsa ikkalangiz bir vaqtda oʻynaysiz (raqib progressi jonli koʻrinadi). Ochiq MQTT serverlari (HiveMQ, EMQX) orqali ishlaydi
 - 🎯 Darajani aniqlash testi, tanishuv oynasi, yangi daraja tabrigi, «ketma-ket toʻgʻri» seriyalari
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
 - 🌗 Yorugʻ / qorongʻi mavzu
@@ -28,6 +29,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
 | `kids.js` | Bolalar uchun oʻyinlar |
 | `duel.js` | Duel (ikki kishi bellashuvi) |
+| `online.js`, `mqtt.min.js` | ID, doʻstlar va jonli onlayn duel |
 | `manifest.json`, `sw.js`, `icon-*.png` | Telefonga oʻrnatish va internetsiz ishlash uchun |
 
 ## Telefonga oʻrnatish

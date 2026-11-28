@@ -309,6 +309,7 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="data.js"></script>
 <script src="kids.js"></script>
 <script src="duel.js"></script>
+<script src="online.js"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -1342,6 +1343,7 @@ function profile(){
   ${!standalone ? `<div class="sec-t">Ilova</div><div class="card">${installEvt ? `<button class="btn" id="inst">📲 Telefonga oʻrnatish</button>` : isIOS ? `<b>📲 iPhone'ga oʻrnatish</b><p class="small muted" style="margin:6px 0 0">Safari'da pastdagi <b>Ulashish ⬆️</b> tugmasini bosing → <b>«На экран Домой / Add to Home Screen»</b>.</p>` : `<b>📲 Oʻrnatish</b><p class="small muted" style="margin:6px 0 0">Chrome menyusi ⋮ → <b>«Bosh ekranga qoʻshish»</b> yoki <b>«Ilovani oʻrnatish»</b>.</p>`}</div>` : ""}
   <div class="sec-t">Sozlamalar</div>
   <div class="card">
+    <div class="set"><span>🆔 ID</span><button class="chip" id="uidB">${esc(S.uid || "Kirish")} ✏️</button></div>
     <div class="set"><span>👤 Ism</span><input id="nm" class="search" style="max-width:55%;margin:0;padding:8px 10px" maxlength="20" value="${esc(S.name || "")}" placeholder="Ismingiz"></div>
     <div class="set"><span>🚪 Ochilganda</span><select id="md"><option value="both">Bosh sahifa</option><option value="kids">Bolalar boʻlimi</option></select></div>
     <div class="set"><span>🌗 Mavzu</span><select id="th"><option value="auto">Avtomatik</option><option value="light">Yorugʻ</option><option value="dark">Qorongʻi</option></select></div>
@@ -1360,7 +1362,8 @@ function profile(){
   </div>
   <p class="center muted small" style="margin:24px 0 8px">Rus tili — Oʻrganamiz · ${LESSONS.length} dars · ${VOCAB.length} soʻz · ${DIALOGS.length} suhbat · ${TEXTS.length} matn<br>Удачи! 🍀</p>`);
   const ins = $("#inst"); if (ins) ins.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; profile(); };
-  $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); toast("✓ Saqlandi"); };
+  $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); if (S.uid) netPresence(); toast("✓ Saqlandi"); };
+  $("#uidB").onclick = () => loginPage(profile);
   $("#md").value = S.mode === "kids" ? "kids" : "both"; $("#md").onchange = e => { S.mode = e.target.value; save(); };
   $("#th").value = S.theme; $("#th").onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
   $("#gl").value = String(S.goal); $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
@@ -1388,12 +1391,15 @@ function onboarding(){
    <button class="btn" id="onGo" style="margin:22px 0 30px">Boshlash 🚀</button></div>`;
   const sel = (box, set) => $$(box + " .tile").forEach(b => b.onclick = () => { $$(box + " .tile").forEach(x => x.classList.toggle("on", x === b)); set(b.dataset.v); beep(true); });
   sel("#onM", v => mode = v); sel("#onG", v => goal = +v);
-  $("#onGo").onclick = () => { S.name = $("#onN").value.trim(); S.mode = mode; S.goal = goal; S.onb = 1; save(); $("nav.tabs").style.display = ""; confetti(); speak(S.name ? `Привет, ${S.name}! Начнём!` : "Привет! Начнём!"); go(mode === "kids" ? "kids" : "home"); };
+  $("#onGo").onclick = () => { S.name = $("#onN").value.trim(); S.mode = mode; S.goal = goal; S.onb = 1; save(); $("nav.tabs").style.display = ""; speak(S.name ? `Привет, ${S.name}! Начнём!` : "Привет! Начнём!"); loginPage(() => { confetti(); go(mode === "kids" ? "kids" : "home"); }); };
 }
 if (!S.onb && S.xp > 0) { S.onb = 1; save(); }
 renderTabs();
 if (location.hash.startsWith("#duel=")) { S.onb = 1; home(); duelCheckHash(); }
-else if (!S.onb) onboarding(); else if (S.mode === "kids") go("kids"); else home();
+else if (!S.onb) onboarding();
+else if (!S.uid) loginPage(() => S.mode === "kids" ? go("kids") : home());
+else if (S.mode === "kids") go("kids"); else home();
+if (S.uid) netStart();
 checkAch();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

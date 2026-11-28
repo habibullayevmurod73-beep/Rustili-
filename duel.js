@@ -47,16 +47,19 @@ function duelHub(back){
       <div><b>Doʻstingiz bilan bellashing!</b><div class="small" style="opacity:.92">Kim koʻproq va tezroq javob bersa — oʻsha gʻolib 🏆</div></div></div>
     <div class="seg" id="dm"><button class="${duelMode === "k" ? "on" : ""}" data-m="k">🧸 Bolalar (rasmlar)</button><button class="${duelMode === "a" ? "on" : ""}" data-m="a">🎓 Kattalar (soʻzlar)</button></div>
     <div class="chips" id="dc"><button class="chip ${!duelCat ? "on" : ""}" data-c="0">🎲 Aralash</button>${cats.map((n, i) => `<button class="chip ${duelCat === i + 1 ? "on" : ""}" data-c="${i + 1}">${esc(n)}</button>`).join("")}</div>
+    ${S.uid ? `<div class="sec-t">🌐 Onlayn duel</div>${onlineHTML()}` : `<button class="dbig" id="dLogin" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><span>🆔</span><div><b>ID bilan kirish</b><small>Doʻstlaringizni ID orqali topib, jonli duelga chaqiring</small></div></button>`}
+    <div class="sec-t">📴 Internetsiz ham ishlaydigan usullar</div>
     <button class="dbig" id="dSplit" style="background:linear-gradient(135deg,#f97316,#ef4444)"><span>📱</span><div><b>Bitta telefonda — 2 kishi</b><small>Ekran ikkiga boʻlinadi. Kim toʻgʻri javobni tez bossa — ball oʻshaniki!</small></div></button>
     <button class="dbig" id="dMake" style="background:linear-gradient(135deg,#6366f1,#a855f7)"><span>🔗</span><div><b>Doʻstga chaqiriq yuborish</b><small>Siz oʻynaysiz → kodni Telegram'da yuborasiz → doʻstingiz aynan shu savollarni oʻynaydi</small></div></button>
     <div class="card"><b>🔑 Doʻstingiz yuborgan kod</b><p class="muted small" style="margin:4px 0 8px">Kodni yoki havolani shu yerga qoʻying</p>
       <div class="row"><input class="search" id="dCode" style="margin:0" placeholder="Masalan: K0-1ZX9A-7-41" autocapitalize="characters"><button class="btn" id="dGo" style="width:auto;padding:12px 16px">▶</button></div></div>
     <div class="sec-t">📜 Duel tarixi · 🏆 ${w} · 💔 ${l}</div>
-    ${h.length ? `<div class="card" style="padding:6px 14px">${h.map(x => `<div class="dh"><span>${x.pend ? "⏳" : x.w === 1 ? "🏆" : x.w === -1 ? "💔" : "🤝"}</span><div class="grow"><b>${esc(x.me || myName())} ${x.a ?? "?"} : ${x.b ?? "?"} ${esc(x.opp || "Doʻstingiz")}</b><small>${x.split ? "📱 Bitta telefonda" : x.pend ? `🔗 Javob kutilmoqda · kod: ${esc(x.code || "")}` : "🔗 Kod orqali"} · ${esc(x.d || "")}</small></div>${x.pend && x.link ? `<button class="chip" data-sh="${esc(x.code)}">📤</button>` : ""}</div>`).join("")}</div>` : `<div class="card center muted small">Hali duel boʻlmagan. Birinchisini boshlang! ⚔️</div>`}
+    ${h.length ? `<div class="card" style="padding:6px 14px">${h.map(x => `<div class="dh"><span>${x.pend ? "⏳" : x.w === 1 ? "🏆" : x.w === -1 ? "💔" : "🤝"}</span><div class="grow"><b>${esc(x.me || myName())} ${x.a ?? "?"} : ${x.b ?? "?"} ${esc(x.opp || "Doʻstingiz")}</b><small>${x.live ? "🌐 Onlayn duel" : x.split ? "📱 Bitta telefonda" : x.pend ? `🔗 Javob kutilmoqda · kod: ${esc(x.code || "")}` : "🔗 Kod orqali"} · ${esc(x.d || "")}</small></div>${x.pend && x.link ? `<button class="chip" data-sh="${esc(x.code)}">📤</button>` : ""}</div>`).join("")}</div>` : `<div class="card center muted small">Hali duel boʻlmagan. Birinchisini boshlang! ⚔️</div>`}
   </div>`, back);
   $("#dm").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { duelMode = b.dataset.m; duelCat = 0; duelHub(back); } };
   $("#dc").onclick = e => { const b = e.target.closest("[data-c]"); if (b) { duelCat = +b.dataset.c; duelHub(back); } };
   $("#dSplit").onclick = () => splitSetup(back);
+  if (S.uid) bindOnline(() => duelHub(back)); else $("#dLogin").onclick = () => loginPage(() => { netStart(); duelHub(back); });
   $("#dMake").onclick = () => duelMake(back);
   $("#dGo").onclick = () => { const d = dParse($("#dCode").value); if (!d) { toast("❌ Kod notoʻgʻri"); $("#dCode").classList.add("shake"); return; } duelAccept(d, back); };
   $$("[data-sh]").forEach(b => b.onclick = () => { const x = dHist().find(y => y.code === b.dataset.sh); if (x) dShare(x.shareText, x.link); });
