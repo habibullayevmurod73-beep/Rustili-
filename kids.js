@@ -352,6 +352,7 @@ function kidsHome(){
   <div class="kban"><button class="kmas" id="kmB" style="background:none">${m[0]}</button><div class="grow"><b>Привет${S.name ? ", " + esc(S.name) : ""}! Я — ${m[1]}!</b><div>Keling, oʻynab rus tilini oʻrganamiz!</div><small style="opacity:.9">👆 Meni bosib, doʻstingni tanla</small></div></div>
   ${k.gift !== today() ? `<button class="kgift" id="kgB"><span>🎁</span><div class="grow">Kunlik sovgʻa tayyor!<div style="font-weight:600;font-size:13px">Bos va och!</div></div>›</button>` : ""}
   <button class="kmapcta" id="kmapB"><div class="grow"><b>Sarguzasht xaritasi</b>${mapDone}/${KMAP.length} bosqich · ⭐ ${Object.values(k.map).reduce((a, b) => a + b, 0)}<div class="pbar"><i style="width:${mapDone / KMAP.length * 100}%"></i></div></div><span style="font-size:26px">›</span></button>
+  <button class="kduel" id="kdB"><span>⚔️</span><div class="grow"><b>Duel — doʻsting bilan bellash!</b><small>Bitta telefonda yoki kod orqali</small></div><span style="font-size:24px;animation:none">›</span></button>
   <div class="kstat"><div>⭐ <b>${k.stars}</b><small>yulduz</small></div><div>🎁 <b>${got}</b><small>stiker</small></div><div>🎯 <b>${10 - k.stars % 10}</b><small>yangi stikergacha</small></div></div>
   <div class="sec-t ksec">💬 Gap oʻyinlari <span class="knew">YANGI</span></div>
   <div class="kgrid k3">${KSENTG.map(([g, bg]) => `<button class="kcard" style="background:${bg}" data-ks="${g}"><span>${KGM[g][0]}</span><b>${KGM[g][1]}</b></button>`).join("")}</div>
@@ -364,6 +365,7 @@ function kidsHome(){
   const g = $("#kgB"); if (g) g.onclick = () => openChest("Kunlik sovgʻa!", 3 + (Math.random() * 4 | 0), () => { K().gift = today(); save(); kidsHome(); });
   $("#kmapB").onclick = () => { ksnd("pop"); kidMap(); };
   $("#kalB").onclick = kidAlbum;
+  $("#kdB").onclick = () => { ksnd("pop"); duelMode = "k"; duelHub(kidsHome); };
   $$("[data-ks]").forEach(b => b.onclick = () => { ksnd("pop"); kRun(b.dataset.ks, null, kidsHome); });
   $$("[data-kf]").forEach(b => b.onclick = () => { ksnd("pop"); const g = b.dataset.kf, f = KFREE.find(x => x[0] === g); if (f[2]) kidChoose(g); else kRun(g, null, kidsHome); });
   if (!S.kidsHi) { S.kidsHi = 1; save(); setTimeout(() => speak(`Привет! Я — ${m[1]}! Давай играть!`), 400); }

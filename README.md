@@ -16,6 +16,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - 💬 **Gap oʻyinlari**: bolalar uchun — gap poyezdi, tushib qolgan soʻz, «Toʻgʻrimi?», qahramon bilan suhbat, toʻtiqush; kattalar uchun — suhbatda javob, tushib qolgan soʻz, gap tarjimasi
 - ⚡ **Blits** (60 soniyalik tezkor oʻyin, kombo va rekord) va 🎧 **Avto-tinglash** (qoʻl tegizmasdan soʻz va gaplarni eshitib oʻrganish)
 - 🏎️ Bolalar uchun **Poyga** va 🧺 **Tutib ol** oʻyinlari, xaritada «Poyga vodiysi» oroli
+- ⚔️ **Duel** — ikki kishi bellashuvi: 📱 bitta telefonda (ekran ikkiga boʻlinadi) yoki 🔗 kod/havola orqali (ikkala telefonda aynan bir xil savollar, natijalar solishtiriladi); bolalar va kattalar uchun
 - 🎯 Darajani aniqlash testi, tanishuv oynasi, yangi daraja tabrigi, «ketma-ket toʻgʻri» seriyalari
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
 - 🌗 Yorugʻ / qorongʻi mavzu
@@ -26,6 +27,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 | `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
 | `kids.js` | Bolalar uchun oʻyinlar |
+| `duel.js` | Duel (ikki kishi bellashuvi) |
 | `manifest.json`, `sw.js`, `icon-*.png` | Telefonga oʻrnatish va internetsiz ishlash uchun |
 
 ## Telefonga oʻrnatish
