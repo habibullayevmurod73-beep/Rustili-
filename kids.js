@@ -64,16 +64,19 @@ const PAINT_PAL = ["красный","оранжевый","жёлтый","зел�
 const KCOL = Object.fromEntries(KID_CATS.find(c => c.id === "colors").items.map(c => [c.ru, c.col]));
 
 /* ---------- Sarguzasht xaritasi ---------- */
-const KGM = { pick:["🖼️","Rasmni top"], balloons:["🎈","Sharlar"], memory:["🧠","Xotira"], count:["🔢","Sanash"], fish:["🎣","Baliq ovi"], paint:["🎨","Boʻyash"], train:["🚂","Poyezd"], sounds:["🐾","Kim nima deydi?"], frog:["🐸","Qurbaqa"], letters:["🔤","Harflar"], speak:["🎤","Ayt-chi!"], chest:["🎁","Sandiq"], dict:["📖","Rasmli lugʻat"], sent:["🚃","Gap poyezdi"], gap:["🧩","Tushib qolgan soʻz"], tf:["👍","Toʻgʻrimi?"], chat:["💬","Suhbat"], parrot:["🦜","Toʻtiqush"] };
+const KGM = { pick:["🖼️","Rasmni top"], balloons:["🎈","Sharlar"], memory:["🧠","Xotira"], count:["🔢","Sanash"], fish:["🎣","Baliq ovi"], paint:["🎨","Boʻyash"], train:["🚂","Poyezd"], sounds:["🐾","Kim nima deydi?"], frog:["🐸","Qurbaqa"], letters:["🔤","Harflar"], speak:["🎤","Ayt-chi!"], chest:["🎁","Sandiq"], dict:["📖","Rasmli lugʻat"], sent:["🚃","Gap poyezdi"], gap:["🧩","Tushib qolgan soʻz"], tf:["👍","Toʻgʻrimi?"], chat:["💬","Suhbat"], parrot:["🦜","Toʻtiqush"], race:["🏎️","Poyga"], catch:["🧺","Tutib ol"] };
 const KMAP = [
  { g:"pick", c:"animals" }, { g:"balloons", c:"colors" }, { g:"memory", c:"fruits" }, { g:"count" }, { g:"chest" },
  { g:"fish", c:"animals" }, { g:"paint", s:0 }, { g:"train", c:"transport" }, { g:"sounds" }, { g:"chest" },
  { g:"frog", c:"food" }, { g:"pick", c:"family" }, { g:"tf" }, { g:"letters" }, { g:"chest" },
  { g:"fish", c:"nature" }, { g:"memory", c:"home" }, { g:"paint", s:1 }, { g:"sent" }, { g:"chest" },
  { g:"frog", c:"body" }, { g:"speak", c:"animals" }, { g:"chat" }, { g:"gap" }, { g:"chest" },
- { g:"sent" }, { g:"tf" }, { g:"gap" }, { g:"parrot" }, { g:"chat" }, { g:"chest" }
+ { g:"sent" }, { g:"tf" }, { g:"gap" }, { g:"parrot" }, { g:"chat" }, { g:"chest" },
+ { g:"race", c:"animals" }, { g:"catch", c:"fruits" }, { g:"race", c:"transport" }, { g:"catch", c:"food" }, { g:"race", c:"colors" }, { g:"chest" }
 ];
-const KISLANDS = [["🌴","Hayvonlar oroli"],["🍭","Shirinliklar oʻlkasi"],["🏰","Sehrli qalʼa"],["🌋","Vulqon toʻgʻi"],["🌈","Kamalak osmoni"],["💬","Gaplar shahri"]];
+const KISL_START = [0, 5, 10, 15, 20, 25, 31];
+const kIsl = i => KISL_START.filter(s => s <= i).length - 1;
+const KISLANDS = [["🌴","Hayvonlar oroli"],["🍭","Shirinliklar oʻlkasi"],["🏰","Sehrli qalʼa"],["🌋","Vulqon toʻgʻi"],["🌈","Kamalak osmoni"],["💬","Gaplar shahri"],["🏁","Poyga vodiysi"]];
 
 /* ---------- Bezak (CSS) ---------- */
 (() => { const st = document.createElement("style"); st.textContent = `
@@ -303,7 +306,7 @@ function kfloat(txt, cls){ const d = document.createElement("div"); d.className 
 function kReact(ok){ const m = $(".kask .kmas"); if (!m) return; m.classList.remove("yay", "oh"); void m.offsetWidth; m.classList.add(ok ? "yay" : "oh"); }
 function kAddStars(n){ const k = K(); for (let i = 0; i < n; i++) { k.stars++; if (k.stars % 10 === 0 && k.stars / 10 <= KID_STICKERS.length) k.newSticker = true; } save(); }
 function kidCorrect(say, first){
-  kAddStars(1); addXp(1); ksnd("ok"); kReact(true);
+  kAddStars(1); addXp(1); ksnd("ok"); kReact(true); if (navigator.vibrate) navigator.vibrate(25);
   const p = rnd(KPRAISE);
   kfloat(`⭐ ${p[1]}`);
   if (first !== false) { kCombo++; if ([3, 5, 8, 12].includes(kCombo)) { kAddStars(1); const c = kCombo; setTimeout(() => { kfloat(`🔥 ${c} ketma-ket! +⭐`, "combo"); ksnd("combo"); }, 900); } }
@@ -337,9 +340,9 @@ function kChoice(cfg){
 }
 
 /* ---------- Bolalar bosh sahifasi ---------- */
-const KFREE = [["pick","linear-gradient(135deg,#f472b6,#fb7185)",1],["balloons","linear-gradient(135deg,#38bdf8,#22d3ee)",1],["fish","linear-gradient(135deg,#0ea5e9,#2563eb)",1],["frog","linear-gradient(135deg,#4ade80,#16a34a)",1],["train","linear-gradient(135deg,#f87171,#f59e0b)",1],["memory","linear-gradient(135deg,#a78bfa,#ec4899)",1],["paint","linear-gradient(135deg,#facc15,#f472b6,#60a5fa)",0],["count","linear-gradient(135deg,#34d399,#10b981)",0],["letters","linear-gradient(135deg,#fb923c,#f43f5e)",0],["sounds","linear-gradient(135deg,#facc15,#f97316)",0],["speak","linear-gradient(135deg,#ef4444,#f97316)",1],["dict","linear-gradient(135deg,#60a5fa,#8b5cf6)",1]];
+const KFREE = [["race","linear-gradient(135deg,#64748b,#0f172a)",1],["catch","linear-gradient(135deg,#38bdf8,#4ade80)",1],["pick","linear-gradient(135deg,#f472b6,#fb7185)",1],["balloons","linear-gradient(135deg,#38bdf8,#22d3ee)",1],["fish","linear-gradient(135deg,#0ea5e9,#2563eb)",1],["frog","linear-gradient(135deg,#4ade80,#16a34a)",1],["train","linear-gradient(135deg,#f87171,#f59e0b)",1],["memory","linear-gradient(135deg,#a78bfa,#ec4899)",1],["paint","linear-gradient(135deg,#facc15,#f472b6,#60a5fa)",0],["count","linear-gradient(135deg,#34d399,#10b981)",0],["letters","linear-gradient(135deg,#fb923c,#f43f5e)",0],["sounds","linear-gradient(135deg,#facc15,#f97316)",0],["speak","linear-gradient(135deg,#ef4444,#f97316)",1],["dict","linear-gradient(135deg,#60a5fa,#8b5cf6)",1]];
 const KSENTG = [["sent","linear-gradient(135deg,#f97316,#ef4444)"],["gap","linear-gradient(135deg,#8b5cf6,#6366f1)"],["tf","linear-gradient(135deg,#22c55e,#0ea5e9)"],["chat","linear-gradient(135deg,#ec4899,#a855f7)"],["parrot","linear-gradient(135deg,#84cc16,#10b981)"],["speak","linear-gradient(135deg,#ef4444,#f97316)"]];
-const KG = () => ({ pick:kidPick, balloons:kidBalloons, memory:kidMemory, count:kidCount, fish:kidFish, paint:kidPaint, train:kidTrain, sounds:kidSounds, frog:kidFrog, letters:kidLetters, speak:kidSpeak, dict:kidDict, sent:kidSent, gap:kidGap, tf:kidTF, chat:kidChat, parrot:kidParrot });
+const KG = () => ({ pick:kidPick, balloons:kidBalloons, memory:kidMemory, count:kidCount, fish:kidFish, paint:kidPaint, train:kidTrain, sounds:kidSounds, frog:kidFrog, letters:kidLetters, speak:kidSpeak, dict:kidDict, sent:kidSent, gap:kidGap, tf:kidTF, chat:kidChat, parrot:kidParrot, race:kidRace, catch:kidCatch });
 const kTitle = g => `${KGM[g][0]} ${KGM[g][1]}`;
 function kRun(g, pool, back, onDone, extra){ KG()[g](pool, kTitle(g), back, onDone, extra); }
 function kidsHome(){
@@ -397,12 +400,12 @@ function kidChoose(g){
 /* ---------- Sarguzasht xaritasi ---------- */
 function kidMap(){
   const k = K(), cur = KMAP.findIndex((_, i) => !k.map[i]), H = 124, TOP = 150, XS = [50, 76, 66, 34, 22, 40];
-  const pts = KMAP.map((_, i) => [XS[i % XS.length], TOP + i * H + Math.floor(i / 5) * 84]);
+  const pts = KMAP.map((_, i) => [XS[i % XS.length], TOP + i * H + kIsl(i) * 84]);
   const total = pts[pts.length - 1][1] + 110;
   const sum = Object.values(k.map).reduce((a, b) => a + b, 0);
   const dec = ["🌳","🌷","🍄","🌲","🐞","🌻","🦋","⛰️","🌴","🐿️","🌼","🪨"];
   let decor = ""; for (let i = 0; i < KMAP.length * 1.6; i++) { const y = 40 + i * (total - 80) / (KMAP.length * 1.6), x = (i * 37) % 2 ? 4 + (i * 13) % 14 : 82 + (i * 7) % 12; decor += `<span class="kdec" style="left:${x}%;top:${y}px">${dec[i % dec.length]}</span>`; }
-  const isl = [0, 5, 10, 15, 20, 25].map((s, j) => `<div class="kisl" style="top:${pts[s][1] - 112}px">${KISLANDS[j][0]} ${KISLANDS[j][1]}</div>`).join("");
+  const isl = KISL_START.map((s, j) => `<div class="kisl" style="top:${pts[s][1] - 112}px">${KISLANDS[j][0]} ${KISLANDS[j][1]}</div>`).join("");
   page("🗺️ Sarguzasht", `<div class="kz">
   <div class="kmapbar"><span>⭐ ${sum} / ${KMAP.length * 3}</span><span>${KMAP.filter((_, i) => k.map[i]).length}/${KMAP.length} bosqich</span></div>
   <div class="kmap" id="kmap" style="height:${total}px">
@@ -844,4 +847,107 @@ function kidParrot(_, title, back, onDone){ kidSpeak(KID_SENT, title, back, onDo
 .kbig1:disabled{opacity:.4}
 .ksec{display:flex;align-items:center;gap:8px}
 .knew{background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;animation:kpulse 1.2s infinite;letter-spacing:.5px}
+`; document.head.appendChild(st); })();
+
+/* ============================================================
+   🏎️ POYGA va 🧺 TUTIB OL
+   ============================================================ */
+function kidRace(pool, title, back, onDone){
+  pool = pool || KID_ALL;
+  const id = ++kidRun, N = 8, T = pick(pool, N); let r = 0, good = 0, rival = 0, over = false, first = true; kCombo = 0;
+  const GOAL = 84, RSTEP = GOAL / (N + 4);
+  page(title, `<div class="kz" data-run="${id}">
+    <div class="kask"><div class="kmas">${masc()[0]}</div><div class="kbub" id="rbub">Tayyormisan? 🚦</div><button class="kspk" id="rsp">🔊</button></div>
+    <div class="road"><div class="lane"><span class="car" id="cme">🏎️<small>Sen</small></span></div><div class="lane"><span class="car" id="crv">🚙<small>${esc(masc()[1])}</small></span></div><div class="fin">🏁</div></div>
+    <div id="rq"></div></div>`, back);
+  const done = win => {
+    if (over) return; over = true;
+    const msg = win ? `<div class="card center"><div style="font-size:54px">🏆</div><b>Sen birinchi kelding! Чемпион!</b></div>` : `<div class="card center"><div style="font-size:54px">🚙</div><b>${esc(masc()[1])} birinchi keldi. Yana urinib koʻr!</b></div>`;
+    setTimeout(() => kAlive(id) && kidFinish(title, win ? good : Math.min(good, 4), N, () => kidRace(pool, title, back, onDone), back, onDone, msg), 1400);
+  };
+  const round = () => {
+    if (!kAlive(id) || over) return;
+    if (r >= N) { speak("Ура! Победа!"); return done(true); }
+    const t = T[r], opts = shuffle([t, ...pick(pool.filter(x => x !== t), 2)]); first = true;
+    $("#rbub").innerHTML = `Tez top: <b>«${esc(t.ru)}»</b>`; $("#rsp").dataset.say = t.ru;
+    $("#rq").innerHTML = `${kprog(r, N)}<div class="kopts k3">${opts.map((o, i) => `<button class="kpic" data-i="${i}">${pic(o)}</button>`).join("")}</div>`;
+    speak(t.ru);
+    $$("#rq .kpic").forEach(b => b.onclick = () => {
+      if (b.disabled || over) return;
+      const o = opts[+b.dataset.i];
+      if (o === t) {
+        $$("#rq .kpic").forEach(x => x.disabled = true); b.classList.add("ok"); burst(b); if (first) good++;
+        kidCorrect(t.ru, first); r++;
+        const me = $("#cme"); me.style.left = (r / N * GOAL) + "%"; me.classList.remove("zoom"); void me.offsetWidth; me.classList.add("zoom"); ksnd("jump");
+        setTimeout(round, 1500);
+      } else { first = false; kidWrong(b, "Это " + o.ru); }
+    });
+  };
+  const rivalTick = () => {
+    if (!kAlive(id) || over) return;
+    rival = Math.min(GOAL, rival + RSTEP); const rv = $("#crv"); rv.style.left = rival + "%";
+    if (rival >= GOAL) { speak("Ой! Я первый!"); return done(false); }
+    setTimeout(rivalTick, 3800);
+  };
+  setTimeout(() => { if (!kAlive(id)) return; $("#rbub").textContent = "3… 2… 1… Ketdik! 🚦"; speak("Три, два, один! Поехали!"); }, 300);
+  setTimeout(() => { round(); setTimeout(rivalTick, 4500); }, 2600);
+}
+
+function kidCatch(pool, title, back, onDone){
+  pool = pool || KID_ALL;
+  const id = ++kidRun, N = 8; let r = 0, good = 0, first = true, target = null, set = []; kCombo = 0;
+  page(title, `<div class="kz" data-run="${id}">${kAsk(`<span id="cbub">Tayyorlan…</span>`, "…")}<div id="cprog">${kprog(0, N)}</div>
+    <div class="catch" id="ca"><div class="basket" id="bk">🧺<i id="bkn">0</i></div></div></div>`, back);
+  const area = $("#ca");
+  const newTarget = () => {
+    set = pick(pool, 4); target = set[0]; first = true;
+    $("#cbub").innerHTML = `Tut: <b>«${esc(target.ru)}»</b>`; const sp = $(".kask .kspk"); if (sp) sp.dataset.say = target.ru; speak(target.ru);
+  };
+  const spawn = () => {
+    if (!kAlive(id) || r >= N) return;
+    const o = Math.random() < .42 ? target : rnd(set.slice(1)), el = document.createElement("button");
+    el.className = "fall"; el.innerHTML = pic(o); el.style.left = (4 + Math.random() * 74) + "%";
+    el.style.animationDuration = (4.2 + Math.random() * 1.8) + "s";
+    el.onclick = () => {
+      if (el.dataset.done) return;
+      if (o === target) {
+        el.dataset.done = 1; const ar = area.getBoundingClientRect(), er = el.getBoundingClientRect(), br = $("#bk").getBoundingClientRect();
+        el.style.animation = "none"; el.style.top = (er.top - ar.top) + "px"; el.style.left = (er.left - ar.left) + "px";
+        requestAnimationFrame(() => { el.classList.add("got"); el.style.left = (br.left - ar.left + 10) + "px"; el.style.top = (br.top - ar.top) + "px"; });
+        setTimeout(() => el.remove(), 600);
+        burst(el); if (first) good++; kidCorrect(target.ru, first); r++;
+        $("#bkn").textContent = r; $("#bk").classList.remove("hop"); void $("#bk").offsetWidth; $("#bk").classList.add("hop");
+        $("#cprog").innerHTML = kprog(r, N);
+        if (r >= N) { setTimeout(() => kAlive(id) && kidFinish(title, good, N, () => kidCatch(pool, title, back, onDone), back, onDone), 1500); return; }
+        setTimeout(() => kAlive(id) && newTarget(), 1300);
+      } else { first = false; kidWrong(null, "Это " + o.ru); el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 450); }
+    };
+    el.addEventListener("animationend", e => { if (e.animationName === "kfall2") el.remove(); });
+    area.appendChild(el);
+    setTimeout(spawn, 1000 + Math.random() * 500);
+  };
+  setTimeout(() => { if (!kAlive(id)) return; newTarget(); spawn(); }, 600);
+}
+
+(() => { const st = document.createElement("style"); st.textContent = `
+.road{position:relative;border-radius:22px;overflow:hidden;background:#475569;padding:10px 0;margin-bottom:12px;box-shadow:inset 0 0 0 6px #22c55e}
+.lane{position:relative;height:64px}
+.lane+.lane{border-top:4px dashed rgba(255,255,255,.7);background-image:none}
+.road:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(255,255,255,.06) 30px 60px);animation:kroad 1s linear infinite}
+@keyframes kroad{to{background-position:60px 0}}
+.car{position:absolute;left:0;top:6px;font-size:44px;line-height:1;transition:left 1s cubic-bezier(.3,1.3,.5,1);display:inline-block;transform:scaleX(-1)}
+.car small{display:block;transform:scaleX(-1);font-size:10px;font-weight:900;color:#fff;text-align:center;margin-top:-4px}
+.car.zoom{animation:kzoom .6s}
+@keyframes kzoom{30%{transform:scaleX(-1) translateY(-6px) rotate(8deg)}}
+.fin{position:absolute;right:6px;top:0;bottom:0;display:flex;align-items:center;font-size:34px;border-left:6px dashed #fff;padding-left:4px}
+.catch{position:relative;height:52vh;min-height:320px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#bae6fd,#e0f2fe 70%,#bbf7d0 70%)}
+.catch:before{content:"☁️        ☁️";position:absolute;top:6%;left:8%;font-size:36px;white-space:pre;opacity:.8}
+.fall{position:absolute;top:-90px;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 14px rgba(0,0,0,.15);display:grid;place-items:center;animation:kfall2 linear forwards;z-index:2}
+.fall .kemo{font-size:44px}.fall .kcol{width:52px}.fall .knum{font-size:46px}
+@keyframes kfall2{to{transform:translateY(calc(52vh + 140px)) rotate(25deg)}}
+.fall.bad{background:#fecaca;box-shadow:0 0 0 4px #ef4444}
+.fall.got{transition:left .5s cubic-bezier(.3,1.2,.5,1),top .5s,transform .5s,opacity .5s;transform:scale(.4);opacity:.2}
+.basket{position:absolute;bottom:8px;left:50%;margin-left:-40px;width:80px;text-align:center;font-size:64px;line-height:1;z-index:3}
+.basket i{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-style:normal;font-size:14px;font-weight:900;border-radius:99px;padding:2px 8px}
+.basket.hop{animation:kjump .5s}
 `; document.head.appendChild(st); })();
