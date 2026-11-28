@@ -11,7 +11,8 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
 - 🔥 Seriya, XP, darajalar, kunlik reja va maqsad, haftalik grafik, **20 ta yutuq**
-- 🧸 **Bolalar uchun oʻyinlar** (8 ta): rasmli lugʻat, rasmni top, sharlarni yorish, xotira, sanash, harflar, hayvon ovozlari va stikerlar albomi — ~120 ta rasmli soʻz, hammasi ovoz bilan
+- 🧸 **Bolalar boʻlimi**: 🗺️ 25 bosqichli **sarguzasht xaritasi**, 12 ta animatsiyali oʻyin (rasmni top, sharlar, 🎣 baliq ovi, 🐸 qurbaqa sakrashi, 🚂 poyezd, 🎨 boʻyash, xotira, sanash, harflar, hayvon ovozlari, 🎤 ayt-chi, rasmli lugʻat), 8 ta qahramon, kunlik sovgʻa sandigʻi, yulduz va stikerlar
+- 🎯 Darajani aniqlash testi, tanishuv oynasi, yangi daraja tabrigi, «ketma-ket toʻgʻri» seriyalari
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
 - 🌗 Yorugʻ / qorongʻi mavzu
 
