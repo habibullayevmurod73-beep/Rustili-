@@ -152,7 +152,7 @@ async function addFriend(raw, rerender){
 async function sendInvite(f, rerender){
   if (!f) return;
   if (!(await netReady(5000))) { toast("📡 Internetga ulanib boʻlmadi"); return; }
-  const g = { t:"inv", gid:mid(), from:S.uid, n:S.name, m:duelMode || "a", c:duelCat || 0, s:1 + (Math.random() * 1679615 | 0) };
+  const g = { t:"inv", gid:mid(), from:S.uid, n:S.name, m:duelMode || "a", c:duelCat || 0, g:dGame()[0], s:1 + (Math.random() * 1679615 | 0) };
   netSend(`${NS}/u/${f.id}`, g);
   const o = kOverlay(`<div class="spin">⚔️</div><h2 style="margin:8px 0">${esc(f.n)}ga soʻrov yuborildi</h2><p class="muted">Javob kutilmoqda… <b id="iwT">45</b></p>${isOnline(f.id) ? "" : `<p class="small warn">⚪ ${esc(f.n)} hozir oflayn koʻrinadi. U ilovani ochsa, soʻrovni koʻradi.</p>`}<button class="btn sec" id="iwX">Bekor qilish</button>`);
   let left = 45; const tm = setInterval(() => { left--; const e = o.querySelector("#iwT"); if (e) e.textContent = left; if (left <= 0) end("⌛ Javob kelmadi. Keyinroq urinib koʻring."); }, 1000);
@@ -175,7 +175,7 @@ function netInbox(m){
     if (!netFriends().some(f => f.id === m.from)) { netFriends().unshift({ id:m.from, n:m.n || m.from }); save(); netSub(`${NS}/p/${m.from}`); }
     ksnd("combo"); if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
     const o = kOverlay(`<div class="spin">⚔️</div><h2 style="margin:8px 0">${esc(m.n || m.from)} sizni duelga chaqiryapti!</h2>
-      <p class="muted">ID: ${esc(m.from)} · ${m.m === "k" ? "🧸 Bolalar (rasmlar)" : "🎓 Kattalar (soʻzlar)"} · ${DN} savol</p>
+      <p class="muted">ID: ${esc(m.from)} · ${m.m === "k" ? "🧸 Bolalar" : "🎓 Kattalar"} · <b>${gLabel(m)}</b> · ${DN} savol</p>
       <div class="row"><button class="btn" id="ivA" style="background:linear-gradient(135deg,#22c55e,#16a34a)">✅ Qabul qilish</button><button class="btn sec" id="ivD">❌ Rad etish</button></div>`);
     o.dataset.gid = m.gid;
     const auto = setTimeout(() => { if (o.isConnected) { o.remove(); netSend(`${NS}/u/${m.from}`, { t:"dec", gid:m.gid, from:S.uid }); } }, 45000);
@@ -187,7 +187,7 @@ function netInbox(m){
 
 /* ---------- ⚔️ Jonli duel ---------- */
 function liveDuel(g, back){
-  const qs = duelQs(g.m, g.c, g.s), kid = g.m === "k", topic = `${NS}/g/${g.gid}`, id = Date.now();
+  const qs = duelQs(g.m, g.c, g.s, g.g), topic = `${NS}/g/${g.gid}`, id = Date.now();
   const me = { i:0, ok:0, done:false, sec:0 }, op = { i:0, ok:0, done:false, sec:0, last:Date.now(), quit:false };
   let t0 = 0, over = false;
   duelMode = g.m;
@@ -212,22 +212,15 @@ function liveDuel(g, back){
     if (me.i >= DN) { me.done = true; me.sec = Math.max(1, Math.round((Date.now() - t0) / 1000)); send("pg"); bars();
       $("#lq").innerHTML = `<div class="card center"><div class="spin">⏳</div><b>Siz tugatdingiz! ${me.ok}/${DN} · ${me.sec} s</b><p class="muted small">${esc(g.opp.n)} tugatishini kutyapmiz…</p></div>`;
       if (op.done || op.quit) result(); return; }
-    const q = qs[me.i], ru = q.dir === "ru2uz";
-    $("#lq").innerHTML = kid ? `${kAsk(`Top: <b>«${esc(q.t.ru)}»</b>`, q.t.ru)}<div class="kopts">${q.opts.map((o, k) => `<button class="kpic dopt" data-i="${k}">${pic(o)}</button>`).join("")}</div>`
-      : `<div class="bzcard"><small>${ru ? "Maʼnosi?" : "Ruschasi?"} · ${me.i + 1}/${DN}</small><div class="bzw">${esc(ru ? q.t.ru : q.t.uz)}</div>${ru ? trHTML(q.t.ru, "center") : ""}</div><div class="bzo">${q.opts.map((o, k) => `<button class="dopt" data-i="${k}">${esc(ru ? o.uz : o.ru)}</button>`).join("")}</div>`;
-    if (kid || ru) speak(q.t.ru);
-    $$("#lq .dopt").forEach(b => b.onclick = () => {
-      if (b.disabled) return; $$("#lq .dopt").forEach(x => x.disabled = true);
-      const good = q.opts[+b.dataset.i] === q.t;
-      if (good) { me.ok++; b.classList.add("ok"); burst(b); ksnd("ok"); } else { b.classList.add("no"); $$("#lq .dopt")[q.opts.indexOf(q.t)].classList.add("ok"); ksnd("no"); }
-      me.i++; send("pg"); bars();
-      setTimeout(step, good ? 550 : 1000);
-    });
+    const q = qs[me.i];
+    $("#lq").innerHTML = `<div class="small muted center" style="font-weight:800">${gInfo(g)[1]} ${me.i + 1}/${DN}</div>` + dqHTML(q);
+    if (q.say) speak(q.say);
+    dqBind($("#lq"), q, good => { if (good) me.ok++; me.i++; send("pg"); bars(); setTimeout(step, good ? 800 : 1400); });
   };
   const result = () => {
     if (over) return; over = true; cleanup();
     const w = op.quit && !op.done ? 1 : dWin(me.ok, me.sec, op.ok, op.sec || 9999);
-    dSave({ live:1, me:S.name, opp:g.opp.n, a:me.ok, b:op.ok, w, d:today() });
+    dSave({ live:1, m:g.m, g:g.g, me:S.name, opp:g.opp.n, a:me.ok, b:op.ok, w, d:today() });
     addXp(me.ok * 2 + (w === 1 ? 10 : 0));
     page("⚔️ Natija", `<div class="kz center">
       <div class="dres"><div class="dp ${w === 1 ? "win" : ""}">${w === 1 ? `<i class="crown">👑</i>` : ""}<span>🧑</span><b>${esc(S.name || "Men")}</b><div class="dsc">${me.ok}</div><small>${me.sec} soniya</small></div>
@@ -239,7 +232,7 @@ function liveDuel(g, back){
     $("#lrv").onclick = () => sendInvite(netFriends().find(f => f.id === g.opp.id) || { id:g.opp.id, n:g.opp.n }, () => duelHub(home));
     $("#lbk").onclick = () => duelHub(home);
   };
-  shell(`<div class="cdown" id="cd">3</div><p class="center muted">Raqib: <b>${esc(g.opp.n)}</b> · ${kid ? "🧸 rasmlar" : "🎓 soʻzlar"}</p>`); bars();
+  shell(`<div class="cdown" id="cd">3</div><p class="center muted">Raqib: <b>${esc(g.opp.n)}</b> · ${gLabel(g)}</p>`); bars();
   let n = 3; ksnd("flip"); speak("Три");
   const cd = setInterval(() => {
     if (!alive()) return clearInterval(cd);
@@ -260,6 +253,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 .oncard small{font-size:11px;font-weight:900;letter-spacing:1px;opacity:.85}
 .onid{font-size:26px;font-weight:900;font-family:ui-monospace,monospace;letter-spacing:1px}
 .onst{font-size:13px;font-weight:800;background:rgba(255,255,255,.2);border-radius:99px;padding:6px 10px;flex:none}
+.oncard .row{flex-wrap:wrap;gap:8px}
 .oncard .chip{background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
 .frow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.frow:last-child{border-bottom:0}
 .frow b{display:block}.frow small{color:var(--muted);font-size:12px}.fav{font-size:16px}

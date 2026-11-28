@@ -16,7 +16,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - 💬 **Gap oʻyinlari**: bolalar uchun — gap poyezdi, tushib qolgan soʻz, «Toʻgʻrimi?», qahramon bilan suhbat, toʻtiqush; kattalar uchun — suhbatda javob, tushib qolgan soʻz, gap tarjimasi
 - ⚡ **Blits** (60 soniyalik tezkor oʻyin, kombo va rekord) va 🎧 **Avto-tinglash** (qoʻl tegizmasdan soʻz va gaplarni eshitib oʻrganish)
 - 🏎️ Bolalar uchun **Poyga** va 🧺 **Tutib ol** oʻyinlari, xaritada «Poyga vodiysi» oroli
-- ⚔️ **Duel** — ikki kishi bellashuvi: 📱 bitta telefonda (ekran ikkiga boʻlinadi) yoki 🔗 kod/havola orqali (ikkala telefonda aynan bir xil savollar, natijalar solishtiriladi); bolalar va kattalar uchun
+- ⚔️ **Duel** — ikki kishi bellashuvi: 📱 bitta telefonda (ekran ikkiga boʻlinadi) yoki 🔗 kod/havola orqali (ikkala telefonda aynan bir xil savollar, natijalar solishtiriladi); bolalar va kattalar uchun. Har birida **8 ta oʻyin turi**: bolalar — rasmni top, tinglab top, toʻgʻrimi?, sanash, harflar, hayvon ovozi, ranglar, aralash; kattalar — tarjima, tinglash, gap tarjimasi, tushib qolgan soʻz, feʼl tuslash, kelishiklar, suhbatda javob, aralash
 - 🆔 **ID bilan kirish va 🌐 jonli duel**: doʻstingizni ID orqali qoʻshasiz, duel soʻrovi yuborasiz, u qabul qilsa ikkalangiz bir vaqtda oʻynaysiz (raqib progressi jonli koʻrinadi). Ochiq MQTT serverlari (HiveMQ, EMQX) orqali ishlaydi
 - 🎯 Darajani aniqlash testi, tanishuv oynasi, yangi daraja tabrigi, «ketma-ket toʻgʻri» seriyalari
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
