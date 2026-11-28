@@ -1,5 +1,5 @@
-const CACHE = "rustili-v2";
-const FILES = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = "rustili-v3";
+const FILES = ["./", "./index.html", "./data.js", "./kids.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 // Avval internetdan (yangilanishlar uchun), internet boʻlmasa — keshdan

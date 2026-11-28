@@ -11,6 +11,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
 - 🔥 Seriya, XP, darajalar, kunlik reja va maqsad, haftalik grafik, **20 ta yutuq**
+- 🧸 **Bolalar uchun oʻyinlar** (8 ta): rasmli lugʻat, rasmni top, sharlarni yorish, xotira, sanash, harflar, hayvon ovozlari va stikerlar albomi — ~120 ta rasmli soʻz, hammasi ovoz bilan
 - 💾 Natijalarni faylga saqlash va boshqa telefonga koʻchirish
 - 🌗 Yorugʻ / qorongʻi mavzu
 
@@ -19,6 +20,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 |---|---|
 | `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
+| `kids.js` | Bolalar uchun oʻyinlar |
 | `manifest.json`, `sw.js`, `icon-*.png` | Telefonga oʻrnatish va internetsiz ishlash uchun |
 
 ## Telefonga oʻrnatish
