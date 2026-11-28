@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rus tili — Oʻrganamiz</title>
+<meta name="description" content="Rus tilini oʻzbek tilida noldan oʻrganish: alifbo, darslar, lugʻat kartalari, mashqlar va talaffuz.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rus tili">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f5fb; --card:#ffffff; --card2:#f0f1f9; --text:#151829; --muted:#6b7090; --line:#e3e5f1;
+  --pri:#4f46e5; --pri2:#7c3aed; --priSoft:#eceafe; --ok:#16a34a; --okSoft:#dcfce7; --bad:#dc2626; --badSoft:#fee2e2;
+  --warn:#f59e0b; --shadow:0 6px 24px rgba(30,30,80,.08); --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1020; --card:#181b30; --card2:#212542; --text:#eef0ff; --muted:#9aa0c3; --line:#2a2f52;
+    --pri:#818cf8; --pri2:#a78bfa; --priSoft:#2a2c55; --ok:#4ade80; --okSoft:#123524; --bad:#f87171; --badSoft:#3d1616;
+    --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1020; --card:#181b30; --card2:#212542; --text:#eef0ff; --muted:#9aa0c3; --line:#2a2f52;
+  --pri:#818cf8; --pri2:#a78bfa; --priSoft:#2a2c55; --ok:#4ade80; --okSoft:#123524; --bad:#f87171; --badSoft:#3d1616;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:20px;margin:0;flex:1;font-weight:800;letter-spacing:-.3px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-size:20px;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:20px;margin:8px 0 12px;position:relative;overflow:hidden}
+.hero:after{content:"Я";position:absolute;right:-6px;bottom:-40px;font-size:160px;font-weight:900;opacity:.12}
+.hero h2{margin:0 0 4px;font-size:22px}
+.hero p{margin:0;opacity:.9}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.pbar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .4s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(79,70,229,.3);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--card2);color:var(--text);box-shadow:none}
+.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;align-items:center}
+.list .item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:10px 0;width:100%;text-align:left}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--priSoft);display:grid;place-items:center;font-size:24px;flex:none}
+.item .t{font-weight:700}
+.item .s{color:var(--muted);font-size:13px}
+.item .grow{flex:1;min-width:0}
+.done{color:var(--ok);font-size:22px}
+.lock{opacity:.5}
+.sec-t{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800;margin:20px 4px 4px}
+.lesson h3{margin:18px 0 6px;font-size:17px}
+.lesson p{margin:8px 0}
+.rule{background:var(--priSoft);border-left:4px solid var(--pri);padding:12px 14px;border-radius:12px;margin:12px 0}
+.tip{background:var(--okSoft);border-left:4px solid var(--ok);padding:12px 14px;border-radius:12px;margin:12px 0}
+.warn{background:#fff6e0;border-left:4px solid var(--warn);padding:12px 14px;border-radius:12px;margin:12px 0;color:#5a4300}
+:root[data-theme="dark"] .warn{background:#3a2e0b;color:#ffe7a6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .warn{background:#3a2e0b;color:#ffe7a6}}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}
+.ru{font-weight:700;color:var(--pri)}
+.ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .grow{flex:1}
+.ex .r{font-weight:700;font-size:17px}
+.ex .u{color:var(--muted);font-size:14px}
+.ex .p{color:var(--pri2);font-size:13px;font-style:italic}
+.spk{width:40px;height:40px;border-radius:12px;background:var(--priSoft);display:grid;place-items:center;font-size:18px;flex:none}
+.spk:active{transform:scale(.9)}
+.abc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.letter{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 4px;text-align:center}
+.letter b{font-size:28px;display:block;line-height:1.1}
+.letter small{color:var(--muted);font-size:12px}
+.letter.same{border-bottom:4px solid var(--ok)}
+.letter.false{border-bottom:4px solid var(--warn)}
+.letter.new{border-bottom:4px solid var(--pri)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* flashcard */
+.flip{perspective:1200px;margin:16px 0}
+.fc{position:relative;height:300px;transform-style:preserve-3d;transition:transform .5s}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.face.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.face .w{font-size:36px;font-weight:800;word-break:break-word}
+.face .h{color:var(--muted);margin-top:10px;font-size:14px}
+.face.b .h{color:rgba(255,255,255,.8)}
+.grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grades button{padding:14px 6px;border-radius:14px;font-weight:800;font-size:14px}
+.g1{background:var(--badSoft);color:var(--bad)}
+.g2{background:#fff1d6;color:#a16207}
+.g3{background:var(--okSoft);color:var(--ok)}
+:root[data-theme="dark"] .g2{background:#3a2e0b;color:#fcd34d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .g2{background:#3a2e0b;color:#fcd34d}}
+/* quiz */
+.q{font-size:24px;font-weight:800;text-align:center;margin:18px 0 6px}
+.qs{text-align:center;color:var(--muted);margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font-weight:600;font-size:17px;transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt.right{border-color:var(--ok);background:var(--okSoft)}
+.opt.wrong{border-color:var(--bad);background:var(--badSoft)}
+.fb{border-radius:16px;padding:14px;margin:12px 0;font-weight:700}
+.fb.ok{background:var(--okSoft);color:var(--ok)}
+.fb.no{background:var(--badSoft);color:var(--bad)}
+.inp{width:100%;font:inherit;font-size:22px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--text);text-align:center;outline:none}
+.inp:focus{border-color:var(--pri)}
+.kb{display:grid;gap:5px;margin-top:10px}
+.kb .kr{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:38px;padding:10px 0;border-radius:8px;background:var(--card);box-shadow:0 2px 0 var(--line);font-weight:700;font-size:16px}
+.kb button.w{max-width:none;flex:2;font-size:14px}
+.kb button:active{background:var(--priSoft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--pri);color:#fff}
+.big{font-size:64px;text-align:center;margin:10px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.ring{width:84px;height:84px;flex:none}
+.wod{display:flex;align-items:center;gap:14px}
+.wod .w{font-size:26px;font-weight:800;color:var(--pri)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav.tabs .in{display:flex;max-width:560px;width:100%}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:700;color:var(--muted);border-radius:12px}
+nav.tabs button span{font-size:22px;filter:grayscale(1);opacity:.7}
+nav.tabs button.on{color:var(--pri);background:var(--priSoft)}
+nav.tabs button.on span{filter:none;opacity:1}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-120px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:99;transition:transform .3s;max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.set{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.search{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text);outline:none;margin:6px 0}
+.search:focus{border-color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   MAʼLUMOTLAR
+   ============================================================ */
+
+// Alifbo: harf, oʻqilishi, misol, tarjima, turi (same=lotin/oʻzbekcha bilan bir xil, false=aldamchi, new=yangi)
+const ABC = [
+ ["А а","a","арбуз","tarvuz","same"],["Б б","b","банан","banan","new"],["В в","v","вода","suv","false"],
+ ["Г г","g","город","shahar","new"],["Д д","d","дом","uy","new"],["Е е","ye / e","есть","yemoq; bor","same"],
+ ["Ё ё","yo","ёж","tipratikan","new"],["Ж ж","j (jurnal)","жук","qoʻngʻiz","new"],["З з","z","зонт","soyabon","new"],
+ ["И и","i","игра","oʻyin","new"],["Й й","y (qisqa)","йогурт","yogurt","new"],["К к","k","кошка","mushuk","same"],
+ ["Л л","l","лампа","chiroq","new"],["М м","m","мама","ona","same"],["Н н","n","нос","burun","false"],
+ ["О о","o","окно","deraza","same"],["П п","p","папа","ota","new"],["Р р","r","рыба","baliq","false"],
+ ["С с","s","сок","sharbat","false"],["Т т","t","торт","tort","same"],["У у","u","утро","tong","false"],
+ ["Ф ф","f","флаг","bayroq","new"],["Х х","x","хлеб","non","false"],["Ц ц","ts","цветок","gul","new"],
+ ["Ч ч","ch","чай","choy","new"],["Ш ш","sh","школа","maktab","new"],["Щ щ","shsh (yumshoq)","щётка","choʻtka","new"],
+ ["Ъ ъ","qattiqlik belgisi","подъезд","podyezd","new"],["Ы ы","ы (qattiq i)","сыр","pishloq","new"],
+ ["Ь ь","yumshatish belgisi","соль","tuz","new"],["Э э","e","это","bu","new"],["Ю ю","yu","юбка","yubka","new"],
+ ["Я я","ya","яблоко","olma","new"]
+];
+
+// Lugʻat: "rus|oʻzbek" — kategoriya boʻyicha
+const VOCAB_RAW = {
+ "👋 Salomlashish":"Привет|Salom;Здравствуйте|Assalomu alaykum (hurmat bilan);Доброе утро|Xayrli tong;Добрый день|Xayrli kun;Добрый вечер|Xayrli kech;Спокойной ночи|Xayrli tun;До свидания|Xayr, salomat boʻling;Пока|Xayr (doʻstona);Спасибо|Rahmat;Пожалуйста|Iltimos / Marhamat;Извините|Kechirasiz;Да|Ha;Нет|Yoʻq;Как дела?|Ishlar qalay?;Хорошо|Yaxshi;Плохо|Yomon;Очень приятно|Tanishganimdan xursandman;Как вас зовут?|Ismingiz nima?;Меня зовут…|Mening ismim…;Добро пожаловать|Xush kelibsiz",
+ "👨‍👩‍👧 Oila":"мама|ona;папа|ota;брат|aka / uka;сестра|opa / singil;сын|oʻgʻil;дочь|qiz (farzand);бабушка|buvi;дедушка|bobo;семья|oila;муж|er;жена|xotin;ребёнок|bola;дети|bolalar;друг|doʻst;подруга|dugona;родители|ota-ona;человек|odam, inson;люди|odamlar",
+ "🔢 Sonlar":"ноль|nol;один|bir;два|ikki;три|uch;четыре|toʻrt;пять|besh;шесть|olti;семь|yetti;восемь|sakkiz;девять|toʻqqiz;десять|oʻn;одиннадцать|oʻn bir;двадцать|yigirma;тридцать|oʻttiz;сорок|qirq;пятьдесят|ellik;сто|yuz;двести|ikki yuz;тысяча|ming;миллион|million",
+ "🎨 Ranglar":"красный|qizil;синий|koʻk (toʻq);голубой|havorang;зелёный|yashil;жёлтый|sariq;белый|oq;чёрный|qora;серый|kulrang;коричневый|jigarrang;оранжевый|toʻq sariq;розовый|pushti;фиолетовый|binafsha",
+ "🍞 Ovqat":"хлеб|non;вода|suv;чай|choy;кофе|qahva;молоко|sut;мясо|goʻsht;рыба|baliq;курица|tovuq;яблоко|olma;сахар|shakar;соль|tuz;рис|guruch;суп|shoʻrva;яйцо|tuxum;сыр|pishloq;фрукты|mevalar;овощи|sabzavotlar;картошка|kartoshka;сок|sharbat;масло|yogʻ, sariyogʻ;завтрак|nonushta;обед|tushlik;ужин|kechki ovqat;вкусно|mazali",
+ "🏠 Uy":"дом|uy;квартира|kvartira;комната|xona;кухня|oshxona;окно|deraza;дверь|eshik;стол|stol;стул|stul;кровать|karavot;телефон|telefon;книга|kitob;ручка|ruchka;ключ|kalit;сумка|sumka;одежда|kiyim;деньги|pul;вещь|narsa;подарок|sovgʻa",
+ "⏰ Vaqt":"день|kun;ночь|tun;утро|tong, ertalab;вечер|kech, kechqurun;неделя|hafta;месяц|oy;год|yil;сегодня|bugun;вчера|kecha;завтра|ertaga;сейчас|hozir;всегда|doim;никогда|hech qachon;час|soat;минута|daqiqa;понедельник|dushanba;вторник|seshanba;среда|chorshanba;четверг|payshanba;пятница|juma;суббота|shanba;воскресенье|yakshanba;зима|qish;весна|bahor;лето|yoz;осень|kuz",
+ "🏃 Feʼllar":"быть|boʻlmoq;делать|qilmoq;говорить|gapirmoq;читать|oʻqimoq;писать|yozmoq;знать|bilmoq;хотеть|xohlamoq;любить|sevmoq, yaxshi koʻrmoq;идти|bormoq (piyoda);ехать|bormoq (transportda);есть|yemoq;пить|ichmoq;спать|uxlamoq;работать|ishlamoq;жить|yashamoq;видеть|koʻrmoq;слушать|tinglamoq;понимать|tushunmoq;учить|oʻrganmoq, yodlamoq;покупать|sotib olmoq;давать|bermoq;брать|olmoq;думать|oʻylamoq;ждать|kutmoq;помогать|yordam bermoq;смотреть|qaramoq, tomosha qilmoq;играть|oʻynamoq;открывать|ochmoq;закрывать|yopmoq;мочь|qila olmoq",
+ "✨ Sifatlar":"большой|katta;маленький|kichik;хороший|yaxshi;плохой|yomon;новый|yangi;старый|eski, qari;красивый|chiroyli;быстрый|tez;медленный|sekin;горячий|issiq (narsa);холодный|sovuq;дорогой|qimmat; aziz;дешёвый|arzon;лёгкий|oson, yengil;трудный|qiyin;весёлый|quvnoq;грустный|gʻamgin;молодой|yosh;умный|aqlli;длинный|uzun;короткий|qisqa;вкусный|mazali;чистый|toza;интересный|qiziqarli",
+ "🏙 Shahar":"город|shahar;улица|koʻcha;магазин|doʻkon;рынок|bozor;больница|kasalxona;аптека|dorixona;школа|maktab;университет|universitet;банк|bank;вокзал|vokzal;аэропорт|aeroport;автобус|avtobus;метро|metro;такси|taksi;машина|mashina;остановка|bekat;гостиница|mehmonxona;ресторан|restoran;парк|park, bogʻ;работа|ish;налево|chapga;направо|oʻngga;прямо|toʻgʻriga;далеко|uzoq;близко|yaqin",
+ "🧍 Tana":"голова|bosh;глаз|koʻz;рука|qoʻl;нога|oyoq;сердце|yurak;рот|ogʻiz;нос|burun;ухо|quloq;волосы|soch;зуб|tish;лицо|yuz;спина|orqa;живот|qorin",
+ "💼 Kasblar":"врач|shifokor;учитель|oʻqituvchi;студент|talaba;инженер|muhandis;водитель|haydovchi;повар|oshpaz;продавец|sotuvchi;рабочий|ishchi;строитель|quruvchi;программист|dasturchi;полицейский|politsiyachi;юрист|yurist",
+ "💬 Iboralar":"Я не понимаю|Men tushunmayapman;Повторите, пожалуйста|Iltimos, takrorlang;Говорите медленнее|Sekinroq gapiring;Сколько стоит?|Qancha turadi?;Где туалет?|Hojatxona qayerda?;Я из Узбекистана|Men Oʻzbekistondanman;Я немного говорю по-русски|Men ozgina ruscha gapiraman;Помогите!|Yordam bering!;Который час?|Soat necha?;Я тебя люблю|Men seni sevaman;Всё хорошо|Hammasi yaxshi;Не за что|Arzimaydi;Можно?|Mumkinmi?;Я хочу пить|Chanqadim;Я голоден|Qornim och;Я устал|Charchadim;Конечно|Albatta;Может быть|Balki;Я согласен|Men roziman;Ничего страшного|Hechqisi yoʻq;Удачи!|Omad!;С днём рождения!|Tugʻilgan kuning bilan!"
+};
+const VOCAB = [];
+for (const cat in VOCAB_RAW) VOCAB_RAW[cat].split(";").forEach(p => { const [ru, uz] = p.split("|"); VOCAB.push({ ru, uz, cat }); });
+const CATS = Object.keys(VOCAB_RAW);
+
+// Darslar
+const L = (t, i, s, body, ex, q) => ({ t, i, s, body, ex, q });
+const LESSONS = [
+L("Oʻqish qoidalari","🔤","Urgʻu, akanye, jarangsizlanish",`
+<p>Rus alifbosida <b>33 ta harf</b> bor. Koʻp soʻzlar yozilganidek oʻqiladi, ammo bir nechta muhim qoidani bilsangiz, talaffuzingiz darhol tabiiy boʻladi.</p>
+<h3>1. Urgʻu (ударение)</h3>
+<p>Har bir soʻzda bitta boʻgʻin kuchliroq va choʻziqroq aytiladi. Urgʻu yozuvda belgilanmaydi — uni soʻz bilan birga yodlash kerak. Lugʻatlarda urgʻu belgisi bilan beriladi: <span class="ru">молоко́</span>.</p>
+<div class="rule"><b>Akanye qoidasi:</b> urgʻusiz <b>О</b> harfi <b>«a»</b> deb oʻqiladi.<br><span class="ru">молоко</span> → [malakó], <span class="ru">хорошо</span> → [xarashó]</div>
+<h3>2. Urgʻusiz Е va Я</h3>
+<p>Urgʻu tushmagan <b>е</b> va <b>я</b> qisqa <b>«i»</b>ga yaqin aytiladi: <span class="ru">язык</span> → [yizík], <span class="ru">сестра</span> → [sistrá].</p>
+<h3>3. Soʻz oxirida jarangsizlanish</h3>
+<div class="rule">Soʻz oxiridagi <b>б, в, г, д, ж, з</b> → <b>п, ф, к, т, ш, с</b> boʻlib eshitiladi.<br><span class="ru">хлеб</span> → [xlep], <span class="ru">город</span> → [górat], <span class="ru">друг</span> → [druk]</div>
+<h3>4. Ь va Ъ belgilari</h3>
+<p><b>Ь</b> (yumshatish belgisi) oʻzi tovush bermaydi, oldingi undoshni yumshoq qiladi: <span class="ru">мать</span>, <span class="ru">соль</span>. <b>Ъ</b> esa undosh va unli orasida kichik toʻxtalish beradi: <span class="ru">подъезд</span>.</p>
+<div class="tip">💡 <b>Istisnolar:</b> <span class="ru">что</span> → [shto], <span class="ru">его</span> → [yivó] (bu yerda «г» → «v»).</div>`,
+[["молоко","sut","malakó"],["хорошо","yaxshi","xarashó"],["спасибо","rahmat","spasíba"],["хлеб","non","xlep"],["город","shahar","górat"],["что","nima","shto"],["сегодня","bugun","sivódnya"]],
+[["«молоко» qanday oʻqiladi?","malakó","moloko","molóko","malako"],["«хлеб» soʻzining oxiri qanday eshitiladi?","xlep","xleb","xlev"],["«что» qanday oʻqiladi?","shto","chto","cho"],["«Ь» belgisining vazifasi?","Oldingi undoshni yumshatadi","«i» tovushini beradi","Koʻplikni bildiradi"],["Rus alifbosida nechta harf bor?","33","32","29","26"]]),
+
+L("Salomlashish va tanishish","👋","Ты va Вы, tanishuv iboralari",`
+<p>Rus tilida ikki xil murojaat bor:</p>
+<div class="rule"><b>Вы</b> — hurmat bilan (notanishlar, kattalar, oʻqituvchi, rahbar).<br><b>Ты</b> — samimiy (doʻstlar, oila, bolalar, tengdoshlar).</div>
+<table><tr><th>Rasmiy</th><th>Samimiy</th><th>Maʼnosi</th></tr>
+<tr><td class="ru">Здравствуйте</td><td class="ru">Привет</td><td>Salom</td></tr>
+<tr><td class="ru">До свидания</td><td class="ru">Пока</td><td>Xayr</td></tr>
+<tr><td class="ru">Как у вас дела?</td><td class="ru">Как дела?</td><td>Ishlar qalay?</td></tr>
+<tr><td class="ru">Как вас зовут?</td><td class="ru">Как тебя зовут?</td><td>Ismingiz nima?</td></tr></table>
+<div class="tip">💡 «Меня зовут Азиз» soʻzma-soʻz — «Meni Aziz deb chaqirishadi». Ism aytishning eng tabiiy usuli shu.</div>`,
+[["Здравствуйте! Меня зовут Азиз.","Assalomu alaykum! Mening ismim Aziz."],["Как вас зовут?","Ismingiz nima?"],["Очень приятно!","Tanishganimdan xursandman!"],["Как дела? — Хорошо, спасибо. А у тебя?","Ishlar qalay? — Yaxshi, rahmat. Oʻzingdachi?"],["Откуда вы? — Я из Узбекистана.","Qayerdansiz? — Men Oʻzbekistondanman."],["Сколько вам лет? — Мне двадцать лет.","Yoshingiz nechada? — Men yigirma yoshdaman."],["До встречи!","Koʻrishguncha!"]],
+[["Oʻqituvchi bilan qanday salomlashasiz?","Здравствуйте","Привет","Пока"],["«Пока» maʼnosi?","Xayr (doʻstona)","Salom","Rahmat"],["«Меня зовут…» maʼnosi?","Mening ismim…","Men bilaman…","Men chaqiraman…"],["«Qayerdansiz?» ruschasi?","Откуда вы?","Где вы?","Кто вы?"],["«Очень приятно» qachon aytiladi?","Tanishganda","Xayrlashganda","Kechirim soʻraganda"]]),
+
+L("Olmoshlar va «boʻlmoq»","🙋","я, ты, он… va bogʻlamasiz gaplar",`
+<table><tr><th>Rus</th><th>Oʻzbek</th><th>Rus</th><th>Oʻzbek</th></tr>
+<tr><td class="ru">я</td><td>men</td><td class="ru">мы</td><td>biz</td></tr>
+<tr><td class="ru">ты</td><td>sen</td><td class="ru">вы</td><td>siz / sizlar</td></tr>
+<tr><td class="ru">он</td><td>u (erkak)</td><td class="ru">они</td><td>ular</td></tr>
+<tr><td class="ru">она</td><td>u (ayol)</td><td></td><td></td></tr>
+<tr><td class="ru">оно</td><td>u (oʻrta jins)</td><td></td><td></td></tr></table>
+<div class="rule"><b>Eng oson qoida:</b> hozirgi zamonda «быть» (boʻlmoq) feʼli tushib qoladi!<br><span class="ru">Я студент.</span> = Men talabaman. (soʻzma-soʻz: «Men talaba».)</div>
+<h3>Savol qanday tuziladi?</h3>
+<p>Oʻzbekchadagi <b>-mi</b> qoʻshimchasi oʻrniga <b>ovoz ohangi</b> koʻtariladi: <span class="ru">Ты студент?</span> — «Sen talabamisan?»</p>
+<div class="tip">💡 <span class="ru">Это</span> — «bu». <span class="ru">Это мой дом.</span> — Bu mening uyim. <span class="ru">Кто это?</span> — Bu kim? <span class="ru">Что это?</span> — Bu nima?</div>`,
+[["Я студент.","Men talabaman."],["Ты врач?","Sen shifokormisan?"],["Он учитель.","U oʻqituvchi."],["Она дома.","U uyda."],["Мы друзья.","Biz doʻstmiz."],["Кто это? — Это мой брат.","Bu kim? — Bu mening akam."],["Что это? — Это книга.","Bu nima? — Bu kitob."]],
+[["«Biz» ruschasi?","мы","вы","они","я"],["«Я студент» tarjimasi?","Men talabaman","Men talaba edim","Men talaba boʻlaman"],["Hurmat bilan «Siz»?","вы","ты","они"],["«она» kimni bildiradi?","Ayolni","Erkakni","Narsani"],["Rus tilida «-mi» savol qoʻshimchasi oʻrniga nima ishlatiladi?","Ovoz ohangi","Har doim «ли»","Soʻz tartibi teskari"]]),
+
+L("Otlarning jinsi","⚥","Erkak, ayol va oʻrta jins",`
+<p>Oʻzbek tilida jins yoʻq, rus tilida esa <b>har bir ot</b> uch jinsdan biriga kiradi. Jinsni soʻz <b>oxiridan</b> aniqlash mumkin:</p>
+<table><tr><th>Jins</th><th>Oxiri</th><th>Misollar</th></tr>
+<tr><td>Erkak (он)</td><td>undosh, -й</td><td class="ru">дом, стол, музей</td></tr>
+<tr><td>Ayol (она)</td><td>-а, -я</td><td class="ru">мама, книга, неделя</td></tr>
+<tr><td>Oʻrta (оно)</td><td>-о, -е</td><td class="ru">окно, море, молоко</td></tr></table>
+<div class="warn">⚠️ <b>-ь</b> bilan tugagan soʻzlar ham erkak (<span class="ru">день</span>), ham ayol (<span class="ru">дверь, соль</span>) boʻlishi mumkin — ularni yodlang.</div>
+<div class="tip">💡 Maʼnosi boʻyicha erkak: <span class="ru">папа, дедушка, мужчина</span> (-а bilan tugasa ham — он!). <span class="ru">кофе</span> ham erkak jinsda.</div>
+<p>Otni olmosh bilan almashtirish: <span class="ru">Где стол? — Вот он.</span> <span class="ru">Где книга? — Вот она.</span> <span class="ru">Где окно? — Вот оно.</span></p>`,
+[["Где стол? — Вот он.","Stol qayerda? — Mana u."],["Где книга? — Вот она.","Kitob qayerda? — Mana u."],["Где окно? — Вот оно.","Deraza qayerda? — Mana u."],["Это мой папа. Он врач.","Bu mening dadam. U shifokor."],["Это море. Оно большое.","Bu dengiz. U katta."]],
+[["«книга» qaysi jinsda?","Ayol","Erkak","Oʻrta"],["«окно» qaysi jinsda?","Oʻrta","Ayol","Erkak"],["«стол» qaysi jinsda?","Erkak","Ayol","Oʻrta"],["«папа» qaysi jinsda?","Erkak","Ayol","Oʻrta"],["«море» qaysi jinsda?","Oʻrta","Erkak","Ayol"],["«Где машина? — Вот ___.»","она","он","оно"]]),
+
+L("Koʻplik","👥","-ы, -и, -а, -я va istisnolar",`
+<table><tr><th>Qoida</th><th>Birlik → Koʻplik</th></tr>
+<tr><td>Undosh → <b>+ы</b></td><td class="ru">стол → столы</td></tr>
+<tr><td>-а → <b>-ы</b></td><td class="ru">мама → мамы</td></tr>
+<tr><td>-й, -я, -ь → <b>-и</b></td><td class="ru">музей → музеи, неделя → недели</td></tr>
+<tr><td>-о → <b>-а</b></td><td class="ru">окно → окна</td></tr>
+<tr><td>-е → <b>-я</b></td><td class="ru">море → моря</td></tr></table>
+<div class="rule"><b>Imlo qoidasi:</b> <b>г, к, х, ж, ш, ч, щ</b> dan keyin hech qachon «ы» yozilmaydi — «и» yoziladi: <span class="ru">книга → книги</span>, <span class="ru">нож → ножи</span>.</div>
+<h3>Notekis koʻpliklar (yodlang!)</h3>
+<table><tr><td class="ru">человек → люди</td><td>odam → odamlar</td></tr>
+<tr><td class="ru">ребёнок → дети</td><td>bola → bolalar</td></tr>
+<tr><td class="ru">друг → друзья</td><td>doʻst → doʻstlar</td></tr>
+<tr><td class="ru">брат → братья</td><td>aka → akalar</td></tr>
+<tr><td class="ru">дом → дома</td><td>uy → uylar</td></tr>
+<tr><td class="ru">город → города</td><td>shahar → shaharlar</td></tr></table>`,
+[["один стол — два стола — много столов","bitta stol — ikkita stol — koʻp stol"],["Это мои книги.","Bular mening kitoblarim."],["Мои друзья живут в Ташкенте.","Doʻstlarim Toshkentda yashaydi."],["Дети играют.","Bolalar oʻynayapti."]],
+[["«книга» koʻpligi?","книги","книгы","книга"],["«окно» koʻpligi?","окна","окны","окни"],["«человек» koʻpligi?","люди","человеки","человеков"],["«ребёнок» koʻpligi?","дети","ребёнки","ребята"],["«стол» koʻpligi?","столы","столи","стола"]]),
+
+L("Sonlar va yosh","🔢","0 dan 1000 gacha, «Мне 20 лет»",`
+<table><tr><td class="ru">1 один</td><td class="ru">6 шесть</td><td class="ru">11 одиннадцать</td></tr>
+<tr><td class="ru">2 два</td><td class="ru">7 семь</td><td class="ru">12 двенадцать</td></tr>
+<tr><td class="ru">3 три</td><td class="ru">8 восемь</td><td class="ru">15 пятнадцать</td></tr>
+<tr><td class="ru">4 четыре</td><td class="ru">9 девять</td><td class="ru">20 двадцать</td></tr>
+<tr><td class="ru">5 пять</td><td class="ru">10 десять</td><td class="ru">30 тридцать</td></tr>
+<tr><td class="ru">40 сорок</td><td class="ru">50 пятьдесят</td><td class="ru">90 девяносто</td></tr>
+<tr><td class="ru">100 сто</td><td class="ru">200 двести</td><td class="ru">1000 тысяча</td></tr></table>
+<p>Murakkab sonlar oʻzbekchadagidek tuziladi: <span class="ru">двадцать пять</span> = yigirma besh, <span class="ru">сто тридцать два</span> = bir yuz oʻttiz ikki.</p>
+<div class="rule"><b>Son + ot qoidasi:</b><br>1 → <span class="ru">год, рубль</span><br>2, 3, 4 → <span class="ru">года, рубля</span><br>5–20 → <span class="ru">лет, рублей</span><br>(21 yana birlikdek: <span class="ru">двадцать один год</span>)</div>
+<div class="tip">💡 Yosh soʻrash: <span class="ru">Сколько тебе лет?</span> — <span class="ru">Мне восемнадцать лет.</span> (soʻzma-soʻz: «Menga 18 yil»)</div>`,
+[["Сколько тебе лет?","Necha yoshdasan?"],["Мне двадцать пять лет.","Men 25 yoshdaman."],["Это стоит сто рублей.","Bu yuz rubl turadi."],["У меня два брата.","Mening ikkita akam bor."],["Мой номер телефона…","Mening telefon raqamim…"]],
+[["«40» ruschasi?","сорок","четыресят","четырдцать"],["«7» ruschasi?","семь","шесть","восемь"],["«Men 5 yoshdaman»","Мне пять лет","Мне пять года","Я пять год"],["«2 yil»","два года","два лет","два год"],["«сто» nechaga teng?","100","1000","10"]]),
+
+L("Hozirgi zamon feʼllari","🏃","I va II tuslanish",`
+<p>Rus feʼllari shaxsga qarab oʻzgaradi — xuddi oʻzbekchadagi <i>-man, -san, -di</i> kabi. Ikki asosiy tur bor:</p>
+<h3>I tuslanish (-ать, -ять): читать — oʻqimoq</h3>
+<table><tr><td class="ru">я читаю</td><td>men oʻqiyman</td></tr><tr><td class="ru">ты читаешь</td><td>sen oʻqiysan</td></tr><tr><td class="ru">он/она читает</td><td>u oʻqiydi</td></tr><tr><td class="ru">мы читаем</td><td>biz oʻqiymiz</td></tr><tr><td class="ru">вы читаете</td><td>siz oʻqiysiz</td></tr><tr><td class="ru">они читают</td><td>ular oʻqiydi</td></tr></table>
+<h3>II tuslanish (-ить): говорить — gapirmoq</h3>
+<table><tr><td class="ru">я говорю</td><td class="ru">мы говорим</td></tr><tr><td class="ru">ты говоришь</td><td class="ru">вы говорите</td></tr><tr><td class="ru">он говорит</td><td class="ru">они говорят</td></tr></table>
+<div class="rule"><b>Yodlash siri:</b> I: <b>-ю, -ешь, -ет, -ем, -ете, -ют</b> · II: <b>-ю, -ишь, -ит, -им, -ите, -ят</b></div>
+<h3>Muhim notekis feʼllar</h3>
+<table><tr><td class="ru">хотеть</td><td>хочу, хочешь, хочет, хотим, хотите, хотят</td></tr>
+<tr><td class="ru">есть</td><td>ем, ешь, ест, едим, едите, едят</td></tr>
+<tr><td class="ru">идти</td><td>иду, идёшь, идёт, идём, идёте, идут</td></tr>
+<tr><td class="ru">жить</td><td>живу, живёшь, живёт, живём, живёте, живут</td></tr>
+<tr><td class="ru">мочь</td><td>могу, можешь, может, можем, можете, могут</td></tr></table>
+<div class="tip">💡 Rus tilida «oʻqiyman» va «oʻqiyapman» bitta shakl: <span class="ru">я читаю</span>.</div>`,
+[["Я читаю книгу.","Men kitob oʻqiyapman."],["Ты говоришь по-русски?","Sen ruscha gapirasanmi?"],["Мы живём в Самарканде.","Biz Samarqandda yashaymiz."],["Я хочу чай.","Men choy xohlayman."],["Они работают в банке.","Ular bankda ishlaydi."],["Я не понимаю.","Men tushunmayapman."]],
+[["«Men oʻqiyapman»","я читаю","я читает","я читать"],["«ular gapiradi»","они говорят","они говорит","они говорим"],["ты ___ (хотеть)","хочешь","хотишь","хочет"],["Мы ___ по-русски.","говорим","говорят","говоришь"],["я ___ (жить)","живу","жию","живёт"],["«Siz ishlaysiz»","вы работаете","вы работаем","вы работают"]]),
+
+L("Egalik olmoshlari","🔑","мой, моя, моё, мои",`
+<p>«Mening» soʻzi otning jinsiga moslashadi:</p>
+<table><tr><th></th><th>Erkak</th><th>Ayol</th><th>Oʻrta</th><th>Koʻplik</th></tr>
+<tr><td>mening</td><td class="ru">мой</td><td class="ru">моя</td><td class="ru">моё</td><td class="ru">мои</td></tr>
+<tr><td>sening</td><td class="ru">твой</td><td class="ru">твоя</td><td class="ru">твоё</td><td class="ru">твои</td></tr>
+<tr><td>bizning</td><td class="ru">наш</td><td class="ru">наша</td><td class="ru">наше</td><td class="ru">наши</td></tr>
+<tr><td>sizning</td><td class="ru">ваш</td><td class="ru">ваша</td><td class="ru">ваше</td><td class="ru">ваши</td></tr></table>
+<div class="rule"><b>Oʻzgarmaydiganlar:</b> <span class="ru">его</span> (uning — erkak), <span class="ru">её</span> (uning — ayol), <span class="ru">их</span> (ularning). Ular hech qachon oʻzgarmaydi!</div>
+<div class="tip">💡 «Kimning?» — <span class="ru">Чей? Чья? Чьё? Чьи?</span> — <span class="ru">Чья это сумка? — Это моя сумка.</span></div>`,
+[["мой брат, моя мама, моё окно, мои друзья","akam, onam, derazam, doʻstlarim"],["Это наш дом.","Bu bizning uyimiz."],["Его машина новая.","Uning (yigitning) mashinasi yangi."],["Её зовут Мадина.","Uning (qizning) ismi Madina."],["Чей это телефон? — Мой.","Bu kimning telefoni? — Meniki."]],
+[["___ мама (mening)","моя","мой","моё"],["___ друзья (mening)","мои","мой","моя"],["___ окно (bizning)","наше","наш","наша"],["«uning (ayol)» ruscha?","её","его","их"],["___ дом (sizning)","ваш","ваша","ваше"]]),
+
+L("Savol soʻzlari","❓","кто, что, где, когда…",`
+<table><tr><td class="ru">кто?</td><td>kim?</td><td class="ru">что?</td><td>nima?</td></tr>
+<tr><td class="ru">где?</td><td>qayerda?</td><td class="ru">куда?</td><td>qayerga?</td></tr>
+<tr><td class="ru">откуда?</td><td>qayerdan?</td><td class="ru">когда?</td><td>qachon?</td></tr>
+<tr><td class="ru">почему?</td><td>nega?</td><td class="ru">зачем?</td><td>nima uchun?</td></tr>
+<tr><td class="ru">как?</td><td>qanday?</td><td class="ru">сколько?</td><td>qancha?</td></tr>
+<tr><td class="ru">какой?</td><td>qanaqa?</td><td class="ru">чей?</td><td>kimning?</td></tr></table>
+<div class="rule"><b>Где ↔ Куда:</b> <span class="ru">Где ты?</span> — Qayerdasan? (joy) · <span class="ru">Куда ты идёшь?</span> — Qayerga ketyapsan? (yoʻnalish)</div>
+<div class="tip">💡 Javob «chunki» — <span class="ru">потому что</span>: <span class="ru">Почему ты дома? — Потому что я болею.</span></div>`,
+[["Кто это?","Bu kim?"],["Где ты живёшь?","Qayerda yashaysan?"],["Куда ты идёшь?","Qayerga ketyapsan?"],["Когда ты придёшь?","Qachon kelasan?"],["Почему ты не спишь?","Nega uxlamayapsan?"],["Как тебя зовут?","Isming nima?"],["Сколько это стоит?","Bu qancha turadi?"]],
+[["«qayerga?»","куда?","где?","откуда?"],["«nega?»","почему?","когда?","как?"],["«qancha?»","сколько?","какой?","кто?"],["___ ты живёшь? (qayerda)","Где","Куда","Когда"],["«потому что» maʼnosi?","chunki","nega","qachon"]]),
+
+L("Kelishiklar (падежи)","🧩","6 kelishik — oʻzbek tiliga oʻxshash",`
+<p>Rus tilida <b>6 ta kelishik</b> bor. Xushxabar: oʻzbek tilida ham kelishiklar bor, shuning uchun mantiq tanish!</p>
+<table><tr><th>Kelishik</th><th>Savol</th><th>Oʻzbekcha</th><th>Misol</th></tr>
+<tr><td>1. Именительный</td><td>кто? что?</td><td>bosh</td><td class="ru">книга, стол</td></tr>
+<tr><td>2. Родительный</td><td>кого? чего?</td><td>-ning / yoʻq</td><td class="ru">книги, стола</td></tr>
+<tr><td>3. Дательный</td><td>кому? чему?</td><td>-ga</td><td class="ru">книге, столу</td></tr>
+<tr><td>4. Винительный</td><td>кого? что?</td><td>-ni</td><td class="ru">книгу, стол</td></tr>
+<tr><td>5. Творительный</td><td>кем? чем?</td><td>bilan</td><td class="ru">книгой, столом</td></tr>
+<tr><td>6. Предложный</td><td>о ком? где?</td><td>-da / haqida</td><td class="ru">о книге, на столе</td></tr></table>
+<div class="rule"><b>Eng koʻp ishlatiladigan 3 ta qoida:</b><br>
+• Joy (-da): <b>в/на + -е</b> → <span class="ru">в Москве, в школе, на работе</span><br>
+• Tushum (-ni) ayol jinsda: <b>-а → -у</b> → <span class="ru">Я люблю маму.</span><br>
+• «Yoʻq»: <b>нет + Родительный</b> → <span class="ru">У меня нет времени.</span></div>
+<div class="tip">💡 Kelishiklarni birdaniga yodlamang. Tayyor iboralarni oʻrganing: <span class="ru">в школе, на работе, с другом, у меня есть</span> — grammatika oʻzi oʻrnashadi.</div>`,
+[["Я живу в Ташкенте.","Men Toshkentda yashayman."],["Я читаю книгу.","Men kitobni oʻqiyapman."],["Я звоню маме.","Men onamga qoʻngʻiroq qilyapman."],["Я пишу ручкой.","Men ruchka bilan yozyapman."],["У меня есть брат.","Mening akam bor."],["У меня нет машины.","Mening mashinam yoʻq."],["Мы говорим о работе.","Biz ish haqida gaplashyapmiz."]],
+[["«Toshkentda» ruscha?","в Ташкенте","в Ташкент","Ташкентом"],["«Я люблю ___» (мама)","маму","мама","маме"],["«-ga» qaysi kelishik?","Дательный","Родительный","Творительный"],["«У меня нет ___» (время)","времени","время","временем"],["«ruchka bilan»","ручкой","ручку","ручке"]]),
+
+L("Oʻtgan zamon","⏪","-л, -ла, -ло, -ли",`
+<p>Oʻtgan zamon — rus tilidagi eng oson zamon! Shaxsga emas, <b>jins va songa</b> qarab oʻzgaradi.</p>
+<div class="rule">Infinitivdan <b>-ть</b> ni olib tashlang va qoʻshing:<br><b>-л</b> (erkak) · <b>-ла</b> (ayol) · <b>-ло</b> (oʻrta) · <b>-ли</b> (koʻplik)</div>
+<table><tr><td class="ru">читать</td><td class="ru">читал / читала / читали</td></tr>
+<tr><td class="ru">говорить</td><td class="ru">говорил / говорила / говорили</td></tr>
+<tr><td class="ru">быть</td><td class="ru">был / была / было / были</td></tr></table>
+<div class="warn">⚠️ <b>Diqqat:</b> <span class="ru">я</span> va <span class="ru">ты</span> bilan gapiruvchining jinsi muhim! Yigit: <span class="ru">Я читал.</span> Qiz: <span class="ru">Я читала.</span></div>
+<h3>Feʼl turi (вид) — qisqacha</h3>
+<p><b>Несовершенный</b> — jarayon, takror: <span class="ru">Я читал книгу</span> (oʻqirdim, oʻqiyotgan edim).<br><b>Совершенный</b> — natija, tugallangan: <span class="ru">Я прочитал книгу</span> (oʻqib boʻldim).</p>
+<div class="tip">💡 Notekislar: <span class="ru">идти → шёл, шла, шли</span>; <span class="ru">есть → ел, ела</span>; <span class="ru">мочь → мог, могла</span>.</div>`,
+[["Вчера я был дома.","Kecha men uyda edim. (yigit)"],["Вчера я была дома.","Kecha men uyda edim. (qiz)"],["Мы смотрели фильм.","Biz film koʻrdik."],["Она купила хлеб.","U non sotib oldi."],["Где ты был?","Qayerda eding?"],["Я уже прочитал эту книгу.","Men bu kitobni allaqachon oʻqib boʻldim."]],
+[["Qiz: «Men oʻqidim»","Я читала","Я читал","Я читали"],["«Biz uyda edik»","Мы были дома","Мы был дома","Мы была дома"],["«говорить» — u (erkak) gapirdi","говорил","говорила","говорит"],["«прочитал» nimani bildiradi?","Tugallangan harakat","Davomli jarayon","Kelasi zamon"],["«Они ___ в кино» (быть)","были","был","было"]]),
+
+L("Kelasi zamon","⏩","буду + feʼl",`
+<div class="rule"><b>Formula:</b> <span class="ru">быть</span> (kelasi shakl) + infinitiv<br>
+<span class="ru">я буду · ты будешь · он будет · мы будем · вы будете · они будут</span></div>
+<p><span class="ru">Завтра я буду работать.</span> — Ertaga men ishlayman.<br><span class="ru">Что ты будешь делать?</span> — Nima qilasan?</p>
+<h3>Ikkinchi usul — совершенный feʼl</h3>
+<p>Tugallangan feʼlni hozirgi zamon shaklida tuslasangiz, u <b>kelasi</b> zamonni bildiradi:</p>
+<p><span class="ru">Я прочитаю книгу.</span> — Kitobni oʻqib chiqaman.<br><span class="ru">Я позвоню тебе.</span> — Senga qoʻngʻiroq qilaman.</p>
+<div class="tip">💡 Restoranda: <span class="ru">Я буду чай.</span> — «Men choy olaman» (buyurtma berishda juda koʻp ishlatiladi).</div>`,
+[["Завтра я буду работать.","Ertaga men ishlayman."],["Что ты будешь делать вечером?","Kechqurun nima qilasan?"],["Мы будем отдыхать.","Biz dam olamiz."],["Я позвоню тебе завтра.","Ertaga senga qoʻngʻiroq qilaman."],["Летом я поеду в Москву.","Yozda Moskvaga boraman."]],
+[["«Men ishlayman» (kelasi)","Я буду работать","Я буду работаю","Я был работать"],["они ___ читать","будут","будет","будем"],["«Я позвоню» qaysi zamon?","Kelasi","Hozirgi","Oʻtgan"],["Restoranda «Men choy olaman»","Я буду чай","Я был чай","Я есть чай"],["мы ___ отдыхать","будем","будете","будут"]]),
+
+L("Sifatlar","🎨","новый дом, новая машина",`
+<p>Sifat otning jinsi va soniga moslashadi:</p>
+<table><tr><th>Jins</th><th>Oxiri</th><th>Misol</th></tr>
+<tr><td>Erkak</td><td>-ый / -ий / -ой</td><td class="ru">новый дом</td></tr>
+<tr><td>Ayol</td><td>-ая / -яя</td><td class="ru">новая машина</td></tr>
+<tr><td>Oʻrta</td><td>-ое / -ее</td><td class="ru">новое окно</td></tr>
+<tr><td>Koʻplik</td><td>-ые / -ие</td><td class="ru">новые книги</td></tr></table>
+<div class="rule">Savol ham moslashadi: <span class="ru">Какой? Какая? Какое? Какие?</span><br><span class="ru">Какая погода? — Хорошая.</span></div>
+<div class="tip">💡 Qiyosiy daraja: <span class="ru">большой → больше</span> (kattaroq), <span class="ru">хороший → лучше</span> (yaxshiroq), <span class="ru">плохой → хуже</span> (yomonroq). Eng: <span class="ru">самый красивый</span> — eng chiroyli.</div>`,
+[["Это новый телефон.","Bu yangi telefon."],["Какая красивая девушка!","Qanday chiroyli qiz!"],["Сегодня хорошая погода.","Bugun havo yaxshi."],["Это интересные книги.","Bular qiziqarli kitoblar."],["Ташкент — самый большой город в Узбекистане.","Toshkent — Oʻzbekistondagi eng katta shahar."]],
+[["___ машина (yangi)","новая","новый","новое"],["___ окно (katta)","большое","большой","большая"],["___ книги (qiziqarli)","интересные","интересная","интересный"],["«yaxshiroq»","лучше","хорошее","хуже"],["Какая ___? (havo)","погода","дом","окно"]]),
+
+L("Doʻkon va restoranda","🛒","Xarid qilish va buyurtma",`
+<h3>Doʻkonda</h3>
+<table><tr><td class="ru">Сколько это стоит?</td><td>Bu qancha turadi?</td></tr>
+<tr><td class="ru">Дайте, пожалуйста…</td><td>Iltimos, … bering</td></tr>
+<tr><td class="ru">У вас есть…?</td><td>Sizda … bormi?</td></tr>
+<tr><td class="ru">Это слишком дорого.</td><td>Bu juda qimmat.</td></tr>
+<tr><td class="ru">Можно картой?</td><td>Karta bilan mumkinmi?</td></tr>
+<tr><td class="ru">Наличными.</td><td>Naqd pulda.</td></tr></table>
+<h3>Restoranda</h3>
+<table><tr><td class="ru">Можно меню?</td><td>Menyu bera olasizmi?</td></tr>
+<tr><td class="ru">Я буду…</td><td>Men … olaman</td></tr>
+<tr><td class="ru">Счёт, пожалуйста.</td><td>Hisobni keltiring.</td></tr>
+<tr><td class="ru">Очень вкусно!</td><td>Juda mazali!</td></tr></table>
+<div class="tip">💡 <span class="ru">Пожалуйста</span> soʻzini koʻp ishlating — u «iltimos» ham, «marhamat» ham, «arzimaydi» ham boʻladi.</div>`,
+[["Сколько стоит этот хлеб?","Bu non qancha turadi?"],["Дайте, пожалуйста, два яблока.","Iltimos, ikkita olma bering."],["У вас есть вода?","Sizda suv bormi?"],["Можно меню, пожалуйста?","Menyu bersangiz?"],["Я буду плов и чай.","Men palov va choy olaman."],["Счёт, пожалуйста.","Hisobni keltiring, iltimos."]],
+[["«Qancha turadi?»","Сколько стоит?","Где это?","Что это?"],["«Hisobni keltiring»","Счёт, пожалуйста","Меню, пожалуйста","Сдача, пожалуйста"],["«Sizda … bormi?»","У вас есть…?","Вы есть…?","Где у вас…?"],["«дорого» maʼnosi?","qimmat","arzon","mazali"],["«Наличными» maʼnosi?","Naqd pulda","Karta bilan","Qarzga"]]),
+
+L("Shaharda va yoʻlda","🚇","Yoʻl soʻrash, transport",`
+<table><tr><td class="ru">Как пройти к метро?</td><td>Metroga qanday borsam boʻladi?</td></tr>
+<tr><td class="ru">Где находится…?</td><td>… qayerda joylashgan?</td></tr>
+<tr><td class="ru">направо / налево / прямо</td><td>oʻngga / chapga / toʻgʻriga</td></tr>
+<tr><td class="ru">Это далеко? — Нет, близко.</td><td>Uzoqmi? — Yoʻq, yaqin.</td></tr>
+<tr><td class="ru">Мне нужно в аэропорт.</td><td>Menga aeroportga borish kerak.</td></tr>
+<tr><td class="ru">Остановите здесь, пожалуйста.</td><td>Shu yerda toʻxtating.</td></tr></table>
+<div class="rule"><b>идти ↔ ехать</b><br><span class="ru">идти</span> — piyoda bormoq · <span class="ru">ехать</span> — transportda bormoq<br><span class="ru">Я иду в магазин.</span> / <span class="ru">Я еду на автобусе.</span></div>
+<div class="rule"><b>Куда? (qayerga) ↔ Где? (qayerda)</b><br><span class="ru">Я иду в школу.</span> (-u: tushum) ↔ <span class="ru">Я в школе.</span> (-e: oʻrin)</div>`,
+[["Извините, как пройти к метро?","Kechirasiz, metroga qanday borsam boʻladi?"],["Идите прямо, потом направо.","Toʻgʻriga yuring, keyin oʻngga."],["Это далеко? — Нет, пять минут.","Uzoqmi? — Yoʻq, besh daqiqa."],["Я еду на работу на метро.","Men ishga metroda boryapman."],["Где ближайшая остановка?","Eng yaqin bekat qayerda?"]],
+[["«chapga»","налево","направо","прямо"],["Transportda bormoq","ехать","идти","ходить"],["«Я иду в ___» (школа)","школу","школе","школа"],["«Uzoqmi?»","Это далеко?","Это близко?","Это где?"],["«остановка» maʼnosi?","bekat","toʻxtash","yoʻl"]]),
+
+L("Vaqt va kun tartibi","⏰","Soat, hafta kunlari",`
+<table><tr><td class="ru">Который час?</td><td>Soat necha?</td></tr>
+<tr><td class="ru">Сейчас три часа.</td><td>Hozir soat uch.</td></tr>
+<tr><td class="ru">В котором часу?</td><td>Soat nechada?</td></tr>
+<tr><td class="ru">в семь утра / в восемь вечера</td><td>ertalab soat 7 da / kechki 8 da</td></tr>
+<tr><td class="ru">в понедельник</td><td>dushanba kuni</td></tr></table>
+<div class="rule"><b>час</b> sonlar bilan: 1 <span class="ru">час</span> · 2–4 <span class="ru">часа</span> · 5–20 <span class="ru">часов</span></div>
+<h3>Mening kunim</h3>
+<p><span class="ru">Я встаю в семь часов. Я завтракаю и иду на работу. Я работаю до шести. Вечером я отдыхаю, читаю и смотрю фильмы. Я ложусь спать в одиннадцать.</span></p>
+<p class="muted">Men soat yettida turaman. Nonushta qilaman va ishga boraman. Oltigacha ishlayman. Kechqurun dam olaman, kitob oʻqiyman va film koʻraman. Soat oʻn birda uxlashga yotaman.</p>`,
+[["Который час?","Soat necha?"],["Сейчас пять часов.","Hozir soat besh."],["Я встаю в семь часов.","Men soat yettida turaman."],["В субботу я отдыхаю.","Shanba kuni dam olaman."],["Встретимся в два часа.","Soat ikkida uchrashamiz."]],
+[["«Soat necha?»","Который час?","Сколько час?","Где час?"],["«5 soat»","пять часов","пять часа","пять час"],["«dushanba kuni»","в понедельник","в пятницу","в воскресенье"],["«суббота» maʼnosi?","shanba","yakshanba","juma"],["«Я встаю» maʼnosi?","Men turaman","Men yotaman","Men yuraman"]])
+];
+
+/* ============================================================
+   HOLAT (saqlash)
+   ============================================================ */
+const KEY = "rustili_v1";
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+const defState = () => ({ xp:0, streak:0, lastDay:null, day:today(), dayXp:0, goal:50, lessons:{}, srs:{}, theme:"auto", rate:0.85, sound:true, quizzes:0, correct:0, answered:0 });
+let S = defState();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defState(), JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+function rollDay(){
+  if (S.day !== today()) { S.day = today(); S.dayXp = 0; save(); }
+  if (S.lastDay) {
+    const diff = Math.round((new Date(today()) - new Date(S.lastDay)) / 864e5);
+    if (diff > 1 && S.streak) { S.streak = 0; save(); }
+  }
+}
+rollDay();
+function addXp(n){
+  rollDay();
+  S.xp += n; S.dayXp += n;
+  if (S.lastDay !== today()) {
+    const diff = S.lastDay ? Math.round((new Date(today()) - new Date(S.lastDay)) / 864e5) : 99;
+    S.streak = diff === 1 ? S.streak + 1 : 1; S.lastDay = today();
+  }
+  save();
+}
+const LEVELS = ["Boshlovchi","Havaskor","Oʻquvchi","Bilimdon","Suhbatdosh","Ilgʻor","Ustoz","Ruscha soʻzlovchi"];
+function level(){ const lv = Math.floor(S.xp / 150); return { n: lv + 1, name: LEVELS[Math.min(lv, LEVELS.length-1)], pct: (S.xp % 150) / 150 * 100, left: 150 - S.xp % 150 }; }
+function applyTheme(){ const r = document.documentElement; if (S.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme); }
+applyTheme();
+
+/* ============================================================
+   YORDAMCHILAR
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const norm = s => s.toLowerCase().replace(/ё/g,"е").replace(/[.,!?…—–\-«»"]/g,"").replace(/\s+/g," ").trim();
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); }
+
+// Talaffuz (brauzer ovozi)
+let ruVoice = null;
+function loadVoices(){ if (!("speechSynthesis" in window)) return; const v = speechSynthesis.getVoices(); ruVoice = v.find(x => /^ru/i.test(x.lang) && /google/i.test(x.name)) || v.find(x => /^ru/i.test(x.lang)) || null; }
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, slow){
+  if (!("speechSynthesis" in window)) { toast("Bu brauzerda ovoz yoʻq"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g,""));
+  u.lang = "ru-RU"; if (ruVoice) u.voice = ruVoice; u.rate = slow ? 0.55 : S.rate;
+  speechSynthesis.speak(u);
+}
+// Ovoz effektlari
+let actx = null;
+function beep(ok){
+  if (!S.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 880] : [300, 220];
+    notes.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      const t = actx.currentTime + i * 0.1; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.start(t); o.stop(t + 0.2); });
+  } catch(e) {}
+  if (!ok && navigator.vibrate) navigator.vibrate(80);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say, b.dataset.slow === "1"); } });
+
+/* ============================================================
+   TAKRORLASH TIZIMI (SRS — Leitner)
+   ============================================================ */
+const INTERVALS = [0, 1, 2, 4, 8, 16, 35]; // kunlarda
+const now = () => Date.now();
+function srsGet(ru){ return S.srs[ru]; }
+function srsGrade(ru, g){ // g: 0=bilmayman, 1=qiyin, 2=bilaman
+  const c = S.srs[ru] || { b:0, d:0 };
+  if (g === 0) { c.b = 1; c.d = now() + 6e4; }
+  else if (g === 1) { c.b = Math.max(1, c.b); c.d = now() + 864e5; }
+  else { c.b = Math.min(6, c.b + 1); c.d = now() + INTERVALS[c.b] * 864e5; }
+  S.srs[ru] = c; save();
+}
+function dueWords(){ return VOCAB.filter(w => S.srs[w.ru] && S.srs[w.ru].d <= now()); }
+function learnedCount(){ return Object.values(S.srs).filter(c => c.b >= 3).length; }
+function seenCount(){ return Object.keys(S.srs).length; }
+
+/* ============================================================
+   NAVIGATSIYA
+   ============================================================ */
+const TABS = [["home","🏠","Bosh"],["lessons","📘","Darslar"],["cards","🃏","Kartalar"],["quiz","🎯","Mashq"],["abc","🔤","Alifbo"]];
+let tab = "home";
+function renderTabs(){ $("#tabs").innerHTML = TABS.map(([id, ic, n]) => `<button class="${tab===id?"on":""}" data-tab="${id}"><span>${ic}</span>${n}</button>`).join(""); }
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+function go(t){ tab = t; renderTabs(); speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel(); VIEWS[t](); window.scrollTo(0,0); }
+function page(title, html, back){
+  $("#app").innerHTML = `<header class="top">${back ? `<button class="back" id="backBtn">‹</button>` : ""}<h1>${title}</h1>${back ? "" : `<span class="pill">🔥 ${S.streak}</span><span class="pill">⭐ ${S.xp}</span>`}</header><div class="fade">${html}</div>`;
+  if (back) $("#backBtn").onclick = back;
+}
+
+/* ============================================================
+   BOSH SAHIFA
+   ============================================================ */
+function ring(pct){
+  const r = 34, c = 2 * Math.PI * r, p = Math.min(1, pct);
+  return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--card2)" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="url(#gr)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/><defs><linearGradient id="gr"><stop offset="0" stop-color="var(--pri)"/><stop offset="1" stop-color="var(--pri2)"/></linearGradient></defs><text x="42" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text)">${Math.round(p*100)}%</text></svg>`;
+}
+function nextLesson(){ return LESSONS.findIndex((_, i) => !S.lessons[i]); }
+function home(){
+  rollDay();
+  const lv = level(), nl = nextLesson(), due = dueWords().length;
+  const di = Math.floor(new Date(today()) / 864e5) % VOCAB.length, w = VOCAB[di];
+  const doneL = Object.keys(S.lessons).length;
+  const greet = (h => h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech")(new Date().getHours());
+  page("Rus tili", `
+  <div class="hero"><h2>${greet}! 👋</h2><p>Daraja ${lv.n} · ${lv.name}</p>
+    <div class="bar"><i style="width:${lv.pct}%"></i></div><p style="font-size:13px;margin-top:6px">Keyingi darajagacha ${lv.left} XP</p></div>
+  <div class="card row"><div>${ring(S.dayXp / S.goal)}</div><div style="flex:1"><b>Kunlik maqsad</b><div class="muted" style="font-size:14px">${S.dayXp} / ${S.goal} XP · ${S.dayXp >= S.goal ? "Bajarildi! 🎉" : "Davom eting!"}</div><div class="muted" style="font-size:14px">🔥 ${S.streak} kunlik seriya</div></div></div>
+  ${nl >= 0 ? `<button class="btn" id="cont">▶ ${nl === 0 ? "Boshlash" : "Davom ettirish"}: ${LESSONS[nl].i} ${LESSONS[nl].t}</button>` : `<div class="card center">🏆 Barcha darslar tugatildi! Endi kartalar va mashqlar bilan bilimni mustahkamlang.</div>`}
+  ${due ? `<button class="btn sec" id="rev" style="margin-top:10px">🔁 Takrorlash vaqti: ${due} ta soʻz</button>` : ""}
+  <div class="sec-t">Bugungi soʻz</div>
+  <div class="card wod"><button class="spk" data-say="${esc(w.ru)}">🔊</button><div><div class="w">${esc(w.ru)}</div><div class="muted">${esc(w.uz)}</div></div></div>
+  <div class="sec-t">Statistika</div>
+  <div class="grid2">
+    <div class="stat"><b>${doneL}/${LESSONS.length}</b><span>Darslar</span></div>
+    <div class="stat"><b>${learnedCount()}</b><span>Yodlangan soʻzlar</span></div>
+    <div class="stat"><b>${seenCount()}/${VOCAB.length}</b><span>Koʻrilgan soʻzlar</span></div>
+    <div class="stat"><b>${S.answered ? Math.round(S.correct / S.answered * 100) : 0}%</b><span>Aniqlik</span></div>
+  </div>
+  <div class="sec-t">Sozlamalar</div>
+  <div class="card">
+    <div class="set"><span>🌗 Mavzu</span><select id="th"><option value="auto">Avtomatik</option><option value="light">Yorugʻ</option><option value="dark">Qorongʻi</option></select></div>
+    <div class="set"><span>🎯 Kunlik maqsad</span><select id="gl"><option value="30">30 XP — yengil</option><option value="50">50 XP — oddiy</option><option value="100">100 XP — jiddiy</option><option value="200">200 XP — kuchli</option></select></div>
+    <div class="set"><span>🗣 Ovoz tezligi</span><select id="rt"><option value="0.6">Sekin</option><option value="0.85">Oʻrtacha</option><option value="1">Tabiiy</option></select></div>
+    <div class="set"><span>🔔 Effekt ovozlari</span><select id="sn"><option value="1">Yoqilgan</option><option value="0">Oʻchirilgan</option></select></div>
+    <div class="set"><span>🗑 Natijalarni tozalash</span><button class="chip" id="rs">Tozalash</button></div>
+  </div>
+  ${!ruVoice ? `<div class="warn">🔇 Qurilmangizda rus tili ovozi topilmadi. Telefon sozlamalarida «Matnni nutqqa aylantirish» (Text-to-speech) boʻlimidan rus tilini yuklab oling.</div>` : ""}
+  <p class="center muted" style="font-size:13px;margin-top:20px">Har kuni 15 daqiqa — bir yilda ravon nutq. Удачи! 🍀</p>`);
+  const c = $("#cont"); if (c) c.onclick = () => { tab = "lessons"; renderTabs(); openLesson(nl); };
+  const r = $("#rev"); if (r) r.onclick = () => { tab = "cards"; renderTabs(); startCards(null); };
+  $("#th").value = S.theme; $("#th").onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
+  $("#gl").value = String(S.goal); $("#gl").onchange = e => { S.goal = +e.target.value; save(); home(); };
+  $("#rt").value = String(S.rate); $("#rt").onchange = e => { S.rate = +e.target.value; save(); speak("Привет! Как дела?"); };
+  $("#sn").value = S.sound ? "1" : "0"; $("#sn").onchange = e => { S.sound = e.target.value === "1"; save(); };
+  $("#rs").onclick = () => { if (confirm("Barcha natijalar oʻchiriladi. Ishonchingiz komilmi?")) { S = defState(); save(); applyTheme(); home(); toast("Tozalandi"); } };
+}
+
+/* ============================================================
+   DARSLAR
+   ============================================================ */
+function lessons(){
+  const done = Object.keys(S.lessons).length;
+  page("Darslar", `
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Umumiy progress</b><span class="muted">${done}/${LESSONS.length}</span></div><div class="pbar" style="margin-top:8px"><i style="width:${done/LESSONS.length*100}%"></i></div></div>
+  <div class="list">${LESSONS.map((l, i) => `<button class="item" data-l="${i}"><div class="ico">${l.i}</div><div class="grow"><div class="t">${i+1}. ${l.t}</div><div class="s">${l.s}</div></div>${S.lessons[i] ? `<span class="done">✓</span>` : `<span class="muted">›</span>`}</button>`).join("")}</div>`);
+  $("#app").querySelectorAll("[data-l]").forEach(b => b.onclick = () => openLesson(+b.dataset.l));
+}
+function exHTML(ex){
+  return ex.map(([r, u, p]) => `<div class="ex"><div class="grow"><div class="r">${esc(r)}</div>${p ? `<div class="p">[${esc(p)}]</div>` : ""}<div class="u">${esc(u)}</div></div><button class="spk" data-say="${esc(r)}">🔊</button></div>`).join("");
+}
+function openLesson(i){
+  const l = LESSONS[i];
+  page(`${l.i} ${l.t}`, `
+  <div class="card lesson">${l.body}</div>
+  <div class="sec-t">Misollar — bosib tinglang 🔊</div>
+  <div class="card">${exHTML(l.ex)}</div>
+  <button class="btn" id="lq">✍️ Darsni mustahkamlash (${l.q.length} savol)</button>
+  ${i < LESSONS.length - 1 ? `<button class="btn sec" id="ln" style="margin-top:10px">Keyingi dars ›</button>` : ""}`, lessons);
+  $("#lq").onclick = () => runQuiz(l.q.map(([q, ...o]) => ({ q, a: o[0], opts: shuffle(o) })), `${l.i} ${l.t}`, res => {
+    if (res >= 0.6) { if (!S.lessons[i]) { S.lessons[i] = 1; addXp(20); } }
+    return res >= 0.6 ? "Dars tugatildi! +20 XP" : "60% dan koʻp toʻplang — darsni yana bir oʻqib chiqing.";
+  }, () => openLesson(i));
+  const n = $("#ln"); if (n) n.onclick = () => openLesson(i + 1);
+}
+
+/* ============================================================
+   UMUMIY TEST DVIGATELI
+   item: {q, sub?, a, opts?, say?, type:'choice'|'type', ru?}
+   ============================================================ */
+function runQuiz(items, title, onEnd, back){
+  let idx = 0, score = 0, mistakes = [];
+  const step = () => {
+    if (idx >= items.length) return finish();
+    const it = items[idx];
+    const head = `<div class="pbar" style="margin:6px 0 4px"><i style="width:${idx/items.length*100}%"></i></div><div class="muted" style="font-size:13px">${idx+1} / ${items.length}</div>`;
+    if (it.type === "type") {
+      page(title, `${head}
+        <div class="q">${esc(it.q)}</div><div class="qs">Ruscha yozing</div>
+        <input class="inp" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="…">
+        <div class="kb" id="kb"></div>
+        <div class="row" style="margin-top:10px"><button class="btn sec" id="hint" style="flex:1">💡 Yordam</button><button class="btn sec" id="nkb" style="flex:1">⌨️ Telefon</button></div>
+        <div id="fb"></div>
+        <button class="btn" id="chk" style="margin-top:10px">Tekshirish</button>`, back);
+      const inp = $("#ti");
+      const rows = ["йцукенгшщзхъ","фывапролджэ","ячсмитьбюё"];
+      $("#kb").innerHTML = rows.map(r => `<div class="kr">${[...r].map(c => `<button data-k="${c}">${c}</button>`).join("")}</div>`).join("") + `<div class="kr"><button class="w" data-k=" ">probel</button><button class="w" data-k="⌫">⌫</button></div>`;
+      $("#kb").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k; inp.value = k === "⌫" ? inp.value.slice(0, -1) : inp.value + k; };
+      $("#nkb").onclick = () => { inp.removeAttribute("inputmode"); $("#kb").style.display = "none"; inp.focus(); };
+      let hints = 0;
+      $("#hint").onclick = () => { hints++; inp.value = it.a.slice(0, hints); };
+      let checked = false;
+      const check = () => {
+        if (checked) { idx++; return step(); }
+        checked = true;
+        const ok = norm(inp.value) === norm(it.a);
+        mark(it, ok);
+        if (ok) score++; else mistakes.push(it);
+        $("#fb").innerHTML = ok ? `<div class="fb ok">✅ Toʻgʻri! <b>${esc(it.a)}</b></div>` : `<div class="fb no">❌ Toʻgʻri javob: <b>${esc(it.a)}</b></div>`;
+        if (!ok) inp.classList.add("shake");
+        speak(it.a);
+        $("#chk").textContent = idx + 1 < items.length ? "Keyingisi ›" : "Natija";
+      };
+      $("#chk").onclick = check;
+      inp.onkeydown = e => { if (e.key === "Enter") check(); };
+      return;
+    }
+    page(title, `${head}
+      <div class="q">${esc(it.q)}</div>
+      ${it.say ? `<div class="center"><button class="spk" style="width:72px;height:72px;font-size:32px;border-radius:22px;margin:0 auto" data-say="${esc(it.say)}">🔊</button><div style="margin-top:6px"><button class="chip" data-say="${esc(it.say)}" data-slow="1">🐢 Sekin</button></div></div>` : ""}
+      ${it.sub ? `<div class="qs">${esc(it.sub)}</div>` : ""}
+      <div id="opts">${it.opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div id="fb"></div><div id="nx"></div>`, back);
+    if (it.say) setTimeout(() => speak(it.say), 250);
+    $("#opts").onclick = e => {
+      const b = e.target.closest(".opt"); if (!b || $("#opts").dataset.done) return;
+      $("#opts").dataset.done = 1;
+      const ok = b.dataset.o === it.a;
+      $("#opts").querySelectorAll(".opt").forEach(x => { if (x.dataset.o === it.a) x.classList.add("right"); });
+      if (!ok) { b.classList.add("wrong", "shake"); mistakes.push(it); } else score++;
+      mark(it, ok);
+      if (it.ru && !it.say) speak(it.ru);
+      $("#fb").innerHTML = ok ? `<div class="fb ok">✅ Barakalla!</div>` : `<div class="fb no">❌ Toʻgʻri javob: ${esc(it.a)}</div>`;
+      $("#nx").innerHTML = `<button class="btn" id="nb">${idx + 1 < items.length ? "Keyingisi ›" : "Natija"}</button>`;
+      $("#nb").onclick = () => { idx++; step(); };
+    };
+  };
+  const mark = (it, ok) => {
+    S.answered++; if (ok) { S.correct++; addXp(2); } else save();
+    beep(ok);
+    if (it.ru) { if (!ok) srsGrade(it.ru, 0); else if (!S.srs[it.ru]) { S.srs[it.ru] = { b:1, d: now() + 864e5 }; save(); } }
+  };
+  const finish = () => {
+    S.quizzes++; save();
+    const pct = score / items.length;
+    const msg = onEnd ? onEnd(pct) : "";
+    const emoji = pct === 1 ? "🏆" : pct >= .8 ? "🎉" : pct >= .6 ? "👍" : "💪";
+    page(title, `
+      <div class="big">${emoji}</div>
+      <h2 class="center" style="margin:0">${score} / ${items.length}</h2>
+      <p class="center muted">${pct === 1 ? "Mukammal! Xatosiz!" : pct >= .8 ? "Ajoyib natija!" : pct >= .6 ? "Yaxshi, davom eting!" : "Yana mashq qiling — albatta uddalaysiz!"}</p>
+      ${msg ? `<div class="card center"><b>${msg}</b></div>` : ""}
+      ${mistakes.length ? `<div class="sec-t">Xatolar ustida ishlash</div><div class="card">${mistakes.map(m => `<div class="ex"><div class="grow"><div class="r">${esc(m.ru || m.a)}</div><div class="u">${esc(m.q)} → ${esc(m.a)}</div></div>${m.ru ? `<button class="spk" data-say="${esc(m.ru)}">🔊</button>` : ""}</div>`).join("")}</div>` : ""}
+      ${mistakes.length ? `<button class="btn" id="rm">🔁 Xatolarni qayta ishlash</button>` : ""}
+      <button class="btn sec" id="bk" style="margin-top:10px">Ortga</button>`, back);
+    if (pct >= .8 && S.sound) beep(true);
+    const rm = $("#rm"); if (rm) rm.onclick = () => runQuiz(shuffle(mistakes).map(m => Object.assign({}, m, { opts: m.opts ? shuffle(m.opts) : m.opts })), title, null, back);
+    $("#bk").onclick = back;
+  };
+  step();
+}
+
+/* ============================================================
+   LUGʻAT KARTALARI
+   ============================================================ */
+let cardCat = null;
+function cards(){
+  const due = dueWords().length;
+  page("Kartalar", `
+  <div class="card"><b>🧠 Aqlli takrorlash</b><p class="muted" style="margin:6px 0 0;font-size:14px">Ilova har bir soʻzni qanchalik bilishingizni eslab qoladi va uni unutishingizdan oldin qayta koʻrsatadi. Bilgan soʻzlar kamroq, qiyinlari tez-tez chiqadi.</p></div>
+  <button class="btn" id="due" ${due ? "" : "disabled"}>🔁 Takrorlash (${due})</button>
+  <button class="btn sec" id="mix" style="margin-top:10px">✨ Yangi soʻzlar (aralash)</button>
+  <div class="sec-t">Mavzular</div>
+  <div class="list">${CATS.map(c => { const ws = VOCAB.filter(w => w.cat === c), k = ws.filter(w => S.srs[w.ru] && S.srs[w.ru].b >= 3).length;
+    const [ic, ...nm] = c.split(" ");
+    return `<button class="item" data-c="${esc(c)}"><div class="ico">${ic}</div><div class="grow"><div class="t">${nm.join(" ")}</div><div class="s">${k} / ${ws.length} yodlangan</div><div class="pbar" style="margin-top:6px"><i style="width:${k/ws.length*100}%"></i></div></div><span class="muted">›</span></button>`; }).join("")}</div>
+  <div class="sec-t">Lugʻatdan qidirish</div>
+  <input class="search" id="sr" placeholder="Rus yoki oʻzbekcha soʻz…"><div id="srr"></div>`);
+  $("#due").onclick = () => startCards(null);
+  $("#mix").onclick = () => startCards("__new");
+  $("#app").querySelectorAll("[data-c]").forEach(b => b.onclick = () => catView(b.dataset.c));
+  $("#sr").oninput = e => { const q = norm(e.target.value); $("#srr").innerHTML = q.length < 2 ? "" : `<div class="card">${exHTML(VOCAB.filter(w => norm(w.ru).includes(q) || w.uz.toLowerCase().includes(q)).slice(0, 30).map(w => [w.ru, w.uz])) || "<span class='muted'>Topilmadi</span>"}</div>`; };
+}
+function catView(c){
+  const ws = VOCAB.filter(w => w.cat === c);
+  page(c, `
+  <button class="btn" id="go">🃏 Kartalar bilan oʻrganish</button>
+  <button class="btn sec" id="qz" style="margin-top:10px">🎯 Shu mavzu boʻyicha test</button>
+  <div class="sec-t">${ws.length} ta soʻz</div>
+  <div class="card">${ws.map(w => { const b = S.srs[w.ru] ? S.srs[w.ru].b : 0; return `<div class="ex"><div class="grow"><div class="r">${esc(w.ru)}</div><div class="u">${esc(w.uz)}</div></div><span title="daraja" style="font-size:12px">${"●".repeat(Math.min(b,5))}<span class="muted">${"○".repeat(5-Math.min(b,5))}</span></span><button class="spk" data-say="${esc(w.ru)}">🔊</button></div>`; }).join("")}</div>`, cards);
+  $("#go").onclick = () => startCards(c);
+  $("#qz").onclick = () => startQuiz("ru2uz", c, () => catView(c));
+}
+function startCards(cat){
+  let q;
+  if (cat === null) q = shuffle(dueWords()).slice(0, 25);
+  else if (cat === "__new") q = pick(VOCAB.filter(w => !S.srs[w.ru]), 10);
+  else { const ws = VOCAB.filter(w => w.cat === cat); q = shuffle(ws.filter(w => !S.srs[w.ru] || S.srs[w.ru].d <= now())).slice(0, 15); if (!q.length) q = pick(ws, 10); }
+  if (!q.length) { toast("Hozircha takrorlash uchun soʻz yoʻq 👍"); return cards(); }
+  const back = cat && cat !== "__new" ? () => catView(cat) : cards;
+  let done = 0, total = q.length, known = 0;
+  const show = () => {
+    if (!q.length) {
+      addXp(Math.max(5, known));
+      page("Kartalar", `<div class="big">🎉</div><h2 class="center">Sessiya tugadi!</h2><p class="center muted">${total} ta karta · ${known} ta «bilaman»</p><button class="btn" id="bk">Ortga</button>`, back);
+      beep(true); $("#bk").onclick = back; return;
+    }
+    const w = q[0], rev = Math.random() < 0.3 && S.srs[w.ru]; // baʼzan teskari yoʻnalish
+    page("Kartalar", `
+      <div class="pbar" style="margin-top:6px"><i style="width:${done/(done+q.length)*100}%"></i></div>
+      <div class="muted" style="font-size:13px;margin-top:4px">Qoldi: ${q.length}</div>
+      <div class="flip" id="fl"><div class="fc" id="fc">
+        <div class="face"><div class="w">${esc(rev ? w.uz : w.ru)}</div><div class="h">${rev ? "Ruschasini eslang" : "Maʼnosini eslang"} · bosing</div></div>
+        <div class="face b"><div class="w">${esc(rev ? w.ru : w.uz)}</div><div class="h">${esc(rev ? w.uz : w.ru)}</div></div>
+      </div></div>
+      <div class="row" style="justify-content:center;margin-bottom:12px"><button class="spk" data-say="${esc(w.ru)}">🔊</button><button class="chip" data-say="${esc(w.ru)}" data-slow="1">🐢 Sekin</button></div>
+      <div id="gr"><button class="btn" id="sh">Javobni koʻrish</button></div>`, back);
+    if (!rev) setTimeout(() => speak(w.ru), 200);
+    const flip = () => {
+      $("#fc").classList.add("on");
+      if (rev) speak(w.ru);
+      $("#gr").innerHTML = `<div class="grades"><button class="g1" data-g="0">😕 Bilmayman</button><button class="g2" data-g="1">🤔 Qiyin</button><button class="g3" data-g="2">😎 Bilaman</button></div>`;
+      $("#gr").onclick = e => { const b = e.target.closest("[data-g]"); if (!b) return; const g = +b.dataset.g;
+        srsGrade(w.ru, g); q.shift(); done++;
+        if (g === 0) q.splice(Math.min(q.length, 3), 0, w); else if (g === 2) known++;
+        beep(g > 0); show(); };
+    };
+    $("#fl").onclick = () => { if (!$("#fc").classList.contains("on")) flip(); else $("#fc").classList.remove("on"); };
+    $("#sh").onclick = flip;
+  };
+  show();
+}
+
+/* ============================================================
+   MASHQLAR
+   ============================================================ */
+let quizCat = "all";
+function quiz(){
+  const modes = [
+    ["ru2uz","🇷🇺→🇺🇿","Tarjimani tanlang","Ruscha soʻzning maʼnosini toping"],
+    ["uz2ru","🇺🇿→🇷🇺","Ruschasini tanlang","Oʻzbekcha soʻzning ruschasini toping"],
+    ["listen","🎧","Tinglab toping","Eshitgan soʻzingiz maʼnosi"],
+    ["type","⌨️","Yozib koʻring","Ruscha yozing — eng kuchli mashq"],
+    ["abc","🔤","Harflar","Kirill harflarini tanish"],
+    ["mix","🎲","Aralash","Barcha turdagi savollar"]
+  ];
+  page("Mashqlar", `
+  <div class="sec-t">Mavzu</div>
+  <div class="chips" id="qc"><button class="chip ${quizCat==="all"?"on":""}" data-c="all">🌍 Hammasi</button>${CATS.map(c => `<button class="chip ${quizCat===c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="sec-t">Mashq turi</div>
+  <div class="list">${modes.map(([id, ic, t, s]) => `<button class="item" data-m="${id}"><div class="ico">${ic}</div><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div><span class="muted">›</span></button>`).join("")}</div>
+  <div class="card center muted" style="font-size:14px">Har bir toʻgʻri javob: +2 XP · Xato soʻzlar avtomatik ravishda takrorlash roʻyxatiga tushadi 🔁</div>`);
+  $("#qc").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; quizCat = b.dataset.c; quiz(); };
+  $("#app").querySelectorAll("[data-m]").forEach(b => b.onclick = () => startQuiz(b.dataset.m, quizCat, quiz));
+}
+function startQuiz(mode, cat, back){
+  const pool = cat === "all" ? VOCAB : VOCAB.filter(w => w.cat === cat);
+  const N = 10;
+  const distract = (w, key) => { const same = pool.filter(x => x !== w && x[key] !== w[key]); const src = same.length >= 3 ? same : VOCAB.filter(x => x !== w && x[key] !== w[key]); return pick(src, 3).map(x => x[key]); };
+  const make = (m, w) => {
+    if (m === "ru2uz") return { q: w.ru, sub: "Maʼnosi qaysi?", a: w.uz, opts: shuffle([w.uz, ...distract(w, "uz")]), ru: w.ru };
+    if (m === "uz2ru") return { q: w.uz, sub: "Ruschasi qaysi?", a: w.ru, opts: shuffle([w.ru, ...distract(w, "ru")]), ru: w.ru };
+    if (m === "listen") return { q: "Tinglang va toping", say: w.ru, a: w.uz, opts: shuffle([w.uz, ...distract(w, "uz")]), ru: w.ru };
+    if (m === "type") return { q: w.uz, a: w.ru, type: "type", ru: w.ru };
+  };
+  let items;
+  if (mode === "abc") {
+    items = pick(ABC, N).map(l => { const others = pick(ABC.filter(x => x !== l), 3).map(x => x[1]); return { q: l[0], sub: "Bu harf qanday oʻqiladi?", a: l[1], opts: shuffle([l[1], ...others]), say: null }; });
+  } else {
+    // avval takrorlash kerak boʻlgan soʻzlarni ustun qoʻyamiz
+    const due = shuffle(pool.filter(w => S.srs[w.ru] && S.srs[w.ru].d <= now()));
+    const words = due.concat(shuffle(pool.filter(w => !due.includes(w)))).slice(0, N);
+    const typeable = w => w.ru.length <= 14 && !/[…?!,]/.test(w.ru);
+    items = words.map(w => {
+      let m = mode === "mix" ? pick(["ru2uz","uz2ru","listen","type"], 1)[0] : mode;
+      if (m === "type" && !typeable(w)) m = "uz2ru";
+      return make(m, w);
+    });
+  }
+  const titles = { ru2uz:"🇷🇺→🇺🇿 Tarjima", uz2ru:"🇺🇿→🇷🇺 Tarjima", listen:"🎧 Tinglash", type:"⌨️ Yozish", abc:"🔤 Harflar", mix:"🎲 Aralash" };
+  runQuiz(items, titles[mode], pct => { const b = Math.round(pct * 10); addXp(b); return `+${b} bonus XP`; }, back);
+}
+
+/* ============================================================
+   ALIFBO
+   ============================================================ */
+function abc(){
+  page("Alifbo", `
+  <div class="card"><b>Rus alifbosi — 33 harf</b><p class="muted" style="margin:6px 0 0;font-size:14px">Harfni bosing — talaffuzini va misol soʻzni eshitasiz. Rang chiziqlari harflarni guruhlarga ajratadi:</p>
+  <div class="legend"><span style="--c:var(--ok)">Lotincha bilan bir xil</span><span style="--c:var(--warn)">Aldamchi (boshqacha oʻqiladi!)</span><span style="--c:var(--pri)">Yangi harf</span></div></div>
+  <div class="abc" id="abc">${ABC.map((l, i) => `<button class="letter ${l[4]}" data-i="${i}"><b>${l[0]}</b><small>${esc(l[1])}</small></button>`).join("")}</div>
+  <div id="ld"></div>
+  <div class="card"><b>⚠️ Aldamchi harflar</b><p class="muted" style="font-size:14px;margin:6px 0">Bular lotin harflariga oʻxshaydi, lekin boshqacha oʻqiladi:</p>
+  <table><tr><td class="ru">В</td><td>= V</td><td class="ru">Н</td><td>= N</td></tr><tr><td class="ru">Р</td><td>= R</td><td class="ru">С</td><td>= S</td></tr><tr><td class="ru">У</td><td>= U</td><td class="ru">Х</td><td>= X</td></tr></table>
+  <p style="font-size:14px">Masalan: <span class="ru">РЕСТОРАН</span> = «restoran», <span class="ru">ВОРОНА</span> = «vorona» (qargʻa).</p></div>
+  <button class="btn" id="aq">🎯 Harflar testi</button>`);
+  $("#abc").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const l = ABC[+b.dataset.i];
+    speak(l[2]);
+    $("#ld").innerHTML = `<div class="card fade"><div class="row"><div style="font-size:48px;font-weight:900;color:var(--pri);min-width:90px">${l[0]}</div><div class="grow"><div><b>Oʻqilishi:</b> ${esc(l[1])}</div><div class="r" style="font-size:20px;font-weight:700;margin-top:4px">${esc(l[2])}</div><div class="muted">${esc(l[3])}</div></div><button class="spk" data-say="${esc(l[2])}">🔊</button></div></div>`;
+    $("#ld").scrollIntoView({ behavior:"smooth", block:"nearest" }); };
+  $("#aq").onclick = () => startQuiz("abc", "all", abc);
+}
+
+const VIEWS = { home, lessons, cards, quiz, abc };
+renderTabs(); home();
+
+// Oflayn rejim (ilova sifatida oʻrnatish)
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Rus tili — Oʻrganamiz",
+  "short_name": "Rus tili",
+  "description": "Rus tilini oʻzbek tilida oʻrganish ilovasi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4f46e5",
+  "theme_color": "#4f46e5",
+  "lang": "uz",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
