@@ -311,6 +311,7 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="kids.js"></script>
 <script src="duel.js"></script>
 <script src="online.js"></script>
+<script src="speak.js"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -581,6 +582,7 @@ function home(){
     ${plan("p2", "cards", "🃏 Soʻzlar", due ? `${due} ta soʻzni takrorlash vaqti keldi` : "10 ta yangi soʻz oʻrganing")}
     ${plan("p3", "practice", "🧠 Aqlli mashq", "Zaif joylaringiz boʻyicha 10 ta savol")}
   </div>
+  <button class="item" id="coachB" style="background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);color:#fff;margin-top:12px"><div class="ico" style="background:rgba(255,255,255,.25);font-size:30px">🗣</div><div class="grow"><div class="t" style="font-size:17px">Gapirishni oʻrganish</div><div class="s" style="color:#fff;opacity:.95">Suhbatdosh bilan gaplashing — xatolaringiz tuzatiladi</div></div><span style="font-size:22px">›</span></button>
   <button class="item" id="kidsB" style="background:linear-gradient(135deg,#f472b6,#fb923c,#facc15);color:#fff;margin-top:12px"><div class="ico" style="background:rgba(255,255,255,.25);font-size:30px">🧸</div><div class="grow"><div class="t" style="font-size:17px">Bolalar uchun oʻyinlar</div><div class="s" style="color:#fff;opacity:.95">Sharlar, xotira, sanash, hayvonlar ovozi…</div></div><span style="font-size:22px">›</span></button>
   <div class="grid3" style="margin-top:12px">
     <button class="tile" id="q1"><span>🎭</span>Suhbatlar</button>
@@ -603,6 +605,7 @@ function home(){
   $("#p2").onclick = () => { setTab("vocab"); startCards(due ? null : "__new", vocab); };
   $("#p3").onclick = () => { setTab("practice"); startQuiz("smart", "all", practice); };
   $("#kidsB").onclick = () => go("kids");
+  $("#coachB").onclick = () => coachHub(home);
   $("#hP").onclick = toPath;
   $("#q1").onclick = () => { setTab("course"); courseTab = "dlg"; course(); };
   $("#q2").onclick = () => { setTab("course"); courseTab = "txt"; course(); };
@@ -1112,6 +1115,7 @@ function startCards(key, back){
 let quizCat = "all";
 const MODES = [
   ["smart","🧠","Aqlli mashq","Zaif joylaringizga moslashgan aralash savollar", 1],
+  ["coach","🗣","Gapirish murabbiyi","Suhbatda javob bering — xatolar tuzatiladi", 0],
   ["duel","⚔️","Duel","Doʻstingiz bilan bellashing — kod yoki bitta telefonda", 0],
   ["blitz","⚡","Blits — 60 soniya","Tez javob bering, kombo va rekord!", 1],
   ["auto","🎧","Avto-tinglash","Qoʻllaringiz band boʻlsa ham oʻrganing", 1],
@@ -1137,7 +1141,7 @@ function practice(){
   ${MODES.map(([id, ic, t, s, usesCat]) => `<button class="item" data-m="${id}"><div class="ico">${ic}</div><div class="grow"><div class="t">${t}${id === "smart" ? ` <span class="badge">Tavsiya</span>` : ""}</div><div class="s">${s}${usesCat && quizCat !== "all" ? " · " + esc(quizCat) : ""}</div></div><span class="muted">›</span></button>`).join("")}
   <div class="card center muted small">Har bir toʻgʻri javob: +2 XP · Xato soʻzlar «Xatolar daftari»ga tushadi va tez-tez takrorlanadi 🔁</div>`);
   $("#qc").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; quizCat = b.dataset.c; practice(); };
-  $$("[data-m]").forEach(b => b.onclick = () => { const m = b.dataset.m; if (m === "match") return startMatch(quizCat, practice); if (m === "blitz") return blitz(quizCat, practice); if (m === "duel") { duelMode = "a"; return duelHub(practice); } if (m === "auto") return autoListen(shuffle(poolFor(quizCat)).slice(0, 30), "🎧 Avto-tinglash", practice); startQuiz(m, quizCat, practice); });
+  $$("[data-m]").forEach(b => b.onclick = () => { const m = b.dataset.m; if (m === "match") return startMatch(quizCat, practice); if (m === "blitz") return blitz(quizCat, practice); if (m === "coach") return coachHub(practice); if (m === "duel") { duelMode = "a"; return duelHub(practice); } if (m === "auto") return autoListen(shuffle(poolFor(quizCat)).slice(0, 30), "🎧 Avto-tinglash", practice); startQuiz(m, quizCat, practice); });
 }
 const PRONS = [["я",0],["ты",1],["он",2],["она",2],["мы",3],["вы",4],["они",5]];
 function conjItem(){
