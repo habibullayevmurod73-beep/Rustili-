@@ -3,8 +3,7 @@
 Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 🗣 **Gapirish murabbiyi** — 12 ta suhbat vaziyati (A0 → B2): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
-- 🤖 **AI suhbatdosh (Masha)** — Claude bilan istalgan mavzuda erkin suhbat; har bir gap tuzatiladi va tushuntiriladi (oʻz Claude API kalitingiz kerak)
+- 🗣 **Gapirish murabbiyi** — 20 ta suhbat vaziyati (A0 → B2): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
 - 🧭 **Oʻquv yoʻli** — noldan B2 gacha **9 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2): har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
 - 📘 **50 ta dars** (A1 → A2 → B1 → B2): oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
 - 🎭 **14 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
@@ -31,7 +30,6 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 | `lessons2.js` | Qoʻshimcha A2–B2 darslari, suhbatlar va matnlar |
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
 | `kids.js` | Bolalar uchun oʻyinlar |
-| `speak.js`, `anthropic.min.js` | Gapirish murabbiyi va AI suhbatdosh (Claude API) |
 | `duel.js` | Duel (ikki kishi bellashuvi) |
 | `online.js`, `mqtt.min.js` | ID, doʻstlar va jonli onlayn duel |
 | `manifest.json`, `sw.js`, `icon-*.png` | Telefonga oʻrnatish va internetsiz ishlash uchun |

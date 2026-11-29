@@ -3,7 +3,6 @@
    🗣 GAPIRISH MURABBIYI
    1) Suhbat mashqlari (internetsiz): bot gapiradi → siz javob berasiz (ovoz yoki yozib)
       → ilova javobni soʻzma-soʻz tekshiradi va xatoni tushuntiradi
-   2) 🤖 AI suhbatdosh (ixtiyoriy): Claude bilan erkin suhbat, har bir gapingiz tuzatiladi
    ============================================================ */
 
 // [bot ruscha, bot oʻzbekcha, vazifa (oʻzbekcha), [toʻgʻri javob variantlari]]
@@ -73,7 +72,52 @@ const COACH = [
   ["Добрый день, чем могу помочь?","Xayrli kun, qanday yordam bera olaman?","«Menejer bilan gaplashmoqchi edim»",["Я хотел бы поговорить с менеджером.","Я хотела бы поговорить с менеджером.","Можно поговорить с менеджером?"]],
   ["Я менеджер. Что случилось?","Men menejerman. Nima boʻldi?","«Bir hafta oldin buyurtma berdim, lekin hali yetkazishmadi»",["Я сделал заказ неделю назад, но его до сих пор не доставили.","Неделю назад я сделал заказ, но его до сих пор не доставили.","Я сделала заказ неделю назад, но его до сих пор не доставили."]],
   ["Приношу извинения. Какой номер заказа?","Uzr soʻrayman. Buyurtma raqami qanday?","«415-raqam. Menga u jumagacha kerak»",["Номер четыреста пятнадцать. Мне он нужен к пятнице.","Четыреста пятнадцать. Он нужен мне к пятнице.","415. Мне он нужен к пятнице."]],
-  ["Мы доставим заказ завтра и сделаем скидку.","Buyurtmani ertaga yetkazamiz va chegirma qilamiz.","«Muammoni tez hal qilganingiz uchun rahmat»",["Спасибо, что так быстро решили проблему.","Спасибо, что быстро решили проблему."]]]}
+  ["Мы доставим заказ завтра и сделаем скидку.","Buyurtmani ertaga yetkazamiz va chegirma qilamiz.","«Muammoni tez hal qilganingiz uchun rahmat»",["Спасибо, что так быстро решили проблему.","Спасибо, что быстро решили проблему."]]]},
+ { id:"taxi", lv:"A1", i:"🚕", t:"Taksida", p:"Haydovchi", turns:[
+  ["Здравствуйте! Куда едем?","Assalomu alaykum! Qayerga boramiz?","«Aeroportga, iltimos» deng",["В аэропорт, пожалуйста.","Мне в аэропорт, пожалуйста.","В аэропорт."]],
+  ["Хорошо. Какой терминал?","Yaxshi. Qaysi terminal?","«B terminal» deng",["Терминал Б.","Терминал B.","Терминал Б, пожалуйста."]],
+  ["Садитесь, пожалуйста.","Marhamat, oʻtiring.","«Qancha turadi?» deb soʻrang",["Сколько это стоит?","Сколько стоит?","Сколько будет стоить?"]],
+  ["Тысяча рублей.","Ming rubl.","«Tezroq yursak boʻladimi? Kechikyapman»",["Можно побыстрее? Я опаздываю.","Можно быстрее? Я опаздываю."]],
+  ["Постараюсь! Мы приехали.","Harakat qilaman! Yetib keldik.","«Rahmat! Mana pul» deng",["Спасибо! Вот деньги.","Спасибо, вот деньги."]]]},
+ { id:"hotel", lv:"A1", i:"🏨", t:"Mehmonxonada", p:"Administrator", turns:[
+  ["Добрый вечер! Чем могу помочь?","Xayrli kech! Qanday yordam bera olaman?","«Men xona bron qilganman» deng",["Я забронировал номер.","У меня забронирован номер.","Я забронировала номер."]],
+  ["Ваша фамилия, пожалуйста?","Familiyangiz, iltimos?","«Karimov» deng",["Каримов.","Моя фамилия Каримов.","Каримова."]],
+  ["Да, вижу. Ваш паспорт, пожалуйста.","Ha, koʻryapman. Pasportingiz, iltimos.","«Marhamat. Nonushta soat nechada?»",["Вот, пожалуйста. Во сколько завтрак?","Пожалуйста. Во сколько завтрак?"]],
+  ["С семи до десяти.","Yettidan oʻngacha.","«Wi-Fi bormi?» deb soʻrang",["Здесь есть вай-фай?","А вай-фай есть?","Есть вай-фай?"]],
+  ["Да, пароль в номере. Хорошего отдыха!","Ha, parol xonada. Yaxshi dam oling!","Rahmat ayting",["Спасибо!","Большое спасибо!","Спасибо большое!"]]]},
+ { id:"phone", lv:"A2", i:"📞", t:"Telefonda", p:"Javob beruvchi", turns:[
+  ["Алло, слушаю.","Allo, eshitaman.","«Salom, Anvarni chaqirib bera olasizmi?»",["Здравствуйте, можно Анвара?","Здравствуйте! Можно Анвара?","Алло, можно Анвара?"]],
+  ["Его сейчас нет. Кто его спрашивает?","U hozir yoʻq. Kim soʻrayapti?","«Bu uning doʻsti Baxtiyor» deng",["Это его друг Бахтиёр.","Это его друг, Бахтиёр."]],
+  ["Что ему передать?","Unga nima deb qoʻyay?","«Menga qayta qoʻngʻiroq qilsin» deng",["Передайте, пожалуйста, чтобы он мне перезвонил.","Пусть он мне перезвонит.","Передайте, чтобы он мне перезвонил."]],
+  ["Хорошо, обязательно передам.","Yaxshi, albatta aytaman.","Rahmat deb xayrlashing",["Спасибо! До свидания!","Спасибо, до свидания!"]]]},
+ { id:"market", lv:"A2", i:"🍅", t:"Bozorda", p:"Sotuvchi", turns:[
+  ["Подходите! Что вам?","Keling! Sizga nima?","«Pomidor qancha turadi?» deb soʻrang",["Сколько стоят помидоры?","Почём помидоры?","Сколько стоят помидоры за килограмм?"]],
+  ["Двести рублей за килограмм.","Kilosi ikki yuz rubl.","«Qimmat! Arzonroq qilib bermaysizmi?»",["Дорого! Можно дешевле?","Дорого! А можно подешевле?","Это дорого. Можно дешевле?"]],
+  ["Ну ладно, для вас — сто восемьдесят.","Mayli, siz uchun — bir yuz sakson.","«Ikki kilo bering» deng",["Дайте два килограмма, пожалуйста.","Два килограмма, пожалуйста.","Дайте два кило."]],
+  ["Что-нибудь ещё?","Yana biror narsa?","«Yana bir kilo olma» deng",["Ещё килограмм яблок, пожалуйста.","И килограмм яблок, пожалуйста.","Ещё кило яблок."]],
+  ["Всего пятьсот рублей.","Hammasi besh yuz rubl.","«Marhamat. Rahmat!» deng",["Вот, пожалуйста. Спасибо!","Пожалуйста. Спасибо!"]]]},
+ { id:"flat", lv:"B1", i:"🏠", t:"Kvartira ijarasi", p:"Uy egasi", turns:[
+  ["Алло, слушаю вас.","Allo, eshitaman.","«Eʼlon boʻyicha qoʻngʻiroq qilyapman. Kvartira boʻshmi?»",["Я звоню по объявлению. Квартира ещё свободна?","Здравствуйте, я по объявлению. Квартира свободна?","Я звоню по объявлению. Квартира свободна?"]],
+  ["Да, свободна.","Ha, boʻsh.","«Ijara oyiga qancha?» deb soʻrang",["Сколько стоит аренда в месяц?","Сколько стоит в месяц?","Какая цена в месяц?"]],
+  ["Сорок тысяч плюс коммуналка.","Qirq ming, kommunal alohida.","«Garov kerakmi?» deb soʻrang",["А залог нужен?","Нужен залог?","Залог нужен?"]],
+  ["Да, за один месяц.","Ha, bir oylik.","«Ertaga kechqurun koʻrsam boʻladimi?»",["Можно посмотреть завтра вечером?","Можно прийти посмотреть завтра вечером?"]],
+  ["Конечно, приходите в семь.","Albatta, yettida keling.","«Kelishdik, manzilni yuboring» deng",["Договорились, пришлите, пожалуйста, адрес.","Договорились. Пришлите адрес, пожалуйста."]]]},
+ { id:"restaurant", lv:"B1", i:"🍽", t:"Restoranda", p:"Ofitsiant", turns:[
+  ["Добрый вечер! У вас забронирован столик?","Xayrli kech! Stol bron qilinganmi?","«Yoʻq. Ikki kishilik stol bormi?»",["Нет. У вас есть столик на двоих?","Нет. Есть столик на двоих?"]],
+  ["Да, проходите. Вот меню.","Ha, kiring. Mana menyu.","«Nimani maslahat berasiz?» deb soʻrang",["Что вы посоветуете?","Что вы нам посоветуете?","Что вы порекомендуете?"]],
+  ["Попробуйте наш фирменный шашлык.","Bizning maxsus shashlikni tatib koʻring.","«Yaxshi, men shashlik va salat olaman»",["Хорошо, я буду шашлык и салат.","Хорошо, мне шашлык и салат."]],
+  ["Что будете пить?","Nima ichasiz?","«Gazsiz suv» deng",["Воду без газа, пожалуйста.","Воду без газа.","Мне воду без газа."]],
+  ["Всё было хорошо?","Hammasi yaxshi boʻldimi?","«Juda mazali edi! Hisobni keltiring»",["Очень вкусно! Счёт, пожалуйста.","Было очень вкусно! Принесите, пожалуйста, счёт."]]]},
+ { id:"story", lv:"B2", i:"📜", t:"Voqea aytib berish", p:"Doʻst", turns:[
+  ["Ну, рассказывай, как прошла поездка?","Xoʻsh, gapir, safar qanday oʻtdi?","«Avvaliga hammasi yaxshi edi» deng",["Сначала всё было хорошо.","Сначала всё шло хорошо."]],
+  ["А потом?","Keyin-chi?","«Keyin birdan kuchli yomgʻir yogʻa boshladi»",["Потом вдруг пошёл сильный дождь.","А потом вдруг пошёл сильный дождь."]],
+  ["Ой! И что вы сделали?","Voy! Nima qildinglar?","«Biz kafega kirdik va yomgʻir tugashini kutdik»",["Мы зашли в кафе и ждали, пока закончится дождь.","Мы зашли в кафе и подождали, пока кончится дождь."]],
+  ["Понятно. А чем всё закончилось?","Tushunarli. Hammasi nima bilan tugadi?","«Oxir-oqibat hammasi yaxshi boʻldi»",["В конце концов всё было хорошо.","В конце концов всё закончилось хорошо."]]]},
+ { id:"advice", lv:"B2", i:"🎓", t:"Maslahat berish", p:"Ukasi", turns:[
+  ["Я хочу выучить русский, но не знаю, с чего начать.","Rus tilini oʻrganmoqchiman, lekin nimadan boshlashni bilmayman.","«Birinchidan, har kuni shugʻullanish kerak» deng",["Во-первых, нужно заниматься каждый день.","Во-первых, надо заниматься каждый день."]],
+  ["А сколько времени?","Qancha vaqt?","«Kuniga oʻn besh daqiqa yetarli» deng",["Пятнадцати минут в день достаточно.","Достаточно пятнадцати минут в день.","Хватит пятнадцати минут в день."]],
+  ["А что ещё?","Yana nima?","«Ikkinchidan, xatolardan qoʻrqmaslik kerak»",["Во-вторых, не нужно бояться ошибок.","Во-вторых, не надо бояться ошибок."]],
+  ["Спасибо за совет!","Maslahat uchun rahmat!","«Arzimaydi! Omad!» deng",["Не за что! Удачи!","Пожалуйста! Удачи!"]]]}
 ];
 
 /* ---------- Ism: lotinchadan kirillchaga (Aziz → Азиз) ---------- */
@@ -129,12 +173,10 @@ function coachHub(back){
   <div class="phero" style="background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6)">
     <b>🗣 Gapirish murabbiyi</b><div class="small" style="opacity:.92;margin-top:4px">Suhbatdosh gapiradi — siz ovoz chiqarib (yoki yozib) javob berasiz. Ilova har bir soʻzingizni tekshiradi va xatoni tushuntiradi.</div>
     <div class="bar" style="margin-top:12px"><i style="width:${done / COACH.length * 100}%"></i></div><div class="small" style="margin-top:6px">${done}/${COACH.length} vaziyat oʻzlashtirildi</div></div>
-  <button class="item" id="aiB" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff"><div class="ico" style="background:rgba(255,255,255,.2);font-size:30px">🤖</div><div class="grow"><div class="t" style="font-size:17px">AI suhbatdosh</div><div class="s" style="color:#fff;opacity:.92">Istalgan mavzuda erkin gaplashing — har bir xatoingiz tuzatiladi</div></div><span style="font-size:22px">›</span></button>
   ${lvls.map(lv => `<div class="sec-t">${lv === "A0" ? "🌱 A0 — Ilk soʻzlar" : lv === "A1" ? "🌿 A1 — Oddiy suhbat" : lv === "A2" ? "🌳 A2 — Kundalik vaziyatlar" : lv === "B1" ? "🗣 B1 — Fikr va muloqot" : "💎 B2 — Ravon nutq"}</div>
     ${COACH.filter(c => c.lv === lv).map(c => { const b = best[c.id]; return `<button class="item" data-cs="${c.id}"><div class="ico">${c.i}</div><div class="grow"><div class="t">${esc(c.t)}</div><div class="s">${c.turns.length} ta javob · suhbatdosh: ${esc(c.p)}</div></div>${b !== undefined ? `<span class="badge" style="${b >= 70 ? "background:var(--okSoft);color:var(--ok)" : ""}">${b}%</span>` : `<span class="muted">›</span>`}</button>`; }).join("")}`).join("")}
   <div class="tip small">💡 <b>Maslahat:</b> avval 🔊 bilan tinglang, keyin ovoz chiqarib takrorlang. Xato qilishdan qoʻrqmang — har bir xato tuzatiladi va eslab qolinadi!</div>`, back);
   $$("[data-cs]").forEach(b => b.onclick = () => coachRun(COACH.find(c => c.id === b.dataset.cs), () => coachHub(back)));
-  $("#aiB").onclick = () => aiHub(() => coachHub(back));
 }
 
 /* ---------- Bitta vaziyat ---------- */
@@ -212,127 +254,6 @@ function coachRun(sc, back){
     $("#cag").onclick = () => coachRun(sc, back); $("#cbk").onclick = back;
   };
   turn();
-}
-
-/* ============================================================
-   🤖 AI SUHBATDOSH (Claude) — foydalanuvchining oʻz API kaliti bilan
-   ============================================================ */
-const AI_KEY = "rustili_ai_key";
-const AI_MODEL = "claude-opus-5-5";
-const aiGetKey = () => { try { return localStorage.getItem(AI_KEY) || ""; } catch(e) { return ""; } };
-const aiSetKey = k => { try { k ? localStorage.setItem(AI_KEY, k) : localStorage.removeItem(AI_KEY); } catch(e) {} };
-const AI_TOPICS = [["free","💬","Erkin suhbat"],["intro","👋","Tanishuv"],["cafe","☕","Kafe va restoran"],["shop","🛍","Doʻkon"],["travel","✈️","Sayohat"],["work","💼","Ish va ish suhbati"],["doctor","🩺","Shifokorda"],["hobby","⚽","Qiziqishlar"],["city","🏙","Shahar va yoʻl"],["news","🗞","Fikr va bahs"]];
-const AI_SCHEMA = { type:"object", additionalProperties:false, required:["has_errors","corrected","explanation_uz","reply","reply_uz"], properties:{
-  has_errors:{ type:"boolean" }, corrected:{ type:"string" }, explanation_uz:{ type:"string" }, reply:{ type:"string" }, reply_uz:{ type:"string" } } };
-function aiSystem(lv, topic){
-  const t = AI_TOPICS.find(x => x[0] === topic) || AI_TOPICS[0];
-  return `You are Маша (Masha), a warm, patient Russian conversation partner and tutor for an Uzbek speaker who is learning to SPEAK Russian. Their level is ${lv} (CEFR). Topic: ${t[2]} (${t[0]}).
-Each user message is something the learner said or typed in Russian (it may come from speech recognition, so ignore missing punctuation and capitalization).
-Do two things every turn:
-1. Check the learner's message. If it has real mistakes (grammar, case endings, verb forms, gender agreement, word choice, word order that sounds unnatural, or Uzbek/Latin words mixed in), set has_errors=true, put the fully corrected natural Russian sentence in "corrected", and explain the mistakes briefly and kindly in Uzbek (Latin script) in "explanation_uz" — name the rule (e.g. kelishik, fe'l oxiri, jins). If the message is already correct, set has_errors=false, copy it to "corrected", and in "explanation_uz" give short praise or one tip for sounding more natural.
-2. Continue the conversation in "reply": answer naturally in Russian, 1–3 short sentences matched to level ${lv} (A0/A1: very simple words and present tense; B2: rich natural speech), and almost always end with a simple question so the learner keeps talking. Put an Uzbek translation of your reply in "reply_uz".
-If the learner writes in Uzbek, gently show how to say it in Russian in "corrected" and encourage them to repeat it. Keep the dialogue on the topic but follow the learner's lead. Never use English.`;
-}
-function aiLoadSDK(cb){
-  if (window.Anthropic) return cb();
-  const sc = document.createElement("script"); sc.src = "anthropic.min.js"; sc.onload = cb; sc.onerror = () => toast("❌ AI kutubxonasi yuklanmadi — internetni tekshiring");
-  document.head.appendChild(sc);
-}
-function aiHub(back){
-  const key = aiGetKey(), lv = S.aiLv || "A1", tp = S.aiTp || "free";
-  page("🤖 AI suhbatdosh", `
-  <div class="phero" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><b>🤖 Masha — AI suhbatdosh</b>
-    <div class="small" style="opacity:.92;margin-top:4px">Istalgan mavzuda ruscha gaplashing. Masha javob beradi, savol beradi va har bir gapingizdagi xatoni oʻzbekcha tushuntirib tuzatadi.</div></div>
-  ${key ? "" : `<div class="card"><b>🔑 Claude API kaliti</b>
-    <p class="small muted" style="margin:6px 0">AI suhbat uchun Anthropic kompaniyasining <b>Claude API kaliti</b> kerak (pullik, lekin arzon: bir suhbat odatda bir necha sent). Kalitni <b>console.anthropic.com</b> saytida «API Keys» boʻlimidan olasiz.</p>
-    <input class="search" id="aik" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button class="btn mt" id="aiks">💾 Saqlash</button>
-    <div class="warn small">🔒 Kalit faqat shu telefonda saqlanadi va faqat Anthropic serveriga yuboriladi. Uni hech kimga bermang. Natijalarni «💾 Saqlash» qilganda ham kalit faylga tushmaydi.</div></div>`}
-  <div class="sec-t">📶 Darajangiz</div>
-  <div class="seg" id="ail">${["A0","A1","A2","B1","B2"].map(x => `<button class="${lv === x ? "on" : ""}" data-v="${x}">${x}</button>`).join("")}</div>
-  <div class="sec-t">💬 Mavzu</div>
-  <div class="dgames" id="ait">${AI_TOPICS.map(([k, i, n]) => `<button class="${tp === k ? "on" : ""}" data-v="${k}"><span>${i}</span>${n}</button>`).join("")}</div>
-  <button class="btn" id="aigo" style="margin-top:16px" ${key ? "" : "disabled"}>▶ Suhbatni boshlash</button>
-  ${key ? `<button class="kskip" id="aidel">🔑 Kalitni oʻchirish</button>` : ""}
-  <div class="card small muted">💡 Internetsiz va bepul mashq uchun <b>🗣 Gapirish mashqlari</b> boʻlimidagi 13 ta tayyor vaziyatdan foydalaning.</div>`, back);
-  const ks = $("#aiks"); if (ks) ks.onclick = () => { const v = $("#aik").value.trim(); if (!/^sk-ant-/.test(v)) { toast("❌ Kalit «sk-ant-» bilan boshlanishi kerak"); return; } aiSetKey(v); toast("✅ Kalit saqlandi"); aiHub(back); };
-  const kd = $("#aidel"); if (kd) kd.onclick = () => { if (confirm("Kalit oʻchirilsinmi?")) { aiSetKey(""); aiHub(back); } };
-  $("#ail").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { S.aiLv = b.dataset.v; save(); aiHub(back); } };
-  $("#ait").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { S.aiTp = b.dataset.v; save(); aiHub(back); } };
-  $("#aigo").onclick = () => aiLoadSDK(() => aiChat(S.aiLv || "A1", S.aiTp || "free", () => aiHub(back)));
-}
-function aiChat(lv, topic, back){
-  const key = aiGetKey(); if (!key) return back();
-  const client = new Anthropic({ apiKey:key, dangerouslyAllowBrowser:true });
-  const system = aiSystem(lv, topic), msgs = [], id = Date.now();
-  let busy = false, errs = 0, turns = 0;
-  page("🤖 Masha", `<div class="kz" data-ai="${id}"><div class="row small muted" style="justify-content:space-between"><span>📶 ${lv} · ${esc((AI_TOPICS.find(x => x[0] === topic) || AI_TOPICS[0])[2])}</span><span id="aist">✅ 0 · ✏️ 0</span></div>
-    <div class="chatw" id="ach"></div><div id="ain"></div></div>`, back);
-  const alive = () => !!$(`.kz[data-ai="${id}"]`);
-  const chat = $("#ach");
-  const add = html => { chat.insertAdjacentHTML("beforeend", html); const el = chat.lastElementChild; el.scrollIntoView({ behavior:"smooth", block:"end" }); return el; };
-  const botMsg = (ru, uz) => { add(`<div class="cmsg them"><span class="cav">👩</span><div class="cb"><b>${esc(ru)}</b>${trHTML(ru)}${uz ? `<small class="cuz">${esc(uz)}</small>` : ""}<button class="chip mt" data-say="${esc(ru)}">🔊</button></div></div>`); speak(ru); };
-  const stat = () => { const e = $("#aist"); if (e) e.textContent = `✅ ${turns - errs} · ✏️ ${errs}`; };
-  const input = () => {
-    $("#ain").innerHTML = `<div class="ctask"><div class="cbtns">${SR ? `<button class="cmic" id="amic">🎤<span>Gapirish</span></button>` : ""}
-      <div class="ctype"><input class="search" id="atx" placeholder="Ruscha yozing yoki gapiring…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="asd" style="width:auto;padding:12px 16px">➤</button></div></div><div class="chint" id="ahint"></div></div>`;
-    const inp = $("#atx");
-    $("#asd").onclick = () => send(inp.value); inp.onkeydown = e => { if (e.key === "Enter") send(inp.value); };
-    const mic = $("#amic");
-    if (mic) mic.onclick = async () => {
-      if (mic.classList.contains("rec") || busy) return;
-      mic.classList.add("rec"); $("#ahint").textContent = "🎙 Gapiring…";
-      try { const alts = await recognize(); mic.classList.remove("rec"); $("#ahint").textContent = ""; send(alts[0]); }
-      catch(err) { mic.classList.remove("rec"); $("#ahint").textContent = err === "not-allowed" || err === "service-not-allowed" ? "🎙 Mikrofonga ruxsat bering yoki yozing." : "🎙 Eshitilmadi — yana bosing."; }
-    };
-  };
-  const call = async () => {
-    const thinking = add(`<div class="cmsg them"><span class="cav">👩</span><div class="cb typing"><i></i><i></i><i></i></div></div>`);
-    try {
-      const res = await client.beta.messages.create({
-        model:AI_MODEL, max_tokens:2000, system, messages:msgs,
-        betas:["server-side-fallback-2026-07-01"], fallbacks:"default",
-        output_config:{ effort:"low", format:{ type:"json_schema", schema:AI_SCHEMA } }
-      });
-      thinking.remove();
-      if (res.stop_reason === "refusal") { add(`<div class="cfb g0">⚠️ Masha bu xabarga javob bera olmadi. Boshqacha yozib koʻring.</div>`); msgs.pop(); return null; }
-      const txt = res.content.filter(b => b.type === "text").map(b => b.text).join("");
-      msgs.push({ role:"assistant", content:txt });
-      return JSON.parse(txt);
-    } catch(e) {
-      thinking.remove(); msgs.pop();
-      const m = e instanceof Anthropic.AuthenticationError ? "🔑 API kalit notoʻgʻri yoki muddati oʻtgan. AI sozlamalarida kalitni oʻchirib, yangisini kiriting."
-        : e instanceof Anthropic.PermissionDeniedError ? "🚫 Bu kalitga ruxsat yoʻq (hisobingizni tekshiring)."
-        : e instanceof Anthropic.RateLimitError ? "⏳ Juda koʻp soʻrov. Bir daqiqadan keyin urinib koʻring."
-        : e instanceof Anthropic.APIConnectionError ? "📡 Internetga ulanib boʻlmadi."
-        : e instanceof Anthropic.APIError ? `⚠️ Xatolik (${e.status || ""}). Hisobingizda mablagʻ borligini tekshiring.`
-        : e instanceof SyntaxError ? "⚠️ Javobni oʻqib boʻlmadi, yana yozing." : "⚠️ Xatolik: " + (e.message || e);
-      add(`<div class="cfb g0">${m}</div>`); return null;
-    }
-  };
-  const send = async said => {
-    said = String(said || "").trim(); if (!said || busy || !alive()) return;
-    busy = true; $("#atx") && ($("#atx").value = "");
-    const me = add(`<div class="cmsg me"><div class="cb">${esc(said)}</div><span class="cav">🧑</span></div>`);
-    msgs.push({ role:"user", content:said });
-    const r = await call(); busy = false;
-    if (!r || !alive()) return;
-    turns++; if (r.has_errors) errs++; stat();
-    add(`<div class="cfb ${r.has_errors ? "g1" : "g2"}"><b>${r.has_errors ? "✏️ Tuzatish" : "✅ Toʻgʻri!"}</b>
-      ${r.has_errors ? `<div class="cdiff">${diffHTML(checkAnswer(said, [r.corrected]))}</div><div class="cfix">✔ ${esc(r.corrected)} <button class="chip" data-say="${esc(r.corrected)}">🔊</button></div>` : ""}
-      <div class="small" style="margin-top:4px">${esc(r.explanation_uz)}</div></div>`);
-    if (!r.has_errors) { beep(true); burst(me); }
-    botMsg(r.reply, r.reply_uz);
-    if (turns % 5 === 0) addXp(5);
-    if (msgs.length > 40) msgs.splice(0, 2);
-  };
-  input();
-  (async () => {
-    busy = true;
-    msgs.push({ role:"user", content:"(Начни разговор: поздоровайся и задай первый простой вопрос по теме. Пользователь ещё ничего не сказал, поэтому has_errors=false, corrected и explanation_uz — пустые строки.)" });
-    const r = await call(); busy = false;
-    if (r && alive()) botMsg(r.reply, r.reply_uz);
-  })();
 }
 
 /* ---------- Bezak ---------- */
