@@ -3,10 +3,10 @@
 Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 🧭 **Oʻquv yoʻli** — noldan B1 gacha **7 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1): har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
-- 📘 **32 ta dars** (A1 → A2 → B1): oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
-- 🎭 **9 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
-- 📖 **6 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
+- 🧭 **Oʻquv yoʻli** — noldan B2 gacha **9 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2): har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
+- 📘 **50 ta dars** (A1 → A2 → B1 → B2): oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
+- 🎭 **14 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
+- 📖 **9 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
 - 🃏 **~490 soʻz, 24 mavzu**, aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
 - 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash, kelishiklar, harflar
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
@@ -26,6 +26,7 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 | Fayl | Vazifasi |
 |---|---|
 | `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
+| `lessons2.js` | Qoʻshimcha A2–B2 darslari, suhbatlar va matnlar |
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
 | `kids.js` | Bolalar uchun oʻyinlar |
 | `duel.js` | Duel (ikki kishi bellashuvi) |
