@@ -3,930 +3,789 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCS 7 QCS — Operator Station</title>
+<title>PCS 7 QCS — Main</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#2b2b2b;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-#app{position:absolute;width:1600px;height:900px;transform-origin:0 0;background:#c9c9c9;user-select:none;overflow:hidden}
-.abs,.lbl,.fld,.b3,.grp,.sbox,.led,.lever,.tri{position:absolute}
-
-/* ---------- title strip ---------- */
-#tbar{position:absolute;left:0;top:0;width:1600px;height:26px;background:linear-gradient(#e6e6e6,#c4c4c4);border-bottom:1px solid #8c8c8c}
-#tbar .ico{position:absolute;top:3px;width:20px;height:20px;border:1px solid #888;background:#eee;font-size:12px;line-height:18px;text-align:center;cursor:pointer}
-#msgline{position:absolute;left:110px;top:3px;width:1250px;height:20px;border:2px inset #fff;background:#d8d8d8;font-size:12px;line-height:16px;padding-left:6px;color:#000;white-space:nowrap;overflow:hidden}
-#msgline.alarm{background:#ff5050;color:#fff;font-weight:bold}
-#clock{position:absolute;right:6px;top:3px;width:190px;height:20px;border:2px inset #fff;background:#d8d8d8;font-size:12px;line-height:16px;text-align:center}
-#ackico{position:absolute;right:202px;top:3px;width:20px;height:20px;border:1px solid #888;background:#e8e8e8;color:#c00;font-size:13px;line-height:18px;text-align:center}
-
-/* ---------- PCS7 nav ---------- */
-.hdr{position:absolute;left:0;top:26px;width:1600px;height:114px;border-bottom:2px solid #8a8a8a;background:#c6c6c6}
-.navc{position:absolute;height:50px;display:flex;align-items:center;gap:2px}
-.navl{width:160px;height:44px;border:2px solid;border-color:#fafafa #7a7a7a #7a7a7a #fafafa;background:linear-gradient(#e8e8e8,#c2c2c2);font:bold 21px "Segoe UI",Arial;text-align:center;line-height:40px;cursor:pointer;color:#111}
-.navl:active{border-color:#7a7a7a #fafafa #fafafa #7a7a7a}
-.navl.on{background:linear-gradient(#7ee6e6,#48c8c8)}
-.navs{width:18px;height:40px;border:1px solid;border-color:#fafafa #8a8a8a #8a8a8a #fafafa;background:#cdcdcd}
-.navs.al{background:#ff3030}.navs.wr{background:#ffe600}
-.nava{width:36px;height:44px;border:2px solid;border-color:#fafafa #7a7a7a #7a7a7a #fafafa;background:linear-gradient(#ececec,#c4c4c4);text-align:center;font-size:26px;line-height:38px;cursor:pointer;color:#444}
-.nava:active{border-color:#7a7a7a #fafafa #fafafa #7a7a7a}
-.logo{position:absolute;left:1445px;top:4px;width:150px}
-.logo .s{font:bold 36px Arial;color:#109090;letter-spacing:-1px;line-height:38px}
-.logo .p{font:italic bold 34px Arial;color:#e8e800;text-shadow:1px 1px 0 #9a9a00;text-align:right;line-height:34px;margin-right:6px}
-.user{position:absolute;left:1452px;top:86px;width:142px;height:20px;border:2px inset #fff;background:#d6d6d6;font-size:11px;text-align:center;line-height:16px}
-
-/* ---------- gaoda header ---------- */
-.gbar{position:absolute;height:44px;border:2px solid;border-color:#fafafa #7a7a7a #7a7a7a #fafafa;background:linear-gradient(#ececec,#cfcfcf);font:bold 22px "SimSun","Microsoft YaHei",serif;text-align:center;line-height:40px;cursor:pointer;color:#222}
-.gbar.on{background:repeating-linear-gradient(90deg,#78d8e8 0 6px,#8ee6ee 6px 9px,#6acfe0 9px 14px);color:#222}
-.gsq{position:absolute;width:34px;height:40px;border:1px solid;border-color:#fafafa #8a8a8a #8a8a8a #fafafa;background:#d4d4d4;font:bold 12px Arial;text-align:center;line-height:38px}
-.gsq.a{background:#e81818;color:#fff}.gsq.w{background:#f0e000;color:#333}.gsq.s{background:#111;color:#ff0}
-.gsq.blink{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{filter:brightness(.6)}}
-.glogo{position:absolute;left:1418px;top:8px;width:180px;text-align:center}
-.glogo b{font:bold 30px "Microsoft YaHei",sans-serif;color:#1450b4}
-.glogo small{display:block;font:bold 11px Arial;color:#1450b4}
-
-/* ---------- content ---------- */
-#content{position:absolute;left:0;top:140px;width:1600px;height:700px;background:#c8c8c8;overflow:hidden}
+html,body{margin:0;height:100%;background:#1e1e1e;overflow:hidden}
+#app{position:absolute;width:1600px;height:900px;transform-origin:0 0;background:#c9c9c9;user-select:none;overflow:hidden;
+  font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;color:#111}
+.a{position:absolute}
+.t{position:absolute;white-space:nowrap;font-size:15px;line-height:1}
+.up{border:2px solid;border-color:#f4f4f4 #8a8a8a #8a8a8a #f4f4f4}
+.dn{border:2px solid;border-color:#8a8a8a #f4f4f4 #f4f4f4 #8a8a8a}
+.grp{position:absolute;border:2px solid;border-color:#f6f6f6 #9a9a9a #9a9a9a #f6f6f6}
+.grp.in{border-color:#9a9a9a #f6f6f6 #f6f6f6 #9a9a9a}
+.f{position:absolute;border:1px solid;border-color:#8c8c8c #fbfbfb #fbfbfb #8c8c8c;box-shadow:inset 1px 1px 0 #b4b4b4;background:#e4e4e4;
+  color:#0a0a78;font:bold 14px Arial,sans-serif;text-align:center;outline:none;padding:0 2px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
+input.f{display:block}
+input.f:focus{background:#fff;color:#000}
+.f.w{background:#f2f2f2}
+.f.l{background:#dcdcec}
+.f.red{background:#e01818;color:#fff}
+.f.yel{background:#f4f000;color:#000}
+.f.big{font-size:30px;background:#efefef;color:#0a0a6e}
+.b{position:absolute;border:2px solid;border-color:#fbfbfb #777 #777 #fbfbfb;background:#d6d6d6;font:14px "Segoe UI",Calibri,Arial;color:#111;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.b:active,.b.pr{border-color:#777 #fbfbfb #fbfbfb #777}
+.b.cy{background:#62e0e4}
+.b.mode{font:bold 12px "Courier New",monospace;background:#dcdcdc}
+.b.mode.cy{background:#62e0e4}
+.b.pm{background:#3c3c48;color:#fff;font:bold 12px Arial;border-color:#888 #222 #222 #888}
+.b.dk{background:linear-gradient(#5a5a68,#2e2e38);color:#fff}
+.b.doc{background:#b8d4f2;border-color:#e8f2ff #8aa8c8 #8aa8c8 #e8f2ff;font-size:16px}
+.b.yel{background:#f2ee00;font:bold 16px "Courier New",monospace}
+.b.grn{background:#30e030}
+.b.cn{font:12px "SimSun","Microsoft YaHei",sans-serif}
+.led{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffb0b0 0,#e81010 45%,#7a0000 100%)}
+.led.on{background:radial-gradient(circle at 38% 35%,#e0ffe0 0,#28e028 45%,#0a6a0a 100%)}
+.lev{position:absolute;background:#f4f4f4;border:2px solid;border-color:#8a8a8a #fafafa #fafafa #8a8a8a;cursor:pointer}
+.lev .s{position:absolute;left:50%;margin-left:-2px;width:4px;top:8%;height:70%;background:#111}
+.lev .k{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a9a,#d80000 55%,#6a0000)}
+.lev.on .k{bottom:auto;top:2px;background:radial-gradient(circle at 35% 35%,#d8ffd8,#22c822 55%,#086008)}
+.tri{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #e41010}
+.hbtn{position:absolute;height:34px;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d2d2d2;font:bold 19px Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111}
+.hbtn.on{background:#5edce2}
+.hsq{position:absolute;height:34px;width:27px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2}
+.harr{position:absolute;width:32px;height:34px;border:2px solid;border-color:#f2f2f2 #8a8a8a #8a8a8a #f2f2f2;background:#d4d4d4;cursor:pointer}
+.harr:active{border-color:#8a8a8a #f2f2f2 #f2f2f2 #8a8a8a}
+.gbar{position:absolute;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d4d4d4;font:20px "SimSun","Songti SC","Microsoft YaHei",serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbar.on{background:linear-gradient(90deg,#4ccfe0 0,#7fdbe8 45%,#b9e6ec 85%,#cfe6ea 100%)}
+.gsq{position:absolute;width:27px;height:34px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2;font:bold 10px Arial;display:flex;align-items:center;justify-content:center}
+.gsq.A{background:#e01010;color:#fff}.gsq.W{background:#f4e800;color:#333}.gsq.S{background:#111;color:#ff0}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{background:#7a0000}}
+.tbb{position:absolute;top:853px;height:44px;border:1px solid;border-color:#f0f0f0 #9a9a9a #9a9a9a #f0f0f0;background:#cdcdcd;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tbb:active{border-color:#9a9a9a #f0f0f0 #f0f0f0 #9a9a9a}
+.tbb svg{width:34px;height:34px}
 .screen{position:absolute;inset:0;display:none}
 .screen.on{display:block}
-.lbl{font-size:16px;color:#111;white-space:nowrap}
-.fld{height:26px;border:2px solid;border-color:#7a7a7a #fafafa #fafafa #7a7a7a;background:#e6e6e6;color:#00006a;font:bold 15px Arial;text-align:center;padding:0 2px;outline:none}
-input.fld:focus{background:#fff;color:#000}
-div.fld{line-height:22px;overflow:hidden;white-space:nowrap}
-.fld.red{background:#e82020;color:#fff}
-.fld.yel{background:#f2f200;color:#000}
-.b3{border:2px solid;border-color:#fafafa #6a6a6a #6a6a6a #fafafa;background:linear-gradient(#efefef,#c9c9c9);font:15px "Segoe UI",Arial;color:#111;cursor:pointer;padding:0;text-align:center}
-.b3:active,.b3.dn{border-color:#6a6a6a #fafafa #fafafa #6a6a6a}
-.b3.cy{background:linear-gradient(#8ef0f0,#3ccaca)}
-.b3.dk{background:linear-gradient(#5a5a66,#2c2c34);color:#fff}
-.b3.mode{font:bold 14px "Courier New",monospace}
-.b3.pm{width:22px;height:22px;background:linear-gradient(#4a4a58,#22222a);color:#fff;font:bold 16px Arial;line-height:16px}
-.b3.doc{background:linear-gradient(#cfe8ff,#9ec8ee);font-size:17px}
-.b3.yel{background:#f2f200;font:bold 16px "Courier New",monospace}
-.b3.grn{background:linear-gradient(#7cff7c,#24d024)}
-.grp{border:2px solid;border-color:#fafafa #8a8a8a #8a8a8a #fafafa}
-.grp.in{border-color:#8a8a8a #fafafa #fafafa #8a8a8a}
-.grpt{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:18px}
-.sbox{height:36px;border:2px solid;border-color:#8a8a8a #fafafa #fafafa #8a8a8a;font-size:19px;line-height:30px;padding-left:12px;background:#d2d2d2;white-space:nowrap}
-.sbox span{font:bold 21px Arial;margin-left:4px}
-.sbox small{font-size:12px;margin-left:6px}
-.led{width:22px;height:22px;border-radius:50%;border:1px solid #666;background:radial-gradient(circle at 35% 35%,#ff9a9a,#d00000 60%,#800000)}
-.led.on{background:radial-gradient(circle at 35% 35%,#d0ffd0,#20d020 60%,#0a700a)}
-.lever{width:24px;height:62px;border:2px solid;border-color:#7a7a7a #fafafa #fafafa #7a7a7a;background:#f4f4f4;cursor:pointer}
-.lever .st{position:absolute;left:8px;top:6px;width:4px;height:44px;background:#111}
-.lever .bl{position:absolute;left:1px;bottom:1px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9090,#d00000 60%,#700000)}
-.lever.up .bl{top:1px;bottom:auto;background:radial-gradient(circle at 35% 35%,#ccffcc,#20c020 60%,#086008)}
-.tri{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid #e01010}
-.big{font:bold 44px Arial;color:#00006a}
 svg text{font-family:Arial,sans-serif}
 .clk{cursor:pointer}
-.motor circle{fill:#f2f2f2;stroke:#222;stroke-width:1.5}
-.motor.run circle{fill:#58e0e8}
-.motor text{font:bold 13px Arial;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pipe{fill:none;stroke-width:3}
-.running .pipe.fl{stroke-dasharray:10 6;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-16}}
-.vbox{fill:#ececec;stroke:#888}
-.cn{font:bold 14px "SimSun","Microsoft YaHei",serif}
-
-/* ---------- toolbar ---------- */
-.toolbar{position:absolute;left:0;top:840px;width:1600px;height:60px;background:linear-gradient(#d6d6d6,#bcbcbc);border-top:2px solid #f2f2f2}
-.tb{position:absolute;top:9px;width:42px;height:42px;border:2px solid;border-color:#fafafa #7a7a7a #7a7a7a #fafafa;background:linear-gradient(#f0f0f0,#cbcbcb);cursor:pointer;padding:3px}
-.tb:active{border-color:#7a7a7a #fafafa #fafafa #7a7a7a}
-.tb svg{width:32px;height:32px}
-
-/* ---------- modal ---------- */
+.mot circle{fill:#f4f4f4;stroke:#111;stroke-width:1.4}
+.mot.run circle{fill:#55dde6}
+.mot text{font:bold 11px Arial;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pipe{fill:none;stroke:#f2e600;stroke-width:2.5}
+.running .pipe{stroke-dasharray:9 5;animation:fl .8s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.vb{position:absolute;border:1px solid;border-color:#8c8c8c #fafafa #fafafa #8c8c8c;background:#ececec;font:bold 12px Arial;color:#0a0a78;text-align:right;padding-right:2px;line-height:12px}
+.u{position:absolute;font:9px Arial;color:#333}
+.cnl{position:absolute;border:1px solid #777;background:#e6e6e6;font:11px "SimSun","Microsoft YaHei",sans-serif;padding:1px 3px;white-space:nowrap}
 #modal{position:absolute;inset:0;background:rgba(0,0,0,.25);display:none;z-index:50}
-#modal .win{position:absolute;left:400px;top:200px;width:800px;height:470px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:4px 4px 12px rgba(0,0,0,.5)}
-#modal .cap{height:28px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 15px Tahoma;line-height:28px;padding-left:8px}
-#modal .x{position:absolute;right:4px;top:4px;width:22px;height:20px;font:bold 13px Arial;line-height:14px}
-#modal .body{position:absolute;left:10px;right:10px;top:38px;bottom:52px;background:#fff;border:2px inset #fff;padding:14px;font-size:15px;overflow:auto;line-height:1.5}
-#modal .ok{position:absolute;right:14px;bottom:12px;width:100px;height:30px}
-.tip{position:absolute;z-index:60;background:#ffffe1;border:1px solid #000;font-size:12px;padding:2px 5px;pointer-events:none;display:none}
+#modal .win{position:absolute;left:400px;top:200px;width:800px;height:470px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff}
+#modal .cap{height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px}
+#modal .body{position:absolute;left:10px;right:10px;top:36px;bottom:50px;background:#fff;border:2px inset #fff;padding:12px;font:14px Tahoma;overflow:auto;line-height:1.5}
+#tip{position:absolute;z-index:60;background:#ffffe1;border:1px solid #000;font:12px Tahoma;padding:2px 5px;pointer-events:none;display:none}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="tbar">
-    <div class="ico" style="left:4px" title="Overview">▦</div>
-    <div class="ico" style="left:28px;color:#c00" data-act="ackall" title="Alarm">⚠</div>
-    <div class="ico" style="left:52px" data-act="msg:Picture minimized" title="Minimize">–</div>
-    <div id="msgline">System ready</div>
-    <div id="ackico" data-act="ackall" title="Acknowledge">✔</div>
-    <div id="clock"></div>
-  </div>
-
-  <!-- PCS7 header -->
-  <div class="hdr" id="hdrP"></div>
-  <!-- Gaoda header -->
-  <div class="hdr" id="hdrG" style="display:none"></div>
-
-  <div id="content">
-    <div class="screen" id="s-main"></div>
-    <div class="screen" id="s-ctrl"></div>
-    <div class="screen" id="s-sens"></div>
-    <div class="screen" id="s-hist"></div>
-    <div class="screen" id="s-rep"></div>
-    <div class="screen" id="s-info"></div>
-    <div class="screen" id="s-flow"></div>
-    <div class="screen" id="s-steam"></div>
-    <div class="screen" id="s-vac"></div>
-    <div class="screen" id="s-lsx"></div>
-  </div>
-
-  <div class="toolbar" id="tbP"></div>
-  <div class="toolbar" id="tbG" style="display:none"></div>
-
-  <div id="modal"><div class="win"><div class="cap" id="mcap"></div><button class="b3 x" data-act="close">✕</button><div class="body" id="mbody"></div><button class="b3 ok" data-act="close">OK</button></div></div>
-  <div class="tip" id="tip"></div>
+  <div id="screens"></div>
+  <div id="hdr"></div>
+  <div id="modal"><div class="win"><div class="cap" id="mcap"></div><div class="b" style="right:4px;top:3px;width:22px;height:20px" data-act="close">✕</div><div class="body" id="mbody"></div><div class="b" style="right:14px;bottom:12px;width:100px;height:28px" data-act="close">OK</div></div></div>
+  <div id="tip"></div>
 </div>
-
 <script>
-/* =====================================================================
-   Helpers
-   ===================================================================== */
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const P=(x,y,w,h)=>`left:${x}px;top:${y}px;`+(w!=null?`width:${w}px;`:'')+(h!=null?`height:${h}px;`:'');
-const L=(x,y,t,st='')=>`<div class="lbl" style="${P(x,y)}${st}">${t}</div>`;
-const LR=(x,y,t,st='')=>`<div class="lbl" style="${P(x,y)}transform:translateX(-100%);${st}">${t}</div>`;
-const F=(x,y,w,v,c='',k='',d)=>`<input class="fld ${c}" style="${P(x,y,w)}" value="${v}"${k?` data-k="${k}"`:''}${d!=null?` data-d="${d}"`:''}>`;
-const R=(x,y,w,k,d=2,c='',sg=0,st='')=>`<div class="fld ${c}" style="${P(x,y,w)}${st}" data-k="${k}" data-d="${d}"${sg?' data-s="1"':''}></div>`;
-const B=(x,y,w,h,t,c='',a='')=>{let ex='';a=a.replace(/style="([^"]*)"/,(m,g)=>{ex=g;return ''});return `<button class="b3 ${c}" style="${P(x,y,w,h)}${ex}" ${a}>${t}</button>`;};
-const G=(x,y,w,h,t='',c='',ts='')=>`<div class="grp ${c}" style="${P(x,y,w,h)}">${t?`<div class="grpt" style="${ts}">${t}</div>`:''}</div>`;
-const LEV=(x,y,k)=>`<div class="lever" style="${P(x,y)}" data-act="lev:${k}" data-lev="${k}"><div class="st"></div><div class="bl"></div></div>`;
-const LED=(x,y,k)=>`<div class="led" style="${P(x,y)}" data-led="${k}"></div>`;
-const MODE=(x,y,w,k)=>`<button class="b3 mode" style="${P(x,y,w,24)}" data-act="mode:${k}" data-k="${k}"></button>`;
-const PM=(x,y,k,st)=>`<button class="b3 pm" style="${P(x,y)}" data-act="inc:${k}:${st}">+</button><button class="b3 pm" style="${P(x+25,y)}" data-act="inc:${k}:-${st}">-</button>`;
+/* ============================ helpers ============================ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const box=(x1,y1,x2,y2)=>`left:${x1}px;top:${y1}px;width:${x2-x1}px;height:${y2-y1}px;`;
+const T=(x,y,t,st='',al='l')=>`<div class="t" style="left:${x}px;top:${y}px;transform:translate(${al=='l'?0:al=='r'?-100:-50}%,-50%);${st}">${t}</div>`;
+const F=(x1,y1,x2,y2,v,c='',k='',d)=>`<input class="f ${c}" style="${box(x1,y1,x2,y2)}" value="${v}"${k?` data-k="${k}"`:''}${d!=null?` data-d="${d}"`:''}>`;
+const R=(x1,y1,x2,y2,k,d=2,c='',sg=0,st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}${st}" data-k="${k}" data-d="${d}"${sg?' data-s="1"':''}></div>`;
+const V=(x1,y1,x2,y2,v,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}${st}">${v}</div>`;
+const B=(x1,y1,x2,y2,t,c='',a='',st='')=>`<div class="b ${c}" style="${box(x1,y1,x2,y2)}${st}" ${a}>${t}</div>`;
+const G=(x1,y1,x2,y2,c='')=>`<div class="grp ${c}" style="${box(x1,y1,x2,y2)}"></div>`;
+const LEV=(x1,y1,x2,y2,k)=>`<div class="lev" style="${box(x1,y1,x2,y2)}" data-act="lev:${k}" data-lev="${k}"><div class="s"></div><div class="k"></div></div>`;
+const LED=(cx,cy,k,r=11)=>`<div class="led" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px" data-led="${k}"></div>`;
+const MODE=(x1,y1,x2,y2,k)=>`<div class="b mode" style="${box(x1,y1,x2,y2)}" data-act="mode:${k}" data-k="${k}"></div>`;
+const PM=(x1,y1,x2,y2,x3,x4,k,st)=>B(x1,y1,x2,y2,'+','pm',`data-act="inc:${k}:${st}"`)+B(x3,y1,x4,y2,'-','pm',`data-act="inc:${k}:-${st}"`);
 const rnd=(a=1)=>(Math.random()-.5)*2*a;
 const fmt=(v,d=2,s=0)=>typeof v==='number'?((s&&v>=0)?'+':'')+v.toFixed(d):v;
+const TRI=(x,y)=>`<div class="tri" style="left:${x}px;top:${y}px"></div>`;
 
-/* =====================================================================
-   Process state
-   ===================================================================== */
-const S={
-  wid:9.0,pos:300,bwMeas:0,moist:0,speed:0,
-  bw:111.27,bwSV:111.00,mp:3.00,mpSV:7.00,
-  bFicVal:0,bFicFlow:0,bFicPos:0,bFicSV:80,bFicMode:'Manual',
-  bCicVal:0,bCicPos:0,bCicSV:3.20,bCicMode:'Manual',
-  tFicVal:0,tFicFlow:0,tFicPos:0,tFicSV:0,tFicMode:'Manual',
-  tCicVal:0,tCicPos:-0.2,tCicSV:3.50,tCicMode:'Manual',
-  pic:30.16,picSV:30.00,picPos:46.0,picMode:'Auto',
-  avg:111.27,pmax:0,pmin:0,pstd:0,
-  totMV:53.89,totSV:50.00,totPos:37.87,totMode:'Auto',
-  sizMV:30.63,sizSV:30.00,sizPos:41.0,sizMode:'Auto',
-  s3MV:5.85,s3SV:30.00,s3Pos:2.52,s3Mode:'Auto',
-  s2MV:19.79,s2SV:30.00,s2Pos:34.71,s2Mode:'Auto',
-  s1MV:57.37,s1SV:30.00,s1Pos:104.7,s1Mode:'Auto',
-  t4:77.25,
-  mixSig:3.98,chestSig:3.99,bwCur:15.5229,moiCur:4.0282,sTempCur:3.6404,sTemp:18.2018,mweight:0.0141,
-  calVal:-31.0386,xmid:-0.0674,
-  reelNo:1,workTime:11491,
-  freq:35.0,
-  // vacuum
-  v1:0.1,v2:104.2,v3:0.2,v4:181.7,bA1:2.9,bP1:50.0,bA2:2.6,bP2:73.0,pt1:3.7,pt2:0.0,tm1:21.0,tm2:22.5,
-  vib1:0.4,vib2:0.5,vib3:0.2,vib4:0.0,
-  // approach flow
-  lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0
-};
-const ST={lev:{bw:false,mp:true,scan:false,loop:false,flowT:false,flowB:false,flowC:false,heat:false,pumpAM:true,pumpM:false},
-  radMeasure:true,scanDir:1,running:false,
-  motors:{},prof:new Array(30).fill(null),prof2:new Array(30).fill(null),
-  trends:{bw:[],mp:[],ash:[],flow:[],cons:[],steam:[]},hist:[]};
+/* ============================ state ============================ */
+const S={wid:9.0,pos:0,bwMeas:0,moist:0,speed:0,bw:111.27,bwSV:111.00,mp:3.00,mpSV:7.00,
+  bFicVal:0,bFicSV:80,bFicMode:'Manual',bCicVal:0,bCicSV:3.20,bCicMode:'Manual',
+  tFicVal:0,tFicSV:0,tFicMode:'Manual',tCicVal:0,tCicSV:3.50,tCicMode:'Manual',tCicPos:-0.2,
+  pic:30.16,picSV:30.00,picPos:46.0,picMode:'Auto',avg:111.27,pmax:0,pmin:0,pstd:0,
+  totMV:53.89,totSV:50.00,totPos:37.87,totMode:'Auto',sizMV:30.63,sizSV:30.00,sizPos:41.0,sizMode:'Auto',
+  s3MV:5.85,s3SV:30.00,s3Pos:2.52,s3Mode:'Auto',s2MV:19.79,s2SV:30.00,s2Pos:34.71,s2Mode:'Auto',s1MV:57.37,s1SV:30.00,s1Pos:104.7,s1Mode:'Auto',t4:77.25,
+  mixSig:3.98,chestSig:3.99,bwCur:15.5229,moiCur:4.0282,sTempCur:3.6404,sTemp:18.2018,mweight:0.0141,calVal:-31.0386,xmid:-0.0674,
+  workTime:11491,freq:35.0,enc:0,reelNo:1,
+  v1:0.1,v2:104.2,v3:0.2,v4:181.7,bA1:2.9,bP1:50.0,bA2:2.6,bP2:73.0,pt1:3.7,pt2:0.0,tm1:21.0,tm2:22.5,vib1:0.4,vib2:0.5,vib3:0.2,vib4:0.0,
+  lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0};
+const ST={lev:{bw:false,mp:true,scan:false,loop:false,flowT:false,flowB:false,flowC:false,heat:false,pAM:true,pM:false},
+  rad:true,dir:1,running:false,motors:{},prof:new Array(30).fill(null),prof2:new Array(30).fill(null),tr:{bw:[],mp:[],ash:[],flow:[],cons:[],steam:[]}};
 
-/* =====================================================================
-   Header (PCS7)
-   ===================================================================== */
-const NAV=[['main','Main'],['ctrl','Control.param'],['sens','Sensor.param'],['hist','History trend'],
-           ['rep','Report'],['info','Information'],['flow','flow chart'],['steam','steam']];
-(function(){
-  let h='';
-  NAV.forEach(([id,t],i)=>{
-    const x=6+(i%4)*357, y=i<4?2:58;
-    h+=`<div class="navc" style="${P(x,y)}"><div class="navl" id="nav-${id}" data-act="nav:${id}">${t}</div>`;
-    for(let k=0;k<6;k++)h+=`<div class="navs" data-sq="${id}${k}"></div>`;
-    h+=`<div class="nava" data-act="msg:${t} — area overview opened">⇩</div></div>`;
-  });
-  h+=`<div class="logo"><div class="s">SIEMENS</div><div class="p">PCS 7</div></div><div class="user">gaoda</div>`;
-  $('#hdrP').innerHTML=h;
-
-  let g='';
-  g+=`<div class="gbar" id="gnav-vac" style="${P(4,4,740)}" data-act="nav:vac">真空系统</div>
-      <div class="gsq a blink" style="${P(748,6)}" data-act="ackall">A</div><div class="gsq w" style="${P(784,6)}">W</div><div class="gsq s" style="${P(820,6)}">S</div><div class="gsq" style="${P(856,6)}"></div>
-      <div class="nava" style="position:absolute;${P(896,4)}" data-act="msg:真空系统 overview">⇩</div>
-      <div class="gbar" id="gnav-lsx" style="${P(4,58,740)}" data-act="nav:lsx">流送系统</div>
-      <div class="gsq" style="${P(748,60)}"></div><div class="gsq" style="${P(784,60)}"></div><div class="gsq s" style="${P(820,60)}">S</div><div class="gsq" style="${P(856,60)}"></div>
-      <div class="nava" style="position:absolute;${P(896,58)}" data-act="msg:流送系统 overview">⇩</div>
-      <div class="gbar" style="${P(940,4,610)};cursor:default">说明</div>
-      <div class="gbar" style="${P(940,58,610)};cursor:default"></div>
-      <div class="nava" style="position:absolute;${P(1556,4)}" data-act="msg:说明">⇩</div>
-      <div class="nava" style="position:absolute;${P(1556,58)}" data-act="msg:说明">⇩</div>`;
-  for(let k=0;k<4;k++)g+=`<div class="gsq" style="${P(1380+k*36,6)}"></div><div class="gsq" style="${P(1380+k*36,60)}"></div>`;
-  $('#hdrG').innerHTML=g;
-})();
-
-/* =====================================================================
-   Toolbars
-   ===================================================================== */
+/* ============================ header & toolbar ============================ */
+const NAV=[['main','Main'],['ctrl','Control.param'],['sens','Sensor.param'],['hist','History trend'],['rep','Report'],['info','Information'],['flow','flow chart'],['steam','steam']];
+const arrowSvg=`<svg viewBox="0 0 28 30" width="28" height="30"><path d="M9 2h10v14h6L14 28 3 16h6z" fill="#f4f4f4" stroke="#555" stroke-width="1.6"/></svg>`;
 const IC={
- play:'<polygon points="6,3 28,16 6,29" fill="#20b020" stroke="#0a600a"/>',
- loop:'<path d="M4 26 L14 6 L18 14 L28 8" stroke="#a06000" stroke-width="3" fill="none"/><circle cx="24" cy="24" r="5" fill="#f0c000"/>',
- tree:'<rect x="5" y="4" width="20" height="24" fill="#fff8b0" stroke="#806000"/><path d="M9 10h12M9 15h12M9 20h8" stroke="#806000"/><circle cx="24" cy="8" r="4" fill="#f80"/>',
- print:'<rect x="6" y="4" width="14" height="10" fill="#fff" stroke="#333"/><rect x="3" y="14" width="22" height="10" fill="#9ab" stroke="#333"/><rect x="8" y="20" width="12" height="9" fill="#fff" stroke="#333"/>',
- trend:'<rect x="3" y="4" width="26" height="24" fill="#fff" stroke="#555"/><path d="M5 22 L11 12 L17 20 L27 8" stroke="#06c" stroke-width="2" fill="none"/><path d="M5 10 L13 20 L20 14 L27 24" stroke="#c00" stroke-width="2" fill="none"/>',
- pv:'<rect x="5" y="3" width="22" height="26" fill="#ddd" stroke="#555"/><rect x="9" y="7" width="4" height="18" fill="#2a4"/><rect x="15" y="12" width="4" height="13" fill="#c22"/><rect x="21" y="9" width="3" height="16" fill="#24c"/>',
- sel:'<rect x="3" y="8" width="16" height="14" fill="#9cf" stroke="#246"/><rect x="12" y="4" width="16" height="14" fill="#5c5" stroke="#262"/><path d="M14 26l6-6 6 6z" fill="#06c"/>',
- l:'<polygon points="26,8 26,24 6,16" fill="#bbb" stroke="#777"/>',u:'<polygon points="8,26 24,26 16,6" fill="#bbb" stroke="#777"/>',
- d:'<polygon points="8,6 24,6 16,26" fill="#bbb" stroke="#777"/>',r:'<polygon points="6,8 6,24 26,16" fill="#bbb" stroke="#777"/>',
- back:'<path d="M8 18a9 9 0 1 0 4-10" stroke="#1a8a2a" stroke-width="4" fill="none"/><polygon points="3,4 14,6 6,16" fill="#1a8a2a"/>',
- fwd:'<path d="M24 18a9 9 0 1 1 -4-10" stroke="#999" stroke-width="4" fill="none"/><polygon points="29,4 18,6 26,16" fill="#999"/>',
- store:'<rect x="4" y="10" width="20" height="12" fill="#3c3" stroke="#262"/><polygon points="18,6 28,16 18,26" fill="#2a6ad8"/>',
- recall:'<rect x="4" y="10" width="20" height="12" fill="#bbb"/><polygon points="18,6 28,16 18,26" fill="#999"/>',
- open:'<rect x="4" y="6" width="18" height="18" fill="#9cf" stroke="#246"/><rect x="10" y="10" width="18" height="18" fill="#cdf" stroke="#246"/>',
- save:'<rect x="4" y="4" width="24" height="24" fill="#2a50b0"/><rect x="9" y="4" width="14" height="9" fill="#fff"/><rect x="8" y="18" width="16" height="10" fill="#ddd"/>',
- del:'<rect x="4" y="6" width="18" height="18" fill="#9cf" stroke="#246"/><path d="M14 14l14 14M28 14l-14 14" stroke="#e00" stroke-width="4"/>',
- lock:'<rect x="4" y="5" width="24" height="16" fill="#ccc" stroke="#555"/><rect x="7" y="8" width="18" height="10" fill="#9ab"/><ellipse cx="16" cy="25" rx="6" ry="3" fill="#555"/>',
- info:'<rect x="4" y="12" width="14" height="16" fill="#9cf" stroke="#246"/><circle cx="20" cy="12" r="9" fill="#1c6ad8"/><text x="20" y="17" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">i</text>',
- horn:'<polygon points="3,12 9,12 16,5 16,27 9,20 3,20" fill="#c96"/><path d="M20 10q6 6 0 12M23 7q9 9 0 18" stroke="#29c" stroke-width="2" fill="none"/><path d="M18 24l4 4 9-12" stroke="#2a2" stroke-width="3" fill="none"/>',
- ack:'<path d="M2 18l5 6 10-14M9 18l5 6 10-14M16 18l5 6 10-14" stroke="#2a2" stroke-width="3" fill="none"/>',
- gback:'<polygon points="26,4 26,28 4,16" fill="#22c022" stroke="#0a700a"/>',
- net:'<rect x="11" y="3" width="10" height="7" fill="#2a2"/><rect x="2" y="22" width="10" height="7" fill="#2a2"/><rect x="20" y="22" width="10" height="7" fill="#2a2"/><path d="M16 10v6M7 16h18M7 16v6M25 16v6" stroke="#333" stroke-width="2"/>',
- padl:'<rect x="6" y="14" width="20" height="15" fill="#f0b000" stroke="#a06000"/><path d="M10 14v-5a6 6 0 0 1 12 0v5" stroke="#888" stroke-width="3" fill="none"/>',
- padu:'<rect x="6" y="14" width="20" height="15" fill="#f0b000" stroke="#a06000"/><path d="M10 14v-5a6 6 0 0 1 12 0" stroke="#888" stroke-width="3" fill="none"/>',
- grid:'<rect x="4" y="4" width="24" height="24" fill="#cfe" stroke="#699"/><path d="M4 12h24M4 20h24M12 4v24M20 4v24" stroke="#699"/>',
- user:'<rect x="4" y="4" width="24" height="24" fill="#ddd" stroke="#888"/><circle cx="16" cy="12" r="5" fill="#a77"/><path d="M7 27q9-14 18 0" fill="#557"/>',
- pwr:'<rect x="3" y="3" width="26" height="26" rx="3" fill="#e02020"/><path d="M11 11a8 8 0 1 0 10 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M16 6v10" stroke="#fff" stroke-width="3"/>'
+ play:'<polygon points="8,4 30,17 8,30" fill="#22b822" stroke="#0a6a0a" stroke-width="1.5"/>',
+ key:'<circle cx="11" cy="13" r="6" fill="#e8b020" stroke="#8a6000"/><circle cx="11" cy="13" r="2" fill="#cdcdcd"/><path d="M16 13h13M24 13v5M28 13v4" stroke="#8a6000" stroke-width="3"/><path d="M5 20l6 10" stroke="#888" stroke-width="2"/>',
+ note:'<rect x="6" y="6" width="22" height="24" fill="#fff6b0" stroke="#a08000"/><path d="M10 14h14M10 19h14M10 24h14" stroke="#6a8"/><path d="M8 2l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0z" fill="#f0a000"/>',
+ prn:'<rect x="5" y="3" width="11" height="26" fill="#eef" stroke="#557"/><rect x="7" y="6" width="5" height="4" fill="#9c9"/><rect x="7" y="13" width="5" height="4" fill="#9c9"/><rect x="7" y="20" width="5" height="4" fill="#9c9"/><rect x="15" y="15" width="16" height="11" fill="#ccc" stroke="#555"/><rect x="18" y="11" width="10" height="5" fill="#fff" stroke="#555"/>',
+ trend:'<rect x="3" y="4" width="28" height="26" fill="#f4f4f4" stroke="#888"/><path d="M3 12h28M3 20h28M12 4v26M21 4v26" stroke="#ccc"/><path d="M5 10 L13 22 L20 14 L29 24" stroke="#c00" stroke-width="2" fill="none"/><path d="M5 26 L13 16 L21 20 L29 8" stroke="#225" stroke-width="2" fill="none"/>',
+ therm:'<rect x="4" y="4" width="20" height="26" fill="url(#rb)" stroke="#888"/><rect x="22" y="6" width="6" height="18" rx="3" fill="#fff" stroke="#555"/><circle cx="25" cy="27" r="4" fill="#d00"/><rect x="24" y="13" width="2" height="12" fill="#d00"/>',
+ pic:'<rect x="4" y="6" width="16" height="14" fill="#8c8" stroke="#363"/><rect x="13" y="13" width="18" height="16" fill="#58c" stroke="#235"/><path d="M4 12h10l-4-5M14 12l-4 5" stroke="#1a8a1a" stroke-width="3" fill="none"/>',
+ l:'<path d="M3 17 L15 6 V12 H31 V22 H15 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ u:'<path d="M17 3 L28 15 H22 V31 H12 V15 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ d:'<path d="M17 31 L28 19 H22 V3 H12 V19 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ r:'<path d="M31 17 L19 6 V12 H3 V22 H19 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ back:'<rect x="4" y="16" width="20" height="14" fill="#58a8e0" stroke="#357"/><path d="M14 18 C14 8 26 6 28 16" stroke="#1a9a2a" stroke-width="4" fill="none"/><polygon points="6,9 18,6 14,18" fill="#1a9a2a"/>',
+ fwd:'<rect x="10" y="16" width="20" height="14" fill="#bbb" stroke="#888"/><path d="M20 18 C20 8 8 6 6 16" stroke="#999" stroke-width="4" fill="none"/><polygon points="28,9 16,6 20,18" fill="#999"/>',
+ store:'<rect x="12" y="9" width="20" height="16" fill="#5ab0e8" stroke="#357"/><path d="M2 17h14" stroke="#20a020" stroke-width="6"/><polygon points="14,10 22,17 14,24" fill="#20a020"/>',
+ recall:'<path d="M4 17h18" stroke="#aaa" stroke-width="8"/><polygon points="20,8 31,17 20,26" fill="#aaa"/>',
+ open:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="6" y="7" width="20" height="16" fill="#e0eefa" stroke="#57a"/><path d="M3 30 L7 16 H17 L19 19 H29 L25 30z" fill="#f0c040" stroke="#a07000"/>',
+ save:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="13" y="7" width="18" height="16" fill="#e0eefa" stroke="#57a"/><rect x="3" y="14" width="15" height="16" fill="#2a3aa8"/><rect x="6" y="14" width="9" height="6" fill="#fff"/><rect x="6" y="24" width="9" height="6" fill="#bbb"/>',
+ del:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="13" y="8" width="18" height="16" fill="#e0eefa" stroke="#57a"/><path d="M3 15 L17 30 M17 15 L3 30" stroke="#e00" stroke-width="4"/>',
+ mon:'<rect x="5" y="3" width="24" height="17" fill="#666" stroke="#333"/><rect x="7" y="5" width="20" height="13" fill="#999"/><rect x="13" y="20" width="8" height="4" fill="#555"/><ellipse cx="22" cy="27" rx="7" ry="4" fill="#fff" stroke="#333"/><circle cx="22" cy="27" r="2" fill="#333"/>',
+ info:'<rect x="3" y="15" width="15" height="16" fill="#f0c040" stroke="#a07000"/><rect x="6" y="12" width="15" height="16" fill="#7ab4e8" stroke="#357"/><circle cx="22" cy="12" r="9" fill="#1c5ed0" stroke="#fff" stroke-width="1.5"/><text x="22" y="17" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">i</text>',
+ horn:'<polygon points="2,13 8,13 15,6 15,28 8,21 2,21" fill="#c9965a" stroke="#6a4a20"/><path d="M19 11q4 6 0 12M23 8q7 9 0 18" stroke="#58a8d8" stroke-width="2" fill="none"/><path d="M22 26l4 4 8-11" stroke="#22b022" stroke-width="3" fill="none"/>',
+ ack:'<path d="M2 18l5 7 9-13M10 18l5 7 9-13M18 18l5 7 9-13" stroke="#22b022" stroke-width="3.5" fill="none"/>',
+ gback:'<polygon points="28,4 28,30 6,17" fill="#22c022" stroke="#0a700a"/>',
+ net:'<rect x="12" y="3" width="10" height="8" fill="#2a2"/><rect x="2" y="23" width="10" height="8" fill="#2a2"/><rect x="22" y="23" width="10" height="8" fill="#2a2"/><path d="M17 11v6M7 17h20M7 17v6M27 17v6" stroke="#333" stroke-width="2"/>',
+ padl:'<rect x="7" y="15" width="20" height="16" fill="#f0b000" stroke="#a06000"/><path d="M11 15v-5a6 6 0 0 1 12 0v5" stroke="#888" stroke-width="3" fill="none"/>',
+ padu:'<rect x="7" y="15" width="20" height="16" fill="#f0b000" stroke="#a06000"/><path d="M11 15v-5a6 6 0 0 1 12 0" stroke="#888" stroke-width="3" fill="none"/>',
+ grid:'<rect x="4" y="4" width="26" height="26" fill="#cfe" stroke="#699"/><path d="M4 13h26M4 21h26M13 4v26M21 4v26" stroke="#699"/>',
+ user:'<rect x="4" y="4" width="26" height="26" fill="#ddd" stroke="#888"/><circle cx="17" cy="13" r="5" fill="#a77"/><path d="M8 29q9-14 18 0" fill="#557"/>',
+ pwr:'<rect x="3" y="3" width="28" height="28" rx="3" fill="#e02020"/><path d="M11 12a8 8 0 1 0 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M17 7v10" stroke="#fff" stroke-width="3"/>',
+ rep:'<rect x="4" y="6" width="22" height="22" fill="#eee" stroke="#555"/><rect x="8" y="10" width="14" height="4" fill="#c33"/><rect x="8" y="17" width="14" height="4" fill="#33c"/><rect x="18" y="20" width="12" height="10" fill="#d22"/>'
 };
-const ico=n=>`<svg viewBox="0 0 32 32">${IC[n]}</svg>`;
-(function(){
-  const P7=[['play',40,'nav:main','Runtime / Overview'],['loop',120,'msg:Loop in alarm — no loop in alarm','Loop in alarm'],['tree',190,'nav:lsx','Picture tree navigation → 流送系统'],
-   ['print',260,'msg:Hardcopy sent to printer','Print screen'],['trend',335,'nav:hist','Trend'],['pv',415,'nav:sens','Process values'],['sel',485,'nav:vac','Picture selection → 真空系统'],
-   ['l',600,'navrel:-1','Left'],['u',655,'nav:main','Up'],['d',710,'nav:flow','Down'],['r',765,'navrel:1','Right'],
-   ['back',875,'back','Previous picture'],['fwd',935,'msg:No next picture','Next picture'],['store',1005,'msg:Picture stored','Store picture'],['recall',1065,'msg:Recall picture','Recall picture'],
-   ['open',1150,'msg:Open report','Open'],['save',1210,'msg:Parameters saved','Save'],['del',1270,'msg:Delete — not permitted','Delete'],
-   ['lock',1350,'msg:Screen locked — gaoda','Lock'],['info',1420,'about','Info'],['horn',1490,'msg:Horn acknowledged','Horn ack'],['ack',1550,'ackall','Acknowledge all']];
-  $('#tbP').innerHTML=P7.map(([n,x,a,t])=>`<div class="tb" style="left:${x-20}px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
-  const GD=[['gback',90,'nav:main','返回 PCS 7'],['trend',430,'msg:趋势','趋势'],['grid',530,'msg:报警记录','报警记录'],['net',855,'nav:vac','网络 / 真空系统'],
-   ['padl',1110,'msg:锁定','锁定'],['padu',1175,'msg:解锁','解锁'],['grid',1295,'msg:参数','参数'],['user',1410,'msg:用户 gaoda','用户'],['pwr',1505,'msg:退出 — 禁止','退出'],['horn',1630-40,'msg:消音','消音']];
-  $('#tbG').innerHTML=GD.map(([n,x,a,t])=>`<div class="tb" style="left:${Math.min(x,1550)-20}px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
-})();
+const ico=n=>`<svg viewBox="0 0 34 34"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f33"/><stop offset=".33" stop-color="#fe3"/><stop offset=".66" stop-color="#3c3"/><stop offset="1" stop-color="#39f"/></linearGradient></defs>${IC[n]}</svg>`;
+function header(gd){
+  let h=`<div class="a" style="${box(0,0,1600,32)}background:#d0d0d0"></div>
+   <div class="a up" style="${box(3,4,22,24)}background:#e8d890" data-act="msg:Overview"></div>
+   <div class="a up" style="${box(27,4,48,24)}background:#ddd;font-size:12px;text-align:center;line-height:16px;color:#c00" data-act="ackall">⚠</div>
+   ${gd?'':`<div class="a up" style="${box(54,4,73,24)}background:#ddd;font-size:11px;text-align:center;line-height:15px" data-act="msg:Minimize">⊖</div>`}
+   <div class="a dn" id="msgline" style="${box(103,3,1405,28)}background:#d8d8d8;font:12px Tahoma;line-height:20px;padding-left:6px;white-space:nowrap;overflow:hidden">&nbsp;</div>
+   <div class="a up" style="${box(1412,8,1431,27)}background:#e2e2e2;color:#090;font:bold 12px Arial;text-align:center;line-height:14px" data-act="ackall">✔</div>
+   <div class="a ${gd?'':'dn'}" id="clock" style="${box(1442,6,1596,28)}font:11px Tahoma;line-height:18px;text-align:center"></div>`;
+  if(!gd){
+    NAV.forEach(([id,t],i)=>{const x=5+(i%4)*352,y=i<4?37:100;
+      h+=`<div class="hbtn" id="nav-${id}" style="left:${x}px;top:${y}px;width:161px" data-act="nav:${id}">${t}</div>`;
+      for(let k=0;k<5;k++)h+=`<div class="hsq" style="left:${x+162+k*28}px;top:${y}px"></div>`;
+      h+=`<div class="harr" style="left:${x+307}px;top:${y}px" data-act="msg:${t} — area overview">${arrowSvg}</div>`;});
+    h+=`<div class="a" style="${box(1440,34,1600,70)}font:bold 33px Arial;color:#147c7a;letter-spacing:-1px;text-align:center">SIEMENS</div>
+      <div class="a" style="${box(1470,66,1598,104)}font:italic bold 36px Arial;color:#e6e200;text-shadow:1px 1px 0 #8a8a00;text-align:center">PCS 7</div>
+      <div class="a up" style="${box(1410,126,1430,146)}background:#ddd"></div>
+      <div class="a dn" style="${box(1442,126,1596,146)}font:10px Tahoma;text-align:center;line-height:16px">gaoda</div>
+      <div class="a" style="${box(0,147,1600,150)}background:#9a9a9a"></div>`;
+  }else{
+    h+=`<div class="gbar" id="gnav-vac" style="${box(5,30,570,72)}" data-act="nav:vac">真空系统</div>
+      <div class="gsq A blink" style="left:572px;top:34px">A</div><div class="gsq W" style="left:600px;top:34px">W</div><div class="gsq S" style="left:629px;top:34px">S</div><div class="gsq" style="left:658px;top:34px"></div>
+      <div class="harr" style="left:693px;top:34px" data-act="msg:真空系统">${arrowSvg}</div>
+      <div class="gbar" id="gnav-lsx" style="${box(5,78,570,120)}" data-act="nav:lsx">流送系统</div>
+      <div class="gsq" style="left:572px;top:82px"></div><div class="gsq" style="left:600px;top:82px"></div><div class="gsq S" style="left:629px;top:82px">S</div><div class="gsq" style="left:658px;top:82px"></div>
+      <div class="harr" style="left:693px;top:82px" data-act="msg:流送系统">${arrowSvg}</div>
+      <div class="gbar" style="${box(735,46,1295,88)}cursor:default">说明</div><div class="gbar" style="${box(735,92,1295,132)}cursor:default"></div>
+      ${[0,1,2,3].map(k=>`<div class="gsq" style="left:${1300+k*28}px;top:50px"></div><div class="gsq" style="left:${1300+k*28}px;top:96px"></div>`).join('')}
+      <div class="harr" style="left:1418px;top:50px" data-act="msg:说明">${arrowSvg}</div><div class="harr" style="left:1418px;top:96px" data-act="msg:说明">${arrowSvg}</div>
+      <div class="a" style="${box(1462,54,1600,88)}font:bold 23px 'Microsoft YaHei',sans-serif;color:#1a50b0;white-space:nowrap"><span style="display:inline-block;background:#1a50b0;color:#fff;border-radius:3px;font:italic bold 20px Arial;padding:0 4px;margin-right:2px;vertical-align:3px">G</span>高达科技</div>
+      <div class="a" style="${box(1455,90,1598,104)}font:bold 11px Arial;color:#1a50b0;text-align:center">WWW.SCGDKJ.COM</div>
+      <div class="a up" style="${box(1452,120,1468,136)}background:#ddd"></div><div class="a dn" style="${box(1472,120,1596,138)}"></div>
+      <div class="a" style="${box(0,138,1600,140)}background:#a0a0a0"></div>`;
+  }
+  if(!gd){
+    h+=`<div class="a" style="${box(1586,152,1598,843)}background:#d8d8d8;border-left:1px solid #bbb"><div style="font-size:9px;text-align:center">˄</div><div style="position:absolute;bottom:0;width:100%;font-size:9px;text-align:center">˅</div></div>
+      <div class="a" style="${box(2,832,1586,846)}background:#d8d8d8;border-top:1px solid #bbb;font-size:10px;line-height:12px;padding-left:4px">&lsaquo;<span style="float:right;margin-right:4px">&rsaquo;</span></div>
+      <div class="a" style="${box(0,847,1600,900)}background:#cbcbcb;border-top:1px solid #eee"></div>`;
+    const TB=[['play',70,108,'nav:main','Runtime'],['key',152,190,'msg:Loop in alarm','Loop in alarm'],['note',215,253,'msg:Picture tree','Picture tree'],['prn',280,318,'msg:Printed','Print'],
+      ['trend',345,383,'nav:hist','Trend'],['therm',420,458,'nav:sens','Process values'],['pic',485,523,'nav:vac','Picture selection → 真空系统'],
+      ['l',578,618,'navrel:-1','Left'],['u',628,668,'nav:main','Up'],['d',678,718,'nav:flow','Down'],['r',730,770,'navrel:1','Right'],
+      ['back',822,860,'back','Previous picture'],['fwd',880,918,'msg:No next picture','Next'],['store',945,985,'nav:lsx','Store → 流送系统'],['recall',1002,1042,'msg:Recall','Recall'],
+      ['open',1072,1112,'msg:Open','Open'],['save',1128,1168,'msg:Saved','Save'],['del',1185,1225,'msg:Delete not permitted','Delete'],
+      ['mon',1258,1298,'msg:Screen lock','Lock'],['info',1330,1370,'about','Info'],['horn',1407,1478,'msg:Horn acknowledged','Horn ack'],['ack',1508,1578,'ackall','Acknowledge all']];
+    h+=TB.map(([n,x1,x2,a,t])=>`<div class="tbb" style="left:${x1}px;width:${x2-x1}px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
+  }else{
+    h+=`<div class="a" style="${box(0,860,1600,900)}background:#cfcfcf;border-top:1px solid #eee"></div>`;
+    const TB=[['gback',85,'nav:main','返回 PCS 7'],['therm',400,'msg:趋势','趋势'],['rep',487,'msg:报表','报表'],['net',743,'nav:vac','网络'],['padl',978,'msg:锁定','锁定'],['padu',1040,'msg:解锁','解锁'],
+      ['grid',1143,'msg:参数','参数'],['user',1247,'msg:用户','用户'],['pwr',1333,'msg:退出 — 禁止','退出'],['horn',1442,'msg:消音','消音'],['ack',1540,'ackall','确认']];
+    h+=TB.map(([n,x,a,t])=>`<div class="tbb" style="left:${x-20}px;top:862px;width:40px;height:36px;border-color:transparent;background:none" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
+  }
+  $('#hdr').innerHTML=h;
+}
 
-/* =====================================================================
-   Screen: MAIN
-   ===================================================================== */
-$('#s-main').innerHTML=`
- <div class="sbox" style="${P(4,4,198)}">Wid<span data-k="wid" data-d="1" data-s="1"></span><small>mm</small></div>
- <div class="sbox" style="${P(206,4,206)}">Positio<span data-k="pos" data-d="1" data-s="1"></span><small>mm</small></div>
- <div class="sbox" style="${P(418,4,206)};color:#c01010">Basis Weight<span data-k="bwMeas" data-d="2" data-s="1"></span><small style="color:#111">g</small></div>
- <div class="sbox" style="${P(630,4,200)};color:#c01010">Moisture<span data-k="moist" data-d="2" data-s="1"></span><small style="color:#111">%</small></div>
- <div class="sbox" style="${P(836,4,198)}">PM Speed<span data-k="speed" data-d="1"></span><small>m/min</small></div>
- ${L(16,42,'Diver&nbsp;&nbsp;300','font-size:14px')}
- <div class="abs" style="${P(100,44,830,10)};border:1px solid #888;background:#ddd"><div id="scanThumb" class="abs" style="top:-2px;width:14px;height:12px;background:#666"></div></div>
- ${L(938,40,'3800','font-size:14px')}${L(978,52,'Operation','font-size:13px')}
-
- ${G(0,72,345,64)}
- ${L(4,80,'BW Control','font:bold 19px Arial;color:#00006a')}
- ${R(110,74,158,'bw',2,'big',1,'height:34px;font-size:30px;line-height:28px')}
- ${LEV(272,76,'bw')}${L(302,74,'BW.A','font-size:13px')}${L(302,118,'BW.M','font-size:13px')}
- ${G(345,72,350,64)}
- ${L(380,78,'bottom FIC','font-size:15px')}${L(370,96,'Flow','font-size:10px')}<div class="lbl" style="${P(398,96)};font-size:10px" data-k="bFicFlow"></div>${L(370,108,'POS.','font-size:10px')}<div class="lbl" style="${P(398,108)};font-size:10px" data-k="bFicPos" data-d="1"></div>${L(426,108,'%','font-size:10px')}
- ${R(470,76,95,'bFicVal')}${MODE(588,80,90,'bFicMode')}
- ${B(380,122,70,20,'Flow','mode','data-act="msg:Flow control selected"')}${F(470,110,95,'80.00','','bFicSV')}${L(570,116,'g/m2','font-size:12px')}${PM(620,112,'bFicSV',1)}
- ${G(700,72,335,64)}
- ${L(740,78,'bottom CIC','font-size:15px')}${R(850,76,90,'bCicVal')}${MODE(948,80,80,'bCicMode')}
- ${L(720,108,'POS.','font-size:10px')}<div class="lbl" style="${P(748,108)};font-size:10px" data-k="bCicPos" data-d="1"></div>${L(770,108,'%','font-size:10px')}
- ${L(822,114,'SV','font-size:18px')}${F(850,110,90,'3.20','','bCicSV')}${L(944,114,'%','font-size:12px')}<div class="tri" style="${P(962,114)}"></div>${PM(984,112,'bCicSV',0.05)}
- <div class="lbl" style="${P(54,112)};font-size:18px">SV</div>${F(112,108,110,'111.00','','bwSV')}${L(226,114,'g/m2','font-size:12px')}
-
- <svg id="chBW" class="abs" style="${P(30,142)}" width="1000" height="245"></svg>
- <div class="lbl" style="${P(200,392)};color:#1030c0;font-size:14px">平均值 <span data-k="avg" data-d="2"></span></div>
- <div class="lbl" style="${P(420,392)};color:#1030c0;font-size:14px">最大值 <span data-k="pmax" data-d="2"></span></div>
- <div class="lbl" style="${P(630,392)};color:#1030c0;font-size:14px">最小值 <span data-k="pmin" data-d="2"></span></div>
- <div class="lbl" style="${P(820,392)};color:#1030c0;font-size:14px">均方差 <span data-k="pstd" data-d="2"></span></div>
-
- ${G(0,416,345,78)}
- ${L(10,430,'MP Control','font:bold 19px Arial;color:#00006a')}${R(120,420,140,'mp',2,'big',1,'height:46px;font-size:36px;line-height:40px')}
- ${LEV(272,422,'mp')}${L(302,420,'MP.A','font-size:13px')}${L(302,466,'MP.M','font-size:13px')}
- ${L(54,466,'SV','font-size:18px')}${F(120,466,110,'7.00','','mpSV')}${L(234,470,'%','font-size:13px')}
- ${G(345,416,215,78)}
- ${L(352,426,'PIC Control','font-size:15px')}${R(440,422,58,'pic')}${MODE(502,424,52,'picMode')}
- ${L(352,468,'POS.','font-size:10px')}<div class="lbl" style="${P(380,468)};font-size:10px" data-k="picPos" data-d="1"></div>${L(402,468,'%','font-size:10px')}
- ${F(440,460,58,'30.00','','picSV')}${PM(508,462,'picSV',0.5)}
- ${G(560,416,228,78)}
- ${L(568,422,'TOP FIC','font:bold 13px Arial')}${R(640,420,70,'tFicVal')}${MODE(714,422,66,'tFicMode')}
- ${L(568,440,'Flow','font-size:10px')}<div class="lbl" style="${P(592,440)};font-size:10px" data-k="tFicFlow"></div>${L(568,452,'POS.','font-size:10px')}<div class="lbl" style="${P(592,452)};font-size:10px" data-k="tFicPos" data-d="1"></div>
- ${B(568,468,60,18,'Flow','mode','data-act="msg:Flow control selected"')}${F(632,462,72,'0.00','','tFicSV')}${L(706,468,'g/m2','font-size:10px')}${PM(735,464,'tFicSV',1)}
- ${G(790,416,245,78)}
- ${L(800,424,'TOP CIC','font:bold 13px Arial')}${R(880,420,70,'tCicVal')}${MODE(958,422,70,'tCicMode')}
- ${L(800,452,'POS.','font-size:10px')}<div class="lbl" style="${P(826,452)};font-size:10px" data-k="tCicPos" data-d="1"></div>${L(848,452,'%','font-size:10px')}
- <div class="tri" style="${P(962,440)}"></div>
- ${L(850,466,'SV','font-size:17px')}${F(880,462,70,'3.50','','tCicSV')}${L(954,468,'%','font-size:12px')}${PM(984,464,'tCicSV',0.05)}
-
- <svg id="chMP" class="abs" style="${P(30,500)}" width="1000" height="200"></svg>
-
- <!-- right panel -->
- ${G(1040,4,200,150)}
- ${LED(1060,22,'measure')}${L(1050,48,'measure','font-size:14px')}
- ${LED(1196,18,'pbw')}${L(1160,42,'Paper Break','font-size:14px')}${L(1180,58,'Wet','font-size:14px')}
- ${LED(1128,72,'zero')}${L(1092,96,'Zero Signal','font-size:14px')}
- ${LED(1060,96,'shut')}${L(1052,122,'Shut','font-size:14px')}
- ${LED(1196,96,'pb')}${L(1150,122,'Paper Break','font-size:14px')}
- ${G(1040,156,200,100)}
- ${L(1100,164,'Correction','font-size:17px')}${B(1060,192,120,52,'Man<br>Correct','dk','data-act="mancorr"')}${LED(1196,206,'corr')}
- ${G(1040,258,200,186)}
- ${L(1090,268,'Radiuationk','font-size:17px')}${L(1104,290,'Control','font-size:17px')}
- ${B(1080,326,96,30,'Measure','','id="bMeas" data-act="rad:1"')}${B(1080,370,96,30,'Shut','','id="bShut" data-act="rad:0"')}
- ${L(1074,412,'Auto measure','font-size:17px')}
- ${G(1040,446,200,74)}${L(1086,454,'Trend Mode','font-size:17px')}${B(1062,480,160,30,'Real &amp; Previous','mode','id="bTrend" data-act="trendmode"')}
- ${G(1040,522,200,72)}${L(1090,530,'Paper Type','font-size:17px')}${B(1078,556,124,30,'type1','mode','id="bPtype" data-act="ptype"')}
- ${G(1040,596,200,104)}${L(1090,598,'Scan Control','font-size:15px')}
- ${LED(1060,620,'remote')}${L(1092,620,'Remote','font-size:15px')}
- ${L(1050,648,'Auto','font-size:15px')}${LEV(1094,638,'scan')}${L(1046,674,'Manual','font-size:13px')}
- ${L(1150,648,'Fixed','font-size:15px')}${LEV(1196,638,'loop')}${L(1150,674,'Loop','font-size:13px')}
-
- <!-- trends -->
-`;
-(function(){
-  const T=[['bw','BW Trend'],['mp','MP Trend'],['ash','ASH Trend'],['flow','Flow Trend'],['cons','Consistency Trend'],['steam','Steam']];
+/* ============================ MAIN ============================ */
+function scrMain(){
   let h='';
-  T.forEach(([k,t],i)=>{const y=6+i*116;
-    h+=`<div class="abs" style="${P(1246,y,24,110)};writing-mode:vertical-rl;font-size:13px;text-align:center">${t}</div>
-        <svg id="tr-${k}" class="abs" style="${P(1272,y)}" width="324" height="110"></svg>`;});
-  $('#s-main').insertAdjacentHTML('beforeend',h);
-})();
+  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div>`+T(158,174,'mm','font-size:11px');
+  h+=G(195,153,384,186)+T(278,168,'Positio','font-size:17px','r')+`<div class="f" style="${box(278,157,380,183)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="pos" data-d="1" data-s="1"></span></div>`+T(354,174,'mm','font-size:11px');
+  h+=G(403,155,600,188)+T(408,171,'Basis Weight','font-size:17px;color:#d01818')+`<div class="f" style="${box(513,158,598,186)}justify-content:flex-start;font-size:17px;color:#d01818;background:#cfcfcf"><span data-k="bwMeas" data-d="2" data-s="1"></span></div>`+T(589,175,'g','font-size:11px');
+  h+=G(610,156,795,190)+T(621,173,'Moisture','font-size:17px;color:#d01818')+`<div class="f" style="${box(697,160,793,188)}justify-content:flex-start;font-size:17px;color:#d01818;background:#cfcfcf"><span data-k="moist" data-d="2" data-s="1"></span></div>`+T(768,177,'%','font-size:11px');
+  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div>`+T(964,177,'m/min','font-size:11px');
+  h+=T(15,193,'Diver','font-size:12px;color:#444')+T(53,193,'300','font-size:12px')+`<div class="a up" style="${box(82,187,95,199)}font-size:9px;line-height:8px;text-align:center">&lsaquo;</div>`
+    +`<div class="a" style="${box(95,188,916,198)}background:#dcdcdc;border:1px solid #aaa"><div id="scanThumb" class="a up" style="top:-1px;width:14px;height:10px;background:#c8c8c8"></div></div>`
+    +T(909,197,'&rsaquo;','font-size:12px')+T(920,200,'3800','font-size:12px')+T(958,200,'Operation','font-size:11px;color:#444');
+  h+=G(0,205,322,283)+T(3,228,'BW Control','font:bold 17px Arial;color:#10106a')+R(105,210,232,248,'bw',2,'big',1)
+    +T(52,263,'SV','font-size:17px')+F(105,251,188,277,'111.00','w','bwSV')+T(190,266,'g/m2','font-size:11px')
+    +LEV(243,207,278,277,'bw')+T(282,219,'BW.A','font-size:11px')+T(282,268,'BW.M','font-size:11px');
+  h+=G(322,205,670,283)+T(365,221,'bottom FIC','font:bold 13px Arial')+R(450,210,532,236,'bFicVal',2,'w','','font-size:17px;justify-content:flex-start')
+    +MODE(557,223,635,243,'bFicMode')+T(380,237,'Flow<b>0.00</b>','font-size:8px')+T(380,249,'POS.<b>0.0</b>','font-size:8px')+T(442,252,'%','font-size:9px')
+    +B(382,258,447,276,'Flow','mode','data-act="msg:Flow control"')+F(450,253,532,279,'80.00','w','bFicSV')+T(537,268,'g/m2','font-size:11px')+PM(592,252,612,275,614,634,'bFicSV',1);
+  h+=G(673,205,1015,283)+T(707,227,'bottom CIC','font:bold 12px Arial')+R(805,214,885,240,'bCicVal',2,'w','','font-size:17px;justify-content:flex-start')
+    +MODE(913,224,990,243,'bCicMode')+T(685,253,'POS.<b>0.0</b>','font-size:8px')+T(745,253,'%','font-size:9px')
+    +T(782,266,'SV','font-size:17px')+F(807,253,885,278,'3.20','w','bCicSV')+T(887,266,'%','font-size:10px')+TRI(920,258)+PM(945,252,965,275,967,987,'bCicSV',0.05);
+  h+=`<svg id="chBW" class="a" style="left:0;top:290px" width="1010" height="240"></svg>`;
+  h+=T(193,538,'平均值 <span data-k="avg" data-d="2" style="font:11px SimSun,serif"></span>','font-size:12px;color:#1428d0')+T(399,536,'最大值 <span style="font:11px SimSun,serif" data-k="pmax" data-d="2"></span>','font-size:12px;color:#1428d0')
+    +T(602,535,'最小值 <span style="font:11px SimSun,serif" data-k="pmin" data-d="2"></span>','font-size:12px;color:#1428d0')+T(800,534,'均方差 <span style="font:11px SimSun,serif" data-k="pstd" data-d="2"></span>','font-size:12px;color:#1428d0');
+  h+=G(8,552,325,630)+T(14,583,'MP Control','font:bold 17px Arial;color:#10106a')+R(113,562,235,598,'mp',2,'big',1)+T(60,612,'SV','font-size:17px')+F(113,600,193,624,'7.00','w','mpSV')+T(205,614,'%','font-size:11px')
+    +LEV(258,562,286,622,'mp')+T(288,572,'MP.A','font-size:11px')+T(288,614,'MP.M','font-size:11px');
+  h+=G(330,552,540,628)+T(343,569,'PIC Control','font:13px Arial')+R(417,556,473,582,'pic',2,'w','','font-size:18px')+MODE(481,560,533,578,'picMode')
+    +T(338,607,'POS.<b>46.0</b>&nbsp; %','font-size:8px')+F(417,592,473,617,'30.00','w','picSV')+PM(492,593,512,617,516,536,'picSV',0.5);
+  h+=G(545,550,768,626)+T(565,566,'TOP FIC','font:bold 11px Arial')+R(640,555,690,580,'tFicVal',2,'w','','font-size:17px')+MODE(700,557,755,575,'tFicMode')
+    +T(568,581,'Flow<b>0.00</b>','font-size:8px')+T(568,593,'POS.<b>0.0</b>','font-size:8px')+T(620,594,'%','font-size:9px')+B(560,602,622,618,'Flow','mode','data-act="msg:Flow control"')
+    +F(627,597,688,621,'0.00','w','tFicSV')+T(690,610,'g/m2','font-size:10px')+PM(720,596,740,620,743,763,'tFicSV',1);
+  h+=G(770,550,1015,626)+T(810,567,'TOP CIC','font:bold 11px Arial')+R(885,555,950,580,'tCicVal',2,'w','','font-size:17px')+MODE(957,555,1010,575,'tCicMode')
+    +T(787,593,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp; %','font-size:8px')+TRI(950,582)+T(862,606,'SV','font-size:17px')+F(885,593,948,618,'3.50','w','tCicSV')+T(950,607,'%','font-size:10px')
+    +PM(968,592,988,616,992,1012,'tCicSV',0.05);
+  h+=`<svg id="chMP" class="a" style="left:0;top:640px" width="1010" height="192"></svg>`;
+  h+=G(1018,152,1216,300)+LED(1053,183,'measure')+T(1035,209,'measure','font-size:13px')+LED(1168,183,'pbw')+T(1132,204,'Paper Break','font-size:13px')+T(1155,221,'Wet','font-size:13px')
+    +LED(1113,229,'zero')+T(1072,251,'Zero Signal','font-size:13px')+LED(1052,252,'shut')+T(1046,282,'Shut','font-size:13px')+LED(1168,252,'pb')+T(1128,278,'Paper Break','font-size:13px');
+  h+=G(1018,300,1216,396)+T(1124,321,'Correction','font-size:16px','c')+B(1038,340,1147,385,'Man<br>Correct','dk','data-act="mancorr"','font-size:16px')+LED(1175,362,'corr');
+  h+=G(1018,396,1216,565)+T(1117,411,'Radiuationk','font-size:16px','c')+T(1117,433,'Control','font-size:16px','c')
+    +B(1075,452,1157,478,'Measure','','id="bMeas" data-act="rad:1"','font-size:15px')+B(1077,495,1157,521,'Shut','','id="bShut" data-act="rad:0"','font-size:15px')+T(1111,544,'Auto measure','font-size:16px','c');
+  h+=G(1018,565,1216,640)+T(1121,584,'Trend Mode','font-size:16px','c')+B(1035,602,1197,632,'Real &amp; Previous','mode','id="bTrend" data-act="trendmode"','font-size:15px');
+  h+=G(1018,640,1216,716)+T(1131,663,'Paper Type','font-size:16px','c')+B(1071,680,1168,708,'type1','mode','id="bPtype" data-act="ptype"','font-size:15px');
+  h+=G(1018,716,1216,832)+T(1113,734,'Scan Control','font-size:16px','c')+LED(1085,760,'remote',10)+T(1122,760,'Remote','font-size:16px')
+    +T(1037,785,'Auto','font-size:15px')+LEV(1075,774,1102,832,'scan')+T(1117,785,'Fixed','font-size:15px')+LEV(1160,774,1187,832,'loop')+T(1020,825,'Manual','font-size:13px')+T(1118,825,'Loop','font-size:13px');
+  const TR=[['bw','BW Trend',160,265],['mp','MP Trend',280,386],['ash','ASH Trend',403,507],['flow','Flow Trend',524,628],['cons','Consistency Trend',645,749],['steam','Steam',765,870]];
+  h+=`<div class="a" style="${box(1220,152,1586,832)}overflow:hidden">`;
+  TR.forEach(([k,t,y1,y2])=>{h+=`<div class="a" style="left:8px;top:${y1-152}px;width:18px;height:${y2-y1}px;writing-mode:vertical-rl;font-size:11px;text-align:center">${t}</div><svg id="tr-${k}" class="a" style="left:27px;top:${y1-152}px" width="341" height="${y2-y1}"></svg>`;});
+  h+='</div>';
+  return h;
+}
+const TRCFG={bw:[111.20,111.35,0.05,2],mp:[2.90,3.10,0.05,2],ash:[0,10,2.5,1],flow:[0,10,2.5,1],cons:[0,10,2.5,1],steam:[0,10,2.5,1]};
 
-/* =====================================================================
-   Screen: CONTROL.PARAM
-   ===================================================================== */
-(function(){
-  let h=G(4,4,132,300)+L(22,124,'Control<br>Parameter<br>&nbsp;&nbsp;Setting','font-size:18px;text-align:center;white-space:normal;line-height:24px');
-  h+=G(138,4,1458,126)+L(146,8,'Control Parameter Setting-Loop','font-size:19px');
-  const c1=[186,286,386,486,586,686,786,886,986,1096,1206,1316],t1=['I','P','D','Sampling','Accuracy','W','Contr.Max.','Contr.Min.','SV Step','Polarity','PID result','Offset'];
-  t1.forEach((t,i)=>h+=L(c1[i]+(t.length<2?36:0),34,t,'font-size:17px'));
-  const r1={BW:['10.0','20.0','1.0','3.0','0.02','50.0','10.0','-10.0','0.05000','positive','0.0000','-80.0000'],MP:['10.0','20.0','0.0','3.0','0.50','50.0','10.0','-10.0','0.05000','negative','0.0000','7.0000']};
-  Object.entries(r1).forEach(([n,v],j)=>{const y=60+j*34;h+=L(146,y+2,n,'font-size:17px');
-    v.forEach((x,i)=>h+= i==9?B(c1[i],y,92,28,x,'','data-act="pol"'):F(c1[i],y,92,x));});
-  h+=G(138,132,1108,172)+L(146,134,'Control Parameter Setting-Each Valve','font-size:19px');
-  const c2=[186,286,386,486,586,686,786,886,996,1106],t2=['I','P','D','Sampling','Accuracy','W','SV Step','Polarity','PID result','Offset'];
-  t2.forEach((t,i)=>h+=L(c2[i]+(t.length<2?36:0),158,t,'font-size:17px'));
-  const r2={CIC:['8.0','20.0','0.0','4.0','0.05','100.0','0.05000','negative','0.0000','0.0000'],FIC:['5.0','15.0','0.0','3.0','0.02','20.0','0.05000','positive','0.0000','4.0000'],PIC:['10.0','20.0','0.0','3.0','0.02','80.0','0.05000','positive','6.9395','0.1257']};
-  Object.entries(r2).forEach(([n,v],j)=>{const y=184+j*40;h+=L(146,y+2,n,'font-size:17px');
-    v.forEach((x,i)=>h+= i==7?B(c2[i],y,92,28,x,'','data-act="pol"'):F(c2[i],y,92,x));});
-  h+=G(1248,132,152,172)+L(1254,140,'Consis.low.lt.','font-size:11px')+L(1330,140,'Consis.up lt.','font-size:11px')+F(1256,166,64,'-1.0')+F(1328,166,64,'5.0')
-    +L(1254,206,'Note: when the concentration is outside the high limit or low limit, the flow valve will be in a state of no control.','font-size:11px;white-space:normal;width:142px');
-  h+=G(1402,132,194,172)+L(1412,138,'Flow control way','font-size:17px')+LEV(1420,180,'flowC')+L(1452,176,'Vlave position<br>control','font-size:14px')+L(1452,240,'Flow control','font-size:14px');
+/* ============================ CONTROL.PARAM ============================ */
+function scrCtrl(){
+  let h=G(5,150,125,462)+`<div class="a up" style="${box(10,185,110,420)}background:#cfcfcf"></div>`+T(60,278,'Control','font-size:16px','c')+T(60,300,'Parameter','font-size:16px','c')+T(60,323,'Setting','font-size:16px','c');
+  h+=G(125,150,1590,272)+T(131,166,'Control Parameter Setting-Loop','font-size:18px');
+  const cx=[278,376,472,570,666,767,865,968,1070,1175,1277,1380],hd=['I','P','D','Sampling','Accuracy','W','Contr.Max.','Contr.Min.','SV Step','Polarity','PID result','Offset'];
+  hd.forEach((t,i)=>h+=T(cx[i],i<3?189:192,t,'font-size:16px','c'));
+  const r1=[['BW',207,['10.0','20.0','1.0','3.0','0.02','50.0','10.0','-10.0','0.05000','positive','0.0000','-80.0000']],['MP',239,['10.0','20.0','0.0','3.0','0.50','50.0','10.0','-10.0','0.05000','negative','0.0000','7.0000']]];
+  r1.forEach(([n,y,v])=>{h+=T(225,y+9,n,'font-size:15px','r');v.forEach((x,i)=>h+=i==9?B(cx[i]-41,y-1,cx[i]+41,y+24,x,'','data-act="pol"','font-size:15px'):F(cx[i]-42,y,cx[i]+42,y+25,x));});
+  h+=G(125,272,1228,462)+T(140,289,'Control Parameter Setting-Each Valve','font-size:18px');
+  const c2=[277,375,472,568,666,765,865,967,1068,1172],h2=['I','P','D','Sampling','Accuracy','W','SV Step','Polarity','PID result','Offset'];
+  h2.forEach((t,i)=>h+=T(c2[i],i<3?305:310,t,'font-size:16px','c'));
+  [['CIC',325,['8.0','20.0','0.0','4.0','0.05','100.0','0.05000','negative','0.0000','0.0000']],['FIC',368,['5.0','15.0','0.0','3.0','0.02','20.0','0.05000','positive','0.0000','4.0000']],['PIC',412,['10.0','20.0','0.0','3.0','0.02','80.0','0.05000','positive','6.9395','0.1257']]]
+   .forEach(([n,y,v])=>{h+=T(230,y+11,n,'font-size:15px','r');v.forEach((x,i)=>h+=i==7?B(c2[i]-40,y,c2[i]+40,y+26,x,'','data-act="pol"','font-size:15px'):F(c2[i]-42,y,c2[i]+42,y+26,x));});
+  h+=G(1230,280,1430,462)+T(1280,311,'Consis.low.lt.','font-size:12px','c')+T(1377,311,'Consis.up lt.','font-size:12px','c')+F(1240,348,1323,375,'-1.0')+F(1335,348,1418,375,'5.0')
+    +`<div class="a" style="${box(1238,388,1424,456)}font-size:11px;line-height:13px;color:#222">Note: when the concentration is outside the high limit or low limit, the flow valve will be in a state of no control.</div>`;
+  h+=G(1432,280,1590,462)+T(1440,304,'Flow control way','font-size:17px')+LEV(1440,352,1480,432,'flowC')+T(1486,360,'Vlave position','font-size:14px')+T(1490,380,'control','font-size:14px')+T(1486,423,'Flow control','font-size:14px');
+  h+=G(5,470,390,660)+T(196,489,'BW special curve contant','font-size:17px','c')+T(67,525,'B','font-size:15px','c')+T(188,525,'C','font-size:15px','c')+T(310,525,'D','font-size:15px','c')
+    +F(25,538,108,560,'+485.4946')+F(145,538,228,560,'+0.4682')+F(268,538,350,560,'-0.7499')+T(20,588,'x middle valueBW vaid data','font-size:15px')+T(265,588,'waiting time','font-size:15px')
+    +F(25,603,108,625,'-0.0671')+F(145,603,228,625,'0.10')+F(268,603,350,625,'30000')+T(356,615,'S','font-size:15px');
+  h+=G(393,470,572,660)+T(483,490,'MP special','font-size:17px','c')+T(483,515,'curve contant','font-size:17px','c')+B(413,530,552,650,'Moisture<br>Parameter<br>Setting','','data-act="msg:Moisture Parameter Setting"','font-size:16px;line-height:22px');
+  h+=G(575,470,903,660)+`<div class="a" style="${box(578,472,900,490)}overflow:hidden"><div class="t" style="left:8px;top:2px;font-size:16px;transform:translateY(-35%)">important parameters of the system</div></div>`;
+  ['Zero position detected signal is high','with consistency two wires type','in scanning test','with BW valve position','With auto flow Cal.'].forEach((t,i)=>h+=`<label class="t" style="left:595px;top:${524+i*30}px;transform:translateY(-50%);font-size:15px;cursor:pointer;display:flex;align-items:center"><input type="checkbox" style="margin:0 12px 0 0;width:14px;height:14px">${t}</label>`);
+  h+=G(905,470,1228,660)+T(1058,494,'Cal.correct data','font-size:17px','c');
+  [['pulp radio','1.0000'],['paper width error','0.0000'],['BW Reference current','14.7715'],['Correct alarm error','20.0000'],['Correct data','1.0000']].forEach(([t,v],i)=>h+=T(1108,521+i*30.5,t,'font-size:14px','r')+F(1118,510+i*30.5,1200,534+i*30.5,v));
+  h+=G(1230,470,1590,630)+T(1414,498,'Heat baseboard','font-size:17px','c')+T(1250,537,'Pulse width:','font-size:15px')+F(1345,525,1425,550,'10')+T(1435,540,'s','font-size:14px')
+    +T(1250,574,'Duty cycle:','font-size:15px')+F(1345,560,1425,586,'40')+T(1433,573,'%','font-size:14px')+LEV(1460,515,1490,585,'heat')+T(1505,524,'ON','font-size:15px')+T(1505,573,'OFF','font-size:15px')
+    +T(1235,595,'Explain:','font-size:14px')+T(1235,616,'heat time=pulse width*duty cycle','font-size:14px');
+  h+=G(1230,630,1590,662)+T(1245,647,'Mechanical correction','font-size:17px')+B(1448,632,1570,661,'Start Machine','','data-act="msg:Mechanical correction started"','font-size:15px');
+  h+=G(5,670,118,830)+T(60,760,'Paper','font-size:17px','c')+T(60,785,'selection','font-size:17px','c')+G(120,670,1590,830)+B(168,763,305,790,'TYPE&nbsp;&nbsp;1','yel','id="bType" data-act="ptype"');
+  const c3=[471,572,673,781,881];['BW slope','BW offset','SW','SBW','MP offset'].forEach((t,i)=>h+=T(c3[i],690,t,'font-size:15px','c'));
+  for(let r=0;r<4;r++){const y=705+r*32;h+=T(363,y+11,'TYPE '+(r+1),'font-size:15px');
+    ['+1.000','+0.00','+1.0000','+1.0000',r==0?'+3.0000':'+0.0000'].forEach((v,i)=>h+=F(c3[i]-41,y,c3[i]+41,y+24,v));}
+  return h;
+}
 
-  h+=G(4,308,420,180)+L(110,312,'BW special curve contant','font-size:19px')
-    +L(70,340,'B','font-size:17px')+L(210,340,'C','font-size:17px')+L(345,340,'D','font-size:17px')
-    +F(20,364,110,'+485.4946','red')+F(160,364,110,'+0.4682')+F(300,364,110,'-0.7499')
-    +L(14,404,'x middle valueBW vaid data','font-size:16px')+L(300,404,'waiting time','font-size:16px')
-    +F(20,430,110,'-0.0671')+F(160,430,110,'0.10')+F(300,430,110,'30000')+L(414,434,'S','font-size:15px');
-  h+=G(426,308,190,180)+L(470,312,'MP special<br>curve contant','font-size:18px;text-align:center')+B(446,366,150,110,'Moisture<br>Parameter<br>Setting','','style="font-size:18px" data-act="msg:Moisture Parameter Setting window"');
-  h+=G(618,308,380,180)+L(640,310,'Important parameters of the system','font-size:17px');
-  ['Zero position detected signal is high','with consistency two wires type','in scanning test','with BW valve position','With auto flow Cal.'].forEach((t,i)=>
-    h+=`<label class="lbl" style="${P(640,342+i*28)};font-size:16px;cursor:pointer"><input type="checkbox" style="margin-right:12px">${t}</label>`);
-  h+=G(1000,308,300,180)+L(1100,312,'Cal.correct data','font-size:18px');
-  [['pulp radio','1.0000'],['paper width error','0.0000'],['BW Reference current','14.7715'],['Correct alarm error','20.0000'],['Correct data','1.0000']].forEach(([t,v],i)=>
-    h+=LR(1180,340+i*28,t,'font-size:15px')+F(1192,338+i*28,100,v));
-  h+=G(1302,308,294,180)+L(1400,312,'Heat baseboard','font-size:18px')
-    +L(1312,344,'Pulse width:','font-size:15px')+F(1410,340,80,'10')+L(1496,344,'s','font-size:15px')
-    +L(1312,376,'Duty cycle:','font-size:15px')+F(1410,372,80,'40')+L(1496,376,'%','font-size:15px')
-    +LEV(1528,336,'heat')+L(1560,334,'ON','font-size:15px')+L(1560,384,'OFF','font-size:15px')
-    +L(1312,404,'Explain:<br>heat time=pulse width*duty cycle','font-size:13px')
-    +L(1308,456,'Mechanical correction','font-size:14px')+B(1464,450,124,28,'Start Machine','','data-act="msg:Mechanical correction started"');
-
-  h+=G(4,492,130,204)+L(32,570,'Paper<br>selection','font-size:18px;text-align:center')+G(136,492,1460,204)
-    +B(260,590,150,32,'TYPE&nbsp;&nbsp;1','yel','id="bType" data-act="ptype"');
-  ['BW slope','BW offset','SW','SBW','MP offset'].forEach((t,i)=>h+=L(506+i*118,500,t,'font-size:16px'));
-  for(let r=0;r<4;r++){h+=L(430,530+r*38,'TYPE '+(r+1),'font-size:16px');
-    ['+1.000','+0.00','+1.0000','+1.0000',r==0?'+3.0000':'+0.0000'].forEach((v,i)=>h+=F(498+i*118,528+r*38,96,v));}
-  $('#s-ctrl').innerHTML=h;
-})();
-
-/* =====================================================================
-   Screen: SENSOR.PARAM
-   ===================================================================== */
-(function(){
+/* ============================ SENSOR.PARAM ============================ */
+function scrSens(){
   let h='';
-  const cons=(x,t,k)=>{let s=G(x,4,x?530:660,170)+L(x+(x?230:250),10,t,'font-size:17px')
-     +L(x+40,44,'Data point','font-size:16px')+F(x+130,40,80,'2')+L(x+240,44,'Signal','font-size:16px')+R(x+296,40,80,k)+L(x+392,36,'Signal<br>low lt.','font-size:14px;line-height:15px')+F(x+450,40,80,'4.20');
-     s+=L(x+66,84,'Signal','font-size:16px')+L(x+28,120,'Consistency','font-size:16px');
-     ['4.00','20.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(x+130+i*78,80,74,v));
-     ['1.00','6.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(x+130+i*78,116,74,v));return s;};
-  h+=cons(4,'mixing Consistence(%)','mixSig').replace('width:660px','width:664px');
-  h+=cons(670,'chest consistence(%)','chestSig');
-  h+=G(1202,4,190,170)+L(1210,10,'Steam pressure(bar)PIC','font-size:16px')+L(1224,64,'4mA','font-size:16px')+F(1280,60,96,'0.0')+L(1220,110,'20mA','font-size:16px')+F(1280,106,96,'1000.0');
-  h+=G(1394,4,202,170)+L(1400,10,'Machine speed Cal.(m/m','font-size:16px')+L(1404,64,'4mA/0V','font-size:15px')+F(1490,60,96,'0.0')+L(1400,110,'20mA/10V','font-size:15px')+F(1490,106,96,'300.0');
+  const cons=(x0,x1,tc,lab,dpR,sigF,k,lowL,lowF,cols,yS,yC,yt)=>{let s=G(x0,152,x1,320)+T(tc,yt,lab,'font-size:16px','c')
+     +T(dpR,213,'Data point','font-size:15px','r')+F(cols[0][0],200,cols[0][1],226,'2')+T(sigF[0],213,'Signal','font-size:15px')+R(sigF[1],200,sigF[2],226,k,2)
+     +T(lowL,205,'Signal','font-size:14px','c')+T(lowL,222,'low lt.','font-size:14px','c')+F(lowF[0],200,lowF[1],226,'4.20')
+     +T(dpR,yS+13,'Signal','font-size:15px','r')+T(dpR,yC+13,'Consistency','font-size:15px','r');
+     ['4.00','20.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(cols[i][0],yS,cols[i][1],yS+26,v));['1.00','6.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(cols[i][0],yC,cols[i][1],yC+26,v));return s;};
+  h+=cons(5,648,348,'mixing Consistence(%)',133,[257,305,390],'mixSig',453,[477,558],[[137,220],[222,305],[307,390],[392,475],[477,560]],238,273,178);
+  h+=cons(650,1180,940,'chest consistence(%)',738,[858,905,988],'chestSig',1050,[1075,1157],[[742,823],[825,905],[907,988],[990,1072],[1075,1157]],235,270,177);
+  h+=G(1183,152,1383,320)+T(1190,178,'Steam pressure(bar)PIC','font-size:16px')+T(1222,232,'4mA','font-size:16px')+F(1277,218,1357,245,'0.0')+T(1213,271,'20mA','font-size:16px')+F(1277,258,1357,284,'1000.0');
+  h+=G(1385,152,1590,320)+T(1390,172,'Machine speed Cal.(m/m','font-size:16px')+T(1398,226,'4mA/0V','font-size:15px')+F(1500,213,1580,240,'0.0')+T(1405,265,'20mA/10V','font-size:15px')+F(1500,252,1580,278,'300.0');
+  h+=G(5,322,405,562)+T(215,349,'BW sensor data','font-size:18px','c');
+  [['BW sampling current','bwCur','mA'],['Zero current','14.7715','mA'],['Radiation close current','+4.0000','mA'],['x middle value','xmid',''],['Current Cal.value','calVal','g/m^2']].forEach(([t,k,u],i)=>{const y=[381,419,455,492,531][i];
+    h+=T(210,y,t,'font-size:15px','r')+(/^[a-z]/.test(k)?R(215,y-13,297,y+13,k,4):F(215,y-13,297,y+13,k))+T(302,y-2,u,'font-size:15px');});
+  h+=G(408,322,802,456)+T(605,341,'Radiation sources control','font-size:16px','c')+B(452,360,550,383,'Time reset','','data-act="msg:Radiation timer reset"','font-size:13px')+B(557,360,657,383,'Manual correct','','data-act="mancorr"','font-size:13px')
+    +T(712,366,'Radiation','font-size:11px;color:#444','c')+T(712,382,'sources control','font-size:11px;color:#444','c')
+    +T(556,404,'Correct period','font-size:13px','r')+F(565,390,645,415,'3600.0')+T(556,434,'Sampling time','font-size:13px','r')+F(565,420,645,445,'25.0')
+    +LED(664,414,'radled',6)+B(687,395,750,414,'Measure','','id="bMeas2" data-act="rad:1"','font-size:12px')+B(687,420,750,440,'Shut','','id="bShut2" data-act="rad:0"','font-size:12px');
+  h+=G(408,458,802,562)+T(593,477,'BW calibration sampling','font-size:16px','c')+B(423,508,518,538,'Start sampling','','data-act="msg:Sampling started"','font-size:13px')
+    +T(523,507,'Sampling middle value','font-size:13px')+T(585,538,'Sensor signal','font-size:13px');
+  h+=G(803,322,1303,562)+T(1083,346,'IR moisture sensor data','font-size:18px;text-decoration:underline','c');
+  [['MOI current','moiCur',390],['Zero current','4.0292',427],['Dry current','4.0247',467],['Zero current','4.0247',505]].forEach(([t,k,y])=>
+    h+=T(905,y,t,'font-size:15px','r')+(k=='moiCur'?R(912,y-13,990,y+13,k,4):F(912,y-13,990,y+13,k))+T(997,y,'mA','font-size:15px'));
+  h+=T(1175,394,'Sensor temp. current','font-size:15px','r')+R(1183,381,1265,407,'sTempCur',4)+T(1268,394,'mA','font-size:15px')
+    +T(1175,432,'Zero current','font-size:15px','r')+F(1183,419,1265,445,'3.5549')+T(1268,432,'mA','font-size:15px')
+    +T(1175,470,'Sensor temp.','font-size:15px','r')+R(1183,457,1265,483,'sTemp',4)+T(1270,472,'°C','font-size:15px');
+  h+=G(1305,322,1590,562)+T(1462,343,'IR moisture sensor data','font-size:17px','c');
+  [['Moisture weight','mweight','g'],['Moisture content','0.0000','%'],['Dry&nbsp; BW weight','0.0000','g'],['Static dry&nbsp; BW weight','-26.2714','g'],['BW','0.0000','g']].forEach(([t,k,u],i)=>{const y=[376,413,454,494,533][i];
+    h+=T(1463,y,t,'font-size:14px','r')+(k=='mweight'?R(1468,y-13,1550,y+13,k,4):F(1468,y-13,1550,y+13,k))+T(1555,y-2,u,'font-size:15px');});
+  h+=G(5,565,125,835)+T(65,704,'Control','font-size:19px','c')+T(65,730,'Parameter','font-size:19px','c')+T(65,755,'Setting','font-size:19px','c');
+  h+=G(125,565,718,770)+T(445,589,'BW','font-size:15px','c')+T(590,587,'MP','font-size:15px','c');
+  [['X scale Max.','3000.00','mm'],['X scale Min.','100.00','mm'],['Y axis scale','2.00',''],['Tolerance line +/-','2.00','']].forEach(([t,v,u],i)=>{const y=[620,658,697,736][i];
+    h+=T(368,y,t,'font-size:15px','r')+F(405,y-13,487,y+13,v)+T(493,y-2,u,'font-size:15px')+F(548,y-13,628,y+13,v)+T(636,y-2,u,'font-size:15px');});
+  h+=G(720,565,1375,770)+T(1113,581,'Scanning parameter','font-size:16px','c');
+  [['Start position','300.00'],['End position','3800.00'],['Fixed point deviation','1000.00'],['Fixed point','40.00'],['mm/pulse','0.75'],['Scanning speed','35.00']].forEach(([t,v],i)=>{const y=586+i*31.4;
+    h+=T(865,y,t,'font-size:13px','r')+F(872,y-13,950,y+13,v,'',i==5?'freq':'',2)+T(960,y-2,i==5?'%':'mm','font-size:15px');});
+  [['Moving back speed when paper break','15.00','%'],['Moving speed of scanning slow down','10.00','%'],['The distance of scanning slow down','100.00','mm']].forEach(([t,v,u],i)=>{const y=626+i*32;
+    h+=T(1240,y,t,'font-size:13px','r')+F(1245,y-13,1327,y+13,v)+T(1338,y,u,'font-size:15px');});
+  h+=B(1078,720,1250,748,'OK','','data-act="msg:Scanning parameters applied"','font-size:18px');
+  h+=G(1378,565,1590,770)+T(1487,581,'Fixed point position','font-size:16px','c');
+  ['500.00','1000.00','1500.00','2000.00','2500.00'].forEach((v,i)=>h+=T(1405,611+i*31,'P'+(i+1),'font-size:15px','c')+F(1452,599+i*31,1548,623+i*31,v));
+  h+=G(125,772,422,835)+T(264,790,'Paper break valid range','font-size:16px','c')+T(162,826,'Start point','font-size:15px')+F(245,813,330,839,'500.0')+T(340,826,'mm','font-size:15px');
+  h+=G(425,772,718,835)+T(573,787,'Delay parameter(100ms)','font-size:16px','c')+T(515,821,'BW','font-size:14px','c')+T(625,821,'MP','font-size:14px','c');
+  h+=G(720,772,1215,835)+T(957,786,'CD partition parameter','font-size:16px','c')+T(743,820,'Number of lip','font-size:13px')+F(833,806,917,832,'2.00')+F(920,806,1005,832,'18.00')+T(1020,823,'Purpose:&nbsp; To align the','font-size:13px');
+  h+=G(1218,772,1590,835)+`<label class="t" style="left:1230px;top:830px;transform:translateY(-50%);font-size:13px"><input type="checkbox" style="margin:0 8px 0 0">Check the edge of paper automatically</label>`;
+  return `<div class="a" style="${box(0,150,1586,832)}overflow:hidden"><div class="a" style="left:0;top:-150px;width:1586px;height:1000px">${h}</div></div>`;
+}
 
-  h+=G(4,178,416,236)+L(150,184,'BW sensor data','font-size:20px');
-  [['BW sampling current','bwCur','mA',4],['Zero current',null,'mA','14.7715'],['Radiation close current',null,'mA','+4.0000'],['x middle value','xmid','',4],['Current Cal.value','calVal','g/m^2',4]].forEach(([t,k,u,v],i)=>{
-    const y=216+i*38;h+=LR(240,y+3,t,'font-size:16px')+(k?R(246,y,84,k,v):F(246,y,84,v))+L(336,y+2,u,'font-size:16px');});
-  h+=G(422,178,388,128)+L(530,182,'Radiation sources control','font-size:17px')
-    +B(436,206,104,24,'Time reset','','data-act="msg:Radiation timer reset"')+B(544,206,104,24,'Manual correct','','style="font-size:13px" data-act="mancorr"')+L(660,204,'Radiation<br>sources control','font-size:12px;text-align:center')
-    +L(450,244,'Correct period','font-size:15px')+F(556,240,84,'3600.0')+L(450,276,'Sampling time','font-size:15px')+F(556,272,84,'25.0')
-    +LED(650,256,'radled')+B(690,244,98,22,'Measure','','id="bMeas2" data-act="rad:1"')+B(690,274,98,22,'Shut','','id="bShut2" data-act="rad:0"');
-  h+=G(422,308,388,106)+L(530,312,'BW calibration sampling','font-size:17px')+B(436,346,104,34,'Start sampling','','style="font-size:13px" '+'data-act="msg:BW calibration sampling started"')
-    +L(548,336,'Sampling middle value','font-size:14px')+L(600,372,'Sensor signal','font-size:14px');
-  h+=G(812,178,560,236)+L(960,184,'IR moisture sensor data','font-size:20px;text-decoration:underline');
-  [['MOI current','moiCur'],['Zero current','4.0292'],['Dry current','4.0247'],['Zero current','4.0247']].forEach(([t,k],i)=>{const y=220+i*40;
-    h+=LR(926,y+3,t,'font-size:16px')+(k.startsWith('4.')?F(934,y,86,k):R(934,y,86,k,4))+L(1026,y+3,'mA','font-size:16px');});
-  h+=L(1050,226,'Sensor temp. current','font-size:16px')+R(1206,222,86,'sTempCur',4)+L(1298,226,'mA','font-size:16px')
-    +L(1110,266,'Zero current','font-size:16px')+F(1206,262,86,'3.5549')+L(1298,266,'mA','font-size:16px')
-    +L(1100,306,'Sensor temp.','font-size:16px')+R(1206,302,86,'sTemp',4)+L(1298,306,'°C','font-size:16px');
-  h+=G(1374,178,222,236)+L(1390,184,'IR moisture sensor data','font-size:17px');
-  [['Moisture weight','mweight','g'],['Moisture content','0.0000','%'],['Dry  BW weight','0.0000','g'],['Static dry BW weight','-26.2714','g'],['BW','0.0000','g']].forEach(([t,k,u],i)=>{const y=212+i*40;
-    h+=LR(1496,y+3,t,'font-size:13px')+(k==='mweight'?R(1500,y,76,k,4):F(1500,y,76,k))+L(1580,y+3,u,'font-size:13px');});
+/* ============================ HISTORY ============================ */
+function scrHist(){
+  const tb=(y)=>{let s=`<div class="a" style="${box(252,y,1588,y+24)}background:#ececec;border-bottom:1px solid #999"></div>`;
+    const ic=['?','▤','⏮','⏪','⏩','⏭','🔍','✥','↕','1:1','📈','◷','⛔','✲','▣','▨'],xs=[267,288,313,334,355,374,401,421,441,460,481,501,527,553,573,593],act={2:'hshift:-60',3:'hshift:-10',4:'hshift:10',5:'hshift:60',12:'hstop'};
+    ic.forEach((c,i)=>s+=`<div class="t clk" style="left:${xs[i]}px;top:${y+12}px;transform:translate(-50%,-50%);font-size:${i==9?9:12}px;${i==12?'color:#d00;':''}${i==13?'background:#9ac;':''}" ${act[i]?`data-act="${act[i]}"`:''}>${c}</div>`);return s;};
+  let h=`<div class="a" style="${box(0,150,248,525)}background:#bdbdbd"></div><div class="a" style="${box(0,527,248,835)}background:#bdbdbd"></div>`;
+  h+=`<div class="a up" style="${box(8,265,233,380)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,290,'Date 1','font-size:18px','c')
+    +`<select id="sel1" class="f yel" style="${box(30,317,213,348)}font:bold 15px Arial;text-align-last:center"><option>BW Curve</option><option>MP Curve</option><option>Steam Curve</option></select>`;
+  h+=`<div class="a up" style="${box(8,648,232,762)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,675,'Date 2','font-size:18px','c')
+    +`<select id="sel2" class="f yel" style="${box(32,698,213,730)}font:bold 15px Arial;text-align-last:center"><option>MP Curve</option><option>BW Curve</option><option>Steam Curve</option></select>`;
+  h+=`<div class="a" style="${box(250,152,1590,458)}background:#d6d6d6;border:1px solid #888"></div>`+tb(155)+`<svg id="hc1" class="a" style="left:252px;top:180px" width="1336" height="276"></svg>`;
+  h+=`<div class="a" style="${box(250,460,1590,518)}background:#fff;border:1px solid #888;overflow:hidden"><table id="htab" style="width:1336px;font:10px Arial;border-collapse:collapse"></table></div>`;
+  h+=`<div class="a" style="${box(250,528,1590,835)}background:#d6d6d6;border:1px solid #888"></div>`+tb(531)+`<svg id="hc2" class="a" style="left:252px;top:556px" width="1336" height="278"></svg>`;
+  return h;
+}
 
-  h+=G(4,418,96,200)+L(14,474,'Control<br>Parameter<br>Setting','font-size:16px;text-align:center')+G(102,418,620,200)
-    +L(510,424,'BW','font-size:17px')+L(650,424,'MP','font-size:17px');
-  [['X scale Max.','3000.00','mm'],['X scale Min.','100.00','mm'],['Y axis scale','2.00',''],['Tolerance line +/-','2.00','']].forEach(([t,v,u],i)=>{const y=452+i*40;
-    h+=LR(440,y+3,t,'font-size:16px')+F(468,y,96,v)+L(568,y+3,u,'font-size:15px')+F(608,y,96,v);});
-  h+=G(724,418,624,200)+L(1080,424,'Scanning parameter','font-size:17px');
-  [['Start position','300.00','mm'],['End position','3800.00','mm'],['Fixed point deviation','1000.00','mm'],['Fixed point','40.00','mm'],['mm/pulse','0.75','mm'],['Scanning speed','35.00','%']].forEach(([t,v,u],i)=>{const y=426+i*31;
-    h+=LR(884,y+3,t,'font-size:14px')+F(888,y,86,v,'',i==5?'freq':'',2)+L(978,y+3,u,'font-size:14px');});
-  [['Moving back speed when paper break','15.00','%'],['Moving speed of scanning slow down','10.00','%'],['The distance of scanning slow down','100.00','mm']].forEach(([t,v,u],i)=>{const y=452+i*34;
-    h+=L(1000,y+3,t,'font-size:12px')+F(1234,y,82,v)+L(1320,y+3,u,'font-size:13px');});
-  h+=B(1060,566,190,30,'OK','','style="font-size:18px" data-act="msg:Scanning parameters applied"');
-  h+=G(1350,418,246,200)+L(1400,424,'Fixed point position','font-size:17px');
-  ['500.00','1000.00','1500.00','2000.00','2500.00'].forEach((v,i)=>h+=L(1374,452+i*32,'P'+(i+1),'font-size:16px')+F(1420,450+i*32,100,v));
-  h+=G(102,620,320,78)+L(150,624,'Paper break valid range','font-size:16px')+L(120,662,'Start point','font-size:15px')+F(206,658,92,'500.0')+L(302,662,'mm','font-size:14px');
-  h+=G(424,620,300,78)+L(470,624,'Delay parameter(100ms)','font-size:16px')+L(470,650,'BW','font-size:14px')+L(620,650,'MP','font-size:14px')+F(440,670,90,'10')+F(590,670,90,'10');
-  h+=G(726,620,560,78)+L(900,624,'CD partition parameter','font-size:16px')+L(746,662,'Number of lip','font-size:15px')+F(850,658,80,'2.00')+F(940,658,80,'18.00')+L(1034,662,'Purpose:&nbsp; To align the lip','font-size:14px');
-  h+=G(1288,620,308,78)+`<label class="lbl" style="${P(1300,650)};font-size:14px"><input type="checkbox"> Check the edge of paper automatically</label>`;
-  $('#s-sens').innerHTML=h;
-})();
+/* ============================ REPORT ============================ */
+function scrRep(){
+  let h=T(808,245,'Reel report data','font-size:29px','c')+G(20,290,1577,474);
+  h+=T(30,338,'Shift NO.','font-size:18px')+`<select class="f yel" style="${box(112,325,240,352)}font:bold 15px 'Courier New'"><option>First Group</option><option>Second Group</option><option>Third Group</option></select>`;
+  h+=T(110,396,'Reel NO.','font-size:18px','r')+R(113,377,240,407,'reelNo',0,'l');
+  const LBL=(xr,y,t)=>T(xr,y,t,'font-size:18px','r');
+  h+=LBL(395,335,'Machine speed')+R(405,323,528,354,'speed',2,'l')+LBL(640,337,'Reel weight')+V(646,325,768,355,'0.00','l')+LBL(897,340,'Average BW')+V(905,325,1027,355,'0.00','l')
+    +LBL(1205,338,'Paper break count')+V(1210,323,1333,354,'0.00','l')+LBL(1440,338,'Work time')+R(1449,323,1560,354,'workTime',2,'l');
+  h+=LBL(395,393,'Paper width')+V(405,377,528,408,'8.96','l')+LBL(640,394,'Reel length')+V(646,378,768,409,'0.00','l')+LBL(897,397,'Average MP')+V(905,379,1027,410,'0.00','l')+LBL(1205,395,'Paper break time')+V(1210,378,1333,409,'0.00','l');
+  h+=`<label class="t" style="left:805px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with auto machine speed</label>
+      <label class="t" style="left:1130px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with checking paper edge automaticly</label>`;
+  h+=`<div class="a" style="${box(668,490,885,556)}background:#fff;border:1px solid #bbb">
+     <select style="position:absolute;${box(8,8,98,24)}font-size:10px"><option></option><option>11</option><option>12</option></select><span class="t" style="left:100px;top:16px;transform:translateY(-50%);font-size:8px">M</span>
+     <select style="position:absolute;${box(113,8,203,24)}font-size:10px"><option></option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><span class="t" style="left:206px;top:16px;transform:translateY(-50%);font-size:8px">D</span>
+     <div class="b" style="${box(8,34,104,58)}font:8px 'Courier New'" data-act="report:M(D)">M(D)Report</div><div class="b" style="${box(113,34,209,58)}font:8px 'Courier New'" data-act="report:Group(Reel)">Group(Reel)Report</div></div>`;
+  return h;
+}
 
-/* =====================================================================
-   Screen: HISTORY TREND
-   ===================================================================== */
-(function(){
-  const tbar=(y)=>`<div class="abs" style="${P(262,y,1330,24)};background:#e4e4e4;border-bottom:1px solid #aaa;font-size:15px;letter-spacing:6px;padding-left:8px;line-height:24px">
-    <span class="clk" data-act="msg:Help">?</span> ▤ <span class="clk" data-act="hshift:-99">⏮</span><span class="clk" data-act="hshift:-10">⏪</span><span class="clk" data-act="hshift:10">⏩</span><span class="clk" data-act="hshift:99">⏭</span> 🔍 ✥ ↕ 1:1 📈 ◷ <span class="clk" style="color:#d00" data-act="hstop">⛔</span> ✲ ▣ ▨</div>`;
-  let h=G(4,4,252,334)+G(4,342,252,354)+G(258,4,1338,334,'','in')+G(258,342,1338,354,'','in');
-  h+=G(14,130,230,104)+L(98,144,'Date 1','font-size:19px')+`<select id="sel1" class="fld yel" style="${P(34,180,190,30)};font-size:16px"><option>BW Curve</option><option>MP Curve</option><option>Steam Curve</option></select>`;
-  h+=G(14,470,230,104)+L(98,484,'Date 2','font-size:19px')+`<select id="sel2" class="fld yel" style="${P(34,520,190,30)};font-size:16px"><option>MP Curve</option><option>BW Curve</option><option>Steam Curve</option></select>`;
-  h+=tbar(8)+`<svg id="hc1" class="abs" style="${P(262,34)}" width="1330" height="240"></svg>`;
-  h+=`<table class="abs" style="${P(262,276)};width:1330px;font-size:11px;border-collapse:collapse;background:#fff" border="1" id="htab"></table>`;
-  h+=tbar(346)+`<svg id="hc2" class="abs" style="${P(262,372)}" width="1330" height="320"></svg>`;
-  $('#s-hist').innerHTML=h;
-})();
-
-/* =====================================================================
-   Screen: REPORT
-   ===================================================================== */
-(function(){
-  let h=L(690,80,'Reel report data','font-size:32px')+G(16,140,1568,192);
-  h+=L(30,180,'Shift NO.','font-size:19px')+`<select class="fld yel" style="${P(122,174,128,32)};font:bold 17px 'Courier New'"><option>First Group</option><option>Second Group</option><option>Third Group</option></select>`;
-  h+=L(40,234,'Reel NO.','font-size:19px')+R(122,226,128,'reelNo',0,'','', 'height:32px;line-height:28px');
-  const f=[['Machine speed','speed',282,170],['Paper width','8.96',300,234],['Reel weight','0.00',535,170],['Reel length','0.00',535,234],['Average BW','0.00',790,170],['Average MP','0.00',790,234],['Paper break count','0.00',1080,170],['Paper break time','0.00',1080,234]];
-  f.forEach(([t,v,x,y])=>h+=L(x+(t.length<12?40:0),y+6,t,'font-size:19px')+(v==='speed'?R(x+148,y,128,'speed',2,'','', 'height:32px;line-height:28px'):`<div class="fld" style="${P(x+(t.length>14?176:148),y,128)};height:32px;line-height:28px">${v}</div>`));
-  h+=L(1400,176,'Work time','font-size:19px')+R(1490,170,90,'workTime',2,'','','height:32px;line-height:28px');
-  h+=`<label class="lbl" style="${P(860,288)};font-size:19px"><input type="checkbox" style="width:18px;height:18px"> with auto machine speed</label>
-      <label class="lbl" style="${P(1180,288)};font-size:19px"><input type="checkbox" style="width:18px;height:18px"> with checking paper edge automaticly</label>`;
-  h+=`<div class="abs" style="${P(676,354,240,70)};background:#fff;border:1px solid #888">
-      <select style="${P(6,6,96,20)};position:absolute;font-size:11px"><option></option><option>2026-11</option><option>2026-12</option></select><span style="position:absolute;left:104px;top:8px;font-size:10px">M</span>
-      <select style="${P(120,6,96,20)};position:absolute;font-size:11px"><option></option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><span style="position:absolute;left:220px;top:8px;font-size:10px">D</span>
-      <button class="b3" style="${P(6,36,104,26)};position:absolute;font:10px 'Courier New'" data-act="report:M(D)">M(D)Report</button>
-      <button class="b3" style="${P(116,36,116,26)};position:absolute;font:10px 'Courier New'" data-act="report:Group">Group(Reel)Report</button></div>`;
-  $('#s-rep').innerHTML=h;
-})();
-
-/* =====================================================================
-   Screen: INFORMATION
-   ===================================================================== */
-(function(){
-  let h=G(4,4,360,690)+L(70,24,'Description Document','font-weight:bold;font-size:20px');
+/* ============================ INFORMATION (scanner) ============================ */
+function scrInfo(){
+  let h=G(8,155,336,832)+T(167,184,'Description Document','font-weight:bold;font-size:18px','c');
   ['Connection wiring form','Scanner installation drawing','Scanner installation requirement','Scanner structure drawing','Connection drawing inside scanner','Installation manual','Operation manual']
-   .forEach((t,i)=>h+=B(24,112+i*56,320,30,t,'doc',`data-act="doc:${t}"`));
-  h+=G(366,4,1230,690)+L(920,30,'Real Time Picture','font-weight:bold;font-size:20px;color:#10206a');
-  h+=`<svg class="abs" style="${P(376,84)}" width="1150" height="460" viewBox="0 0 1300 520">
-    <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".35" stop-color="#f4f4f4"/><stop offset="1" stop-color="#a0a0a0"/></linearGradient>
-    <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#e6e6e6"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient>
-    <pattern id="hatch" width="12" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="5" height="20" fill="#333"/></pattern></defs>
-    <rect x="80" y="16" width="1080" height="380" fill="#cfcfcf" stroke="#888" stroke-width="3"/>
-    <rect x="90" y="24" width="120" height="370" fill="#b8b8b8" stroke="#fff" stroke-width="2"/>
-    <rect x="98" y="34" width="104" height="100" fill="#8e8e8e" stroke="#eee"/><text x="150" y="54" text-anchor="middle" font-size="13" fill="#fff">Frequency</text><text x="150" y="70" text-anchor="middle" font-size="13" fill="#fff">converter</text>
-    <rect x="124" y="88" width="46" height="20" fill="#d8d8d8"/><text id="iFreq" x="147" y="103" text-anchor="middle" font-size="13" fill="#777">35.0</text><text x="180" y="102" font-size="12" fill="#fff">%</text><text x="150" y="126" text-anchor="middle" font-size="13" fill="#fff">Speed</text>
-    <rect x="98" y="146" width="104" height="100" fill="#8e8e8e" stroke="#eee"/><text x="150" y="168" text-anchor="middle" font-size="13" fill="#fff">Encoder</text>
-    <rect x="124" y="196" width="50" height="20" fill="#d8d8d8"/><text id="iEnc" x="149" y="211" text-anchor="middle" font-size="13" fill="#777">0</text><text x="150" y="238" text-anchor="middle" font-size="13" fill="#fff">Position</text>
-    <rect x="98" y="260" width="104" height="110" fill="#8e8e8e" stroke="#eee"/><text x="150" y="282" text-anchor="middle" font-size="13" fill="#fff">Solenoid</text><text x="150" y="298" text-anchor="middle" font-size="13" fill="#fff">valve</text>
-    <rect id="iSol" x="138" y="310" width="22" height="32" fill="#e01010" stroke="#fff" class="clk" data-act="sol"/>
-    <rect x="216" y="20" width="934" height="92" fill="url(#beam)" stroke="#888"/>
-    <rect x="216" y="300" width="934" height="92" fill="url(#beam)" stroke="#888"/>
-    <rect x="1150" y="20" width="96" height="374" fill="url(#col)" stroke="#888"/>
-    <rect x="200" y="166" width="8" height="34" fill="#c00"/>
-    <line x1="420" y1="210" x2="1120" y2="210" stroke="#fff" stroke-width="3"/>
-    <g id="iHead"><rect x="240" y="24" width="100" height="60" fill="#7d7d7d" stroke="#eee"/><text x="290" y="44" text-anchor="middle" font-size="13" fill="#fff">Zero switch</text><rect x="284" y="52" width="10" height="26" fill="#e01010"/>
-      <rect x="248" y="96" width="92" height="190" fill="#c8c8c8" stroke="#999"/><path d="M270 120 L280 104 h28 l10 16 v36 h-48z" fill="#e8e8e8" stroke="#555"/><text x="294" y="140" text-anchor="middle" font-size="10">P.B Switch</text>
-      <circle cx="276" cy="152" r="4" fill="#e01010"/><circle cx="312" cy="152" r="4" fill="#e01010"/><path d="M234 176 h120 M240 186 h108 M234 196 h120" stroke="#444" stroke-width="2"/><path d="M270 206 h48 l10 30 -10 20 h-48 l-10-20z" fill="#e8e8e8" stroke="#555"/></g>
-    <rect x="218" y="384" width="24" height="10" fill="#eee" stroke="#666"/><text x="244" y="410" font-size="16">Limit switch</text>
-    <rect x="1112" y="384" width="24" height="10" fill="#eee" stroke="#666"/><text x="1000" y="422" font-size="16">Limit switch</text>
-    <rect x="1250" y="20" width="4" height="22" fill="#666"/><rect x="1250" y="60" width="4" height="70" fill="#666"/><rect x="1250" y="180" width="4" height="16" fill="#666"/><rect x="1250" y="208" width="4" height="16" fill="#666"/><rect x="1250" y="232" width="4" height="16" fill="#666"/>
-    <rect x="44" y="400" width="190" height="66" fill="#fff" stroke="#333" stroke-width="3"/><path d="M64 418h20M94 418h20M124 418h20M154 418h20M184 418h20M64 434h20M94 434h20M124 434h20M154 434h20M184 434h20M64 450h20M94 450h20M124 450h20M154 450h20M184 450h20" stroke="#333" stroke-width="3"/>
-    <rect x="1094" y="412" width="190" height="62" fill="#fff" stroke="#333" stroke-width="3"/><path d="M1110 428h20M1140 428h20M1170 428h20M1200 428h20M1230 428h20M1110 444h20M1140 444h20M1170 444h20M1200 444h20M1230 444h20M1110 460h20M1140 460h20M1170 460h20M1200 460h20M1230 460h20" stroke="#333" stroke-width="3"/>
-    <rect x="0" y="476" width="1300" height="22" fill="url(#hatch)"/><line x1="0" y1="476" x2="1300" y2="476" stroke="#333" stroke-width="3"/>
+    .forEach((t,i)=>h+=B(28,269+i*49.5,318,296+i*49.5,t,'doc',`data-act="doc:${t}"`));
+  h+=G(338,155,1586,832)+T(984,192,'Real Time Picture','font-weight:bold;font-size:18px;color:#0e1e6e','c');
+  const hatchBox=(x1,y1,x2,y2)=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="url(#hatch)" stroke="#f4f4f4" stroke-width="3"/><rect x="${x1+2}" y="${y1+2}" width="${x2-x1-4}" height="${y2-y1-4}" fill="none" stroke="#555" stroke-width="1"/>`;
+  const dashes=(x,y,w)=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const xx=x+14+c*(w-28)/5+(r%2?10:0);s+=`<rect x="${xx}" y="${y+13+r*12}" width="${(w-28)/5-12}" height="3" fill="#222"/>`;}return s;};
+  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900">
+   <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#626262"/><rect width="2.2" height="6" fill="#7a7a7a"/></pattern>
+    <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c6c6c6"/><rect width="2" height="2" fill="#cdcdcd"/></pattern>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f8f8"/><stop offset=".08" stop-color="#d8d8d8"/><stop offset=".45" stop-color="#bebebe"/><stop offset=".85" stop-color="#cfcfcf"/><stop offset=".93" stop-color="#9a9a9a"/><stop offset="1" stop-color="#555"/></linearGradient>
+    <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#e8e8e8"/><stop offset=".05" stop-color="#c2c2c2"/><stop offset=".9" stop-color="#b4b4b4"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+    <pattern id="floor" width="14" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="14" height="30" fill="#cfcfcf"/><rect width="7" height="30" fill="#2a2a2a"/></pattern>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+   </defs>
+   <rect x="523" y="245" width="855" height="335" fill="url(#fine)"/>
+   <rect x="418" y="243" width="104" height="359" fill="#c4c4c4" stroke="#fafafa" stroke-width="3"/><rect x="420" y="245" width="100" height="355" fill="none" stroke="#8a8a8a" stroke-width="1"/>
+   ${hatchBox(433,265,510,359)}<text x="471" y="279" text-anchor="middle" font-size="12" fill="#fff">Frequency</text><text x="471" y="295" text-anchor="middle" font-size="12" fill="#fff">converter</text>
+   <rect x="450" y="320" width="40" height="18" fill="#e4e4e4" stroke="#999"/><text x="470" y="334" text-anchor="middle" font-size="13" fill="#9a9a9a" id="iFreq">35.0</text><text x="493" y="334" font-size="10" fill="#fff">%</text><text x="471" y="352" text-anchor="middle" font-size="12" fill="#fff">Speed</text>
+   ${hatchBox(433,380,510,472)}<text x="470" y="395" text-anchor="middle" font-size="12" fill="#fff">Encoder</text>
+   <rect x="452" y="429" width="39" height="18" fill="#e4e4e4" stroke="#999"/><text x="471" y="443" text-anchor="middle" font-size="12" fill="#9a9a9a" id="iEnc">0</text><text x="470" y="463" text-anchor="middle" font-size="12" fill="#fff">Position</text>
+   ${hatchBox(433,493,510,587)}<text x="469" y="511" text-anchor="middle" font-size="12" fill="#fff">Solenoid</text><text x="472" y="528" text-anchor="middle" font-size="12" fill="#fff">valve</text>
+   <rect x="457" y="536" width="27" height="31" fill="#f4f4f4"/><rect id="iSol" x="460" y="539" width="22" height="26" fill="#e01010" class="clk" data-act="sol"/>
+   <rect x="524" y="396" width="10" height="31" fill="#f4f4f4"/><rect x="526" y="398" width="6" height="27" fill="#d01010"/>
+   <rect x="523" y="247" width="854" height="80" fill="url(#beam)"/><line x1="523" y1="247" x2="1377" y2="247" stroke="#fafafa" stroke-width="3"/>
+   <rect x="523" y="497" width="854" height="83" fill="url(#beam)"/><line x1="523" y1="497" x2="1377" y2="497" stroke="#fafafa" stroke-width="3"/>
+   <line x1="714" y1="410" x2="1363" y2="412" stroke="#f6f6f6" stroke-width="2.5"/>
+   <rect x="1377" y="248" width="103" height="364" fill="url(#col)"/><line x1="1378" y1="248" x2="1378" y2="612" stroke="#f0f0f0" stroke-width="3"/><line x1="1377" y1="249" x2="1480" y2="249" stroke="#f0f0f0" stroke-width="2"/><line x1="1479" y1="248" x2="1479" y2="612" stroke="#555" stroke-width="2"/>
+   ${[[263,280],[293,368],[403,420],[433,450],[462,480]].map(([a,b])=>`<rect x="1482" y="${a}" width="8" height="${b-a}" fill="#9a9a9a"/><rect x="1482" y="${a}" width="3" height="${b-a}" fill="#f2f2f2"/>`).join('')}
+   <rect x="532" y="573" width="25" height="15" fill="#d8d8d8" stroke="#666"/><rect x="532" y="573" width="25" height="4" fill="#f4f4f4"/>
+   <rect x="1340" y="580" width="25" height="12" fill="#d8d8d8" stroke="#666"/><rect x="1340" y="580" width="25" height="4" fill="#f4f4f4"/>
+   <g id="iHead">
+     <rect x="558" y="255" width="97" height="58" fill="url(#hatch)" stroke="#f4f4f4" stroke-width="3"/><text x="606" y="276" text-anchor="middle" font-size="13" fill="#fff">Zero switch</text>
+     <rect x="599" y="280" width="15" height="25" fill="#f4f4f4"/><rect x="601" y="282" width="11" height="22" fill="#e01010"/>
+     <rect x="565" y="328" width="87" height="163" fill="#d6d6d6" stroke="#eee" stroke-width="2"/><rect x="569" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/><rect x="642" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/>
+     <path d="M601 340 h15 l3 12 h-21z" fill="#eaeaea" stroke="#333"/>
+     <path d="M586 352 h46 l7 10 v30 h-60 v-30z" fill="#eeeeee" stroke="#333"/><text x="609" y="374" text-anchor="middle" font-size="9">P.B&#160;&#160;Switch</text>
+     <circle cx="588" cy="388" r="4" fill="#e01010" stroke="#700"/><circle cx="630" cy="388" r="4" fill="#e01010" stroke="#700"/>
+     <path d="M551 397 h115 l-10 10 h-95z" fill="url(#plate)" stroke="#333"/>
+     <path d="M561 413 h95 l10 10 h-115z" fill="url(#plate)" stroke="#333"/>
+     <path d="M579 423 h58 v28 l-12 12 h-34 l-12 -12z" fill="#eeeeee" stroke="#333"/>
+     <path d="M600 463 h16 v8 l-3 6 h-10 l-3 -6z" fill="#eaeaea" stroke="#333"/>
+   </g>
+   <rect x="387" y="607" width="165" height="61" fill="#f4f4f4" stroke="#111" stroke-width="3"/><rect x="390" y="610" width="159" height="5" fill="#bbb"/>${dashes(387,607,165)}
+   <rect x="1348" y="613" width="166" height="63" fill="#f4f4f4" stroke="#111" stroke-width="3"/><rect x="1351" y="616" width="160" height="5" fill="#bbb"/>${dashes(1348,613,166)}
+   <path d="M360 676 H1552 L1540 706 H352z" fill="url(#floor)"/><path d="M372 667 H1552 V680 H360z" fill="#2a2a2a"/>
   </svg>`;
-  $('#s-info').innerHTML=h;
-})();
-$('#s-info').insertAdjacentHTML('beforeend',L(1508,100,'Power light','font-size:12px')+L(1508,150,'Touch screen','font-size:12px')+L(1508,256,'Panel buttom','font-size:12px'));
+  h+=T(558,594,'Limit switch','font-size:14px')+T(1263,600,'Limit switch','font-size:14px')+T(1502,274,'Power light','font-size:13px')+T(1502,331,'Touch screen','font-size:13px')+T(1502,447,'Panel buttom','font-size:13px');
+  return h;
+}
 
-/* =====================================================================
-   Screen: FLOW CHART
-   ===================================================================== */
-(function(){
-  let h=B(560,28,206,38,'Control parameter seting','cy','style="font-size:15px" data-act="nav:ctrl"');
-  h+=`<svg class="abs" style="left:0;top:0" width="1600" height="700">
-    <defs><marker id="arY" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#ffee00"/></marker></defs>
-    <path d="M80 338 q97 -14 195 0 v180 h-195z" fill="#5fe6e6" stroke="#2a8a8a"/>
-    <path d="M918 456 q92 -14 184 0 v176 h-184z" fill="#5fe6e6" stroke="#2a8a8a"/>
-    <polyline points="275,505 470,505" class="pipe" stroke="#f0e000"/>
-    <polyline points="483,495 483,310 560,310" class="pipe" stroke="#f0e000"/><polyline points="604,310 775,310" class="pipe" stroke="#f0e000" marker-end="url(#arY)"/>
-    <polyline points="352,262 352,490 375,505" class="pipe" stroke="#f4f4f4"/>
-    <polyline points="1102,620 1285,620" class="pipe" stroke="#f0e000"/>
-    <polyline points="1296,610 1296,425 1392,425" class="pipe" stroke="#f0e000"/><polyline points="1436,425 1585,425" class="pipe" stroke="#f0e000" marker-end="url(#arY)"/>
-    <polyline points="1137,400 1137,605 1158,620" class="pipe" stroke="#f4f4f4"/>
-    <g transform="translate(352,262)"><path d="M-10 -14 L10 14 M-10 14 L10 -14 M-10 -14h20M-10 14h20" stroke="#555" stroke-width="2" fill="#fff"/><path d="M-10 -14 L10 -14 L-10 14 L10 14z" fill="#fff" stroke="#555"/></g>
-    <g transform="translate(1137,400)"><path d="M-10 -14 L10 -14 L-10 14 L10 14z" fill="#fff" stroke="#555"/></g>
-    <g transform="translate(582,310)"><path d="M-22 -10 L22 10 V-10 L-22 10z" fill="#fff" stroke="#555"/><rect x="-22" y="-24" width="44" height="6" fill="#bdf" stroke="#555"/><line x1="0" y1="-18" x2="0" y2="0" stroke="#555"/></g>
-    <g transform="translate(1414,425)"><path d="M-22 -10 L22 10 V-10 L-22 10z" fill="#fff" stroke="#555"/><rect x="-22" y="-24" width="44" height="6" fill="#bdf" stroke="#555"/><line x1="0" y1="-18" x2="0" y2="0" stroke="#555"/></g>
-    <g class="clk" data-act="pumpT" id="pumpT" transform="translate(482,505)"><path d="M-8 -22 h16 l6 10 h-28z" fill="#ddd" stroke="#444"/><circle r="14" fill="#c00" stroke="#333"/><text y="5" text-anchor="middle" font-size="12" fill="#fff" font-style="italic">as</text></g>
-    <g class="clk" data-act="pumpB" id="pumpB" transform="translate(1290,620)"><path d="M-8 -22 h16 l6 10 h-28z" fill="#ddd" stroke="#444"/><circle r="14" fill="#c00" stroke="#333"/><text y="5" text-anchor="middle" font-size="12" fill="#fff" font-style="italic">as</text></g>
+/* ============================ FLOW CHART ============================ */
+function scrFlow(){
+  const pump=(x,y,id)=>`<g class="clk" data-act="${id}" id="${id}" transform="translate(${x},${y})"><path d="M-9 -18 h18 l4 8 h-26z" fill="#e8e8e8" stroke="#333"/><circle r="12" fill="#d01818" stroke="#333"/><text y="4" text-anchor="middle" font-size="11" fill="#111" font-style="italic">as</text><path d="M-12 8 l-3 8 h8z M12 8 l3 8 h-8z" fill="#333"/></g>`;
+  const hg=(x,y)=>`<path d="M${x-10} ${y-17} h20 l-20 34 h20z" fill="#fff" stroke="#333" stroke-width="1.5"/>`;
+  const valve=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-26 -9 L0 0 L-26 9z M26 -9 L0 0 L26 9z" fill="#fff" stroke="#444" stroke-width="1.5"/><line x1="0" y1="0" x2="0" y2="-18" stroke="#444"/><rect x="-16" y="-24" width="32" height="5" fill="#a8d8d0" stroke="#555"/></g>`;
+  const tank=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1+12} Q${(x1+x2)/2} ${y1-6} ${x2} ${y1+12} V${y2} H${x1}z" fill="#5ff2f2" stroke="#2a7a7a" stroke-width="1.5"/>`;
+  let h=B(553,180,749,214,'Control parameter seting','cy','data-act="nav:ctrl"','font-size:14px');
+  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs><marker id="ay" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f2e600"/></marker></defs>
+    ${tank(85,485,273,660)}${tank(905,595,1088,772)}
+    <polyline points="273,648 460,648" class="pipe"/><polyline points="476,628 476,452 545,452" class="pipe"/><polyline points="597,452 765,452" class="pipe" marker-end="url(#ay)"/>
+    <polyline points="349,430 349,620 375,648" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+    <polyline points="1088,760 1255,760" class="pipe"/><polyline points="1280,745 1280,566 1372,566" class="pipe"/><polyline points="1424,566 1568,566" class="pipe" marker-end="url(#ay)"/>
+    <polyline points="1122,560 1122,735 1145,760" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+    ${hg(349,412)}${hg(1122,543)}${valve(571,453)}${valve(1398,566)}${pump(473,643,'pumpT')}${pump(1270,762,'pumpB')}
   </svg>`;
-  h+=`<div class="tri" style="${P(334,258)}"></div><div class="tri" style="${P(1118,396)}"></div>`;
-  h+=G(8,222,318,102)+L(98,226,'SV','color:#e00;font-size:19px')+R(128,228,96,'tCicVal')+MODE(234,230,76,'tCicMode')+L(20,262,'topCIC','font-size:19px')
-    +L(98,268,'SV','font-size:19px')+F(128,264,96,'3.50','','tCicSV')+PM(240,268,'tCicSV',0.05)+L(50,302,'POS.','font-size:12px')+`<div class="lbl" style="${P(80,302)};font-size:12px" data-k="tCicPos" data-d="1"></div>`;
-  h+=G(416,160,288,112)+L(536,168,'TOP FIC','font:bold 13px Arial;color:#10206a')+R(532,190,92,'tFicVal')+MODE(630,194,66,'tFicMode')
-    +L(470,214,'Flow','font-size:10px')+`<div class="lbl" style="${P(494,214)};font-size:10px" data-k="tFicFlow"></div>`+L(470,226,'POS.','font-size:10px')+`<div class="lbl" style="${P(494,226)};font-size:10px" data-k="tFicPos" data-d="1"></div>`
-    +B(446,244,66,20,'Flow','mode','data-act="msg:Flow mode"')+F(516,238,96,'0.00','','tFicSV')+L(616,246,'g/m2','font-size:11px')+PM(640,240,'tFicSV',1);
-  h+=LEV(714,166,'flowT')+L(756,166,'Vlave position<br>&nbsp;control','font-size:15px');
-  h+=L(84,526,'TOP Machine chest','font-size:18px;color:#103080');
-  h+=G(813,346,298,100)+L(910,352,'SV','color:#e00;font-size:19px')+R(940,352,96,'bCicVal')+MODE(1040,356,62,'bCicMode')+L(818,382,'bottomCIC','font-size:15px')
-    +L(910,392,'SV','font-size:19px')+F(940,388,96,'3.20','','bCicSV')+L(1040,394,'%','font-size:13px')+PM(1056,394,'bCicSV',0.05)+L(870,422,'POS.','font-size:11px')+`<div class="lbl" style="${P(898,422)};font-size:11px" data-k="bCicPos" data-d="1"></div>`;
-  h+=G(1155,280,288,108)+L(1268,286,'BOTTOM FIC','font:bold 13px Arial;color:#10206a')+R(1256,310,92,'bFicVal')+MODE(1356,328,74,'bFicMode')
-    +L(1180,316,'Flow','font-size:10px')+`<div class="lbl" style="${P(1204,316)};font-size:10px" data-k="bFicFlow"></div>`+L(1180,328,'POS.','font-size:10px')+`<div class="lbl" style="${P(1204,328)};font-size:10px" data-k="bFicPos" data-d="1"></div>`
-    +B(1184,358,66,20,'Flow','mode','data-act="msg:Flow mode"')+F(1256,352,96,'80.00','','bFicSV')+L(1356,362,'g/m2','font-size:11px')+PM(1392,356,'bFicSV',1);
-  h+=LEV(1452,296,'flowB')+L(1494,296,'Vlave position<br>&nbsp;control','font-size:15px')+L(1494,358,'Flow control','font-size:15px');
-  h+=L(922,646,'bottom Machine chest','font-size:18px;color:#103080');
-  $('#s-flow').innerHTML=h;
-})();
+  h+=TRI(330,415)+TRI(1096,542);
+  h+=G(17,369,323,468)+T(128,390,'SV','font-size:16px;color:#e01010','r')+R(133,382,183,405,'tCicVal',2,'w','','font-size:17px')+MODE(193,386,267,404,'tCicMode')
+    +T(35,414,'topCIC','font-size:17px')+T(125,435,'SV','font-size:17px','r')+F(130,421,182,445,'3.50','w','tCicSV')+PM(220,420,248,443,256,285,'tCicSV',0.05)
+    +T(58,458,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp;&nbsp; %','font-size:10px');
+  h+=G(413,307,692,415)+T(582,320,'TOP FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(538,340,590,365,'tFicVal',2,'w','','font-size:18px')+MODE(600,344,655,361,'tFicMode')
+    +T(465,366,'Flow<b>0.00</b>','font-size:9px')+T(465,379,'POS.<b>0.0</b>','font-size:9px')+T(515,379,'%','font-size:9px')+B(457,388,520,403,'Flow','mode','data-act="msg:Flow"','font-size:11px')
+    +F(522,383,580,408,'0.00','w','tFicSV')+T(590,397,'g/m2','font-size:10px')+PM(619,383,640,406,643,662,'tFicSV',1);
+  h+=`<div class="a dn" style="${box(700,312,742,393)}background:#f4f4f4"></div>`+LEV(704,316,738,389,'flowT')+T(745,320,'Vlave position','font-size:14px')+T(750,340,'control','font-size:14px');
+  h+=T(172,674,'TOP Machine chest','font-size:17px;color:#1a2a7a','c');
+  h+=G(803,488,1097,586)+T(902,511,'SV','font-size:16px;color:#e01010','r')+R(912,500,972,524,'bCicVal',2,'w','','font-size:17px')+MODE(992,509,1063,528,'bCicMode')
+    +T(815,530,'bottomCIC','font-size:16px')+T(908,551,'SV','font-size:17px','r')+F(912,538,972,562,'3.20','w','bCicSV')+T(975,551,'%','font-size:11px')+PM(1004,537,1037,560,1040,1070,'bCicSV',0.05)
+    +T(845,569,'POS.<b>0.0</b>','font-size:9px')+T(905,569,'%','font-size:9px');
+  h+=G(1137,422,1420,528)+T(1286,434,'BOTTOM FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(1235,453,1315,478,'bFicVal',2,'w','','font-size:18px')+MODE(1339,464,1415,483,'bFicMode')
+    +T(1165,467,'Flow<b>0.00</b>','font-size:9px')+T(1165,485,'POS.<b>0.0</b>','font-size:9px')+T(1230,484,'%','font-size:9px')+B(1167,500,1230,517,'Flow','mode','data-act="msg:Flow"','font-size:11px')
+    +F(1235,496,1315,520,'80.00','w','bFicSV')+T(1320,509,'g/m2','font-size:10px')+PM(1373,495,1392,517,1396,1415,'bFicSV',1);
+  h+=`<div class="a dn" style="${box(1430,437,1470,520)}background:#f4f4f4"></div>`+LEV(1434,441,1466,516,'flowB')+T(1475,445,'Vlave position','font-size:14px')+T(1480,465,'control','font-size:14px')+T(1477,508,'Flow control','font-size:14px');
+  h+=T(1009,793,'bottom Machine chest','font-size:17px;color:#1a2a7a','c');
+  return h;
+}
 
-/* =====================================================================
-   Screen: STEAM
-   ===================================================================== */
-(function(){
-  const dry=(n,x,y)=>`<g transform="translate(${x},${y})"><circle r="28" fill="none" stroke="#222" stroke-width="2"/><circle r="9" fill="none" stroke="#222"/><path d="M-6 0 a6 6 0 1 1 6 6" fill="none" stroke="#222"/><path d="M0 -28 v-6" stroke="#222"/>
-      <text x="14" y="-12" font-size="13">${n}</text></g>`;
-  const D={18:[316,304],17:[375,252],16:[422,304],15:[485,252],14:[537,304],13:[594,252],12:[737,304],11:[787,252],10:[840,304],9:[893,252],8:[950,304],7:[1001,252],6:[1078,304],5:[1135,252],4:[1182,304],3:[1240,252],2:[1324,304],1:[1382,252]};
-  let s=`<svg class="abs" style="left:0;top:0" width="1600" height="700">
-   <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a7a10"/><stop offset=".45" stop-color="#ece27a"/><stop offset="1" stop-color="#7a6a08"/></linearGradient>
-   <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a10"/><stop offset=".45" stop-color="#ece27a"/><stop offset="1" stop-color="#7a6a08"/></linearGradient>
-   <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6a6a"/><stop offset=".4" stop-color="#9ad0d0"/><stop offset="1" stop-color="#1f5555"/></linearGradient></defs>
-   <g stroke="#e81010" stroke-width="2.5" fill="none">
-    <path d="M74 30 H392 V82"/><path d="M432 26 H1357 V196"/><path d="M432 26 V196"/><path d="M542 26 V196"/><path d="M594 26 V120"/><path d="M594 136 V218"/>
-    <path d="M900 26 V200"/><path d="M1145 26 V110"/><path d="M1145 136 V200"/>
-    <path d="M281 196 H557"/><path d="M733 200 H1021"/><path d="M1073 200 H1251"/><path d="M1302 200 H1394"/>`;
-  [[316,196],[375,196],[422,196],[485,196],[537,196]].forEach(([x,y])=>s+=`<path d="M${x} ${y} V${(D[Object.keys(D).find(k=>D[k][0]==x)][1])-34}"/>`);
-  [[737],[787],[840],[893],[950],[1001]].forEach(([x])=>{const k=Object.keys(D).find(k=>D[k][0]==x);s+=`<path d="M${x} 200 V${D[k][1]-34}"/>`});
-  [[1078],[1135],[1182],[1240]].forEach(([x])=>{const k=Object.keys(D).find(k=>D[k][0]==x);s+=`<path d="M${x} 200 V${D[k][1]-34}"/>`});
-  [[1324],[1382]].forEach(([x])=>{const k=Object.keys(D).find(k=>D[k][0]==x);s+=`<path d="M${x} 200 V${D[k][1]-34}"/>`});
-  s+=`</g><g stroke="#7cf060" stroke-width="2" fill="none">
-    <path d="M281 366 H557"/><path d="M733 370 H1021"/><path d="M1073 370 H1251"/><path d="M1302 370 H1394"/>`;
-  Object.entries(D).forEach(([n,[x,y]])=>{let yy=x<600?366:x<1050?370:370;s+=`<path d="M${x} ${y+28} V${yy}"/>`});
-  s+=`<path d="M419 366 V396 M419 396 H440 V680 M440 680 H140 V596"/><path d="M499 396 V500 H528"/><path d="M877 370 V512 H880"/><path d="M1162 370 V500 H1260"/><path d="M1348 370 V410 H1500 V600 H1450"/>
-    <path d="M594 280 V376 H380 V500 H400"/></g>
-   <g stroke="#2030e0" stroke-width="2" fill="none"><path d="M650 540 H790 V686 H140 V605"/><path d="M970 527 H1050 V626 H790"/><path d="M1312 531 H1460 V686 H790"/><path d="M262 600 H330"/><path d="M240 540 H400"/></g>
-   <g stroke="#e040e0" stroke-width="2" fill="none"><path d="M579 500 V440 H624 V100 H598"/><path d="M906 487 V400 H1000 V120 H1138"/><path d="M1277 491 V250 H1310 V188"/></g>
-   <g stroke="#222" stroke-width="1.5" stroke-dasharray="4 3" fill="none"><path d="M582 64 H628"/><path d="M640 540 H780"/><path d="M970 527 H1095"/><path d="M1312 531 H1398"/><path d="M380 545 H464"/></g>
-   <rect x="288" y="78" width="200" height="56" rx="26" fill="url(#teal)" stroke="#1f5555"/><rect x="300" y="68" width="14" height="12" fill="#2a6a6a"/><rect x="360" y="68" width="14" height="12" fill="#2a6a6a"/><rect x="450" y="68" width="14" height="12" fill="#2a6a6a"/>
-   <path d="M290 134 v10 h14 v-10 M466 134 v10 h14 v-10" fill="#2a6a6a"/><path d="M372 134 v14 l-8 10 h22 l-8 -10z" fill="#2a6a6a"/>
-   <circle cx="418" cy="34" r="9" fill="#eee" stroke="#555"/><path d="M424 26 l12 16 h-12 l12 -16z" fill="#fff" stroke="#555"/>
-   <circle cx="580" cy="64" r="9" fill="#eee" stroke="#555"/><path d="M586 56 l12 16 h-12 l12 -16z" fill="#fff" stroke="#555"/>
-   <rect x="589" y="98" width="10" height="38" fill="#fff" stroke="#888"/><rect x="1140" y="98" width="10" height="38" fill="#fff" stroke="#888"/>
-   <circle cx="670" cy="274" r="17" fill="#f4f4f4" stroke="#bbb"/><circle cx="654" cy="306" r="17" fill="#f4f4f4" stroke="#bbb"/>`;
-  Object.entries(D).forEach(([n,[x,y]])=>s+=dry(n,x,y));
-  s+=`<g><rect x="125" y="548" width="140" height="74" rx="34" fill="url(#brassV)" stroke="#5a4a00"/><rect x="158" y="568" width="72" height="34" fill="#f8f8f8" stroke="#888"/><text x="194" y="592" text-anchor="middle" font-size="19" fill="#10206a" id="t4txt">77.25</text><text x="236" y="590" font-size="12">%</text><text x="236" y="562" font-size="12">4#</text></g>
-   <g transform="translate(355,545)"><ellipse cx="25" cy="0" rx="34" ry="12" fill="#58b8a8" stroke="#244"/><circle cx="34" cy="0" r="13" fill="#20d020" stroke="#060"/><text x="34" y="5" text-anchor="middle" font-size="12" font-style="italic">as</text></g>`;
-  [[3,544,520],[2,871,507],[1,1242,511]].forEach(([n,x,y])=>s+=`<g><path d="M${x} ${y+12} q35 -18 70 0 v100 q-35 14 -70 0z" fill="url(#brass)" stroke="#5a4a00"/><text x="${x+35}" y="${y+16}" text-anchor="middle" font-size="12" font-weight="bold">${n}#</text>
-     <rect x="${x+4}" y="${y+34}" width="62" height="32" fill="#f8f8f8" stroke="#888"/><text x="${x+35}" y="${y+57}" text-anchor="middle" font-size="18" fill="#10206a" id="sep${n}"></text><text x="${x+68}" y="${y+54}" font-size="12">%</text>
-     <path d="M${x+35} ${y+110} V${y+148} M${x+20} ${y+142} V${y+152} H${x+50} V${y+142}" stroke="#2030e0" stroke-width="2" fill="none"/></g>`);
-  s+=`<path d="M130 625 V645 M116 640 V650 H146 V640" stroke="#2030e0" stroke-width="2" fill="none"/>`;
-  [[818,559],[1090,546],[1385,551],[462,554]].forEach(([x,y])=>s+=`<g><circle cx="${x-14}" cy="${y-14}" r="9" fill="#eee" stroke="#555"/><path d="M${x-10} ${y-8} l14 16 h-14 l14 -16z" fill="#fff" stroke="#555"/></g>`);
-  s+=`</svg>`;
-  const pid=(x,y,k,lbl)=>(lbl?L(x-10,y-34,lbl,'font:bold 17px Arial'):'')+L(x,y+4,'MV','font-size:18px')+R(x+28,y,70,k+'MV',2,'','','font-size:20px;height:30px;line-height:26px;background:#f4f4f4')
-     +MODE(x+108,y+4,72,k+'Mode')+L(x+2,y+48,'SV','font-size:18px')+F(x+28,y+44,70,'0','',k+'SV',2)+`<button class="b3 pm" style="${P(x+104,y+46)}" data-act="inc:${k}SV:0.5">+</button><button class="b3 pm" style="${P(x+132,y+46)}" data-act="inc:${k}SV:-0.5">-</button>`
-     +L(x+4,y+82,'POS.','font-size:12px')+`<div class="lbl" style="${P(x+40,y+78)};font-size:16px" data-k="${k}Pos" data-d="2"></div>`+L(x+94,y+78,'%','font-size:14px');
-  let h=s+pid(110,74,'tot','Total steam pressure')+pid(632,64,'siz','After sizing steam pressure')+pid(650,430,'s3')+pid(970,424,'s2')+pid(1340,432,'s1');
-  h+=B(380,604,44,22,'start','dk','style="font-size:12px" data-act="pump4:1"')+B(440,604,44,22,'stop','dk','style="font-size:12px" data-act="pump4:0"')
-    +L(354,640,'A','font-size:14px')+LEV(372,628,'pumpAM')+L(420,640,'M','font-size:14px')+LEV(440,628,'pumpM');
-  $('#s-steam').innerHTML=h;
-})();
+/* ============================ STEAM ============================ */
+function scrSteam(){
+  const D={18:[317,445],17:[375,395],16:[421,445],15:[482,395],14:[533,445],13:[589,395],12:[729,445],11:[777,395],10:[830,445],9:[881,395],8:[937,445],7:[987,395],6:[1063,445],5:[1118,395],4:[1165,445],3:[1222,395],2:[1307,445],1:[1362,395]};
+  const dry=(n,[x,y])=>`<g transform="translate(${x},${y})"><circle r="27" fill="none" stroke="#111" stroke-width="1.8"/><circle r="10" fill="none" stroke="#222" stroke-width="1.2"/><circle r="4" fill="none" stroke="#222"/>
+     <path d="M-2 -10 v-8 h4 v8 M-6 -4 a7 7 0 0 1 12 0" fill="none" stroke="#222" stroke-width="1.2"/><path d="M0 10 v6 M-3 16 h6" stroke="#222" stroke-width="1.4"/><text x="9" y="-10" font-size="12">${n}</text></g>`;
+  const ctlv=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-8 -6 L8 6 V-6 L-8 6z" fill="#fff" stroke="#444" stroke-width="1.2"/><circle cx="0" cy="-14" r="8" fill="#f4f4f4" stroke="#666"/><line x1="0" y1="-6" x2="0" y2="0" stroke="#444"/></g>`;
+  const sep=(n,x1,y1,x2,y2,dx1,dy1,dx2,dy2,k)=>`<path d="M${x1} ${y1+12} Q${(x1+x2)/2} ${y1-8} ${x2} ${y1+12} V${y2-12} Q${(x1+x2)/2} ${y2+8} ${x1} ${y2-12}z" fill="url(#brass)" stroke="#5a4a00"/>
+     <text x="${(x1+x2)/2}" y="${y1+12}" text-anchor="middle" font-size="12" font-weight="bold" font-style="italic">${n}#</text>
+     <rect x="${dx1}" y="${dy1}" width="${dx2-dx1}" height="${dy2-dy1}" fill="#f8f8f8" stroke="#999"/><text x="${(dx1+dx2)/2}" y="${dy2-7}" text-anchor="middle" font-size="18" fill="#10206a" id="${k}"></text><text x="${dx2+2}" y="${dy1+18}" font-size="12">%</text>`;
+  const drain=(x,y)=>`<path d="M${x} ${y-30} V${y}" stroke="#1c2ee0" stroke-width="2"/><path d="M${x-15} ${y-6} V${y+8} H${x+15} V${y-6}" stroke="#1c2ee0" stroke-width="2" fill="none"/><path d="M${x-4} ${y-2} l4 6 4-6" stroke="#1c2ee0" fill="none"/>`;
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset=".55" stop-color="#e0d050"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
+    <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e5a5a"/><stop offset=".35" stop-color="#9ad6d2"/><stop offset=".55" stop-color="#5aa6a2"/><stop offset="1" stop-color="#174848"/></linearGradient></defs>
+   <g stroke="#e81414" stroke-width="2" fill="none">
+     <path d="M88 193 H395 V222"/><path d="M395 238 V272"/>
+     <path d="M440 186 H1330"/><path d="M440 186 V340"/><path d="M540 186 V340"/><path d="M586 186 V252"/><path d="M586 288 V368"/><path d="M880 186 V340"/><path d="M1128 186 V250"/><path d="M1128 285 V340"/><path d="M1330 186 V340"/>
+     <path d="M285 342 H552"/><path d="M722 343 H1003"/><path d="M1055 342 H1231"/><path d="M1280 340 H1388"/>`;
+  Object.values(D).forEach(([x,y])=>{const hy=x<560?342:x<1010?343:x<1240?342:340;if(x!==589)s+=`<path d="M${x} ${hy} V${y-28}"/>`;});
+  s+=`</g><g stroke="#e81414" fill="#e81414">${Object.values(D).map(([x,y])=>`<path d="M${x-4} ${y-34} l4 6 4-6z"/>`).join('')}</g>
+   <g stroke="#84f070" stroke-width="2" fill="none"><path d="M285 500 H565"/><path d="M723 500 H1003"/><path d="M1055 500 H1230"/><path d="M1280 500 H1375"/>`;
+  Object.values(D).forEach(([x,y])=>s+=`<path d="M${x} ${y+27} V500"/>`);
+  s+=`<path d="M476 500 V548 H455 V800 H230 V700"/><path d="M500 500 V640 H540"/><path d="M913 500 V545 H825 V632 H862"/><path d="M1145 500 V625 H1232"/><path d="M1340 500 V540 H1490 V690 H1465"/></g>
+   <g stroke="#1c2ee0" stroke-width="2" fill="none"><path d="M218 812 H1460 V672"/><path d="M240 675 H295"/><path d="M370 676 H425"/><path d="M608 680 H785 V795 H1160 V670 H1232"/><path d="M930 670 H1160"/><path d="M1300 670 H1460"/><path d="M218 812 V715"/></g>
+   <g stroke="#d040e0" stroke-width="2" fill="none"><path d="M575 612 V585 H620 V270 H594"/><path d="M895 600 V530 H1010 V278 H1120"/><path d="M1270 603 V308 H1308 V325"/></g>
+   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M240 660 H398"/><path d="M314 260 V225 H372"/><path d="M490 300 V252 H520"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
+   <rect x="580" y="252" width="11" height="36" fill="#fff" stroke="#999"/><rect x="1120" y="250" width="11" height="35" fill="#fff" stroke="#999"/>
+   <rect x="270" y="268" width="200" height="52" rx="22" fill="url(#teal)" stroke="#174848"/><rect x="268" y="276" width="6" height="36" fill="#1e5a5a"/><rect x="466" y="276" width="6" height="36" fill="#1e5a5a"/>
+   <path d="M306 268 v-8 h20 v8 M352 268 v-6 h14 v6 M430 268 v-8 h16 v8" fill="#1e5a5a" stroke="#174848"/><path d="M300 318 l-6 10 h24 l-6 -10 M440 318 l-6 10 h24 l-6 -10" fill="#174848"/>
+   <path d="M480 310 h16 l-3 10 h-10z" fill="#2a6a6a"/><rect x="483" y="320" width="10" height="10" fill="#1e5a5a"/><path d="M486 330 l2 6 2-6" fill="#111"/>
+   <circle cx="661" cy="413" r="16" fill="#f8f8f8" stroke="#ccc"/><circle cx="645" cy="445" r="16" fill="#f8f8f8" stroke="#ccc"/>
+   ${ctlv(390,230)}${ctlv(536,252)}`;
+  Object.entries(D).forEach(([n,p])=>s+=dry(n,p));
+  s+=sep(3,540,612,608,716,545,648,590,676,'sep3')+sep(2,862,600,930,705,867,637,922,664,'sep2')+sep(1,1232,603,1300,708,1237,638,1292,665,'sep1');
+  s+=`<rect x="108" y="643" width="132" height="70" rx="30" fill="url(#brassV)" stroke="#5a4a00"/><rect x="145" y="660" width="55" height="30" fill="#f8f8f8" stroke="#999"/><text x="172" y="682" text-anchor="middle" font-size="18" fill="#10206a" id="t4txt"></text><text x="202" y="680" font-size="12">%</text><text x="198" y="658" font-size="11" font-style="italic" font-weight="bold">4#</text>
+   <g transform="translate(332,688)" class="clk" data-act="pump4:t"><ellipse cx="-12" cy="0" rx="26" ry="9" fill="#58a898" stroke="#244"/><rect x="10" y="-6" width="28" height="12" fill="#cfcfcf" stroke="#555"/><circle cx="3" cy="0" r="10" fill="#28e028" stroke="#064" id="p4c"/><text x="3" y="4" text-anchor="middle" font-size="11" font-style="italic">as</text></g>
+   ${ctlv(398,668)}${ctlv(760,666)}${ctlv(1082,660)}${ctlv(1427,662)}
+   <g fill="#1c2ee0"><path d="M425 676 l-6 -4 v8z"/><path d="M790 680 l-6 -4 v8z"/><path d="M1460 676 l-4 -6 h8z"/></g>
+   ${drain(172,778)}${drain(570,776)}${drain(902,773)}${drain(1268,773)}
+  </svg>`;
+  const pid=(k,mv,auto,sv,pm,pos,lbl)=>(lbl?T(lbl[0],lbl[1],lbl[2],'font:bold 14px Arial'):'')+T(mv[0]-3,(mv[1]+mv[3])/2,'MV','font-size:16px','r')
+     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:18px;justify-content:flex-start')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
+     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2)+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
+     +T(pos[0],pos[1],'POS.','font-size:10px')+`<div class="t" style="left:${pos[0]+35}px;top:${pos[1]}px;transform:translateY(-50%);font-size:14px" data-k="${k}Pos" data-d="${k=='s1'||k=='siz'?1:2}"></div>`+T(pos[0]+82,pos[1]-2,'%','font-size:11px');
+  s+=pid('tot',[128,249,188,273],[197,252,256,270],[128,284,188,308],[190,225,230,262],[103,324],[113,231,'Total steam pressure']);
+  s+=pid('siz',[652,227,705,251],[715,229,773,248],[652,261,705,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
+  s+=pid('s3',[672,555,713,578],[737,556,795,573],[672,597,725,621],[728,765,768,803],[648,636]);
+  s+=pid('s2',[982,549,1037,572],[1048,551,1107,568],[982,592,1037,615],[1040,1077,1080,1115],[957,631]);
+  s+=pid('s1',[1348,555,1403,578],[1415,555,1473,572],[1348,597,1403,620],[1405,1442,1446,1482],[1325,635]);
+  s+=B(285,710,322,728,'start','dk','data-act="pump4:1"','font-size:10px')+B(345,710,382,728,'stop','dk','data-act="pump4:0"','font-size:10px')
+    +T(276,758,'A','font-size:11px')+`<div class="a dn" style="${box(289,737,321,797)}background:#f4f4f4"></div>`+LEV(292,740,318,794,'pAM')+T(340,758,'M','font-size:11px')+`<div class="a dn" style="${box(352,737,384,797)}background:#f4f4f4"></div>`+LEV(355,740,381,794,'pM');
+  return s;
+}
 
-/* =====================================================================
-   Screen: 真空系统 (vacuum)
-   ===================================================================== */
-(function(){
-  let s=`<svg class="abs" style="left:0;top:0" width="1600" height="700">
-   <defs><linearGradient id="blue" x1="0" x2="1"><stop offset="0" stop-color="#0010a0"/><stop offset=".5" stop-color="#1030ff"/><stop offset="1" stop-color="#0010a0"/></linearGradient>
-   <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
-   <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
-   <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a8a0a"/><stop offset=".4" stop-color="#70f070"/><stop offset="1" stop-color="#086008"/></linearGradient></defs>
-   <text x="800" y="64" text-anchor="middle" font-size="26" font-family="Microsoft YaHei,SimHei">电流最大<tspan font-weight="bold">497A</tspan></text>
-   <text x="800" y="98" text-anchor="middle" font-size="26" font-family="Microsoft YaHei,SimHei">超过<tspan font-weight="bold">497</tspan>后<tspan font-weight="bold">6S</tspan>自动降频<tspan font-weight="bold">1HZ</tspan></text>
-   <g stroke="#70f070" stroke-width="2" fill="none">
-    <path d="M290 118 H362 V160"/><path d="M290 118 V448 H318"/><path d="M490 118 H576 V160"/><path d="M490 118 V448 H446"/>
-    <path d="M840 120 H1166 V160"/><path d="M943 120 V160"/><path d="M840 120 V448 H904"/>
-    <path d="M240 330 H290"/><path d="M440 334 H490"/><path d="M790 336 H840"/>
-    <path d="M330 520 V620"/><path d="M920 520 V620"/></g>`;
-  const tank=(n,x,k)=>`<g><rect x="${x+18}" y="160" width="22" height="12" fill="url(#metal)" stroke="#666"/><path d="M${x} 186 q29 -18 58 -14 q24 4 30 14 v136 h-88z" fill="url(#blue)" stroke="#000a60"/>
-     <rect x="${x+6}" y="204" width="76" height="34" fill="#f0f0f0" stroke="#888"/><text x="${x+44}" y="230" text-anchor="middle" font-size="24" font-weight="bold">${n}#</text>
-     <rect x="${x+10}" y="254" width="52" height="16" fill="#ffe800"/><text x="${x+36}" y="267" text-anchor="middle" font-size="13" font-weight="bold" id="vac${n}"></text><text x="${x+64}" y="267" font-size="9" fill="#888">mm</text>
-     <rect x="${x+86}" y="236" width="8" height="34" fill="url(#metal)"/>
-     <rect x="${x-8}" y="230" width="14" height="92" fill="url(#metal)" stroke="#999"/><rect x="${x-50}" y="268" width="44" height="34" rx="8" fill="url(#metalV)" stroke="#666"/><rect x="${x-58}" y="264" width="12" height="42" fill="url(#metal)"/>
-     <g class="motor clk run" data-act="motor:vm${n}" data-m="vm${n}" transform="translate(${x-28},${240})"><circle r="12"/><text>M</text></g><rect x="${x-50}" y="232" width="8" height="8" fill="#2a2"/></g>`;
-  s+=tank(1,320,'v1')+tank(2,530,'v2')+tank(3,906,'v3')+tank(4,1110,'v4');
-  const blower=(x,y)=>`<g><path d="M${x} ${y} L${x+40} ${y+12} V${y+80} L${x} ${y+92}z" fill="url(#metal)" stroke="#555"/><rect x="${x+40}" y="${y}" width="42" height="92" fill="url(#metal)" stroke="#555"/>
-    <text x="${x+61}" y="${y+40}" text-anchor="middle" font-size="12">Gear</text><text x="${x+61}" y="${y+55}" text-anchor="middle" font-size="12">Box</text>
-    <path d="M${x+82} ${y+12} L${x+122} ${y} V${y+92} L${x+82} ${y+80}z" fill="url(#metal)" stroke="#555"/>
-    <path d="M${x+6} ${y+30} h22 M${x+6} ${y+48} h22 M${x+94} ${y+30} h22 M${x+94} ${y+48} h22" stroke="#444"/>
-    <rect x="${x+122}" y="${y+40}" width="80" height="14" fill="url(#metalV)" stroke="#777"/><rect x="${x+202}" y="${y+10}" width="26" height="72" rx="4" fill="url(#metal)" stroke="#555"/>
-    <rect x="${x+228}" y="${y+40}" width="30" height="14" fill="url(#metalV)"/><rect x="${x+258}" y="${y+20}" width="80" height="54" rx="6" fill="url(#green)" stroke="#064"/>
-    <path d="M${x+266} ${y+26} v42 M${x+276} ${y+26} v42 M${x+286} ${y+26} v42" stroke="#063"/>
-    <rect x="${x+36}" y="${y-30}" width="5" height="22" fill="#333"/><rect x="${x+52}" y="${y-30}" width="5" height="22" fill="#333"/>
-    <rect x="${x+40}" y="${y+92}" width="250" height="40" fill="none" stroke="#888"/></g>`;
-  s+=blower(318,432)+blower(908,432);
-  s+=`<g class="motor clk run" data-act="motor:b1" data-m="b1" transform="translate(628,477)"><circle r="12"/><text>M</text></g><g class="motor clk run" data-act="motor:b2" data-m="b2" transform="translate(1218,477)"><circle r="12"/><text>M</text></g>
-   <g class="motor clk" data-act="motor:o1" data-m="o1" transform="translate(420,543)"><circle r="11"/><text>M</text></g><g class="motor clk" data-act="motor:o2" data-m="o2" transform="translate(1010,543)"><circle r="11"/><text>M</text></g>
-   <rect x="520" y="532" width="22" height="22" fill="#eee" stroke="#555"/><path d="M524 538h14M524 543h14M524 548h14" stroke="#333"/><rect x="1110" y="532" width="22" height="22" fill="#eee" stroke="#555"/><path d="M1114 538h14M1114 543h14M1114 548h14" stroke="#333"/>
-   <text x="410" y="540" font-size="10">M</text><text x="508" y="538" font-size="10" fill="#080">A</text>`;
-  [[248,'0.0','0.0','0.0',290],[448,'0.1','0.0','0.0',490],[800,'0.0','0.0','0.0',840]].forEach(([x,a,b,c,px])=>s+=`<path d="M${x-8} 316 l16 22 h-16 l16 -22z" fill="#fff" stroke="#555"/><rect x="${x+10}" y="312" width="6" height="26" fill="#fff" stroke="#555"/><circle cx="${px+20}" cy="330" r="7" fill="#357" />`);
-  s+=`</svg>`;
-  let h=s;
-  [[258,'0.0','0.0','0.0'],[458,'0.1','0.0','0.0'],[812,'0.0','0.0','0.0']].forEach(([x,a,b,c])=>h+=`<div class="fld" style="${P(x,296,62)};height:18px;line-height:14px;font-size:13px">${a} <small>%</small></div><div class="fld" style="${P(x,314,62)};height:18px;line-height:14px;font-size:13px">${b} <small>M</small></div><div class="fld" style="${P(x,332,62)};height:18px;line-height:14px;font-size:13px">${c} <small>%</small></div>`);
-  [[360,'0.0'],[548,'0.0'],[886,'0.0']].forEach(([x,v])=>h+=`<div class="fld" style="${P(x,290,58)};height:20px;line-height:16px;font-size:13px">${v}</div>${L(x+60,292,'Kpa','font-size:11px')}`);
-  h+=R(298,398,60,'vib1',1,'','','height:20px;line-height:16px;font-size:13px')+L(360,402,'um','font-size:11px')+R(386,398,60,'vib2',1,'','','height:20px;line-height:16px;font-size:13px')+L(448,402,'um','font-size:11px');
-  h+=R(888,398,60,'vib3',1,'','','height:20px;line-height:16px;font-size:13px')+L(950,402,'um','font-size:11px')+R(976,398,60,'vib4',1,'','','height:20px;line-height:16px;font-size:13px')+L(1038,402,'um','font-size:11px');
-  const bl=(x,a,p,t)=>R(x,426,50,a,1,'','','height:18px;line-height:14px;font-size:13px')+L(x+52,428,'A','font-size:10px')+R(x,444,50,p,1,'','','height:18px;line-height:14px;font-size:13px')+L(x+52,446,'%','font-size:10px')
-     +t.map((v,i)=>`<div class="fld" style="${P(x,510+i*18,50)};height:18px;line-height:14px;font-size:13px">${v}</div>${L(x+52,512+i*18,'°c','font-size:10px')}`).join('');
-  h+=bl(606,'bA1','bP1',['19.0','17.0','18.0'])+bl(1196,'bA2','bP2',['25.7','25.1','25.7']);
-  const pt=(x,a,b,c)=>`<div class="fld" style="${P(x,562,40)};height:18px;line-height:14px;font-size:10px">PT</div>`+R(x+42,562,56,a,1,'red','','height:18px;line-height:14px;font-size:13px')+L(x+100,564,'Kpa','font-size:10px')
-     +`<div class="fld" style="${P(x,582,40)};height:18px;line-height:14px;font-size:10px">PDT</div><div class="fld" style="${P(x+42,582,56)};height:18px;line-height:14px;font-size:13px">0.0</div>${L(x+100,584,'Kpa','font-size:10px')}`
-     +`<div class="fld" style="${P(x,602,40)};height:18px;line-height:14px;font-size:10px">TEMP</div>`+R(x+42,602,56,c,1,'','','height:18px;line-height:14px;font-size:13px')+L(x+100,604,'°c','font-size:10px');
-  h+=pt(478,'pt1','','tm1')+pt(1068,'pt2','','tm2');
-  h+=`<div class="b3 cn" style="${P(356,664,90,20)};line-height:16px;font-size:12px" data-act="msg:网部透平风机">网部透平风机</div><div class="b3 cn" style="${P(946,664,90,20)};line-height:16px;font-size:12px" data-act="msg:压部透平风机">压部透平风机</div>`;
-  $('#s-vac').innerHTML=h;
-})();
+/* ============================ 真空系统 ============================ */
+function scrVac(){
+  const tank=(n,x)=>`<g><rect x="${x+27}" y="307" width="33" height="12" fill="url(#metal)" stroke="#666"/>
+     <path d="M${x} 330 Q${x+43} 304 ${x+87} 330 V460 H${x}z" fill="url(#blue)" stroke="#00106a"/>
+     <rect x="${x+30}" y="357" width="55" height="28" fill="#f4f4f4" stroke="#999"/><text x="${x+46}" y="378" text-anchor="middle" font-size="21" font-weight="bold">${n}#</text>
+     <rect x="${x+12}" y="400" width="44" height="13" fill="#ffe800"/><text x="${x+34}" y="411" text-anchor="middle" font-size="12" font-weight="bold" id="vac${n}"></text><text x="${x+58}" y="411" font-size="8" fill="#6a7ab0">mm</text>
+     <rect x="${x+2}" y="380" width="13" height="76" fill="url(#metal)" stroke="#888"/><rect x="${x+15}" y="${n%2?452:440}" width="8" height="12" fill="#ffe800"/>
+     <rect x="${x+87}" y="390" width="12" height="30" fill="url(#metal)" stroke="#888"/>
+     <rect x="${x-42}" y="408" width="44" height="32" rx="6" fill="url(#metalV)" stroke="#666"/><rect x="${x-48}" y="402" width="8" height="44" fill="url(#metal)" stroke="#888"/><rect x="${x-12}" y="414" width="12" height="40" fill="url(#metal)" stroke="#888"/>
+     <rect x="${x-47}" y="383" width="8" height="8" fill="#22a022"/><text x="${x-43}" y="390" font-size="7" fill="#fff" text-anchor="middle">A</text>
+     <g class="mot clk run" data-act="motor:vm${n}" data-m="vm${n}" transform="translate(${x-30},393)"><circle r="9"/><text>M</text></g></g>`;
+  const blower=(x,y,k)=>`<g><path d="M${x} ${y} L${x+37} ${y+10} V${y+70} L${x} ${y+78}z" fill="url(#metal)" stroke="#555"/><rect x="${x+37}" y="${y}" width="33" height="83" fill="url(#metal)" stroke="#555"/>
+     <text x="${x+52}" y="${y+35}" text-anchor="middle" font-size="10">Gear</text><text x="${x+52}" y="${y+47}" text-anchor="middle" font-size="10">Box</text>
+     <path d="M${x+70} ${y+10} L${x+102} ${y} V${y+78} L${x+70} ${y+70}z" fill="url(#metal)" stroke="#555"/>
+     <path d="M${x+6} ${y+30} h22 M${x+6} ${y+47} h22 M${x+78} ${y+30} h20 M${x+78} ${y+47} h20" stroke="#444"/>
+     <rect x="${x+102}" y="${y+43}" width="70" height="14" fill="url(#metalV)" stroke="#777"/><rect x="${x+172}" y="${y+15}" width="25" height="68" rx="5" fill="url(#metal)" stroke="#555"/>
+     <rect x="${x+197}" y="${y+43}" width="10" height="14" fill="url(#metalV)"/><rect x="${x+207}" y="${y+28}" width="80" height="42" rx="4" fill="url(#green)" stroke="#064"/>
+     ${[0,1,2,3].map(i=>`<path d="M${x+212+i*6} ${y+30} v38" stroke="#0a6a0a"/>`).join('')}<rect x="${x+238}" y="${y+33}" width="8" height="8" fill="#22a022"/><text x="${x+242}" y="${y+40}" font-size="7" fill="#fff" text-anchor="middle">M</text>
+     <g class="mot clk run" data-act="motor:${k}" data-m="${k}" transform="translate(${x+258},${y+48})"><circle r="9"/><text>M</text></g>
+     <rect x="${x+42}" y="${y-28}" width="4" height="20" fill="#333"/><rect x="${x+38}" y="${y-30}" width="12" height="4" fill="#333"/><rect x="${x+55}" y="${y-28}" width="4" height="20" fill="#333"/><rect x="${x+51}" y="${y-30}" width="12" height="4" fill="#333"/>
+     <rect x="${x+32}" y="${y+83}" width="260" height="30" fill="none" stroke="#999"/>
+     <rect x="${x+80}" y="${y+90}" width="8" height="8" fill="#eee" stroke="#555"/><text x="${x+84}" y="${y+97}" font-size="7" text-anchor="middle">M</text>
+     <g class="mot clk" data-act="motor:o${k}" data-m="o${k}" transform="translate(${x+99},${y+98})"><circle r="8"/><text style="font-size:9px">M</text></g>
+     <rect x="${x+158}" y="${y+89}" width="8" height="8" fill="#22a022"/><rect x="${x+170}" y="${y+87}" width="17" height="20" fill="#f4f4f4" stroke="#555"/><path d="M${x+173} ${y+93}h11M${x+173} ${y+97}h11M${x+173} ${y+101}h11" stroke="#333"/></g>`;
+  const valveGrp=(hx,hy,tx)=>`<path d="M${hx-8} ${hy-12} h16 l-16 24 h16z" fill="#fff" stroke="#444"/><rect x="${hx+9}" y="${hy-11}" width="5" height="22" fill="#fff" stroke="#666"/>
+     <path d="M${tx} ${hy-6} v14 M${tx-5} ${hy+8} h10" stroke="#444"/><circle cx="${tx}" cy="${hy-8}" r="5" fill="#2a4a6a"/><path d="M${tx-6} ${hy} h12" stroke="#2a4a6a" stroke-width="3"/>`;
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="blue" x1="0" x2="1"><stop offset="0" stop-color="#0010b0"/><stop offset=".5" stop-color="#1238ff"/><stop offset="1" stop-color="#0010a0"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a7a0a"/><stop offset=".4" stop-color="#7af07a"/><stop offset="1" stop-color="#086008"/></linearGradient>
+    <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#7cf07c"/></marker></defs>
+    <text x="748" y="223" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">电流最大<tspan font-family="Arial" font-weight="bold">497A</tspan></text>
+    <text x="748" y="252" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">超过<tspan font-family="Arial" font-weight="bold">497</tspan>后<tspan font-family="Arial" font-weight="bold">6S</tspan>自动降频<tspan font-family="Arial" font-weight="bold">1HZ</tspan></text>
+    <g stroke="#7cf07c" stroke-width="1.6" fill="none">
+     <path d="M272 272 H373 V307"/><path d="M272 272 V636 H316" marker-end="url(#ag)"/><path d="M475 274 H587 V307"/><path d="M475 274 V636 H424" marker-end="url(#ag)"/>
+     <path d="M840 276 H1165 V310"/><path d="M962 276 V310"/><path d="M840 276 V637 H906" marker-end="url(#ag)"/>
+     <path d="M210 533 H272"/><path d="M416 533 H475"/><path d="M780 523 H840"/>
+     <path d="M320 685 V820"/><path d="M910 705 V820"/></g>
+    ${tank(1,330)}${tank(2,543)}${tank(3,921)}${tank(4,1124)}
+    ${valveGrp(192,518,283)}${valveGrp(398,518,487)}${valveGrp(765,507,850)}
+    ${blower(318,600,'b1')}${blower(908,602,'b2')}
+  </svg>`;
+  const sf=(x1,y1,x2,y2,v,u,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:12px;justify-content:flex-end;padding-right:3px;${st}">${v}</div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const sk=(x1,y1,x2,y2,k,u,c='',d=1)=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:12px;justify-content:flex-end;padding-right:3px" data-k="${k}" data-d="${d}"></div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const mk=(x,y)=>`<div class="u" style="left:${x}px;top:${y}px;border:1px solid #666;padding:0 1px;font-size:7px;line-height:8px">M</div>`;
+  s+=sf(205,492,252,505,'0.0','%')+sf(205,506,252,519,'0.0','')+mk(254,507)+sf(205,520,252,533,'0.0','%');
+  s+=sf(415,492,462,505,'0.1','%')+sf(415,506,462,519,'0.0','')+mk(464,507)+sf(415,520,462,533,'0.0','%');
+  s+=sf(780,481,827,494,'0.0','%')+sf(780,495,827,508,'0.0','')+mk(829,496)+sf(780,509,827,522,'0.0','%');
+  s+=sf(286,487,337,500,'0.0','Kpa')+sf(483,491,537,504,'0.0','Kpa')+sf(843,491,895,504,'0.0','Kpa');
+  s+=sk(305,565,350,578,'vib1','um')+sk(390,565,432,578,'vib2','um')+sk(895,567,940,580,'vib3','um')+sk(980,567,1022,580,'vib4','um');
+  s+=sk(562,598,612,612,'bA1','A')+sk(562,613,612,626,'bP1','%')+sf(562,670,610,683,'19.0','°c')+sf(562,688,610,701,'17.0','°c')+sf(562,706,610,719,'18.0','°c');
+  s+=sk(1152,602,1200,616,'bA2','A')+sk(1152,617,1200,630,'bP2','%')+sf(1152,675,1200,688,'25.7','°c')+sf(1152,693,1200,706,'25.1','°c')+sf(1152,711,1200,724,'25.7','°c');
+  const lb='font-size:9px;font-weight:normal;color:#333;justify-content:center;padding:0';
+  const pt=(x,y,k1,k2)=>sf(x,y,x+32,y+13,'PT','','',lb)+sk(x+35,y,x+80,y+13,k1,'Kpa','red')+sf(x,y+18,x+32,y+31,'PDT','','',lb)+sf(x+35,y+18,x+80,y+31,'0.0','Kpa')+sf(x,y+36,x+32,y+49,'TEMP','','',lb+';font-size:8px')+sk(x+35,y+36,x+80,y+49,k2,'°c');
+  s+=pt(418,714,'pt1','tm1')+pt(1008,718,'pt2','tm2');
+  s+=`<div class="cnl clk" style="left:355px;top:819px" data-act="msg:网部透平风机">网部透平风机</div><div class="cnl clk" style="left:1020px;top:824px" data-act="msg:压部透平风机">压部透平风机</div>`;
+  return s;
+}
 
-/* =====================================================================
-   Screen: 流送系统 (approach flow)
-   ===================================================================== */
-(function(){
-  const M=(id,x,y,run)=>`<g class="motor clk${run?' run':''}" data-act="motor:${id}" data-m="${id}" transform="translate(${x},${y})"><circle r="10"/><text style="font-size:11px">M</text></g>`;
-  const tagA=(x,y,t)=>`<rect x="${x}" y="${y}" width="14" height="14" fill="#5ee0e0" stroke="#277"/><text x="${x+7}" y="${y+11}" text-anchor="middle" font-size="10" font-weight="bold">${t}</text>`;
-  const tank=(x,y,w,h)=>`<path d="M${x} ${y+8} q${w/2} -14 ${w} 0 v${h} h-${w}z" fill="url(#metal)" stroke="#666"/>`;
-  const vessel=(x,y)=>`<g><path d="M${x+10} ${y+20} l40 -18 l40 18z" fill="url(#metal)" stroke="#666"/><rect x="${x+5}" y="${y+20}" width="100" height="16" fill="url(#metal)" stroke="#666"/><rect x="${x+10}" y="${y+36}" width="90" height="150" fill="url(#metal)" stroke="#666"/>
-     <ellipse cx="${x+55}" cy="${y+102}" rx="13" ry="11" fill="url(#metal)" stroke="#444"/><rect x="${x}" y="${y+186}" width="110" height="10" fill="url(#metal)" stroke="#666"/>
-     <path d="M${x-30} ${y+162} h40 v20 h-40z" fill="url(#metalV)" stroke="#666"/><path d="M${x+100} ${y+160} q30 0 30 -14 v-6 h10 v24 h-40z" fill="url(#metalV)" stroke="#666"/></g>`;
-  const screenV=(x,y)=>`<g><rect x="${x+10}" y="${y}" width="50" height="22" rx="8" fill="url(#metal)" stroke="#666"/><rect x="${x+4}" y="${y+20}" width="62" height="70" fill="url(#metal)" stroke="#666"/><rect x="${x+62}" y="${y+30}" width="16" height="12" fill="url(#metalV)" stroke="#666"/>
-     <rect x="${x-6}" y="${y+86}" width="82" height="14" fill="url(#metal)" stroke="#666"/><rect x="${x-10}" y="${y+100}" width="90" height="12" fill="url(#metal)" stroke="#666"/><circle cx="${x+34}" cy="${y+90}" r="7" fill="#e01010"/></g>`;
-  const headbox=(x,y)=>`<path d="M${x+30} ${y} h16 v40 l50 22 h-8 l-36 10 v40 h-30 v-34 l-14 -6 v-30 l14 -6z" fill="url(#metal)" stroke="#777"/><ellipse cx="${x+38}" cy="${y+46}" rx="9" ry="16" fill="#c8d8f8" stroke="#557"/><ellipse cx="${x+40}" cy="${y+10}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${x+2}" cy="${y+56}" rx="8" ry="14" fill="#1a2a4a"/>`;
-  const valve=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -4 l12 8 v-8 l-12 8z" fill="#fff" stroke="#333"/><circle cy="-8" r="4" fill="#335"/></g>`;
-  const cleaners=(x,y,n)=>{let s=`<rect x="${x}" y="${y}" width="${n*24+16}" height="12" fill="url(#metalV)" stroke="#666"/><rect x="${x}" y="${y+28}" width="${n*24+16}" height="10" fill="url(#metalV)" stroke="#666"/><rect x="${x}" y="${y+100}" width="${n*24+16}" height="12" fill="url(#metalV)" stroke="#666"/>`;
-     for(let i=0;i<n;i++){const cx=x+18+i*24;s+=`<rect x="${cx-3}" y="${y+12}" width="6" height="16" fill="#ccc" stroke="#666"/><path d="M${cx-7} ${y+38} h14 l-6 52 h-2z" fill="url(#metal)" stroke="#555"/><line x1="${cx}" y1="${y+90}" x2="${cx}" y2="${y+100}" stroke="#555"/>`;}return s;};
-  const vb=(x,y,a,b,u2='%')=>`<rect x="${x}" y="${y}" width="50" height="32" class="vbox"/><text x="${x+46}" y="${y+13}" text-anchor="end" font-size="13" font-weight="bold" fill="#006">${a}</text><text x="${x+46}" y="${y+28}" text-anchor="end" font-size="13" font-weight="bold" fill="#006">${b}</text><text x="${x+53}" y="${y+12}" font-size="9">M</text><text x="${x+53}" y="${y+28}" font-size="10">${u2}</text>`;
-  const av=(x,y,v)=>`<rect x="${x}" y="${y}" width="44" height="16" class="vbox"/><text x="${x+40}" y="${y+13}" text-anchor="end" font-size="13" font-weight="bold">${v}</text><text x="${x+47}" y="${y+13}" font-size="10">A</text>`;
-  const lab=(x,y,t)=>`<rect x="${x}" y="${y}" width="${t.length*14+10}" height="18" fill="#e6e6e6" stroke="#777"/><text x="${x+5}" y="${y+14}" font-size="12" font-family="SimSun,Microsoft YaHei">${t}</text>`;
-
+/* ============================ 流送系统 ============================ */
+function scrLsx(){
+  const M=(id,x,y,run=1)=>`<g class="mot clk${run?' run':''}" data-act="motor:${id}" data-m="${id}" transform="translate(${x},${y})"><circle r="8"/><text style="font-size:10px">M</text></g>`;
+  const tag=(x,y,t)=>`<rect x="${x}" y="${y}" width="14" height="14" fill="#5ee6e6" stroke="#288"/><text x="${x+7}" y="${y+11}" text-anchor="middle" font-size="9" font-weight="bold">${t}</text>`;
+  const vessel=(x,y)=>`<g><path d="M${x+5} ${y+23} L${x+55} ${y} L${x+105} ${y+23}z" fill="url(#mt)" stroke="#666"/><rect x="${x-5}" y="${y+23}" width="118" height="13" rx="3" fill="url(#mt)" stroke="#666"/><rect x="${x}" y="${y+28}" width="108" height="3" fill="#999"/>
+     <rect x="${x+3}" y="${y+36}" width="102" height="157" fill="url(#mt)" stroke="#777"/><ellipse cx="${x+55}" cy="${y+145}" rx="14" ry="11" fill="url(#mt)" stroke="#333" stroke-width="1.5"/>
+     <rect x="${x-10}" y="${y+193}" width="128" height="11" fill="url(#mt)" stroke="#666"/>
+     <path d="M${x-50} ${y+163} h50 v20 h-50z" fill="url(#mtv)" stroke="#666"/><rect x="${x-54}" y="${y+158}" width="6" height="30" fill="url(#mt)" stroke="#666"/><rect x="${x-28}" y="${y+156}" width="6" height="34" fill="url(#mt)" stroke="#666"/>
+     <path d="M${x+105} ${y+165} h20 q12 0 12 -12 v-6 h8 v6 q0 26 -26 26 h-14z" fill="url(#mtv)" stroke="#666"/><rect x="${x+136}" y="${y+142}" width="14" height="6" fill="url(#mt)" stroke="#666"/></g>`;
+  const screenV=(x,y)=>`<g><rect x="${x+12}" y="${y}" width="58" height="20" rx="9" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+16}" width="68" height="64" fill="url(#mt)" stroke="#666"/><rect x="${x+73}" y="${y+28}" width="12" height="10" fill="url(#mtv)" stroke="#666"/>
+     <rect x="${x-2}" y="${y+78}" width="86" height="14" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+92}" width="68" height="6" fill="url(#mt)" stroke="#666"/><rect x="${x-10}" y="${y+98}" width="100" height="11" fill="url(#mt)" stroke="#666"/><circle cx="${x+33}" cy="${y+86}" r="6" fill="#e01010" stroke="#800"/></g>`;
+  const headbox=(x,y)=>`<path d="M${x+34} ${y} h22 v38 l42 26 h-6 l-36 8 v44 h-22 v-40 l-24 -10 v-22 l24 -10z" fill="url(#mt)" stroke="#888"/><ellipse cx="${x+44}" cy="${y+56}" rx="9" ry="17" fill="#cfdcf4" stroke="#557"/><ellipse cx="${x+45}" cy="${y+14}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${x+8}" cy="${y+62}" rx="9" ry="15" fill="#1a2a4a"/>`;
+  const v=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -4 l12 8 v-8 l-12 8z" fill="#fff" stroke="#333"/><circle cy="-8" r="4" fill="#2a3a5a"/><path d="M-5 -6 h10" stroke="#2a3a5a" stroke-width="2"/></g>`;
+  const cleaners=(x1,x2,y,n,pitch)=>{let s=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/><rect x="${x1}" y="${y+95}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/>`;
+     for(let i=0;i<n;i++){const cx=x1+(x2-x1-(n-1)*pitch)/2+i*pitch;s+=`<rect x="${cx-3}" y="${y+12}" width="6" height="10" fill="#ddd" stroke="#666"/><rect x="${cx-7}" y="${y+22}" width="14" height="10" fill="url(#mt)" stroke="#555"/><path d="M${cx-6} ${y+32} h12 l-5 52 h-2z" fill="url(#mt)" stroke="#555"/><line x1="${cx}" y1="${y+84}" x2="${cx}" y2="${y+95}" stroke="#555"/>`;}return s;};
+  const tanks=(Y,ylw)=>`<path d="M140 ${Y+344} q60 -14 120 0 v100 h-120z" fill="url(#mt)" stroke="#666"/><path d="M255 ${Y+344} q30 -12 60 0 v100 h-60z" fill="url(#mt)" stroke="#666"/>
+     <rect x="213" y="${Y+339}" width="12" height="103" fill="#fff" stroke="#555"/><rect x="213" y="${Y+339+103-ylw}" width="12" height="${ylw}" fill="#f2e600"/><rect x="237" y="${Y+339}" width="13" height="103" fill="#fff" stroke="#555"/><rect x="237" y="${Y+375}" width="13" height="67" fill="#33cc33"/>`;
   const layer=(Y,p,top)=>{
-    const lv=top?['lvA1','lvA2']:['lvB1','lvB2'];
-    let s=`<g class="pipes" id="pp-${p}">`;
-    const Yp=(pts)=>pts.map(([x,y])=>`${x},${y+Y}`).join(' ');
-    const pipe=(pts,c='#f0e000',a='')=>`<polyline points="${Yp(pts)}" class="pipe fl" stroke="${c}" ${a?'marker-end="url(#arY2)"':''}/>`;
-    s+=pipe([[151,60],[205,60],[205,180]])+pipe([[56,148],[56,140],[200,140],[230,140],[230,180]])+pipe([[200,140],[290,140],[290,180]]);
-    s+=pipe([[56,170],[56,290]])+pipe([[56,290],[160,290]])+pipe([[362,165],[362,140],[470,140],[470,300],[520,300]]);
+    let s=`<g>`;
+    const pl=pts=>`<polyline points="${pts.map(([x,y])=>`${x},${y+Y}`).join(' ')}" class="pipe"/>`;
+    s+=pl([[157,213],[210,213],[210,335]])+pl([[55,276],[278,276],[278,335]])+pl([[55,276],[55,300]])+pl([[55,318],[55,432],[160,432]])+pl([[372,285],[457,285],[457,437],[500,437]]);
     if(top){
-      s+=pipe([[665,295],[700,295],[700,220],[745,220]])+pipe([[662,155],[662,75],[1055,75],[1055,115]])+pipe([[680,320],[985,320]])+pipe([[880,195],[930,195],[930,140],[1000,140],[1000,180]])
-        +pipe([[960,240],[960,195],[990,195]])+pipe([[1060,115],[1060,135],[1160,135],[1160,248]])+pipe([[1160,248],[1205,248]])+pipe([[1290,225],[1350,225],[1350,165],[1440,165]],'#f0e000',1)
-        +`<polyline points="${Yp([[910,280],[910,320]])}" class="pipe" stroke="#e040e0" stroke-width="2"/>`;
+      s+=pl([[690,428],[690,215],[1052,215],[1052,252]])+pl([[690,432],[745,432],[745,337],[775,337]])+pl([[690,455],[905,455],[935,460]])+pl([[935,252],[1052,252]])+pl([[935,252],[935,298]])+pl([[1060,252],[1167,252],[1167,375],[1195,375]])
+        +pl([[950,340],[950,400]])+pl([[1300,355],[1357,355],[1357,272],[1448,272]])+`<line x1="903" y1="${Y+405}" x2="903" y2="${Y+455}" stroke="#d040e0" stroke-width="2"/>`;
     }else{
-      s+=pipe([[665,295],[880,295],[880,215],[1215,215]])+pipe([[1290,210],[1350,210],[1350,150],[1440,150]],'#f0e000',1);
+      s+=pl([[690,437],[885,437],[885,365],[1180,365]])+pl([[1300,355],[1357,355],[1357,272],[1448,272]]);
     }
     s+=`</g>`;
-    s+=`<rect x="93" y="${Y+28}" width="58" height="57" fill="url(#metal)" stroke="#666"/><path d="M100 ${Y+50} l10 6 -10 6z" fill="#555"/>`;
-    s+=vb(186,Y+28,'0.0','100.0')+M(p+'ag',207,Y+75,true)+av(186,Y+92,top?'0.0':'0.3');
-    s+=tank(150,Y+180,90,110)+tank(257,Y+180,70,110);
-    s+=`<rect x="214" y="${Y+196}" width="10" height="90" fill="#fff" stroke="#666"/><rect x="214" y="${Y+(top?270:200)}" width="10" height="${top?16:86}" fill="#f0e000"/><rect x="228" y="${Y+196}" width="10" height="90" fill="#fff" stroke="#666"/><rect x="228" y="${Y+220}" width="10" height="66" fill="#3c3"/>`;
-    s+=`<rect x="176" y="${Y+208}" width="34" height="18" fill="#f0e000"/><text x="206" y="${Y+222}" text-anchor="end" font-weight="bold" font-size="13" data-k="${lv[0]}" data-d="1"></text><text x="212" y="${Y+222}" font-size="9">m</text>`;
-    s+=`<rect x="268" y="${Y+208}" width="44" height="18" class="vbox"/><text x="306" y="${Y+222}" text-anchor="end" font-weight="bold" font-size="13" data-k="${lv[1]}" data-d="1"></text><text x="314" y="${Y+222}" font-size="9">m</text>`;
-    s+=vb(170,Y+242,'0.0','100.0')+vb(276,Y+242,'0.0','100.0')+M(p+'p1',160,Y+268,true)+M(p+'p2',302,Y+268,true)+av(162,Y+290,'0.1')+av(292,Y+290,'0.1');
-    s+=`<text x="30" y="${Y+148}" font-size="9" fill="#080">A</text>`+M(p+'fan',48,Y+152,true)+`<text x="64" y="${Y+156}" font-size="11">SV</text>`;
-    s+=`<text x="96" y="${Y+164}" font-size="12" font-weight="bold">${top?'4.3':'3.5'}</text><rect x="122" y="${Y+152}" width="44" height="16" class="vbox"/><text x="160" y="${Y+165}" text-anchor="end" font-size="12" font-weight="bold">1.00</text><text x="168" y="${Y+165}" font-size="10">%</text>`;
-    s+=vb(30,Y+244,'0.0','100.0')+M(p+'dp',50,Y+282,true)+av(32,Y+300,'0.1')+`<text x="105" y="${Y+250}" font-size="12" font-weight="bold">${top?'0.2':'0.0'}</text><text x="128" y="${Y+250}" font-size="10">%</text>`;
-    s+=`<text x="350" y="${Y+156}" font-size="9" fill="#080">A</text>`+M(p+'fp',366,Y+162,true)+vb(346,Y+258,'0.0',top?'0.0':'25.0')+M(p+'fp2',366,Y+292,true)+av(346,Y+306,top?'0.1':'0.0');
-    s+=vessel(540,Y+118)+tagA(536,Y+90,top?'A':'B');
-    s+=lab(36,Y+320,p+'倒浆泵')+lab(156,Y+322,p+'倒浆池')+lab(258,Y+322,p+'抄前池')+lab(344,Y+324,p+'抄前泵')+lab(572,Y+326,p+'白水槽')+lab(744,Y+318,p+'冲浆泵');
-    s+=screenV(1222,Y+170)+M(p+'sc',1215,Y+235,true)+vb(1186,Y+218,'0.0',top?'100.0':'75.0')+av(1190,Y+282,top?'0.1':'0.4')+valve(1296,Y+228)+valve(1186,Y+212)+lab(1220,Y+318,p+'网前筛');
-    s+=headbox(1440,Y+96)+tagA(1444,Y+204,top?'A':'B')+`<line x1="1442" y1="${Y+166}" x2="1450" y2="${Y+200}" stroke="#f0e000" stroke-width="2"/>`+lab(1470,Y+318,p+'流浆箱');
-    if(top){
-      s+=cleaners(764,Y+150,6)+cleaners(976,Y+156,2)+valve(758,Y+180)+valve(1014,Y+146)+valve(960,Y+164)+valve(1060,Y+150);
-      s+=vb(936,Y+266,'0.0','100.0')+M(p+'cp',948,Y+300,true)+av(938,Y+312,'0.4')+vb(1032,Y+268,'0.0','100.0')+M(p+'wp',1046,Y+300,true)+av(1040,Y+318,'0.0');
-      s+=lab(816,Y+332,'一段除渣器')+lab(930,Y+340,p+'除渣泵')+lab(1000,Y+342,'二段除渣器')+lab(1068,Y+344,p+'白水泵');
-    }
+    s+=`<rect x="95" y="${Y+170}" width="62" height="60" fill="url(#mt)" stroke="#666"/><path d="M101 ${Y+195} h10 M104 ${Y+192} l6 3 -6 3" stroke="#333" stroke-width="1.5" fill="none"/>`;
+    s+=M(p+'ag',210,Y+220)+tanks(Y,top?12:65);
+    s+=M(p+'fan',45,Y+308)+`<rect x="38" y="${Y+293}" width="8" height="7" fill="#22a022"/><path d="M46 ${Y+293} l8 -4 v6z" fill="#c00"/>`+M(p+'dp',57,Y+431)+M(p+'p1',162,Y+410)+M(p+'p2',299,Y+411)
+      +M(p+'fp',362,Y+314)+`<rect x="342" y="${Y+300}" width="8" height="7" fill="#22a022"/><path d="M362 ${Y+298} l8 -4 v6z" fill="#c00"/>`+M(p+'fp2',370,Y+435);
+    s+=vessel(550,Y+262)+tag(517,Y+362,top?'A':'B')+`<line x1="524" y1="${Y+376}" x2="524" y2="${Y+426}" stroke="#f2e600" stroke-width="2"/><path d="M520 ${Y+424} l4 6 4-6z" fill="#f2e600"/>`;
+    s+=screenV(1215,Y+318)+M(p+'sc',1195,Y+397)+v(1180,Y+352)+v(1325,Y+352);
+    s+=headbox(1448,Y+208)+tag(1453,Y+330,top?'A':'B')+`<line x1="1458" y1="${Y+290}" x2="1462" y2="${Y+330}" stroke="#f2e600" stroke-width="2"/>`;
+    if(top){s+=cleaners(775,895,Y+300,6,19)+cleaners(978,1030,Y+300,2,25)+v(757,Y+325)+v(912,Y+297)+v(962,Y+330)+v(1037,Y+297)+M(p+'cp',953,Y+440)+M(p+'wp',1048,Y+441);}
     return s;
   };
-  let s=`<svg class="abs" style="left:0;top:0" width="1600" height="700">
-    <defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
-    <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
-    <marker id="arY2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#f0e000"/></marker></defs>
-    <text x="800" y="16" text-anchor="middle" class="cn">面层流送</text><line x1="0" y1="24" x2="1600" y2="24" stroke="#888"/>
-    <line x1="0" y1="352" x2="1600" y2="352" stroke="#888" stroke-width="2"/><text x="800" y="372" text-anchor="middle" class="cn">底层流送</text><line x1="0" y1="380" x2="1600" y2="380" stroke="#888"/>
-    ${layer(0,'面',true)}${layer(352,'底',false)}</svg>`;
-  s+=B(650,58,56,20,'启动','cn','style="font-size:12px" data-act="run:1"')+B(756,60,56,20,'停止','cn grn','id="bStop" style="font-size:12px" data-act="run:0"');
-  const ctl=(y)=>B(68,y,44,18,'自动','cn','style="font-size:11px" data-act="am:0"')+B(114,y,44,18,'手动','cn grn','style="font-size:11px" data-act="am:1"')+B(68,y+22,44,18,'手动开','cn','style="font-size:10px;white-space:nowrap" data-act="msg:手动开"')+B(114,y+22,44,18,'手动关','cn','style="font-size:10px;white-space:nowrap" data-act="msg:手动关"');
-  s+=ctl(176)+ctl(528);
-  $('#s-lsx').innerHTML=s;
-})();
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="mtv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>
+    <text x="815" y="152" text-anchor="middle" font-size="13" font-family="SimSun,serif" font-weight="bold">面层流送</text><line x1="0" y1="158" x2="1590" y2="158" stroke="#888"/>
+    <line x1="0" y1="500" x2="1590" y2="500" stroke="#777" stroke-width="2"/><text x="813" y="516" text-anchor="middle" font-size="13" font-family="SimSun,serif" font-weight="bold">底层流送</text><line x1="0" y1="522" x2="1590" y2="522" stroke="#888"/>
+    ${layer(0,'面',true)}${layer(372,'底',false)}</svg>`;
+  const vb2=(x1,y1,x2,a,b,u='%')=>`<div class="vb" style="${box(x1,y1,x2,y1+13)}">${a}</div><div class="vb" style="${box(x1,y1+13,x2,y1+26)}">${b}</div><div class="u" style="left:${x2+3}px;top:${y1+1}px;border:1px solid #666;font-size:7px;padding:0 1px;line-height:8px">M</div><div class="u" style="left:${x2+3}px;top:${y1+15}px">${u}</div>`;
+  const va=(x1,y1,x2,v)=>`<div class="vb" style="${box(x1,y1,x2,y1+13)}">${v}</div><div class="u" style="left:${x2+3}px;top:${y1+2}px">A</div>`;
+  const lab=(x,y,t)=>`<div class="cnl" style="left:${x}px;top:${y}px;font-size:10px">${t}</div>`;
+  const L=(Y,p,top)=>{let h='';
+    h+=vb2(190,Y+181,233,'0.0','100.0')+va(190,Y+235,232,top?'0.0':'0.3');
+    h+=`<div class="t" style="left:62px;top:${Y+310}px;transform:translateY(-50%);font:bold 10px Arial">SV</div><div class="t" style="left:92px;top:${Y+310}px;transform:translateY(-50%);font:bold 11px Arial">${top?'4.3':'3.5'}</div>`
+      +`<div class="vb" style="${box(125,Y+304,156,Y+318)}">1.00</div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
+    h+=B(75,Y+325,107,Y+339,'自动','cn','data-act="am:0"','font-size:10px')+B(113,Y+325,152,Y+339,'手动','cn grn','data-act="am:1"','font-size:10px')
+      +B(70,Y+349,108,Y+363,'手动开','cn','data-act="msg:手动开"','font-size:10px')+B(113,Y+349,150,Y+363,'手动关','cn','data-act="msg:手动关"','font-size:10px');
+    h+=`<div class="t" style="left:115px;top:${Y+382}px;transform:translateY(-50%);font:bold 11px Arial">${top?'0.2':'0.0'}</div><div class="u" style="left:138px;top:${Y+377}px">%</div>`;
+    h+=vb2(38,Y+392,85,'0.0','100.0')+va(38,Y+446,82,'0.1');
+    h+=`<div class="vb" style="${box(178,Y+346,210,Y+359)}background:#f2e600;color:#000" data-k="${top?'lvA1':'lvB1'}" data-d="1"></div><div class="u" style="left:212px;top:${Y+348}px">m</div>`
+      +`<div class="vb" style="${box(254,Y+347,300,Y+360)}" data-k="${top?'lvA2':'lvB2'}" data-d="1"></div><div class="u" style="left:302px;top:${Y+349}px">m</div>`;
+    h+=vb2(148,Y+371,198,'0.0','100.0')+vb2(278,Y+373,326,'0.0','100.0')+va(140,Y+425,185,'0.1')+va(278,Y+427,318,'0.1');
+    h+=vb2(352,Y+397,397,'0.0',top?'0.0':'25.0')+va(352,Y+449,397,top?'0.1':'0.0');
+    h+=vb2(1178,Y+361,1220,'0.0',top?'100.0':'75.0')+va(1175,Y+413,1220,top?'0.1':'0.4');
+    h+=lab(40,Y+461,p+'倒浆泵')+lab(150,Y+463,p+'倒浆池')+lab(263,Y+464,p+'抄前池')+lab(355,Y+465,p+'抄前泵')+lab(580,Y+469,p+'白水槽')+lab(722,Y+470,p+'冲浆泵')+lab(1228,Y+476,p+'网前筛')+lab(1485,Y+481,p+'流浆箱');
+    if(top){h+=vb2(943,Y+403,990,'0.0','100.0')+va(932,Y+455,980,'0.4')+vb2(1040,Y+403,1085,'0.0','100.0')+va(1025,Y+456,1075,'0.0')
+      +lab(818,Y+471,'一段除渣器')+lab(920,Y+473,p+'除渣泵')+lab(975,Y+473,'二段除渣器')+lab(1035,Y+473,p+'白水泵');}
+    return h;};
+  s+=L(0,'面',true)+L(372,'底',false);
+  s+=B(652,195,698,210,'启动','cn','data-act="run:1"','font-size:11px')+B(758,196,805,212,'停止','cn grn','id="bStop" data-act="run:0"','font-size:11px');
+  return s;
+}
 
-/* =====================================================================
-   Charts
-   ===================================================================== */
-const NS='http://www.w3.org/2000/svg';
-function profileChart(svg,data,sv,tol,mid){
-  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=40,b=24,w=W-l-6,h=H-b-4;
-  const rng=tol*3,y=v=>4+h/2-(v-sv)/rng*(h/2),x=i=>l+i/(data.length-1)*w;
-  let g=`<rect x="${l}" y="4" width="${w}" height="${h}" fill="#d0d0d0" stroke="#999"/>`;
-  for(let i=1;i<10;i++)g+=`<line x1="${l+i*w/10}" y1="4" x2="${l+i*w/10}" y2="${4+h}" stroke="#bbb"/>`;
-  for(let i=1;i<12;i++)g+=`<line x1="${l}" y1="${4+i*h/12}" x2="${l+w}" y2="${4+i*h/12}" stroke="#c4c4c4"/>`;
-  g+=`<line x1="${l}" x2="${l+w}" y1="${y(sv+tol)}" y2="${y(sv+tol)}" stroke="#f0e000" stroke-width="2"/><line x1="${l}" x2="${l+w}" y1="${y(sv-tol)}" y2="${y(sv-tol)}" stroke="#f0e000" stroke-width="2"/>
-      <line x1="${l}" x2="${l+w}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2030c0" stroke-width="1.5"/>
-      <text x="${l-4}" y="${y(sv+tol)+4}" font-size="11" text-anchor="end">+${tol.toFixed(1)}</text><text x="${l-4}" y="${y(sv)+4}" font-size="11" text-anchor="end">${sv.toFixed(1)}</text><text x="${l-4}" y="${y(sv-tol)+4}" font-size="11" text-anchor="end">-${tol.toFixed(1)}</text>`;
-  const pts=data.map((v,i)=>v==null?null:`${x(i).toFixed(1)},${y(Math.max(sv-rng,Math.min(sv+rng,v))).toFixed(1)}`).filter(Boolean);
-  if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#d01010" stroke-width="1.6"/>`;
-  if(mid!=null)g+=`<line x1="${l+mid*w}" x2="${l+mid*w}" y1="4" y2="${4+h}" stroke="#1060ff" stroke-dasharray="3 3"/>`;
-  if(svg.id==='chBW')[100,390,680,970,1260,1550,1840,2130,2420,2710,3000].forEach((v,i)=>g+=`<text x="${l+i*w/10}" y="${H-6}" font-size="11" text-anchor="${i==10?'end':'middle'}">${v}</text>`);
+/* ============================ build ============================ */
+const SCR={main:scrMain,ctrl:scrCtrl,sens:scrSens,hist:scrHist,rep:scrRep,info:scrInfo,flow:scrFlow,steam:scrSteam,vac:scrVac,lsx:scrLsx};
+$('#screens').innerHTML=Object.entries(SCR).map(([k,f])=>`<div class="screen" id="s-${k}">${f()}</div>`).join('');
+
+/* ============================ charts ============================ */
+function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid){
+  const w=x2-x1,h=y2-y1,rng=19,y=v=>y1+h/2-(v-sv)/rng*h;
+  let g=`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#d6d6d6" stroke="#a0a0a0"/>`;
+  for(let i=1;i<10;i++)g+=`<line x1="${x1+i*w/10}" y1="${y1}" x2="${x1+i*w/10}" y2="${y2}" stroke="#bcbcbc"/>`;
+  for(let i=1;i<24;i++)g+=`<line x1="${x1}" y1="${y1+i*h/24}" x2="${x2}" y2="${y1+i*h/24}" stroke="#cacaca"/>`;
+  g+=`<line x1="${x1}" x2="${x2}" y1="${y(sv+2)}" y2="${y(sv+2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv-2)}" y2="${y(sv-2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2c3cc8" stroke-width="1.3"/>
+    <text x="${x1-12}" y="${y(sv+2)+3}" font-size="9" text-anchor="end">+2.0</text><text x="${x1-3}" y="${y(sv)+3}" font-size="9" text-anchor="end">${sv.toFixed(1)}</text><text x="${x1-3}" y="${y(sv-2)+3}" font-size="9" text-anchor="end">-2.0</text>`;
+  const pts=data.map((v,i)=>v==null?null:`${(x1+i/(data.length-1)*w).toFixed(1)},${y(Math.max(sv-rng/2,Math.min(sv+rng/2,v))).toFixed(1)}`).filter(Boolean);
+  if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#d01010" stroke-width="1.4"/>`;
+  if(mid!=null)g+=`<line x1="${x1+mid*w}" x2="${x1+mid*w}" y1="${y1}" y2="${y2}" stroke="#2050ff" stroke-dasharray="2 3"/>`;
+  if(labs)[100,390,680,970,1260,1550,1840,2130,2420,2710,3000].forEach((v,i)=>g+=`<text x="${x1+7+i*(w-7)/10}" y="${y2+14}" font-size="9" text-anchor="middle">${v}</text>`);
   svg.innerHTML=g;
 }
-function trendChart(svg,arr,min,max,step,d=1){
-  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=46,w=W-l-4,h=H-8;
-  const y=v=>4+h-(v-min)/(max-min)*h;
-  let g=`<rect x="${l}" y="4" width="${w}" height="${h}" fill="#d0d0d0" stroke="#666"/>`;
-  for(let v=min;v<=max+1e-9;v+=step){g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#aaa"/><line x1="${l-4}" x2="${l}" y1="${y(v)}" y2="${y(v)}" stroke="#333"/><text x="${l-6}" y="${y(v)+4}" font-size="11" text-anchor="end">${v.toFixed(d)}</text>`;}
-  if(arr.length>1)g+=`<polyline points="${arr.map((v,i)=>`${(l+w-(arr.length-1-i)*w/120).toFixed(1)},${y(Math.max(min,Math.min(max,v))).toFixed(1)}`).join(' ')}" fill="none" stroke="#111" stroke-width="1.3"/>`;
+function trendChart(svg,arr,[mn,mx,st,d]){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=50,top=8,h=Math.min(H-14,96);
+  const y=v=>top+h-(v-mn)/(mx-mn)*h;
+  let g=`<rect x="0.5" y="0.5" width="${W-1}" height="${H-1}" fill="#cfcfcf" stroke="#8a8a8a"/><rect x="${l}" y="${top}" width="${W-l-2}" height="${h}" fill="#d4d4d4"/><line x1="${l}" y1="${top}" x2="${l}" y2="${top+h}" stroke="#333"/>`;
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l-4}" x2="${l}" y1="${y(v)}" y2="${y(v)}" stroke="#333"/><line x1="${l}" x2="${W-2}" y1="${y(v)}" y2="${y(v)}" stroke="#bdbdbd"/><text x="${l-6}" y="${y(v)+3}" font-size="9" text-anchor="end">${v.toFixed(d)}</text>`;
+  if(arr.length>1)g+=`<polyline points="${arr.map((v,i)=>`${(W-2-(arr.length-1-i)*(W-l-2)/120).toFixed(1)},${y(Math.max(mn,Math.min(mx,v))).toFixed(1)}`).join(' ')}" fill="none" stroke="#111" stroke-width="1"/>`;
   svg.innerHTML=g;
 }
 let hOff=0,hStop=false;
-function histChart(svg,which,hi){
-  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=58,b=36,w=W-l-10,h=H-b-6;
-  const cfg={'BW Curve':[111.0,111.25,0.025,4,'bw','bwSV'],'MP Curve':[3,7,0.5,4,'mp','mpSV'],'Steam Curve':[45,60,1.5,2,'tot','totSV']}[which];
-  const [mn,mx,st,dd,kp,ks]=cfg,y=v=>6+h-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*h;
-  let g=`<rect x="${l}" y="6" width="${w}" height="${h}" fill="#e2e2e2"/>`;
-  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#ccc"/><text x="${l-4}" y="${y(v)+3}" font-size="9" text-anchor="end">${v.toFixed(dd)}</text>`;
-  const now=Date.now()-hOff*60000, t0=now-60*60000;
-  for(let i=0;i<=20;i++){const t=new Date(t0+i*3*60000),xx=l+i*w/20;g+=`<line x1="${xx}" x2="${xx}" y1="6" y2="${6+h}" stroke="#d4d4d4"/><text x="${xx}" y="${H-20}" font-size="8" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${H-10}" font-size="8" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
-  g+=`<line x1="${l+w/2}" x2="${l+w/2}" y1="6" y2="${6+h}" stroke="#333"/>`;
-  const pts=[],pts2=[];for(let i=0;i<=200;i++){const t=t0+i*(60*60000/200),seed=Math.sin(t/97000)+Math.sin(t/31000)*.5;
-    const sv=kp==='bw'?111:kp==='mp'?7:50, pv=kp==='bw'?111.27+seed*0.02:kp==='mp'?3+seed*0.05:53.9+seed*1.2;
-    pts.push(`${l+i*w/200},${y(sv)}`);pts2.push(`${l+i*w/200},${y(pv)}`);}
-  g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#111" stroke-width="1.2"/><polyline points="${pts2.join(' ')}" fill="none" stroke="#e01010" stroke-width="1.2"/>`;
-  g+=`<line x1="${l}" x2="${l+30}" y1="${H-14}" y2="${H-14}" stroke="#111"/><line x1="${l}" x2="${l+30}" y1="${H-8}" y2="${H-8}" stroke="#e01010"/>`;
+function histChart(svg,which,tab){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=48,w=W-l-2,h=H-52;
+  const cfg={'BW Curve':[111.0,111.25,0.025,4,'bw'],'MP Curve':[3,7,0.5,4,'mp'],'Steam Curve':[45,60,1.5,4,'tot']}[which];
+  const [mn,mx,st,dd,kp]=cfg,y=v=>5+h-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*h;
+  let g=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="#cfcfcf"/>`;
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#c2c2c2"/><text x="${l-3}" y="${y(v)+3}" font-size="8" text-anchor="end">${v.toFixed(dd)}</text>`;
+  const now=Date.now()-hOff*60000,t0=now-60*60000;
+  g+=`<line x1="${l}" x2="${l+w}" y1="${5+h}" y2="${5+h}" stroke="#333"/>`;
+  for(let i=0;i<=20;i++){const t=new Date(t0+i*3*60000),xx=l+22+i*(w-30)/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
+  g+=`<line x1="${l+w/2}" x2="${l+w/2}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
+  const sv=kp=='bw'?111:kp=='mp'?7:50,pts=[],pts2=[];
+  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.02:kp=='mp'?3+sd*.05:53.9+sd;pts.push(`${l+i*w/200},${y(sv)}`);pts2.push(`${l+i*w/200},${y(pv)}`);}
+  g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#222" stroke-width="1"/><polyline points="${pts2.join(' ')}" fill="none" stroke="#d01010" stroke-width="1"/>`;
   svg.innerHTML=g;
-  if(hi){const ts=new Date(now-30*60000).toLocaleString('en-US');
-    $('#htab').innerHTML=`<tr style="background:#eee"><th></th><th>Name</th><th>Tag name Y</th><th>X value/time stamp</th><th>Y value</th></tr>
-     <tr><td>1</td><td align=center>SV</td><td align=center>HistryData\\${kp==='bw'?'MassLagPid_DB_SV':kp.toUpperCase()+'_SV'}</td><td align=center>${ts}</td><td align=center>${(kp==='bw'?111:kp==='mp'?7:50).toFixed(4)}</td></tr>
-     <tr style="color:#d00"><td>2</td><td align=center>PV</td><td align=center>HistryData\\${kp==='bw'?'Mass_Water_DB_AvgMass':kp.toUpperCase()+'_PV'}</td><td align=center>${ts}</td><td align=center>${(kp==='bw'?111.2675:kp==='mp'?3.0:53.89).toFixed(4)}</td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr>`;}
+  if(tab){const ts=new Date(now-30*60000).toLocaleString('en-US').replace(',','');
+    $('#htab').innerHTML=`<colgroup><col style="width:24px"><col style="width:178px"><col style="width:374px"><col style="width:376px"><col style="width:181px"><col></colgroup>
+     <tr style="background:#eee;color:#444"><td></td><td align=center>Name</td><td align=center>Tag name Y</td><td align=center>X value/time stamp</td><td align=center>Y value</td><td></td></tr>
+     <tr><td>1</td><td align=center style="color:#888">SV</td><td align=center>HistryData\\${kp=='bw'?'MassLagPid_DB_SV':kp.toUpperCase()+'_SV'}</td><td align=center>${ts}</td><td align=center>${sv.toFixed(4)}</td><td></td></tr>
+     <tr style="color:#d01010"><td>2</td><td align=center>PV</td><td align=center>HistryData\\${kp=='bw'?'Mass_Water_DB_AvgMass':kp.toUpperCase()+'_PV'}</td><td align=center>${ts}</td><td align=center>${(kp=='bw'?111.2675:kp=='mp'?3:53.89).toFixed(4)}</td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>`;}
 }
 function drawHist(){histChart($('#hc1'),$('#sel1').value,1);histChart($('#hc2'),$('#sel2').value,0);}
 
-/* =====================================================================
-   Render / bind
-   ===================================================================== */
+/* ============================ render ============================ */
 function render(){
   $$('[data-k]').forEach(e=>{const k=e.dataset.k;if(!(k in S))return;const v=S[k];
-    if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}
-    else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);
+    if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);
     if(e.classList.contains('mode'))e.classList.toggle('cy',v==='Auto');});
-  $$('[data-lev]').forEach(e=>e.classList.toggle('up',!!ST.lev[e.dataset.lev]));
-  [1,2,3].forEach(n=>{const t=$('#sep'+n);if(t)t.textContent=S['s'+n+'MV'].toFixed(2)});
-  $('#t4txt').textContent=S.t4.toFixed(2);
-  [1,2,3,4].forEach(n=>{$('#vac'+n).textContent=S['v'+n].toFixed(1)});
-  const leds={measure:ST.radMeasure&&S.speed>0,pbw:true,zero:false,shut:!ST.radMeasure,pb:false,corr:true,remote:true,radled:ST.radMeasure};
+  $$('[data-lev]').forEach(e=>e.classList.toggle('on',!!ST.lev[e.dataset.lev]));
+  [1,2,3].forEach(n=>$('#sep'+n).textContent=S['s'+n+'MV'].toFixed(2));$('#t4txt').textContent=S.t4.toFixed(2);
+  [1,2,3,4].forEach(n=>$('#vac'+n).textContent=S['v'+n].toFixed(1));
+  const leds={measure:false,pbw:true,zero:false,shut:true,pb:false,corr:true,remote:true,radled:ST.rad};
   $$('[data-led]').forEach(e=>e.classList.toggle('on',!!leds[e.dataset.led]));
-  ['#bMeas','#bMeas2'].forEach(s=>$(s).classList.toggle('cy',ST.radMeasure));['#bShut','#bShut2'].forEach(s=>$(s).classList.toggle('cy',!ST.radMeasure));
+  ['#bMeas','#bMeas2'].forEach(s=>$(s).classList.toggle('cy',ST.rad));['#bShut','#bShut2'].forEach(s=>$(s).classList.toggle('cy',!ST.rad));
   $$('[data-m]').forEach(e=>{if(e.dataset.m in ST.motors)e.classList.toggle('run',ST.motors[e.dataset.m])});
-  $('#scanThumb').style.left=((S.pos-300)/3500*816)+'px';
-  $('#iHead').setAttribute('transform',`translate(${(S.pos-300)/3500*700},0)`);
-  $('#iEnc').textContent=Math.round((S.pos-300)/0.75);$('#iFreq').textContent=S.freq.toFixed(1);
+  $('#scanThumb').style.left=(S.pos/3800*805)+'px';
+  $('#iHead').setAttribute('transform',`translate(${Math.max(0,(S.pos-300))/3500*690},0)`);
+  $('#iEnc').textContent=Math.round(S.enc);$('#iFreq').textContent=S.freq.toFixed(1);
   $('#s-lsx').classList.toggle('running',ST.running);
-  $('#bStop').classList.toggle('grn',!ST.running);$$('[data-act="run:1"]').forEach(b=>b.classList.toggle('grn',ST.running));
+  const bs=$('#bStop');bs.classList.toggle('grn',!ST.running);$$('[data-act="run:1"]').forEach(b=>b.classList.toggle('grn',ST.running));
 }
 function drawCharts(){
-  const mid=(S.pos-100)/2900;
-  profileChart($('#chBW'),ST.prof,S.bwSV,2,Math.max(0,Math.min(1,mid)));
-  profileChart($('#chMP'),ST.prof2,S.mpSV,2,null);
-  const T=ST.trends;
-  trendChart($('#tr-bw'),T.bw,111.20,111.35,0.05,2);trendChart($('#tr-mp'),T.mp,2.90,3.10,0.05,2);
-  trendChart($('#tr-ash'),T.ash,0,10,2.5);trendChart($('#tr-flow'),T.flow,0,10,2.5);trendChart($('#tr-cons'),T.cons,0,10,2.5);trendChart($('#tr-steam'),T.steam,0,10,2.5);
+  profileChart($('#chBW'),ST.prof,S.bwSV,35,5,998,218,1,ST.lev.scan?Math.min(1,Math.max(0,(S.pos-100)/2900)):null);
+  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null);
+  Object.keys(TRCFG).forEach(k=>trendChart($('#tr-'+k),ST.tr[k],TRCFG[k]));
 }
 
-/* =====================================================================
-   Simulation
-   ===================================================================== */
+/* ============================ simulation ============================ */
+function clockText(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()} ${d.toLocaleTimeString('en-US')}`;}
 function tick(){
-  const d=new Date();$('#clock').textContent=d.toLocaleDateString('en-US')+' '+d.toLocaleTimeString('en-US');
-  S.bw+= (111.27-S.bw)*0.2+rnd(0.015);S.mp+=(3.0-S.mp)*0.3+rnd(0.01);
-  if(ST.lev.scan){S.pos+=ST.scanDir*S.freq*1.6;if(S.pos>=3800){S.pos=3800;ST.scanDir=-1}if(S.pos<=300){S.pos=300;ST.scanDir=1}}
-  const i=Math.max(0,Math.min(29,Math.round((S.pos-100)/100)));
-  ST.prof[i]=S.bw+rnd(0.25);ST.prof2[i]=S.mp+rnd(0.05);
-  const pv=ST.prof.filter(v=>v!=null);
-  if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}
-  for(const k of ['tot','siz','s3','s2','s1']){if(S[k+'Mode']==='Auto'){const e=S[k+'SV']-S[k+'MV'];S[k+'Pos']=Math.max(0,Math.min(110,S[k+'Pos']+e*0.02));}
-    S[k+'MV']+=rnd(k==='tot'?0.15:0.08)+(k==='tot'?(53.89-S[k+'MV'])*0.1:0);}
-  S.siz=S.sizMV;S.tot=S.totMV;
-  if(S.picMode==='Auto'){S.pic+=(S.picSV+0.16-S.pic)*0.2+rnd(0.04);}else S.pic+=rnd(0.03);
-  S.t4=Math.max(0,Math.min(100,S.t4+rnd(0.2)));
-  S.bwCur=15.5229+rnd(0.002);S.moiCur=4.0282+rnd(0.0005);S.sTemp=18.2018+rnd(0.01);S.mixSig=3.98+rnd(0.005);S.chestSig=3.99+rnd(0.005);
-  S.calVal=-31.0386+rnd(0.05);S.xmid=-0.0674+rnd(0.0005);
-  ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?[0.1,104.2,0.2,181.7][j]+rnd([0.05,1.5,0.05,1.5][j]):S[k]*0.8)});
-  S.bA1=ST.motors.b1!==false?2.9+rnd(0.1):0;S.bA2=ST.motors.b2!==false?2.6+rnd(0.1):0;
-  S.vib1=0.4+rnd(0.05);S.vib2=0.5+rnd(0.05);S.vib3=0.2+rnd(0.05);S.vib4=Math.abs(rnd(0.04));
-  S.tm1=21+rnd(0.1);S.tm2=22.5+rnd(0.1);
-  if(ST.running){S.lvA1=Math.min(4,S.lvA1+0.01);S.lvB1=Math.max(0.5,S.lvB1-0.005);}
-  S.workTime+=1/3600*0.5;
-  const T=ST.trends,push=(a,v)=>{a.push(v);if(a.length>121)a.shift()};
-  push(T.bw,S.bw);push(T.mp,S.mp);push(T.ash,0);push(T.flow,0);push(T.cons,0);push(T.steam,0);
-  render();drawCharts();
-  if(!hStop&&cur==='hist'&&d.getSeconds()%5===0)drawHist();
+  const d=new Date();$('#clock').textContent=clockText();
+  S.bw+=(111.27-S.bw)*0.2+rnd(0.012);S.mp+=(3.0-S.mp)*0.3+rnd(0.006);
+  if(ST.lev.scan){S.pos+=ST.dir*S.freq*1.6;if(S.pos>=3800){S.pos=3800;ST.dir=-1}if(S.pos<=300){S.pos=300;ST.dir=1}S.enc=(S.pos-300)/0.75;
+    const i=Math.max(0,Math.min(29,Math.round((S.pos-100)/100)));ST.prof[i]=S.bw+rnd(0.25);ST.prof2[i]=S.mp+rnd(0.05);}
+  const pv=ST.prof.filter(v=>v!=null);if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}else S.avg=S.bw;
+  for(const k of ['tot','siz','s3','s2','s1']){if(S[k+'Mode']==='Auto'){const e=S[k+'SV']-S[k+'MV'];S[k+'Pos']=Math.max(0,Math.min(110,S[k+'Pos']+e*0.01));}S[k+'MV']+=rnd(0.05);}
+  S.pic+=(S.picMode==='Auto'?(S.picSV+0.16-S.pic)*0.2:0)+rnd(0.03);S.t4=Math.max(0,Math.min(100,S.t4+rnd(0.15)));
+  S.bwCur=15.5229+rnd(0.002);S.moiCur=4.0282+rnd(0.0004);S.sTemp=18.2018+rnd(0.008);S.mixSig=3.98+rnd(0.004);S.chestSig=3.99+rnd(0.004);S.calVal=-31.0386+rnd(0.04);S.xmid=-0.0674+rnd(0.0004);
+  ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?[0.1,104.2,0.2,181.7][j]+rnd([0.05,1.2,0.05,1.2][j]):S[k]*0.8)});
+  S.bA1=ST.motors.b1!==false?2.9+rnd(0.05):0;S.bA2=ST.motors.b2!==false?2.6+rnd(0.05):0;S.vib1=0.4+rnd(0.04);S.vib2=0.5+rnd(0.04);S.vib3=0.2+rnd(0.04);S.vib4=Math.abs(rnd(0.03));
+  S.tm1=21+rnd(0.08);S.tm2=22.5+rnd(0.08);if(ST.running){S.lvA1=Math.min(4,S.lvA1+0.01);}
+  const T=ST.tr,push=(a,v)=>{a.push(v);if(a.length>121)a.shift()};push(T.bw,S.bw);push(T.mp,S.mp);['ash','flow','cons','steam'].forEach(k=>push(T[k],0));
+  render();drawCharts();if(!hStop&&cur==='hist'&&d.getSeconds()%5===0)drawHist();
 }
 
-/* =====================================================================
-   Navigation & actions
-   ===================================================================== */
-let cur='main',prev=[];
-const ORDER=NAV.map(n=>n[0]);
+/* ============================ navigation / actions ============================ */
+let cur='',prev=[];const ORDER=NAV.map(n=>n[0]);
 function nav(id,noHist){
-  if(!$('#s-'+id))return;
-  if(!noHist&&cur!==id)prev.push(cur);cur=id;
+  if(!SCR[id])return;if(!noHist&&cur&&cur!==id)prev.push(cur);
+  const gd=id==='vac'||id==='lsx',wasGd=cur==='vac'||cur==='lsx';const first=!cur;cur=id;
+  if(first||gd!==wasGd){header(gd);$('#clock').textContent=clockText();}
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  const gd=id==='vac'||id==='lsx';
-  $('#hdrP').style.display=gd?'none':'';$('#hdrG').style.display=gd?'':'none';
-  $('#tbP').style.display=gd?'none':'';$('#tbG').style.display=gd?'':'none';
-  $$('.navl').forEach(n=>n.classList.toggle('on',n.id==='nav-'+id));
-  $$('.gbar[id]').forEach(n=>n.classList.toggle('on',n.id==='gnav-'+id));
+  $$('.hbtn').forEach(n=>n.classList.toggle('on',n.id==='nav-'+id));$$('.gbar[id]').forEach(n=>n.classList.toggle('on',n.id==='gnav-'+id));
   document.title=gd?'高达科技 — '+(id==='vac'?'真空系统':'流送系统'):'PCS 7 QCS — '+NAV.find(n=>n[0]===id)[1];
   if(id==='hist')drawHist();
 }
-function msg(t,alarm){const m=$('#msgline');m.textContent=new Date().toLocaleTimeString('en-US')+'  '+t;m.classList.toggle('alarm',!!alarm);}
-function modal(cap,body){$('#mcap').textContent=cap;$('#mbody').innerHTML=body;$('#modal').style.display='block';}
-const DOCS={
- 'Connection wiring form':'<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Terminal</th><th>Signal</th><th>Description</th></tr><tr><td>X1:1-2</td><td>24 VDC</td><td>Scanner power</td></tr><tr><td>X2:1-2</td><td>4–20 mA</td><td>BW sensor signal</td></tr><tr><td>X2:3-4</td><td>4–20 mA</td><td>IR moisture signal</td></tr><tr><td>X3:1-2</td><td>DI</td><td>Zero switch</td></tr><tr><td>X3:3-4</td><td>DI</td><td>Limit switch L/R</td></tr><tr><td>X4:1-3</td><td>RS485</td><td>Frequency converter</td></tr></table>',
- 'Scanner installation drawing':'Scanner frame length 4400 mm, scan range 300–3800 mm. Install after the dryer section, before the reel. Keep 150 mm distance from the sheet to the lower beam.',
- 'Scanner installation requirement':'• Ambient temperature 0–50 °C<br>• Foundation level deviation ≤ 1 mm/m<br>• Compressed air 0.4–0.6 MPa, dry and oil‑free<br>• Separate PE grounding ≤ 4 Ω',
- 'Scanner structure drawing':'Upper beam, lower beam, measuring head (BW source / detector, IR moisture sensor), drive (frequency converter + encoder), solenoid valve for air purge, limit switches at both ends.',
- 'Connection drawing inside scanner':'Head cable chain → junction box JB1 → PLC ET200 remote I/O → PROFIBUS DP → AS 410.',
- 'Installation manual':'1. Fix the base plates.<br>2. Mount columns and beams.<br>3. Align the head carriage.<br>4. Connect cables and air.<br>5. Perform zero and standardisation.',
- 'Operation manual':'<b>Main</b> — profiles and loop control.<br><b>Control.param</b> — PID parameters.<br><b>Sensor.param</b> — sensor calibration.<br><b>History trend</b> — archived curves.<br><b>Report</b> — reel/shift reports.<br><b>flow chart</b> — stock flow / consistency.<br><b>steam</b> — dryer steam groups.<br>Use Auto/Manual buttons and +/- for set values.'
-};
-document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-act]');if(!el)return;
-  const [a,b,c]=el.dataset.act.split(':');
+function msg(t){const m=$('#msgline');if(m)m.textContent=new Date().toLocaleTimeString('en-US')+'  '+t;}
+function modal(c,b){$('#mcap').textContent=c;$('#mbody').innerHTML=b;$('#modal').style.display='block';}
+const DOCS={'Connection wiring form':'<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Terminal</th><th>Signal</th><th>Description</th></tr><tr><td>X1:1-2</td><td>24 VDC</td><td>Scanner power</td></tr><tr><td>X2:1-2</td><td>4–20 mA</td><td>BW sensor</td></tr><tr><td>X2:3-4</td><td>4–20 mA</td><td>IR moisture sensor</td></tr><tr><td>X3:1-2</td><td>DI</td><td>Zero switch</td></tr><tr><td>X3:3-4</td><td>DI</td><td>Limit switches</td></tr><tr><td>X4</td><td>RS485</td><td>Frequency converter</td></tr></table>',
+ 'Scanner installation drawing':'Scan range 300–3800 mm. Install after the dryer section before the reel.','Scanner installation requirement':'Ambient 0–50 °C; level ≤1 mm/m; air 0.4–0.6 MPa; PE ground ≤4 Ω.',
+ 'Scanner structure drawing':'Upper/lower beam, measuring head (BW source + detector, IR moisture), frequency converter + encoder drive, purge solenoid valve, limit switches.',
+ 'Connection drawing inside scanner':'Head cable chain → JB1 → ET200 → PROFIBUS DP → AS.','Installation manual':'1. Base plates 2. Columns and beams 3. Head carriage 4. Cables/air 5. Zero standardisation.',
+ 'Operation manual':'Main – profiles & loops; Control.param – PID; Sensor.param – calibration; History trend; Report; flow chart; steam.'};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const [a,b,c]=el.dataset.act.split(':');
   switch(a){
-    case 'nav':nav(b);break;
-    case 'navrel':{const i=ORDER.indexOf(cur);if(i>=0)nav(ORDER[(i+(+b)+ORDER.length)%ORDER.length]);break;}
-    case 'back':if(prev.length)nav(prev.pop(),true);break;
-    case 'msg':msg(el.dataset.act.slice(4));break;
-    case 'mode':S[b]=S[b]==='Auto'?'Manual':'Auto';msg(`${b.replace('Mode','')} → ${S[b]}`);render();break;
-    case 'inc':S[b]=+(S[b]+(+c)).toFixed(4);msg(`${b} = ${S[b]}`);render();break;
-    case 'lev':ST.lev[b]=!ST.lev[b];msg(`${b} switch → ${ST.lev[b]?'Auto / ON':'Manual / OFF'}`);render();break;
-    case 'rad':ST.radMeasure=b==='1';msg(ST.radMeasure?'Radiation source: Measure':'Radiation source: Shut');render();break;
-    case 'mancorr':msg('Manual correction running…');setTimeout(()=>msg('Manual correction finished'),2500);break;
-    case 'trendmode':el.textContent=el.textContent.startsWith('Real &')||el.textContent.startsWith('Real & ')?'Real':'Real & Previous';break;
-    case 'ptype':{const n=(+($('#bPtype').textContent.replace(/\D/g,''))%4)+1;$('#bPtype').textContent='type'+n;$('#bType').innerHTML='TYPE&nbsp;&nbsp;'+n;msg('Paper type '+n+' selected');break;}
-    case 'pol':el.textContent=el.textContent==='positive'?'negative':'positive';break;
-    case 'ackall':msg('All alarms acknowledged');$$('.gsq.blink').forEach(x=>x.classList.remove('blink'));break;
-    case 'about':modal('Information','<b>PCS 7 QCS Operator Station — HTML replica</b><br>Screens: Main, Control.param, Sensor.param, History trend, Report, Information, flow chart, steam, 真空系统, 流送系统.<br><br>Values are simulated in the browser.');break;
-    case 'doc':modal(el.dataset.act.slice(4),DOCS[el.dataset.act.slice(4)]||'');break;
-    case 'close':$('#modal').style.display='none';break;
-    case 'report':modal(b+' Report',`<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Reel</th><th>Speed</th><th>Avg BW</th><th>Avg MP</th><th>Breaks</th></tr>${[1,2,3,4].map(r=>`<tr><td>${r}</td><td>0.00</td><td>${(111+Math.random()*.4).toFixed(2)}</td><td>${(3+Math.random()*.2).toFixed(2)}</td><td>0</td></tr>`).join('')}</table>`);break;
-    case 'hshift':hOff+=(+b);if(Math.abs(+b)===99)hOff=b>0?0:hOff;drawHist();break;
-    case 'hstop':hStop=!hStop;msg(hStop?'Trend stopped':'Trend running');break;
-    case 'sol':{const r=$('#iSol');const on=r.getAttribute('fill')!=='#20c020';r.setAttribute('fill',on?'#20c020':'#e01010');msg('Solenoid valve '+(on?'OPEN':'CLOSED'));break;}
-    case 'pumpT':case 'pumpB':{const c=el.querySelector('circle');const on=c.getAttribute('fill')!=='#20c020';c.setAttribute('fill',on?'#20c020':'#c00');msg((a==='pumpT'?'TOP':'Bottom')+' fan pump '+(on?'RUN':'STOP'));break;}
-    case 'pump4':{const c=$('#s-steam svg g:nth-last-of-type(1) circle');msg('Condensate pump '+(b==='1'?'START':'STOP'));break;}
-    case 'motor':{const on=!el.classList.contains('run');ST.motors[b]=on;el.classList.toggle('run',on);msg(`Motor ${b} ${on?'运行 RUN':'停止 STOP'}`);break;}
-    case 'run':ST.running=b==='1';msg(ST.running?'面层流送 启动':'面层流送 停止');render();break;
-    case 'am':{const p=el.parentNode;const btns=[...p.querySelectorAll('[data-act^="am:"]')];const y=el.style.top;btns.filter(x=>x.style.top===y).forEach(x=>x.classList.toggle('grn',x===el));msg(b==='1'?'手动':'自动');break;}
-  }
-});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&k in S){const v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;msg(`${k} = ${v}`);render();}}
-  if(e.target.id==='sel1'||e.target.id==='sel2')drawHist();});
+   case 'nav':nav(b);break;case 'navrel':{const i=ORDER.indexOf(cur);nav(ORDER[((i<0?0:i)+(+b)+8)%8]);break;}case 'back':if(prev.length)nav(prev.pop(),true);break;
+   case 'msg':msg(el.dataset.act.slice(4));break;
+   case 'mode':S[b]=S[b]==='Auto'?'Manual':'Auto';msg(`${b.replace('Mode','')} → ${S[b]}`);render();break;
+   case 'inc':S[b]=+(S[b]+(+c)).toFixed(4);msg(`${b} = ${S[b]}`);render();break;
+   case 'lev':ST.lev[b]=!ST.lev[b];msg(`${b} → ${ST.lev[b]?'ON/Auto':'OFF/Manual'}`);render();break;
+   case 'rad':ST.rad=b==='1';msg(ST.rad?'Radiation source: Measure':'Radiation source: Shut');render();break;
+   case 'mancorr':msg('Manual correction running…');setTimeout(()=>msg('Manual correction finished'),2500);break;
+   case 'trendmode':el.textContent=el.textContent.indexOf('Previous')>=0?'Real':'Real & Previous';break;
+   case 'ptype':{const n=(+$('#bPtype').textContent.replace(/\D/g,'')%4)+1;$('#bPtype').textContent='type'+n;$('#bType').innerHTML='TYPE&nbsp;&nbsp;'+n;msg('Paper type '+n);break;}
+   case 'pol':el.textContent=el.textContent==='positive'?'negative':'positive';break;
+   case 'ackall':msg('All alarms acknowledged');$$('.blink').forEach(x=>x.classList.remove('blink'));break;
+   case 'about':modal('Information','PCS 7 QCS Operator Station — HTML replica. Values are simulated.');break;
+   case 'doc':modal(el.dataset.act.slice(4),DOCS[el.dataset.act.slice(4)]||'');break;
+   case 'close':$('#modal').style.display='none';break;
+   case 'report':modal(b+' Report',`<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Reel</th><th>Speed</th><th>Avg BW</th><th>Avg MP</th><th>Breaks</th></tr>${[1,2,3,4].map(r=>`<tr><td>${r}</td><td>0.00</td><td>${(111+Math.random()*.4).toFixed(2)}</td><td>${(3+Math.random()*.2).toFixed(2)}</td><td>0</td></tr>`).join('')}</table>`);break;
+   case 'hshift':hOff=Math.max(0,hOff+(+b));drawHist();break;case 'hstop':hStop=!hStop;msg(hStop?'Trend stopped':'Trend running');break;
+   case 'sol':{const r=$('#iSol'),on=r.getAttribute('fill')!=='#20c020';r.setAttribute('fill',on?'#20c020':'#e01010');msg('Solenoid valve '+(on?'OPEN':'CLOSED'));break;}
+   case 'pumpT':case 'pumpB':{const c=el.querySelector('circle');const on=c.getAttribute('fill')!=='#20c020';c.setAttribute('fill',on?'#20c020':'#d01818');msg((a=='pumpT'?'TOP':'Bottom')+' fan pump '+(on?'RUN':'STOP'));break;}
+   case 'pump4':{const c=$('#p4c');const on=b==='t'?c.getAttribute('fill')!=='#28e028':b==='1';c.setAttribute('fill',on?'#28e028':'#d01818');msg('Condensate pump '+(on?'START':'STOP'));break;}
+   case 'motor':{const on=!el.classList.contains('run');ST.motors[b]=on;el.classList.toggle('run',on);msg(`Motor ${b} ${on?'运行':'停止'}`);break;}
+   case 'run':ST.running=b==='1';msg(ST.running?'流送 启动':'流送 停止');render();break;
+   case 'am':{const sib=[...el.parentNode.querySelectorAll('[data-act^="am:"]')].filter(x=>x.style.top===el.style.top);sib.forEach(x=>x.classList.toggle('grn',x===el));msg(b==='1'?'手动':'自动');break;}
+  }});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&k in S){const v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;msg(`${k} = ${v}`);render();}}if(e.target.id==='sel1'||e.target.id==='sel2')drawHist();});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur();if(e.key==='Escape')$('#modal').style.display='none';});
-// tooltips
-document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),tip=$('#tip');if(!t){tip.style.display='none';return;}
-  const r=$('#app').getBoundingClientRect(),s=r.width/1600;tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=((e.clientX-r.left)/s+12)+'px';tip.style.top=((e.clientY-r.top)/s-26)+'px';});
-
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),tip=$('#tip');if(!t){tip.style.display='none';return;}const r=$('#app').getBoundingClientRect(),s=r.width/1600;
+  tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=((e.clientX-r.left)/s+12)+'px';tip.style.top=((e.clientY-r.top)/s-26)+'px';});
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900),a=$('#app');a.style.transform=`scale(${s})`;a.style.left=(innerWidth-1600*s)/2+'px';a.style.top=(innerHeight-900*s)/2+'px';}
 addEventListener('resize',fit);fit();
-ST.lev.scan=true;
-for(let i=0;i<120;i++){ST.trends.bw.push(111.27+rnd(0.01));ST.trends.mp.push(3+rnd(0.005));['ash','flow','cons','steam'].forEach(k=>ST.trends[k].push(0));}
-const h=location.hash.slice(1);nav(h&&$('#s-'+h)?h:'main',true);tick();setInterval(tick,500);
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if($('#s-'+h))nav(h);});
+for(let i=0;i<120;i++){ST.tr.bw.push(111.27+rnd(0.004));ST.tr.mp.push(3+rnd(0.003));['ash','flow','cons','steam'].forEach(k=>ST.tr[k].push(0));}
+const h0=location.hash.slice(1);nav(SCR[h0]?h0:'main',true);tick();setInterval(tick,500);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SCR[h])nav(h);});
 </script>
 </body>
 </html>
