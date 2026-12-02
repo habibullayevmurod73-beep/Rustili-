@@ -79,13 +79,17 @@ svg text{font-family:Arial,sans-serif}
 #modal .cap{height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px}
 #modal .body{position:absolute;left:10px;right:10px;top:36px;bottom:50px;background:#fff;border:2px inset #fff;padding:12px;font:14px Tahoma;overflow:auto;line-height:1.5}
 #tip{position:absolute;z-index:60;background:#ffffe1;border:1px solid #000;font:12px Tahoma;padding:2px 5px;pointer-events:none;display:none}
+@media print{html,body{background:#fff;overflow:visible}#app{transform:scale(.6)!important;left:0!important;top:0!important}#modal{display:none!important}}
+#mfoot .b{position:absolute}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="screens"></div>
   <div id="hdr"></div>
-  <div id="modal"><div class="win"><div class="cap" id="mcap"></div><div class="b" style="right:4px;top:3px;width:22px;height:20px" data-act="close">✕</div><div class="body" id="mbody"></div><div class="b" style="right:14px;bottom:12px;width:100px;height:28px" data-act="close">OK</div></div></div>
+  <div id="modal"><div class="win"><div class="cap" id="mcap"></div><div class="b" style="right:4px;top:3px;width:22px;height:20px" data-act="close">✕</div><div class="body" id="mbody"></div><div id="mfoot"></div><div class="b" style="right:14px;bottom:12px;width:100px;height:28px" data-act="close">Close</div></div></div>
+  <div id="lock" style="position:absolute;inset:0;z-index:80;background:rgba(20,20,30,.82);display:none;align-items:center;justify-content:center"><div style="background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;width:420px;padding:0 0 16px"><div style="height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px">Screen locked — gaoda</div><div style="padding:16px;font:14px Tahoma">Password: <input id="lockpw" type="password" style="width:180px"> <button data-act="unlockgo">Unlock</button><div id="lockerr" style="color:#c00;margin-top:6px"></div><div style="color:#555;font-size:12px;margin-top:6px">(password: gaoda)</div></div></div></div>
+  <input type="file" id="fileIn" accept=".json" style="display:none">
   <div id="tip"></div>
 </div>
 <script>
@@ -116,7 +120,7 @@ const S={wid:9.0,pos:0,bwMeas:0,moist:0,speed:0,bw:111.27,bwSV:111.00,mp:3.00,mp
   mixSig:3.98,chestSig:3.99,bwCur:15.5229,moiCur:4.0282,sTempCur:3.6404,sTemp:18.2018,mweight:0.0141,calVal:-31.0386,xmid:-0.0674,
   workTime:11491,freq:35.0,enc:0,reelNo:1,
   v1:0.1,v2:104.2,v3:0.2,v4:181.7,bA1:2.9,bP1:50.0,bA2:2.6,bP2:73.0,pt1:3.7,pt2:0.0,tm1:21.0,tm2:22.5,vib1:0.4,vib2:0.5,vib3:0.2,vib4:0.0,
-  lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0};
+  lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0,bFicPos:0,tFicPos:0,bFicFlow:0,tFicFlow:0};
 for(const k of ['tot','siz','s3','s2','s1'])S[k+'MV0']=S[k+'MV'];
 const ST={lev:{bw:false,mp:true,scan:false,loop:false,flowT:false,flowB:false,flowC:false,heat:false,pAM:true,pM:false},
   rad:true,dir:1,running:false,motors:{},prof:new Array(30).fill(null),prof2:new Array(30).fill(null),tr:{bw:[],mp:[],ash:[],flow:[],cons:[],steam:[]}};
@@ -166,17 +170,17 @@ const IC={
 const ico=n=>`<svg viewBox="0 0 34 34"><defs><linearGradient id="arrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f33"/><stop offset=".33" stop-color="#fe3"/><stop offset=".66" stop-color="#3c3"/><stop offset="1" stop-color="#39f"/></linearGradient></defs>${IC[n]}</svg>`;
 function header(gd){
   let h=`<div class="a" style="${box(0,0,1600,32)}background:#d0d0d0"></div>
-   <div class="a up" style="${box(3,4,22,24)}background:#e8d890" data-act="msg:Overview"></div>
-   <div class="a up" style="${box(27,4,48,24)}background:#ddd;font-size:12px;text-align:center;line-height:16px;color:#c00" data-act="ackall">⚠</div>
-   ${gd?'':`<div class="a up" style="${box(54,4,73,24)}background:#ddd;font-size:11px;text-align:center;line-height:15px" data-act="msg:Minimize">⊖</div>`}
+   <div class="a up" style="${box(3,4,22,24)}background:#e8d890" data-act="pictree" data-tip="Picture tree"></div>
+   <div class="a up" style="${box(27,4,48,24)}background:#ddd;font-size:12px;text-align:center;line-height:16px;color:#c00" data-act="alarms" data-tip="Alarm list">⚠</div>
+   ${gd?'':`<div class="a up" style="${box(54,4,73,24)}background:#ddd;font-size:11px;text-align:center;line-height:15px" data-act="fs" data-tip="Full screen (F)">⊖</div>`}
    <div class="a dn" id="msgline" style="${box(103,3,1405,28)}background:#d8d8d8;font:12px Tahoma;line-height:20px;padding-left:6px;white-space:nowrap;overflow:hidden">&nbsp;</div>
    <div class="a up" style="${box(1412,8,1431,27)}background:#e2e2e2;color:#090;font:bold 12px Arial;text-align:center;line-height:14px" data-act="ackall">✔</div>
    <div class="a ${gd?'':'dn'}" id="clock" style="${box(1442,6,1596,28)}font:11px Tahoma;line-height:18px;text-align:center"></div>`;
   if(!gd){
     NAV.forEach(([id,t],i)=>{const x=5+(i%4)*352,y=i<4?37:100;
       h+=`<div class="hbtn" id="nav-${id}" style="left:${x}px;top:${y}px;width:161px" data-act="nav:${id}">${t}</div>`;
-      for(let k=0;k<5;k++)h+=`<div class="hsq" style="left:${x+162+k*28}px;top:${y}px"></div>`;
-      h+=`<div class="harr" style="left:${x+307}px;top:${y}px" data-act="msg:${t} — area overview">${arrowSvg}</div>`;});
+      for(let k=0;k<5;k++)h+=`<div class="hsq" data-sq="${id}${k}" data-act="alarms" style="left:${x+162+k*28}px;top:${y}px;cursor:pointer"></div>`;
+      h+=`<div class="harr" style="left:${x+307}px;top:${y}px" data-act="nav:${id}">${arrowSvg}</div>`;});
     h+=`<div class="a" style="${box(1440,34,1600,70)}font:bold 33px Arial;color:#147c7a;letter-spacing:-1px;text-align:center">SIEMENS</div>
       <div class="a" style="${box(1470,66,1598,104)}font:italic bold 36px Arial;color:#e6e200;text-shadow:1px 1px 0 #8a8a00;text-align:center">PCS 7</div>
       <div class="a up" style="${box(1410,126,1430,146)}background:#ddd"></div>
@@ -185,13 +189,13 @@ function header(gd){
   }else{
     h+=`<div class="gbar" id="gnav-vac" style="${box(5,30,570,72)}" data-act="nav:vac">真空系统</div>
       <div class="gsq A blink" style="left:572px;top:34px">A</div><div class="gsq W" style="left:600px;top:34px">W</div><div class="gsq S" style="left:629px;top:34px">S</div><div class="gsq" style="left:658px;top:34px"></div>
-      <div class="harr" style="left:693px;top:34px" data-act="msg:真空系统">${arrowSvg}</div>
+      <div class="harr" style="left:693px;top:34px" data-act="nav:vac">${arrowSvg}</div>
       <div class="gbar" id="gnav-lsx" style="${box(5,78,570,120)}" data-act="nav:lsx">流送系统</div>
       <div class="gsq" style="left:572px;top:82px"></div><div class="gsq" style="left:600px;top:82px"></div><div class="gsq S" style="left:629px;top:82px">S</div><div class="gsq" style="left:658px;top:82px"></div>
-      <div class="harr" style="left:693px;top:82px" data-act="msg:流送系统">${arrowSvg}</div>
+      <div class="harr" style="left:693px;top:82px" data-act="nav:lsx">${arrowSvg}</div>
       <div class="gbar" style="${box(735,46,1295,88)}cursor:default">说明</div><div class="gbar" style="${box(735,92,1295,132)}cursor:default"></div>
       ${[0,1,2,3].map(k=>`<div class="gsq" style="left:${1300+k*28}px;top:50px"></div><div class="gsq" style="left:${1300+k*28}px;top:96px"></div>`).join('')}
-      <div class="harr" style="left:1418px;top:50px" data-act="msg:说明">${arrowSvg}</div><div class="harr" style="left:1418px;top:96px" data-act="msg:说明">${arrowSvg}</div>
+      <div class="harr" style="left:1418px;top:50px" data-act="help">${arrowSvg}</div><div class="harr" style="left:1418px;top:96px" data-act="help">${arrowSvg}</div>
       <div class="a" style="${box(1462,54,1600,88)}font:bold 23px 'Microsoft YaHei',sans-serif;color:#1a50b0;white-space:nowrap"><span style="display:inline-block;background:#1a50b0;color:#fff;border-radius:3px;font:italic bold 20px Arial;padding:0 4px;margin-right:2px;vertical-align:3px">G</span>高达科技</div>
       <div class="a" style="${box(1455,90,1598,104)}font:bold 11px Arial;color:#1a50b0;text-align:center">WWW.SCGDKJ.COM</div>
       <div class="a up" style="${box(1452,120,1468,136)}background:#ddd"></div><div class="a dn" style="${box(1472,120,1596,138)}"></div>
@@ -201,17 +205,17 @@ function header(gd){
     h+=`<div class="a" style="${box(1586,152,1598,843)}background:#d8d8d8;border-left:1px solid #bbb"><div style="font-size:9px;text-align:center">˄</div><div style="position:absolute;bottom:0;width:100%;font-size:9px;text-align:center">˅</div></div>
       <div class="a" style="${box(2,832,1586,846)}background:#d8d8d8;border-top:1px solid #bbb;font-size:10px;line-height:12px;padding-left:4px">&lsaquo;<span style="float:right;margin-right:4px">&rsaquo;</span></div>
       <div class="a" style="${box(0,847,1600,900)}background:#cbcbcb;border-top:1px solid #eee"></div>`;
-    const TB=[['play',70,108,'nav:main','Runtime'],['key',152,190,'msg:Loop in alarm','Loop in alarm'],['note',215,253,'msg:Picture tree','Picture tree'],['prn',280,318,'msg:Printed','Print'],
-      ['trend',345,383,'nav:hist','Trend'],['therm',420,458,'nav:sens','Process values'],['pic',485,523,'nav:vac','Picture selection → 真空系统'],
+    const TB=[['play',70,108,'nav:main','Runtime'],['key',152,190,'alarms','Loop in alarm'],['note',215,253,'pictree','Picture tree'],['prn',280,318,'print','Print'],
+      ['trend',345,383,'nav:hist','Trend'],['therm',420,458,'nav:sens','Process values'],['pic',485,523,'picsel','Picture selection'],
       ['l',578,618,'navrel:-1','Left'],['u',628,668,'nav:main','Up'],['d',678,718,'nav:flow','Down'],['r',730,770,'navrel:1','Right'],
-      ['back',822,860,'back','Previous picture'],['fwd',880,918,'msg:No next picture','Next'],['store',945,985,'nav:lsx','Store → 流送系统'],['recall',1002,1042,'msg:Recall','Recall'],
-      ['open',1072,1112,'msg:Open','Open'],['save',1128,1168,'msg:Saved','Save'],['del',1185,1225,'msg:Delete not permitted','Delete'],
-      ['mon',1258,1298,'msg:Screen lock','Lock'],['info',1330,1370,'about','Info'],['horn',1407,1478,'msg:Horn acknowledged','Horn ack'],['ack',1508,1578,'ackall','Acknowledge all']];
+      ['back',822,860,'back','Previous picture'],['fwd',880,918,'fwd','Next'],['store',945,985,'store','Store picture'],['recall',1002,1042,'recall','Recall'],
+      ['open',1072,1112,'open','Open'],['save',1128,1168,'save','Save'],['del',1185,1225,'reset','Delete (reset all parameters)'],
+      ['mon',1258,1298,'lock','Lock'],['info',1330,1370,'about','Info'],['horn',1407,1478,'horn','Horn ack'],['ack',1508,1578,'ackall','Acknowledge all']];
     h+=TB.map(([n,x1,x2,a,t])=>`<div class="tbb" style="left:${x1}px;width:${x2-x1}px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
   }else{
     h+=`<div class="a" style="${box(0,860,1600,900)}background:#cfcfcf;border-top:1px solid #eee"></div>`;
-    const TB=[['gback',85,'nav:main','返回 PCS 7'],['therm',400,'msg:趋势','趋势'],['rep',487,'msg:报表','报表'],['net',743,'nav:vac','网络'],['padl',978,'msg:锁定','锁定'],['padu',1040,'msg:解锁','解锁'],
-      ['grid',1143,'msg:参数','参数'],['user',1238,'msg:用户','用户'],['pwr',1333,'msg:退出 — 禁止','退出'],['horn',1437,'msg:消音','消音'],['ack',1527,'ackall','确认']];
+    const TB=[['gback',85,'nav:main','返回 PCS 7'],['therm',400,'gtrend','趋势'],['rep',487,'nav:rep','报表'],['net',743,'nav:vac','网络'],['padl',978,'lock','锁定'],['padu',1040,'unlock','解锁'],
+      ['grid',1143,'gparam','参数'],['user',1238,'user','用户'],['pwr',1333,'nav:main','退出'],['horn',1437,'horn','消音'],['ack',1527,'ackall','确认']];
     h+=TB.map(([n,x,a,t])=>`<div class="tbb" style="left:${x-20}px;top:862px;width:40px;height:34px;border-color:transparent;background:none;--s:28px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
   }
   $('#hdr').innerHTML=h;
@@ -220,11 +224,11 @@ function header(gd){
 /* ============================ MAIN ============================ */
 function scrMain(){
   let h='';
-  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div>`+T(158,174,'mm','font-size:11px');
+  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div><div class="a" style="${box(5,153,192,186)}cursor:pointer" data-act="edit:wid:Paper width (m)"></div>`+T(158,174,'mm','font-size:11px');
   h+=G(195,153,384,186)+T(278,168,'Positio','font-size:17px','r')+`<div class="f" style="${box(278,157,380,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="pos" data-d="1" data-s="1"></span></div>`+T(354,174,'mm','font-size:11px');
   h+=G(403,155,600,188)+T(408,171,'Basis Weight','font-size:17px;color:#d01818')+`<div class="f" style="${box(513,158,598,186)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="bwMeas" data-d="2" data-s="1"></span></div>`+T(589,175,'g','font-size:11px');
   h+=G(610,156,795,190)+T(621,173,'Moisture','font-size:17px;color:#d01818')+`<div class="f" style="${box(697,160,793,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="moist" data-d="2" data-s="1"></span></div>`+T(768,177,'%','font-size:11px');
-  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div>`+T(964,177,'m/min','font-size:11px');
+  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div><div class="a" style="${box(810,156,1007,190)}cursor:pointer" data-act="edit:speed:PM Speed (m/min)" data-tip="Click to enter PM speed"></div>`+T(964,177,'m/min','font-size:11px');
   h+=T(15,193,'Diver','font-size:12px;color:#444')+T(53,193,'300','font-size:12px')+`<div class="a up" style="${box(82,187,95,199)}font-size:9px;line-height:8px;text-align:center">&lsaquo;</div>`
     +`<div class="a" style="${box(95,188,916,198)}background:#dcdcdc;border:1px solid #aaa"><div id="scanThumb" class="a up" style="top:-1px;width:14px;height:10px;background:#c8c8c8"></div></div>`
     +T(909,197,'&rsaquo;','font-size:12px')+T(920,200,'3800','font-size:12px')+T(958,200,'Operation','font-size:11px;color:#444');
@@ -233,7 +237,7 @@ function scrMain(){
     +LEV(243,207,278,277,'bw')+T(282,219,'BW.A','font-size:11px')+T(282,268,'BW.M','font-size:11px');
   h+=G(322,205,670,283)+T(365,221,'bottom FIC','font:bold 13px Arial')+R(450,210,532,236,'bFicVal',2,'w','','font-size:17px;justify-content:flex-start')
     +MODE(557,223,635,243,'bFicMode')+T(380,237,'Flow<b>0.00</b>','font-size:8px')+T(380,249,'POS.<b>0.0</b>','font-size:8px')+T(442,252,'%','font-size:9px')
-    +B(382,258,447,276,'Flow','mode','data-act="msg:Flow control"')+F(450,253,532,279,'80.00','w','bFicSV')+T(537,268,'g/m2','font-size:11px')+PM(592,252,612,275,614,634,'bFicSV',1);
+    +B(382,258,447,276,'Flow','mode','data-act="flowbtn"')+F(450,253,532,279,'80.00','w','bFicSV')+T(537,268,'g/m2','font-size:11px')+PM(592,252,612,275,614,634,'bFicSV',1);
   h+=G(673,205,1015,283)+T(707,227,'bottom CIC','font:bold 12px Arial')+R(805,214,885,240,'bCicVal',2,'w','','font-size:17px;justify-content:flex-start')
     +MODE(913,224,990,243,'bCicMode')+T(685,253,'POS.<b>0.0</b>','font-size:8px')+T(745,253,'%','font-size:9px')
     +T(782,266,'SV','font-size:17px')+F(807,253,885,278,'3.20','w','bCicSV')+T(887,266,'%','font-size:10px')+TRI(920,258)+PM(945,252,965,275,967,987,'bCicSV',0.05);
@@ -245,7 +249,7 @@ function scrMain(){
   h+=G(330,552,540,628)+T(343,569,'PIC Control','font:13px Arial')+R(417,556,473,582,'pic',2,'w','','font-size:18px')+MODE(481,560,533,578,'picMode')
     +T(338,607,'POS.<b>46.0</b>&nbsp; %','font-size:8px')+F(417,592,473,617,'30.00','w','picSV')+PM(492,593,512,617,516,536,'picSV',0.5);
   h+=G(545,550,768,626)+T(565,566,'TOP FIC','font:bold 11px Arial')+R(640,555,690,580,'tFicVal',2,'w','','font-size:17px')+MODE(700,557,755,575,'tFicMode')
-    +T(568,581,'Flow<b>0.00</b>','font-size:8px')+T(568,593,'POS.<b>0.0</b>','font-size:8px')+T(620,594,'%','font-size:9px')+B(560,602,622,618,'Flow','mode','data-act="msg:Flow control"')
+    +T(568,581,'Flow<b>0.00</b>','font-size:8px')+T(568,593,'POS.<b>0.0</b>','font-size:8px')+T(620,594,'%','font-size:9px')+B(560,602,622,618,'Flow','mode','data-act="flowbtn"')
     +F(627,597,688,621,'0.00','w','tFicSV')+T(690,610,'g/m2','font-size:10px')+PM(720,596,740,620,743,763,'tFicSV',1);
   h+=G(770,550,1015,626)+T(810,567,'TOP CIC','font:bold 11px Arial')+R(885,555,950,580,'tCicVal',2,'w','','font-size:17px')+MODE(957,555,1010,575,'tCicMode')
     +T(787,593,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp; %','font-size:8px')+TRI(950,582)+T(862,606,'SV','font-size:17px')+F(885,593,948,618,'3.50','w','tCicSV')+T(950,607,'%','font-size:10px')
@@ -287,7 +291,7 @@ function scrCtrl(){
   h+=G(5,470,390,660)+T(196,489,'BW special curve contant','font-size:17px','c')+T(67,525,'B','font-size:15px','c')+T(188,525,'C','font-size:15px','c')+T(310,525,'D','font-size:15px','c')
     +F(25,538,108,560,'+485.4946')+F(145,538,228,560,'+0.4682')+F(268,538,350,560,'-0.7499')+T(20,588,'x middle valueBW vaid data','font-size:15px')+T(265,588,'waiting time','font-size:15px')
     +F(25,603,108,625,'-0.0671')+F(145,603,228,625,'0.10')+F(268,603,350,625,'30000')+T(356,615,'S','font-size:15px');
-  h+=G(393,470,572,660)+T(483,490,'MP special','font-size:17px','c')+T(483,515,'curve contant','font-size:17px','c')+B(413,530,552,650,'Moisture<br>Parameter<br>Setting','','data-act="msg:Moisture Parameter Setting"','font-size:16px;line-height:22px');
+  h+=G(393,470,572,660)+T(483,490,'MP special','font-size:17px','c')+T(483,515,'curve contant','font-size:17px','c')+B(413,530,552,650,'Moisture<br>Parameter<br>Setting','','data-act="moistset"','font-size:16px;line-height:22px');
   h+=G(575,470,903,660)+`<div class="a" style="${box(578,472,900,490)}overflow:hidden"><div class="t" style="left:8px;top:2px;font-size:16px;transform:translateY(-35%)">important parameters of the system</div></div>`;
   ['Zero position detected signal is high','with consistency two wires type','in scanning test','with BW valve position','With auto flow Cal.'].forEach((t,i)=>h+=`<label class="t" style="left:595px;top:${524+i*30}px;transform:translateY(-50%);font-size:15px;cursor:pointer;display:flex;align-items:center"><input type="checkbox" style="margin:0 12px 0 0;width:14px;height:14px">${t}</label>`);
   h+=G(905,470,1228,660)+T(1058,494,'Cal.correct data','font-size:17px','c');
@@ -295,7 +299,7 @@ function scrCtrl(){
   h+=G(1230,470,1590,630)+T(1414,498,'Heat baseboard','font-size:17px','c')+T(1250,537,'Pulse width:','font-size:15px')+F(1345,525,1425,550,'10')+T(1435,540,'s','font-size:14px')
     +T(1250,574,'Duty cycle:','font-size:15px')+F(1345,560,1425,586,'40')+T(1433,573,'%','font-size:14px')+LEV(1460,515,1490,585,'heat')+T(1505,524,'ON','font-size:15px')+T(1505,573,'OFF','font-size:15px')
     +T(1235,595,'Explain:','font-size:14px')+T(1235,616,'heat time=pulse width*duty cycle','font-size:14px');
-  h+=G(1230,630,1590,662)+T(1245,647,'Mechanical correction','font-size:17px')+B(1448,632,1570,661,'Start Machine','','data-act="msg:Mechanical correction started"','font-size:15px');
+  h+=G(1230,630,1590,662)+T(1245,647,'Mechanical correction','font-size:17px')+B(1448,632,1570,661,'Start Machine','','data-act="mech"','font-size:15px');
   h+=G(5,670,118,830)+T(60,760,'Paper','font-size:17px','c')+T(60,785,'selection','font-size:17px','c')+G(120,670,1590,830)+B(168,763,305,790,'TYPE&nbsp;&nbsp;1','yel','id="bType" data-act="ptype"');
   const c3=[471,572,673,781,881];['BW slope','BW offset','SW','SBW','MP offset'].forEach((t,i)=>h+=T(c3[i],690,t,'font-size:15px','c'));
   for(let r=0;r<4;r++){const y=705+r*32;h+=T(363,y+11,'TYPE '+(r+1),'font-size:15px');
@@ -318,12 +322,12 @@ function scrSens(){
   h+=G(5,322,405,562)+T(215,349,'BW sensor data','font-size:18px','c');
   [['BW sampling current','bwCur','mA'],['Zero current','14.7715','mA'],['Radiation close current','+4.0000','mA'],['x middle value','xmid',''],['Current Cal.value','calVal','g/m^2']].forEach(([t,k,u],i)=>{const y=[381,419,455,492,531][i];
     h+=T(210,y,t,'font-size:15px','r')+(/^[a-z]/.test(k)?R(215,y-13,297,y+13,k,4):F(215,y-13,297,y+13,k))+T(302,y-2,u,'font-size:15px');});
-  h+=G(408,322,802,456)+T(605,341,'Radiation sources control','font-size:16px','c')+B(452,360,550,383,'Time reset','','data-act="msg:Radiation timer reset"','font-size:13px')+B(557,360,657,383,'Manual correct','','data-act="mancorr"','font-size:13px')
+  h+=G(408,322,802,456)+T(605,341,'Radiation sources control','font-size:16px','c')+B(452,360,550,383,'Time reset','','data-act="radreset"','font-size:13px')+B(557,360,657,383,'Manual correct','','data-act="mancorr"','font-size:13px')
     +T(712,366,'Radiation','font-size:11px;color:#444','c')+T(712,382,'sources control','font-size:11px;color:#444','c')
     +T(556,404,'Correct period','font-size:13px','r')+F(565,390,645,415,'3600.0')+T(556,434,'Sampling time','font-size:13px','r')+F(565,420,645,445,'25.0')
     +LED(664,414,'radled',6)+B(687,395,750,414,'Measure','','id="bMeas2" data-act="rad:1"','font-size:12px')+B(687,420,750,440,'Shut','','id="bShut2" data-act="rad:0"','font-size:12px');
-  h+=G(408,458,802,562)+T(593,477,'BW calibration sampling','font-size:16px','c')+B(423,508,518,538,'Start sampling','','data-act="msg:Sampling started"','font-size:13px')
-    +T(523,507,'Sampling middle value','font-size:13px')+T(585,538,'Sensor signal','font-size:13px');
+  h+=G(408,458,802,562)+T(593,477,'BW calibration sampling','font-size:16px','c')+B(423,508,518,538,'Start sampling','','data-act="sample"','font-size:13px')
+    +T(523,507,'Sampling middle value','font-size:13px')+T(585,538,'Sensor signal','font-size:13px')+R(683,495,770,519,'sampMid',4)+R(683,526,770,550,'sampSig',4);
   h+=G(803,322,1303,562)+T(1083,346,'IR moisture sensor data','font-size:18px;text-decoration:underline','c');
   [['MOI current','moiCur',390],['Zero current','4.0292',427],['Dry current','4.0247',467],['Zero current','4.0247',505]].forEach(([t,k,y])=>
     h+=T(905,y,t,'font-size:15px','r')+(k=='moiCur'?R(912,y-13,990,y+13,k,4):F(912,y-13,990,y+13,k))+T(997,y,'mA','font-size:15px'));
@@ -342,7 +346,7 @@ function scrSens(){
     h+=T(865,y,t,'font-size:13px','r')+F(872,y-13,950,y+13,v,'',i==5?'freq':'',2)+T(960,y-2,i==5?'%':'mm','font-size:15px');});
   [['Moving back speed when paper break','15.00','%'],['Moving speed of scanning slow down','10.00','%'],['The distance of scanning slow down','100.00','mm']].forEach(([t,v,u],i)=>{const y=626+i*32;
     h+=T(1240,y,t,'font-size:13px','r')+F(1245,y-13,1327,y+13,v)+T(1338,y,u,'font-size:15px');});
-  h+=B(1078,712,1250,741,'OK','','data-act="msg:Scanning parameters applied"','font-size:18px');
+  h+=B(1078,712,1250,741,'OK','','data-act="scanok"','font-size:18px');
   h+=G(1378,565,1590,770)+T(1487,581,'Fixed point position','font-size:16px','c');
   ['500.00','1000.00','1500.00','2000.00','2500.00'].forEach((v,i)=>h+=T(1405,611+i*31,'P'+(i+1),'font-size:15px','c')+F(1452,599+i*31,1548,623+i*31,v));
   h+=G(125,772,422,835)+T(264,790,'Paper break valid range','font-size:16px','c')+T(162,826,'Start point','font-size:15px')+F(245,813,330,839,'500.0')+T(340,826,'mm','font-size:15px');
@@ -355,7 +359,7 @@ function scrSens(){
 /* ============================ HISTORY ============================ */
 function scrHist(){
   const tb=(y)=>{let s=`<div class="a" style="${box(252,y,1588,y+24)}background:#ececec;border-bottom:1px solid #999"></div>`;
-    const ic=['?','▤','⏮','⏪','⏩','⏭','🔍','✥','↕','1:1','📈','◷','⛔','✲','▣','▨'],xs=[267,288,313,334,355,374,401,421,441,460,481,501,527,553,573,593],act={2:'hshift:-60',3:'hshift:-10',4:'hshift:10',5:'hshift:60',12:'hstop'};
+    const ic=['?','▤','⏮','⏪','⏩','⏭','🔍','✥','↕','1:1','📈','◷','⛔','✲','▣','▨'],xs=[267,288,313,334,355,374,401,421,441,460,481,501,527,553,573,593],act={0:'hhelp',1:'hruler',2:'hshift:-999',3:'hshift:-30',4:'hshift:30',5:'hshift:999',6:'hzoom:0.5',7:'hzoom:2',8:'hauto',9:'h11',10:'hpv',11:'hspan',12:'hstop',13:'hruler',14:'print',15:'hcsv'};
     ic.forEach((c,i)=>s+=`<div class="t clk" style="left:${xs[i]}px;top:${y+12}px;transform:translate(-50%,-50%);font-size:${i==9?9:12}px;${i==12?'':'filter:grayscale(1) brightness(.55);'}${i==13?'background:#9ac;padding:1px;':''}" ${act[i]?`data-act="${act[i]}"`:''}>${c}</div>`);return s;};
   let h=`<div class="a" style="${box(0,150,248,525)}background:#bdbdbd"></div><div class="a" style="${box(0,527,248,835)}background:#bdbdbd"></div>`;
   h+=`<div class="a up" style="${box(8,265,233,380)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,290,'Date 1','font-size:18px','c')
@@ -459,7 +463,7 @@ function scrFlow(){
     +T(35,414,'topCIC','font-size:17px')+T(125,435,'SV','font-size:17px','r')+F(130,421,182,445,'3.50','w','tCicSV')+PM(220,420,248,443,256,285,'tCicSV',0.05)
     +T(58,458,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp;&nbsp; %','font-size:10px');
   h+=G(413,307,692,415)+T(582,320,'TOP FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(538,340,590,365,'tFicVal',2,'w','','font-size:18px')+MODE(600,344,655,361,'tFicMode')
-    +T(465,366,'Flow<b>0.00</b>','font-size:9px')+T(465,379,'POS.<b>0.0</b>','font-size:9px')+T(515,379,'%','font-size:9px')+B(457,388,520,403,'Flow','mode','data-act="msg:Flow"','font-size:11px')
+    +T(465,366,'Flow<b>0.00</b>','font-size:9px')+T(465,379,'POS.<b>0.0</b>','font-size:9px')+T(515,379,'%','font-size:9px')+B(457,388,520,403,'Flow','mode','data-act="flowbtn"','font-size:11px')
     +F(522,383,580,408,'0.00','w','tFicSV')+T(590,397,'g/m2','font-size:10px')+PM(619,383,640,406,643,662,'tFicSV',1);
   h+=`<div class="a dn" style="${box(700,312,742,393)}background:#f4f4f4"></div>`+LEV(704,316,738,389,'flowT')+T(745,320,'Vlave position','font-size:14px')+T(750,340,'control','font-size:14px');
   h+=T(172,674,'TOP Machine chest','font-size:17px;color:#1a2a7a','c');
@@ -467,7 +471,7 @@ function scrFlow(){
     +T(815,530,'bottomCIC','font-size:16px')+T(908,551,'SV','font-size:17px','r')+F(912,538,972,562,'3.20','w','bCicSV')+T(975,551,'%','font-size:11px')+PM(1004,537,1037,560,1040,1070,'bCicSV',0.05)
     +T(845,569,'POS.<b>0.0</b>','font-size:9px')+T(905,569,'%','font-size:9px');
   h+=G(1137,422,1420,528)+T(1286,434,'BOTTOM FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(1235,453,1315,478,'bFicVal',2,'w','','font-size:18px')+MODE(1339,464,1415,483,'bFicMode')
-    +T(1165,467,'Flow<b>0.00</b>','font-size:9px')+T(1165,485,'POS.<b>0.0</b>','font-size:9px')+T(1230,484,'%','font-size:9px')+B(1167,500,1230,517,'Flow','mode','data-act="msg:Flow"','font-size:11px')
+    +T(1165,467,'Flow<b>0.00</b>','font-size:9px')+T(1165,485,'POS.<b>0.0</b>','font-size:9px')+T(1230,484,'%','font-size:9px')+B(1167,500,1230,517,'Flow','mode','data-act="flowbtn"','font-size:11px')
     +F(1235,496,1315,520,'80.00','w','bFicSV')+T(1320,509,'g/m2','font-size:10px')+PM(1373,495,1392,517,1396,1415,'bFicSV',1);
   h+=`<div class="a dn" style="${box(1430,437,1470,520)}background:#f4f4f4"></div>`+LEV(1434,441,1466,516,'flowB')+T(1475,445,'Vlave position','font-size:14px')+T(1480,465,'control','font-size:14px')+T(1477,508,'Flow control','font-size:14px');
   h+=T(1009,793,'bottom Machine chest','font-size:17px;color:#1a2a7a','c');
@@ -583,8 +587,8 @@ function scrVac(){
     <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
     <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a7a0a"/><stop offset=".4" stop-color="#7af07a"/><stop offset="1" stop-color="#086008"/></linearGradient>
     <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#7cf07c"/></marker></defs>
-    <text x="748" y="223" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">电流最大<tspan font-family="Arial" font-weight="bold">497A</tspan></text>
-    <text x="748" y="252" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">超过<tspan font-family="Arial" font-weight="bold">497</tspan>后<tspan font-family="Arial" font-weight="bold">6S</tspan>自动降频<tspan font-family="Arial" font-weight="bold">1HZ</tspan></text>
+    <text x="748" y="223" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">电流最大<tspan font-family="Arial" font-weight="bold" id="gLim">497A</tspan></text>
+    <text x="748" y="252" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">超过<tspan font-family="Arial" font-weight="bold" id="gLim2">497</tspan>后<tspan font-family="Arial" font-weight="bold" id="gDel">6S</tspan>自动降频<tspan font-family="Arial" font-weight="bold" id="gStep">1HZ</tspan></text>
     <g stroke="#7cf07c" stroke-width="1.6" fill="none">
      <path d="M272 272 H373 V307"/><path d="M272 272 V636 H316" marker-end="url(#ag)"/><path d="M475 274 H587 V307"/><path d="M475 274 V636 H424" marker-end="url(#ag)"/>
      <path d="M840 276 H1165 V310"/><path d="M962 276 V310"/><path d="M840 276 V637 H906" marker-end="url(#ag)"/>
@@ -607,7 +611,7 @@ function scrVac(){
   const lb='font-size:9px;font-weight:normal;color:#333;justify-content:center;padding:0';
   const pt=(x,y,k1,k2)=>sf(x,y,x+32,y+13,'PT','','',lb)+sk(x+35,y,x+80,y+13,k1,'Kpa','red')+sf(x,y+18,x+32,y+31,'PDT','','',lb)+sf(x+35,y+18,x+80,y+31,'0.0','Kpa')+sf(x,y+36,x+32,y+49,'TEMP','','',lb+';font-size:8px')+sk(x+35,y+36,x+80,y+49,k2,'°c');
   s+=pt(418,714,'pt1','tm1')+pt(1008,718,'pt2','tm2');
-  s+=`<div class="cnl clk" style="left:355px;top:819px" data-act="msg:网部透平风机">网部透平风机</div><div class="cnl clk" style="left:1020px;top:824px" data-act="msg:压部透平风机">压部透平风机</div>`;
+  s+=`<div class="cnl clk" style="left:355px;top:819px" data-act="blower:1">网部透平风机</div><div class="cnl clk" style="left:1020px;top:824px" data-act="blower:2">压部透平风机</div>`;
   return s;
 }
 
@@ -663,9 +667,9 @@ function scrLsx(){
   const L=(Y,p,top)=>{let h='';
     h+=vb2(190,Y+(top?181:204),233,'0.0','100.0')+va(190,Y+(top?235:258),232,top?'0.0':'0.3');
     h+=`<div class="t" style="left:62px;top:${Y+310}px;transform:translateY(-50%);font:bold 10px Arial">SV</div><div class="t" style="left:92px;top:${Y+310}px;transform:translateY(-50%);font:bold 11px Arial">${top?'4.3':'3.5'}</div>`
-      +`<div class="vb" style="${box(111,Y+304,156,Y+318)}">1.00</div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
+      +`<div class="vb" style="${box(111,Y+304,156,Y+318)}" data-k="${top?'lsxA':'lsxB'}" data-d="2"></div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
     h+=B(70,Y+324,111,Y+339,'自动','cn','data-act="am:0"','font-size:10px')+B(112,Y+324,153,Y+339,'手动','cn grn','data-act="am:1"','font-size:10px')
-      +B(69,Y+349,111,Y+363,'手动开','cn','data-act="msg:手动开"','font-size:10px')+B(112,Y+349,153,Y+363,'手动关','cn','data-act="msg:手动关"','font-size:10px');
+      +B(69,Y+349,111,Y+363,'手动开','cn','data-act="man:1"','font-size:10px')+B(112,Y+349,153,Y+363,'手动关','cn','data-act="man:-1"','font-size:10px');
     h+=`<div class="vb" style="${box(92,Y+374,134,Y+388)}">${top?'0.2':'0.0'}</div><div class="u" style="left:137px;top:${Y+376}px">%</div>`;
     h+=vb2(38,Y+392,85,'0.0','100.0')+va(38,Y+446,82,'0.1');
     h+=`<div class="vb" style="${box(159,Y+346,203,Y+359)}background:#f2e600;color:#000" data-k="${top?'lvA1':'lvB1'}" data-d="1"></div><div class="u" style="left:205px;top:${Y+348}px">m</div>`
@@ -687,17 +691,18 @@ const SCR={main:scrMain,ctrl:scrCtrl,sens:scrSens,hist:scrHist,rep:scrRep,info:s
 $('#screens').innerHTML=Object.entries(SCR).map(([k,f])=>`<div class="screen" id="s-${k}">${f()}</div>`).join('');
 
 /* ============================ charts ============================ */
-function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid,rng=19,off=0){
-  const w=x2-x1,h=y2-y1,y=v=>y1+h/2+off-(v-sv)/rng*h;
+function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid,rng=19,off=0,tol=2,ysc=2,prevD=null,xr=[100,3000]){
+  rng=rng*ysc/2;const w=x2-x1,h=y2-y1,y=v=>y1+h/2+off-(v-sv)/rng*h;
   let g=`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#d6d6d6" stroke="#a0a0a0"/><path d="M${x1} ${y1} V${y2} H${x2}" stroke="#4a4a4a" stroke-width="1.5" fill="none"/>`;
   for(let i=1;i<10;i++)g+=`<line x1="${x1+i*w/10}" y1="${y1}" x2="${x1+i*w/10}" y2="${y2}" stroke="#bcbcbc"/>`;
   for(let i=1;i<24;i++)g+=`<line x1="${x1}" y1="${y1+i*h/24}" x2="${x2}" y2="${y1+i*h/24}" stroke="#cacaca"/>`;
-  g+=`<line x1="${x1}" x2="${x2}" y1="${y(sv+2)}" y2="${y(sv+2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv-2)}" y2="${y(sv-2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2c3cc8" stroke-width="1.3"/>
-    <text x="${x1-12}" y="${y(sv+2)+3}" font-size="9" text-anchor="end">+2.0</text><text x="${x1-3}" y="${y(sv)+3}" font-size="9" text-anchor="end">${sv.toFixed(1)}</text><text x="${x1-3}" y="${y(sv-2)+3}" font-size="9" text-anchor="end">-2.0</text>`;
+  g+=`<line x1="${x1}" x2="${x2}" y1="${y(sv+tol)}" y2="${y(sv+tol)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv-tol)}" y2="${y(sv-tol)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2c3cc8" stroke-width="1.3"/>
+    <text x="${x1-12}" y="${y(sv+tol)+3}" font-size="9" text-anchor="end">+${tol.toFixed(1)}</text><text x="${x1-3}" y="${y(sv)+3}" font-size="9" text-anchor="end">${sv.toFixed(1)}</text><text x="${x1-3}" y="${y(sv-tol)+3}" font-size="9" text-anchor="end">-${tol.toFixed(1)}</text>`;
+  if(prevD){const pp=prevD.map((v,i)=>v==null?null:`${(x1+i/(prevD.length-1)*w).toFixed(1)},${y(Math.max(sv-rng/2,Math.min(sv+rng/2,v))).toFixed(1)}`).filter(Boolean);if(pp.length>1)g+=`<polyline points="${pp.join(' ')}" fill="none" stroke="#1a8a1a" stroke-width="1.2"/>`;}
   const pts=data.map((v,i)=>v==null?null:`${(x1+i/(data.length-1)*w).toFixed(1)},${y(Math.max(sv-rng/2,Math.min(sv+rng/2,v))).toFixed(1)}`).filter(Boolean);
   if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#d01010" stroke-width="1.4"/>`;
   if(mid!=null)g+=`<line x1="${x1+mid*w}" x2="${x1+mid*w}" y1="${y1}" y2="${y2}" stroke="#2050ff" stroke-dasharray="2 3"/>`;
-  if(labs)[100,390,680,970,1260,1550,1840,2130,2420,2710,3000].forEach((v,i)=>g+=`<text x="${x1+7+i*(w-7)/10}" y="${y2+14}" font-size="9" text-anchor="middle">${v}</text>`);
+  if(labs)[...Array(11)].map((_,i)=>Math.round(xr[0]+i*(xr[1]-xr[0])/10)).forEach((v,i)=>g+=`<text x="${x1+7+i*(w-7)/10}" y="${y2+14}" font-size="9" text-anchor="middle">${v}</text>`);
   svg.innerHTML=g;
 }
 function trendChart(svg,arr,[mn,mx,st,d]){
@@ -708,127 +713,360 @@ function trendChart(svg,arr,[mn,mx,st,d]){
   if(arr.length>1)g+=`<polyline points="${arr.map((v,i)=>`${(W-2-(arr.length-1-i)*(W-l-2)/120).toFixed(1)},${y(Math.max(mn,Math.min(mx,v))).toFixed(1)}`).join(' ')}" fill="none" stroke="#111" stroke-width="1"/>`;
   svg.innerHTML=g;
 }
-let hOff=0,hStop=false;
+/* ============================ parameters bound to input fields ============================ */
+const PKEYS={
+ ctrl:(()=>{const m={};const rows=[['BW',0,['I','P','D','Samp','Acc','W','Max','Min','Step','Res','Off']],['MP',11,['I','P','D','Samp','Acc','W','Max','Min','Step','Res','Off']],
+   ['CIC',22,['I','P','D','Samp','Acc','W','Step','Res','Off']],['FIC',31,['I','P','D','Samp','Acc','W','Step','Res','Off']],['PIC',40,['I','P','D','Samp','Acc','W','Step','Res','Off']]];
+   rows.forEach(([n,o,c])=>c.forEach((k,i)=>m[o+i]='c'+n+k));
+   Object.assign(m,{49:'consLo',50:'consHi',51:'bwB',52:'bwC',53:'bwD',54:'bwXmid',55:'bwValid',56:'bwWait',62:'pulp',63:'widErr',64:'bwRef',65:'corrAlarm',66:'corrData',67:'heatPulse',68:'heatDuty'});
+   for(let r=0;r<4;r++)['Slope','Off','SW','SBW','MPOff'].forEach((k,i)=>m[69+r*5+i]='t'+(r+1)+k);return m;})(),
+ sens:{0:'mixDP',1:'mixLow',12:'chestDP',13:'chestLow',24:'pic4',25:'pic20',26:'spd4',27:'spd20',28:'zeroCur',29:'radClose',30:'corrPeriod',31:'sampTime',
+   40:'xMaxBW',41:'xMaxMP',42:'xMinBW',43:'xMinMP',44:'yBW',45:'yMP',46:'tolBW',47:'tolMP',48:'scanStart',49:'scanEnd',50:'fixDev',51:'fixPt',52:'mmPulse',53:'freq',
+   54:'backSpd',55:'slowSpd',56:'slowDist',57:'fp1',58:'fp2',59:'fp3',60:'fp4',61:'fp5',62:'pbStart',63:'lip1',64:'lip2'}
+};
+const RO={cBWRes:1,cMPRes:1,cCICRes:1,cFICRes:1,cPICRes:1};
+const P={};          // parameter values (numbers)
+const PFMT={};       // decimals & sign of each param
+function bindParams(){
+  Object.entries(PKEYS).forEach(([scr,map])=>{const ins=[...$$('#s-'+scr+' input:not([type=checkbox])')];
+    Object.entries(map).forEach(([i,k])=>{const e=ins[+i];if(!e)return;e.dataset.p=k;const v=e.value;
+      PFMT[k]={d:(v.split('.')[1]||'').length,s:v.startsWith('+')};P[k]=parseFloat(v);if(RO[k]){e.readOnly=true;e.style.cursor='default';}});});
+}
+const fmtP=(k,v)=>{const f=PFMT[k]||{d:2,s:0};return (f.s&&v>=0?'+':'')+(+v).toFixed(f.d);};
+function showParams(){$$('input[data-p]').forEach(e=>{if(document.activeElement!==e)e.value=fmtP(e.dataset.p,P[e.dataset.p]);});}
+
+/* ============================ persistence ============================ */
+const LS='pcs7-qcs-replica-v1';
+const SAVEKEYS=['bwSV','mpSV','bFicSV','bCicSV','tFicSV','tCicSV','picSV','totSV','sizSV','s3SV','s2SV','s1SV','bFicMode','bCicMode','tFicMode','tCicMode','picMode','totMode','sizMode','s3Mode','s2Mode','s1Mode','speed','wid','freq','reelNo','workTime','lsxA','lsxB','gLim','gDel','gStep'];
+let saveT=0;
+function collect(){
+  const o={S:{},P:{...P},lev:{...ST.lev},motors:{...ST.motors},rad:ST.rad,ptype:ST.ptype,trendMode:ST.trendMode,armed:[...ARMED],extra:{...EX},
+    chk:$$('#screens input[type=checkbox]').map(e=>e.checked),pol:$$('[data-act="pol"]').map(e=>e.textContent),
+    sel:$$('#screens select').map(e=>e.value),flowbtn:$$('[data-act="flowbtn"]').map(e=>e.textContent),am:ST.am,running:ST.running,pumps:{...ST.pumps}};
+  SAVEKEYS.forEach(k=>o.S[k]=S[k]);return o;}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}},300);}
+function apply(o){if(!o)return;
+  Object.assign(S,o.S||{});Object.assign(P,o.P||{});Object.assign(ST.lev,o.lev||{});Object.assign(ST.motors,o.motors||{});Object.assign(EX,o.extra||{});
+  if(o.rad!=null)ST.rad=o.rad;if(o.ptype)ST.ptype=o.ptype;if(o.trendMode)ST.trendMode=o.trendMode;(o.armed||[]).forEach(a=>ARMED.add(a));
+  if(o.am)ST.am=o.am;if(o.running!=null)ST.running=o.running;Object.assign(ST.pumps,o.pumps||{});
+  const ck=$$('#screens input[type=checkbox]');(o.chk||[]).forEach((v,i)=>{if(ck[i])ck[i].checked=v});
+  const pl=$$('[data-act="pol"]');(o.pol||[]).forEach((v,i)=>{if(pl[i])pl[i].textContent=v});
+  const sl=$$('#screens select');(o.sel||[]).forEach((v,i)=>{if(sl[i]&&v!=null)sl[i].value=v});
+  const fb=$$('[data-act="flowbtn"]');(o.flowbtn||[]).forEach((v,i)=>{if(fb[i])fb[i].textContent=v});}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+
+/* ============================ alarms ============================ */
+const ALM=[];let hornOn=false,actx=null;
+function raise(id,text,cls='A',area='main'){let a=ALM.find(x=>x.id===id&&x.active);if(a)return;
+  ALM.unshift({id,text,cls,area,t:new Date(),active:true,ack:false});if(ALM.length>200)ALM.pop();hornOn=true;beep();alarmUI();}
+function clear(id){ALM.filter(x=>x.id===id&&x.active).forEach(x=>{x.active=false;x.tg=new Date()});alarmUI();}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25);}catch(e){}}
+setInterval(()=>{if(hornOn&&ALM.some(a=>!a.ack&&a.active))beep();},3000);
+function alarmUI(){
+  const un=ALM.filter(a=>!a.ack);const ml=$('#msgline');
+  if(ml){const top=ALM.find(a=>a.active&&!a.ack)||ALM.find(a=>a.active);
+    if(top&&!top.ack){ml.textContent=top.t.toLocaleTimeString('en-US')+'  '+top.text;ml.style.background=top.cls=='A'?'#ff5050':'#f4e800';ml.style.color=top.cls=='A'?'#fff':'#000';}
+    else{ml.style.background='#d8d8d8';ml.style.color='#000';}}
+  NAV.forEach(([id])=>{const has=un.filter(a=>a.area===id),act=ALM.filter(a=>a.area===id&&a.active);
+    const sq=$$(`[data-sq^="${id}"]`);if(!sq.length)return;
+    sq[0].style.background=has.some(a=>a.cls=='A')?'#e01010':act.some(a=>a.cls=='A')?'#a00000':'#d2d2d2';
+    sq[1].style.background=has.some(a=>a.cls=='W')?'#f4e800':act.some(a=>a.cls=='W')?'#b0a800':'#d2d2d2';
+    sq[0].classList.toggle('blink',has.some(a=>a.cls=='A'));});
+  const gA=$('.gsq.A');if(gA)gA.classList.toggle('blink',un.some(a=>a.area==='vac'||a.area==='lsx'));
+}
+function alarmList(){
+  const rows=ALM.map((a,i)=>`<tr style="color:${a.cls=='A'?'#c00':'#806000'};${a.ack?'opacity:.6':''}"><td>${a.t.toLocaleString('en-US')}</td><td>${a.cls=='A'?'Alarm':'Warning'}</td><td>${a.text}</td><td>${a.active?'Active':'Gone '+(a.tg?a.tg.toLocaleTimeString('en-US'):'')}</td><td>${a.ack?'Ack':`<button data-act="ack1:${i}">Ack</button>`}</td></tr>`).join('');
+  modal('Alarm list',`<button data-act="ackall">Acknowledge all</button> <button data-act="almclear">Delete gone alarms</button><table border=1 cellpadding=3 style="border-collapse:collapse;width:100%;margin-top:8px;font-size:12px"><tr><th>Time</th><th>Class</th><th>Text</th><th>State</th><th></th></tr>${rows||'<tr><td colspan=5>No alarms</td></tr>'}</table>`);}
+
+/* ============================ history log ============================ */
+const LOG=[];const LOGDT=5000;
+(function prefill(){const now=Date.now();for(let t=now-4*3600e3;t<now;t+=LOGDT){const sd=Math.sin(t/97000)+Math.sin(t/31000)*.5;
+  LOG.push({t,bw:111.27+sd*.004,bwSV:111,mp:3+sd*.004,mpSV:7,tot:53.89+sd*.3,totSV:50,spd:0});}})();
+function logSample(){LOG.push({t:Date.now(),bw:S.bw,bwSV:S.bwSV,mp:S.mp,mpSV:S.mpSV,tot:S.totMV,totSV:S.totSV,spd:S.speed});if(LOG.length>20000)LOG.shift();}
+const HC={'BW Curve':['bw','bwSV','MassLagPid_DB_SV','Mass_Water_DB_AvgMass',[111.0,111.25,0.025]],'MP Curve':['mp','mpSV','MP_SV','MP_PV',[3,7,0.5]],'Steam Curve':['tot','totSV','TOT_SV','TOT_PV',[45,60,1.5]]};
+const HV={span:60,off:0,stop:false,auto:false,ruler:.5,pv:true,frozen:null};
 function histChart(svg,which,tab){
   const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=48,w=W-l-2,h=H-52;
-  const cfg={'BW Curve':[111.0,111.25,0.025,4,'bw'],'MP Curve':[3,7,0.5,4,'mp'],'Steam Curve':[45,60,1.5,4,'tot']}[which];
-  const [mn,mx,st,dd,kp]=cfg,y=v=>5+h-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*h,inr=v=>v>=mn-1e-9&&v<=mx+1e-9;
+  const [kp,ks,tn1,tn2,rg]=HC[which];const now=HV.frozen||Date.now();const t1=now-HV.off*60000,t0=t1-HV.span*60000;
+  const pts=LOG.filter(r=>r.t>=t0&&r.t<=t1);let [mn,mx,st]=rg;
+  if(HV.auto&&pts.length){mn=Math.min(...pts.map(r=>Math.min(r[kp],r[ks])));mx=Math.max(...pts.map(r=>Math.max(r[kp],r[ks])));const pad=(mx-mn)*.1||.05;mn-=pad;mx+=pad;st=(mx-mn)/10;}
+  const y=v=>5+h-(v-mn)/(mx-mn)*h,inr=v=>v>=mn-1e-9&&v<=mx+1e-9,X=t=>l+(t-t0)/(t1-t0)*w;
   let g=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="#cfcfcf"/>`;
-  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#c2c2c2"/><text x="${l-3}" y="${y(v)+3}" font-size="8" text-anchor="end">${v.toFixed(dd)}</text>`;
-  const now=Math.floor((Date.now()-hOff*60000)/180000)*180000,t0=now-60*60000;
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#c2c2c2"/><text x="${l-3}" y="${y(v)+3}" font-size="8" text-anchor="end">${v.toFixed(4)}</text>`;
   g+=`<line x1="${l}" x2="${l+w}" y1="${5+h}" y2="${5+h}" stroke="#333"/>`;
-  for(let i=0;i<=20;i++){const t=new Date(t0+i*3*60000),xx=l+22+i*(w-30)/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
-  g+=`<line x1="${l+w/2}" x2="${l+w/2}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
-  const sv=kp=='bw'?111:kp=='mp'?7:50,pts=[],pts2=[];
-  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.004:kp=='mp'?3+sd*.004:53.9+sd*.3;if(inr(sv))pts.push(`${l+i*w/200},${y(sv)}`);if(inr(pv))pts2.push(`${l+i*w/200},${y(pv)}`);}
-  g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#222" stroke-width="1"/><polyline points="${pts2.join(' ')}" fill="none" stroke="#d01010" stroke-width="1"/>`;
+  for(let i=0;i<=20;i++){const t=new Date(t0+i*(t1-t0)/20),xx=l+i*w/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
+  const seg=k=>{let out='',cur=[];pts.forEach(r=>{if(inr(r[k]))cur.push(`${X(r.t).toFixed(1)},${y(r[k]).toFixed(1)}`);else{if(cur.length>1)out+=`<polyline points="${cur.join(' ')}" fill="none" stroke="COL" stroke-width="1"/>`;cur=[];}});if(cur.length>1)out+=`<polyline points="${cur.join(' ')}" fill="none" stroke="COL" stroke-width="1"/>`;return out;};
+  g+=seg(ks).replace(/COL/g,'#222');if(HV.pv)g+=seg(kp).replace(/COL/g,'#d01010');
+  const rx=l+HV.ruler*w;g+=`<line x1="${rx}" x2="${rx}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
+  g+=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="transparent" data-hc="${svg.id}" style="cursor:crosshair"/>`;
   svg.innerHTML=g;
-  if(tab){const ts=new Date(now-30*60000).toLocaleString('en-US').replace(',','');
+  if(tab){const tr=t0+HV.ruler*(t1-t0);let r=pts[0];pts.forEach(p=>{if(Math.abs(p.t-tr)<Math.abs((r?r.t:0)-tr))r=p});
+    const ts=new Date(r?r.t:tr).toLocaleString('en-US').replace(',','');
     $('#htab').innerHTML=`<colgroup><col style="width:24px"><col style="width:178px"><col style="width:374px"><col style="width:376px"><col style="width:181px"><col></colgroup>
      <tr style="background:#eee;color:#444"><td></td><td align=center>Name</td><td align=center>Tag name Y</td><td align=center>X value/time stamp</td><td align=center>Y value</td><td></td></tr>
-     <tr><td>1</td><td align=center style="color:#888">SV</td><td align=center>HistryData\\${kp=='bw'?'MassLagPid_DB_SV':kp.toUpperCase()+'_SV'}</td><td align=center>${ts}</td><td align=center>${sv.toFixed(4)}</td><td></td></tr>
-     <tr style="color:#d01010"><td>2</td><td align=center>PV</td><td align=center>HistryData\\${kp=='bw'?'Mass_Water_DB_AvgMass':kp.toUpperCase()+'_PV'}</td><td align=center>${ts}</td><td align=center>${(kp=='bw'?111.2675:kp=='mp'?3:53.89).toFixed(4)}</td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>`;}
+     <tr><td>1</td><td align=center style="color:#888">SV</td><td align=center>HistryData\\${tn1}</td><td align=center>${ts}</td><td align=center>${r?r[ks].toFixed(4):''}</td><td></td></tr>
+     <tr style="color:#d01010"><td>2</td><td align=center>PV</td><td align=center>HistryData\\${tn2}</td><td align=center>${ts}</td><td align=center>${r?r[kp].toFixed(4):''}</td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>`;}
 }
 function drawHist(){histChart($('#hc1'),$('#sel1').value,1);histChart($('#hc2'),$('#sel2').value,0);}
+function histCSV(){const [kp,ks]=HC[$('#sel1').value];const t1=(HV.frozen||Date.now())-HV.off*60000,t0=t1-HV.span*60000;
+  download('history.csv','time,SV,PV\n'+LOG.filter(r=>r.t>=t0&&r.t<=t1).map(r=>`${new Date(r.t).toLocaleString('en-US').replace(',','')},${r[ks].toFixed(4)},${r[kp].toFixed(4)}`).join('\n'));}
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
 
 /* ============================ render ============================ */
+const EX={sampMid:0,sampSig:0};
 function render(){
   $$('[data-k]').forEach(e=>{const k=e.dataset.k;if(!(k in S))return;const v=S[k];
-    if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);
-    });
+    if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);});
+  showParams();
   $$('[data-lev]').forEach(e=>e.classList.toggle('on',!!ST.lev[e.dataset.lev]));
   [1,2,3].forEach(n=>$('#sep'+n).textContent=S['s'+n+'MV'].toFixed(2));$('#t4txt').textContent=S.t4.toFixed(2);
   [1,2,3,4].forEach(n=>$('#vac'+n).textContent=S['v'+n].toFixed(1));
-  const leds={measure:false,pbw:true,zero:false,shut:true,pb:false,corr:true,remote:true,radled:ST.rad};
+  const blinkOn=Date.now()%1000<500;
+  const leds={measure:ST.rad&&S.speed>0&&ST.lev.scan,pbw:S.speed>0,zero:S.pos<=300.5,shut:!ST.rad,pb:S.speed<=0,corr:ST.corr?blinkOn:true,remote:true,radled:ST.rad};
   $$('[data-led]').forEach(e=>e.classList.toggle('on',!!leds[e.dataset.led]));
   ['#bMeas','#bMeas2'].forEach(s=>$(s).classList.toggle('cy',ST.rad));['#bShut','#bShut2'].forEach(s=>$(s).classList.toggle('cy',!ST.rad));
   $$('[data-m]').forEach(e=>{if(e.dataset.m in ST.motors)e.classList.toggle('run',ST.motors[e.dataset.m])});
-  $('#scanThumb').style.left=(S.pos/3800*805)+'px';
-  $('#iHead').setAttribute('transform',`translate(${Math.max(0,(S.pos-300))/3500*690},0)`);
+  $('#scanThumb').style.left=(Math.min(3800,S.pos)/3800*805)+'px';
+  $('#iHead').setAttribute('transform',`translate(${Math.max(0,Math.min(3500,S.pos-300))/3500*690},0)`);
   $('#iEnc').textContent=Math.round(S.enc);$('#iFreq').textContent=S.freq.toFixed(1);
   $('#s-lsx').classList.toggle('running',ST.running);
-  const bs=$('#bStop');bs.classList.toggle('grn',!ST.running);$$('[data-act="run:1"]').forEach(b=>b.classList.toggle('grn',ST.running));
+  $('#bStop').classList.toggle('grn',!ST.running);$$('[data-act="run:1"]').forEach(b=>b.classList.toggle('grn',ST.running));
+  $('#bTrend').textContent=ST.trendMode;$('#bPtype').textContent='type'+ST.ptype;$('#bType').innerHTML='TYPE&nbsp;&nbsp;'+ST.ptype;
+  $('#p4c').setAttribute('fill',ST.pumps.p4?'#28e028':'#d01818');
+  ['pumpT','pumpB'].forEach(k=>{const c=$('#'+k+' circle');if(c)c.setAttribute('fill',ST.pumps[k]?'#20c020':'#d01818')});
+  $('#iSol').setAttribute('fill',ST.pumps.sol?'#20c020':'#e01010');
+  $$('[data-act^="am:"]').forEach(b=>{const top=parseFloat(b.style.top)<500,man=ST.am[top?0:1];b.classList.toggle('grn',(b.dataset.act==='am:1')===man);});
+  $('#gLim').textContent=S.gLim+'A';$('#gLim2').textContent=S.gLim;$('#gDel').textContent=S.gDel+'S';$('#gStep').textContent=S.gStep+'HZ';
+  if($('#msgline')&&!$('#msgline').dataset.init){$('#msgline').dataset.init=1;alarmUI();}
 }
 function drawCharts(){
-  profileChart($('#chBW'),ST.prof,S.bwSV,35,5,998,218,1,ST.lev.scan?Math.min(1,Math.max(0,(S.pos-100)/2900)):null);
-  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null,32,10);
+  const xr=[P.xMinBW??100,P.xMaxBW??3000];
+  profileChart($('#chBW'),ST.prof,S.bwSV,35,5,998,218,1,ST.lev.scan?Math.min(1,Math.max(0,(S.pos-xr[0])/(xr[1]-xr[0]))):null,19,0,P.tolBW??2,P.yBW??2,ST.trendMode!=='Real'?ST.prevProf:null,xr);
+  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null,32,10,P.tolMP??2,P.yMP??2,ST.trendMode!=='Real'?ST.prevProf2:null,[P.xMinMP??100,P.xMaxMP??3000]);
   Object.keys(TRCFG).forEach(k=>trendChart($('#tr-'+k),ST.tr[k],TRCFG[k]));
 }
 
-/* ============================ simulation ============================ */
+/* ============================ process simulation ============================ */
+const ARMED=new Set();   // loops the operator has touched → controller becomes active
+Object.assign(S,{gLim:497,gDel:6,gStep:1,lsxA:1.00,lsxB:1.00,sampMid:0,sampSig:0,bFicFlow:0,tFicFlow:0,bFicPos:0,tFicPos:0});
+Object.assign(ST,{ptype:1,trendMode:'Real & Previous',prevProf:new Array(30).fill(null),prevProf2:new Array(30).fill(null),corr:false,mech:null,am:[true,true],
+  pumps:{p4:true,pumpT:false,pumpB:false,sol:false},stored:null,next:[],locked:false});
+const LOOPG=0.5;const LOOPB={};['tot','siz','s3','s2','s1'].forEach(k=>LOOPB[k]=S[k+'MV0']-LOOPG*S[k+'Pos']);
 function clockText(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()} ${d.toLocaleTimeString('en-US')}`;}
+function scanTarget(){if(ST.mech)return ST.mech[0];if(ST.corr)return 0;if(!ST.lev.scan)return null;
+  if(!ST.lev.loop)return P.fixDev??1000;return null;}
 function tick(){
-  const d=new Date();$('#clock').textContent=clockText();
-  S.bw+=(111.27-S.bw)*0.2+rnd(0.012);S.mp+=(3.0-S.mp)*0.3+rnd(0.006);
-  if(ST.lev.scan){S.pos+=ST.dir*S.freq*1.6;if(S.pos>=3800){S.pos=3800;ST.dir=-1}if(S.pos<=300){S.pos=300;ST.dir=1}S.enc=(S.pos-300)/0.75;
-    const i=Math.max(0,Math.min(29,Math.round((S.pos-100)/100)));ST.prof[i]=S.bw+rnd(0.25);ST.prof2[i]=S.mp+rnd(0.05);}
-  const pv=ST.prof.filter(v=>v!=null);if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}else S.avg=S.bw;
-  for(const k of ['tot','siz','s3','s2','s1']){S[k+'MV']=S[k+'MV0']+rnd(0.04);}
-  S.pic+=(S.picMode==='Auto'?(S.picSV+0.16-S.pic)*0.2:0)+rnd(0.03);S.t4=77.25+rnd(0.04);
-  S.bwCur=15.5229+rnd(0.002);S.moiCur=4.0282+rnd(0.0004);S.sTemp=18.2018+rnd(0.008);S.mixSig=3.98+rnd(0.004);S.chestSig=3.99+rnd(0.004);S.calVal=-31.0386+rnd(0.04);S.xmid=-0.0674+rnd(0.0004);
-  ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?[0.1,104.2,0.2,181.7][j]+rnd([0.05,1.2,0.05,1.2][j]):S[k]*0.8)});
-  S.bA1=ST.motors.b1!==false?2.9+rnd(0.05):0;S.bA2=ST.motors.b2!==false?2.6+rnd(0.05):0;S.vib1=0.4+rnd(0.04);S.vib2=0.5+rnd(0.04);S.vib3=0.2+rnd(0.04);S.vib4=Math.abs(rnd(0.03));
-  S.tm1=21+rnd(0.08);S.tm2=22.5+rnd(0.08);if(ST.running){S.lvA1=Math.min(4,S.lvA1+0.01);}
-  const T=ST.tr,push=(a,v)=>{a.push(v);if(a.length>121)a.shift()};push(T.bw,S.bw);push(T.mp,S.mp);['ash','flow','cons','steam'].forEach(k=>push(T[k],0));
-  render();drawCharts();if(!hStop&&cur==='hist'&&d.getSeconds()%5===0)drawHist();
+  const d=new Date();$('#clock').textContent=clockText();const dt=.5;
+  const run=S.speed>0;
+  /* BW / MP loops */
+  const bwA=ST.lev.bw&&ARMED.has('bw'),mpA=ST.lev.mp&&ARMED.has('mp');
+  const kBW=Math.min(.3,(P.cBWP??20)/((P.cBWI??10)*100)),kMP=Math.min(.3,(P.cMPP??20)/((P.cMPI??10)*100));
+  S.bw+=(bwA?(S.bwSV-S.bw)*kBW:(S.bw0-S.bw)*.2)+rnd(.012);S.mp+=(mpA?(S.mpSV-S.mp)*kMP:(S.mp0-S.mp)*.3)+rnd(.006);
+  if(bwA)S.bw0=S.bw;if(mpA)S.mp0=S.mp;
+  /* scanner */
+  const vmax=(S.freq||0)*1.6*(ST.corr||ST.mech?2:1),tg=scanTarget(),lo=P.scanStart??300,hi=P.scanEnd??3800;
+  if(tg!=null){const dd=tg-S.pos;S.pos+=Math.sign(dd)*Math.min(Math.abs(dd),vmax);
+    if(ST.mech&&Math.abs(tg-S.pos)<1){ST.mech.shift();if(!ST.mech.length){ST.mech=null;msg('Mechanical correction finished');}}}
+  else if(ST.lev.scan){S.pos+=ST.dir*vmax;if(S.pos>=hi){S.pos=hi;ST.dir=-1;}if(S.pos<=lo){S.pos=lo;ST.dir=1;ST.prevProf=[...ST.prof];ST.prevProf2=[...ST.prof2];}}
+  S.enc=Math.max(0,(S.pos-300)/(P.mmPulse||0.75));
+  const onSheet=S.pos>=lo&&S.pos<=hi&&!ST.corr,meas=ST.rad&&onSheet&&ST.lev.scan;
+  if(meas){const xr0=P.xMinBW??100,xr1=P.xMaxBW??3000,i=Math.round((S.pos-xr0)/(xr1-xr0)*29);
+    const t=ST.ptype,sl=P['t'+t+'Slope']??1,of=P['t'+t+'Off']??0,mo=P['t'+t+'MPOff']??0;
+    if(i>=0&&i<30){ST.prof[i]=S.bw*sl+of+rnd(.25);ST.prof2[i]=S.mp+(t==1?0:mo)+rnd(.05);}
+    S.bwMeas=run?S.bw*sl+of-S.bwSV:0;S.moist=run?S.mp-S.mpSV:0;}else{S.bwMeas=0;S.moist=0;}
+  const pv=ST.prof.filter(v=>v!=null);if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}else{S.avg=S.bw;}
+  /* steam loops: MV = base + gain*POS (first order), PI in Auto once armed */
+  for(const k of ['tot','siz','s3','s2','s1']){
+    if(S[k+'Mode']==='Auto'&&ARMED.has(k)){const e=S[k+'SV']-S[k+'MV'];S[k+'Pos']=Math.max(0,Math.min(110,S[k+'Pos']+e*.08));}
+    const ss=LOOPB[k]+LOOPG*S[k+'Pos'];S[k+'MV0']+=(ss-S[k+'MV0'])*.08;S[k+'MV']=S[k+'MV0']+rnd(.04);}
+  /* PIC */
+  if(S.picMode==='Auto'&&ARMED.has('pic')){S.picPos=Math.max(0,Math.min(100,S.picPos+(S.picSV-S.pic)*.2));}
+  S.pic+=((30.16+(S.picPos-46)*.3)-S.pic)*.15+rnd(.03);
+  /* FIC / CIC – need fan pump running */
+  [['tFic','pumpT','tCic'],['bFic','pumpB','bCic']].forEach(([f,pm,c])=>{const on=ST.pumps[pm];
+    if(S[f+'Mode']==='Auto'&&ARMED.has(f))S[f+'Pos']=Math.max(0,Math.min(100,S[f+'Pos']+(S[f+'SV']-S[f+'Val'])*.05));
+    const tgt=on?S[f+'Pos']*1.2:0;S[f+'Val']+=(tgt-S[f+'Val'])*.15;if(S[f+'Val']<.005)S[f+'Val']=0;S[f+'Flow']=S[f+'Val'];
+    const ctgt=on?(S[c+'Mode']==='Auto'&&ARMED.has(c)?S[c+'SV']:S[c+'Val']):0;S[c+'Val']+=(ctgt-S[c+'Val'])*.1;if(S[c+'Val']<.005)S[c+'Val']=0;});
+  /* condensate tank 4# */
+  if(ST.lev.pAM){if(S.t4>80)ST.pumps.p4=true;if(S.t4<70)ST.pumps.p4=false;}
+  S.t4=Math.max(0,Math.min(100,S.t4+(ST.pumps.p4?-.12:.08)+rnd(.02)));
+  /* sensors */
+  S.bwCur=15.5229+(S.bw-111.27)*.05+rnd(.002);S.moiCur=4.0282+rnd(.0004);S.sTemp=18.2018+rnd(.008);S.mixSig=3.98+rnd(.004);S.chestSig=3.99+rnd(.004);S.calVal=-31.0386+rnd(.04);S.xmid=-0.0674+rnd(.0004);
+  /* vacuum */
+  ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?S[k]+([0.1,104.2,0.2,181.7][j]-S[k])*.2+rnd([0.05,1.2,0.05,1.2][j]):S[k]*0.8)});
+  S.bA1=ST.motors.b1!==false?2.9+rnd(.05):0;S.bA2=ST.motors.b2!==false?2.6+rnd(.05):0;S.bP1=ST.motors.b1!==false?50:0;S.bP2=ST.motors.b2!==false?73:0;
+  S.vib1=ST.motors.b1!==false?0.4+rnd(.04):0;S.vib2=ST.motors.b1!==false?0.5+rnd(.04):0;S.vib3=ST.motors.b2!==false?0.2+rnd(.04):0;S.vib4=Math.abs(rnd(.03));
+  S.tm1=21+rnd(.08);S.tm2=22.5+rnd(.08);
+  /* approach flow */
+  if(ST.running){S.lvA1=Math.min(4,S.lvA1+0.004*(S.lsxA/50+.5));S.lvB1=Math.max(.2,S.lvB1-0.002);}
+  /* time */
+  if(run)S.workTime+=dt/3600;
+  /* alarms */
+  const tolB=P.tolBW??2;Math.abs(S.avg-S.bwSV)>tolB&&pv.length?raise('bwtol','BW average out of tolerance ('+S.avg.toFixed(2)+' g/m2)','A','main'):clear('bwtol');
+  !ST.rad?raise('rad','Radiation source closed (Shut)','W','main'):clear('rad');
+  S.t4>92?raise('t4hi','4# condensate tank level high '+S.t4.toFixed(1)+'%','A','steam'):clear('t4hi');
+  S.t4<8?raise('t4lo','4# condensate tank level low','W','steam'):clear('t4lo');
+  [1,2,3,4].forEach(n=>ST.motors['vm'+n]===false?raise('vm'+n,n+'# 真空泵 停止 (vacuum pump stopped)','A','vac'):clear('vm'+n));
+  [1,2].forEach(n=>ST.motors['b'+n]===false?raise('b'+n,(n==1?'网部':'压部')+'透平风机 停止 (turbo blower stopped)','A','vac'):clear('b'+n));
+  ['tot','siz','s3','s2','s1'].forEach(k=>S[k+'Pos']>=105?raise('sat'+k,k.toUpperCase()+' steam valve saturated (POS '+S[k+'Pos'].toFixed(1)+'%)','W','steam'):clear('sat'+k));
+  const mixLo=P.mixLow??4.2;S.speed>0&&S.mixSig<mixLo?raise('mixlo','Mixing consistency signal below low limit ('+S.mixSig.toFixed(2)+' mA)','W','sens'):clear('mixlo');
+  if(d.getSeconds()%5===0&&!ST.logged){logSample();ST.logged=1;}else if(d.getSeconds()%5)ST.logged=0;
+  const T=ST.tr,push=(a,v)=>{a.push(v);if(a.length>121)a.shift()};push(T.bw,S.bw);push(T.mp,S.mp);push(T.flow,S.bFicVal/10);push(T.cons,S.bCicVal);push(T.steam,S.totMV/10);push(T.ash,0);
+  render();drawCharts();if(!HV.stop&&cur==='hist'&&d.getSeconds()%2===0)drawHist();
+  if(d.getSeconds()%10===0)save();
 }
 
-/* ============================ navigation / actions ============================ */
-let cur='',prev=[];const ORDER=NAV.map(n=>n[0]);
+/* ============================ navigation ============================ */
+let cur='',prev=[];const ORDER=NAV.map(n=>n[0]);const ALLSCR=[...ORDER,'vac','lsx'];
+const SNAME={main:'Main',ctrl:'Control.param',sens:'Sensor.param',hist:'History trend',rep:'Report',info:'Information',flow:'flow chart',steam:'steam',vac:'真空系统',lsx:'流送系统'};
 function nav(id,noHist){
-  if(!SCR[id])return;if(!noHist&&cur&&cur!==id)prev.push(cur);
+  if(!SCR[id])return;if(!noHist&&cur&&cur!==id){prev.push(cur);ST.next=[];}
   const gd=id==='vac'||id==='lsx',wasGd=cur==='vac'||cur==='lsx';const first=!cur;cur=id;
-  if(first||gd!==wasGd){header(gd);$('#clock').textContent=clockText();}
+  if(first||gd!==wasGd){header(gd);$('#clock').textContent=clockText();alarmUI();}
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   $$('.hbtn').forEach(n=>n.classList.toggle('on',n.id==='nav-'+id));$$('.gbar[id]').forEach(n=>n.classList.toggle('on',n.id==='gnav-'+id));
-  document.title=gd?'高达科技 — '+(id==='vac'?'真空系统':'流送系统'):'PCS 7 QCS — '+NAV.find(n=>n[0]===id)[1];
+  document.title=gd?'高达科技 — '+SNAME[id]:'PCS 7 QCS — '+SNAME[id];
   if(id==='hist')drawHist();
 }
-function msg(t){const m=$('#msgline');if(m)m.textContent=new Date().toLocaleTimeString('en-US')+'  '+t;}
-function modal(c,b){$('#mcap').textContent=c;$('#mbody').innerHTML=b;$('#modal').style.display='block';}
+function msg(t){const m=$('#msgline');if(m){m.textContent=new Date().toLocaleTimeString('en-US')+'  '+t;m.style.background='#d8d8d8';m.style.color='#000';}}
+function modal(c,b,foot=''){$('#mcap').textContent=c;$('#mbody').innerHTML=b;$('#mfoot').innerHTML=foot;$('#modal').style.display='block';}
+function closeModal(){$('#modal').style.display='none';}
+function screensList(){return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${ALLSCR.map(k=>`<div class="b" style="position:relative;height:34px;font-size:15px" data-act="navc:${k}">${SNAME[k]}</div>`).join('')}</div>`;}
+function form(title,fields,onOk){
+  modal(title,`<table style="width:100%;font-size:14px">${fields.map(([k,l,v,u=''])=>`<tr><td style="padding:4px">${l}</td><td><input class="mf" data-f="${k}" value="${v}" style="width:140px;font:bold 14px Arial;padding:2px 4px"></td><td>${u}</td></tr>`).join('')}</table>`,
+    `<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="formok">Apply</div>`);
+  FORMOK=()=>{const o={};let bad=false;$$('.mf').forEach(e=>{const v=parseFloat(e.value);if(isNaN(v)){bad=true;e.style.background='#fcc';}else o[e.dataset.f]=v;});if(bad)return false;onOk(o);return true;};}
+let FORMOK=null;
+function arm(k){ARMED.add(k);}
+const keyLoop=k=>({bwSV:'bw',mpSV:'mp',bFicSV:'bFic',bCicSV:'bCic',tFicSV:'tFic',tCicSV:'tCic',picSV:'pic',totSV:'tot',sizSV:'siz',s3SV:'s3',s2SV:'s2',s1SV:'s1'})[k];
+const MODE2LOOP={bFicMode:'bFic',bCicMode:'bCic',tFicMode:'tFic',tCicMode:'tCic',picMode:'pic',totMode:'tot',sizMode:'siz',s3Mode:'s3',s2Mode:'s2',s1Mode:'s1'};
 const DOCS={'Connection wiring form':'<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Terminal</th><th>Signal</th><th>Description</th></tr><tr><td>X1:1-2</td><td>24 VDC</td><td>Scanner power</td></tr><tr><td>X2:1-2</td><td>4–20 mA</td><td>BW sensor</td></tr><tr><td>X2:3-4</td><td>4–20 mA</td><td>IR moisture sensor</td></tr><tr><td>X3:1-2</td><td>DI</td><td>Zero switch</td></tr><tr><td>X3:3-4</td><td>DI</td><td>Limit switches</td></tr><tr><td>X4</td><td>RS485</td><td>Frequency converter</td></tr></table>',
  'Scanner installation drawing':'Scan range 300–3800 mm. Install after the dryer section before the reel.','Scanner installation requirement':'Ambient 0–50 °C; level ≤1 mm/m; air 0.4–0.6 MPa; PE ground ≤4 Ω.',
  'Scanner structure drawing':'Upper/lower beam, measuring head (BW source + detector, IR moisture), frequency converter + encoder drive, purge solenoid valve, limit switches.',
  'Connection drawing inside scanner':'Head cable chain → JB1 → ET200 → PROFIBUS DP → AS.','Installation manual':'1. Base plates 2. Columns and beams 3. Head carriage 4. Cables/air 5. Zero standardisation.',
- 'Operation manual':'Main – profiles & loops; Control.param – PID; Sensor.param – calibration; History trend; Report; flow chart; steam.'};
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const [a,b,c]=el.dataset.act.split(':');
+ 'Operation manual':`<b>Main</b> — BW/MP profiles. BW.A/BW.M and MP.A/MP.M levers switch the BW and MP loops to Auto; type SV or use +/-; Auto/Manual buttons switch each valve loop. Click <b>PM Speed</b> to enter machine speed (measurement needs speed &gt; 0). Scan Control: Auto/Manual starts the scanner, Fixed/Loop selects loop scanning or parking at the fixed point.<br>
+ <b>Control.param / Sensor.param</b> — every white field is editable; press Enter. Scan range, scanning speed, X/Y scale and tolerance lines act immediately.<br>
+ <b>History trend</b> — click the curve to move the ruler; toolbar: ⏮⏪⏩⏭ move, 🔍/✥ zoom, ↕ auto-scale, 1:1 reset, 📈 hide PV, ◷ time span, ⛔ stop, ▣ print, ▨ CSV export.<br>
+ <b>steam</b> — Auto/Manual per loop; in Manual +/- moves the valve (POS). Condensate pump: A = level control, M = start/stop buttons.<br>
+ Toolbar: Save/Open store all parameters to a file, Delete resets everything, lock, alarm list, print. Settings are kept in the browser automatically. Key <b>F</b> = full screen.`};
+function reportHTML(kind){
+  const now=new Date();let rows=[];
+  if(kind==='M(D)'){const m=$$('#s-rep .wsel')[0].value,dd=$$('#s-rep .wsel')[1].value;
+    for(let i=0;i<7;i++){const day=new Date(now-i*864e5);if(m&&+m!==day.getMonth()+1)continue;if(dd&&+dd!==day.getDate())continue;
+      const L=LOG.filter(r=>new Date(r.t).toDateString()===day.toDateString());rows.push([day.toLocaleDateString('en-US'),L]);}}
+  else{['First Group','Second Group','Third Group'].forEach((g,i)=>{const L=LOG.filter(r=>{const h=new Date(r.t).getHours();return Math.floor(((h+16)%24)/8)===i;});rows.push([g,L]);});}
+  const av=(L,k)=>L.length?(L.reduce((a,r)=>a+r[k],0)/L.length):0;
+  const body=rows.map(([n,L])=>`<tr><td>${n}</td><td>${L.length}</td><td>${av(L,'spd').toFixed(2)}</td><td>${av(L,'bw').toFixed(2)}</td><td>${av(L,'mp').toFixed(2)}</td><td>${av(L,'tot').toFixed(2)}</td><td>0</td></tr>`).join('');
+  return `<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>${kind==='M(D)'?'Date':'Shift'}</th><th>Samples</th><th>Speed</th><th>Avg BW</th><th>Avg MP</th><th>Steam</th><th>Breaks</th></tr>${body||'<tr><td colspan=7>No data for this selection</td></tr>'}</table>`;}
+
+/* ============================ actions ============================ */
+document.addEventListener('click',e=>{
+  const hc=e.target.closest('[data-hc]');if(hc){const r=hc.getBoundingClientRect();HV.ruler=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));drawHist();return;}
+  const el=e.target.closest('[data-act]');if(!el)return;if(ST.locked&&!el.closest('#lock'))return;
+  const parts=el.dataset.act.split(':'),[a,b,c]=parts;
   switch(a){
-   case 'nav':nav(b);break;case 'navrel':{const i=ORDER.indexOf(cur);nav(ORDER[((i<0?0:i)+(+b)+8)%8]);break;}case 'back':if(prev.length)nav(prev.pop(),true);break;
-   case 'msg':msg(el.dataset.act.slice(4));break;
-   case 'mode':S[b]=S[b]==='Auto'?'Manual':'Auto';msg(`${b.replace('Mode','')} → ${S[b]}`);render();break;
-   case 'inc':S[b]=+(S[b]+(+c)).toFixed(4);msg(`${b} = ${S[b]}`);render();break;
-   case 'lev':ST.lev[b]=!ST.lev[b];msg(`${b} → ${ST.lev[b]?'ON/Auto':'OFF/Manual'}`);render();break;
-   case 'rad':ST.rad=b==='1';msg(ST.rad?'Radiation source: Measure':'Radiation source: Shut');render();break;
-   case 'mancorr':msg('Manual correction running…');setTimeout(()=>msg('Manual correction finished'),2500);break;
-   case 'trendmode':el.textContent=el.textContent.indexOf('Previous')>=0?'Real':'Real & Previous';break;
-   case 'ptype':{const n=(+$('#bPtype').textContent.replace(/\D/g,'')%4)+1;$('#bPtype').textContent='type'+n;$('#bType').innerHTML='TYPE&nbsp;&nbsp;'+n;msg('Paper type '+n);break;}
-   case 'pol':el.textContent=el.textContent==='positive'?'negative':'positive';break;
-   case 'ackall':msg('All alarms acknowledged');$$('.blink').forEach(x=>x.classList.remove('blink'));break;
-   case 'about':modal('Information','PCS 7 QCS Operator Station — HTML replica. Values are simulated.');break;
+   case 'nav':nav(b);break;case 'navc':closeModal();nav(b);break;
+   case 'navrel':{const i=ORDER.indexOf(cur);nav(ORDER[((i<0?0:i)+(+b)+8)%8]);break;}
+   case 'back':if(prev.length){ST.next.push(cur);nav(prev.pop(),true);}else msg('No previous picture');break;
+   case 'fwd':if(ST.next.length){prev.push(cur);nav(ST.next.pop(),true);}else msg('No next picture');break;
+   case 'store':ST.stored=cur;msg('Picture stored: '+SNAME[cur]);break;
+   case 'recall':if(ST.stored)nav(ST.stored);else msg('No picture stored');break;
+   case 'pictree':modal('Picture tree',screensList());break;
+   case 'picsel':modal('Picture selection',screensList());break;
+   case 'fs':toggleFS();break;
+   case 'mode':{S[b]=S[b]==='Auto'?'Manual':'Auto';if(MODE2LOOP[b])arm(MODE2LOOP[b]);msg(`${b.replace('Mode','')} → ${S[b]}`);render();save();break;}
+   case 'inc':{const loop=keyLoop(b);if(loop)arm(loop);
+     if(['tot','siz','s3','s2','s1'].includes(loop)&&S[loop+'Mode']==='Manual'){S[loop+'Pos']=Math.max(0,Math.min(110,S[loop+'Pos']+(c.startsWith('-')?-1:1)));msg(`${loop.toUpperCase()} POS = ${S[loop+'Pos'].toFixed(1)} % (Manual)`);}
+     else if(['tFic','bFic'].includes(loop)&&S[loop+'Mode']==='Manual'){S[loop+'Pos']=Math.max(0,Math.min(100,S[loop+'Pos']+(c.startsWith('-')?-1:1)));msg(`${loop} POS = ${S[loop+'Pos'].toFixed(1)} % (Manual)`);}
+     else{S[b]=+(S[b]+(+c)).toFixed(4);msg(`${b} = ${S[b]}`);}render();save();break;}
+   case 'lev':{if(b==='pAM'||b==='pM'){ST.lev.pAM=b==='pAM';ST.lev.pM=b==='pM';msg('Condensate pump '+(ST.lev.pAM?'AUTO (level control)':'MANUAL'));}
+     else{ST.lev[b]=!ST.lev[b];if(b==='bw'||b==='mp')arm(b);
+       const names={bw:['BW.M','BW.A'],mp:['MP.M','MP.A'],scan:['Scan Manual','Scan Auto'],loop:['Fixed point','Loop scan'],heat:['Heat OFF','Heat ON'],flowT:['TOP valve position control','TOP flow control'],flowB:['Bottom valve position control','Bottom flow control'],flowC:['Valve position control','Flow control']};
+       msg((names[b]||[b+' OFF',b+' ON'])[ST.lev[b]?1:0]);}render();save();break;}
+   case 'rad':ST.rad=b==='1';msg(ST.rad?'Radiation source: Measure':'Radiation source: Shut');render();save();break;
+   case 'mancorr':if(ST.corr)break;ST.corr=true;msg('Manual correction: head moving off-sheet…');setTimeout(()=>{msg('Manual correction: standardising…');},2500);setTimeout(()=>{ST.corr=false;S.calVal=-31.0386;msg('Manual correction finished');},6000);break;
+   case 'radreset':ST.radT=0;msg('Radiation source timer reset');break;
+   case 'sample':{if(ST.samp)break;ST.samp=1;msg('BW calibration sampling… '+(P.sampTime??25)+' s');const acc=[];const iv=setInterval(()=>{acc.push(S.bwCur)},250);
+     setTimeout(()=>{clearInterval(iv);ST.samp=0;S.sampMid=acc.reduce((a,b)=>a+b,0)/acc.length;S.sampSig=S.bwCur;msg('Sampling finished: middle value '+S.sampMid.toFixed(4));render();},Math.min(10000,(P.sampTime??25)*400));break;}
+   case 'scanok':ST.dir=1;S.pos=Math.max(S.pos,0);msg(`Scanning parameters applied: ${P.scanStart}–${P.scanEnd} mm, speed ${S.freq}%`);save();break;
+   case 'mech':ST.mech=[0,P.scanEnd??3800,P.scanStart??300];msg('Mechanical correction: scanner travelling end to end…');break;
+   case 'moistset':form('Moisture Parameter Setting',[['mA','Moisture slope A',EX.mA??1,''],['mB','Moisture offset B',EX.mB??0,'%'],['mDry','Dry current',EX.mDry??4.0247,'mA'],['mZero','Zero current',EX.mZero??4.0292,'mA'],['mT','Temperature comp.',EX.mT??0,'%/°C']],o=>{Object.assign(EX,o);msg('Moisture parameters saved');save();});break;
+   case 'trendmode':ST.trendMode=ST.trendMode==='Real'?'Real & Previous':'Real';msg('Trend mode: '+ST.trendMode);render();save();break;
+   case 'ptype':ST.ptype=ST.ptype%4+1;msg('Paper type '+ST.ptype+' selected');render();save();break;
+   case 'pol':el.textContent=el.textContent==='positive'?'negative':'positive';msg('Polarity → '+el.textContent);save();break;
+   case 'flowbtn':el.textContent=el.textContent==='Flow'?'Pos.':'Flow';msg('Control way: '+(el.textContent==='Flow'?'flow':'valve position'));save();break;
+   case 'ackall':ALM.forEach(x=>x.ack=true);hornOn=false;msg('All alarms acknowledged');alarmUI();if($('#modal').style.display==='block'&&$('#mcap').textContent==='Alarm list')alarmList();break;
+   case 'ack1':ALM[+b].ack=true;alarmUI();alarmList();break;
+   case 'almclear':for(let i=ALM.length-1;i>=0;i--)if(!ALM[i].active)ALM.splice(i,1);alarmUI();alarmList();break;
+   case 'alarms':alarmList();break;
+   case 'horn':hornOn=false;msg('Horn acknowledged');break;
+   case 'print':closeModal();setTimeout(()=>window.print(),50);break;
+   case 'save':download('pcs7-parameters.json',JSON.stringify(collect(),null,1),'application/json');msg('Parameters saved to file pcs7-parameters.json');break;
+   case 'open':$('#fileIn').click();break;
+   case 'reset':modal('Delete','Reset ALL parameters, set values and switch positions to factory values?',`<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="resetok">Yes, reset</div>`);break;
+   case 'resetok':try{localStorage.removeItem(LS)}catch(e){}location.reload();break;
+   case 'lock':ST.locked=true;$('#lock').style.display='flex';$('#lockpw').value='';setTimeout(()=>$('#lockpw').focus(),50);break;
+   case 'unlockgo':if($('#lockpw').value==='gaoda'||$('#lockpw').value===''){ST.locked=false;$('#lock').style.display='none';msg('Screen unlocked');}else{$('#lockerr').textContent='Wrong password';}break;
+   case 'unlock':msg('Screen is not locked');break;
+   case 'user':modal('User','Logged on user: <b>gaoda</b><br>Role: Operator<br>Station: OS01<br><br>Lock screen password: <b>gaoda</b>');break;
+   case 'about':modal('Information','PCS 7 QCS Operator Station — HTML replica.<br>All values are simulated in the browser. Settings are kept automatically in this browser (use Save/Open on the toolbar to move them to another PC).');break;
+   case 'help':modal('说明 / Help',DOCS['Operation manual']);break;
    case 'doc':modal(el.dataset.act.slice(4),DOCS[el.dataset.act.slice(4)]||'');break;
-   case 'close':$('#modal').style.display='none';break;
-   case 'report':modal(b+' Report',`<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Reel</th><th>Speed</th><th>Avg BW</th><th>Avg MP</th><th>Breaks</th></tr>${[1,2,3,4].map(r=>`<tr><td>${r}</td><td>0.00</td><td>${(111+Math.random()*.4).toFixed(2)}</td><td>${(3+Math.random()*.2).toFixed(2)}</td><td>0</td></tr>`).join('')}</table>`);break;
-   case 'hshift':hOff=Math.max(0,hOff+(+b));drawHist();break;case 'hstop':hStop=!hStop;msg(hStop?'Trend stopped':'Trend running');break;
-   case 'sol':{const r=$('#iSol'),on=r.getAttribute('fill')!=='#20c020';r.setAttribute('fill',on?'#20c020':'#e01010');msg('Solenoid valve '+(on?'OPEN':'CLOSED'));break;}
-   case 'pumpT':case 'pumpB':{const c=el.querySelector('circle');const on=c.getAttribute('fill')!=='#20c020';c.setAttribute('fill',on?'#20c020':'#d01818');msg((a=='pumpT'?'TOP':'Bottom')+' fan pump '+(on?'RUN':'STOP'));break;}
-   case 'pump4':{const c=$('#p4c');const on=b==='t'?c.getAttribute('fill')!=='#28e028':b==='1';c.setAttribute('fill',on?'#28e028':'#d01818');msg('Condensate pump '+(on?'START':'STOP'));break;}
-   case 'motor':{const on=!el.classList.contains('run');ST.motors[b]=on;el.classList.toggle('run',on);msg(`Motor ${b} ${on?'运行':'停止'}`);break;}
-   case 'run':ST.running=b==='1';msg(ST.running?'流送 启动':'流送 停止');render();break;
-   case 'am':{const sib=[...el.parentNode.querySelectorAll('[data-act^="am:"]')].filter(x=>x.style.top===el.style.top);sib.forEach(x=>x.classList.toggle('grn',x===el));msg(b==='1'?'手动':'自动');break;}
+   case 'close':closeModal();break;
+   case 'formok':if(FORMOK&&FORMOK())closeModal();break;
+   case 'edit':{const k=b,lab=c;form(lab,[[k,lab,S[k]]],o=>{S[k]=o[k];msg(`${lab} = ${o[k]}`);render();save();});break;}
+   case 'report':modal(b+' Report — '+$('#s-rep select').value,reportHTML(b==='M(D)'?'M(D)':'G'),`<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="print">Print</div>`);break;
+   case 'hshift':{const v=+b;if(v===-999)HV.off=Math.max(0,(Date.now()-LOG[0].t)/60000-HV.span);else if(v===999)HV.off=0;else HV.off=Math.max(0,HV.off+v*HV.span/60);drawHist();break;}
+   case 'hzoom':HV.span=Math.max(5,Math.min(240,HV.span*(+b)));msg('Time span '+HV.span+' min');drawHist();break;
+   case 'hauto':HV.auto=!HV.auto;msg('Y auto-scale '+(HV.auto?'ON':'OFF'));drawHist();break;
+   case 'h11':HV.span=60;HV.off=0;HV.auto=false;HV.ruler=.5;HV.pv=true;drawHist();msg('Trend view reset');break;
+   case 'hpv':HV.pv=!HV.pv;drawHist();break;
+   case 'hspan':form('Time range',[['span','Time span (min)',HV.span],['off','Offset back (min)',HV.off.toFixed(0)]],o=>{HV.span=Math.max(5,Math.min(240,o.span));HV.off=Math.max(0,o.off);drawHist();});break;
+   case 'hstop':HV.stop=!HV.stop;HV.frozen=HV.stop?Date.now():null;msg(HV.stop?'Trend stopped':'Trend running');drawHist();break;
+   case 'hruler':HV.ruler=.5;drawHist();break;
+   case 'hcsv':histCSV();break;
+   case 'hhelp':modal('Trend help',DOCS['Operation manual']);break;
+   case 'sol':ST.pumps.sol=!ST.pumps.sol;msg('Solenoid valve '+(ST.pumps.sol?'OPEN (air purge)':'CLOSED'));render();save();break;
+   case 'pumpT':case 'pumpB':ST.pumps[a]=!ST.pumps[a];if(ST.pumps[a])arm(a==='pumpT'?'tFic':'bFic');msg((a=='pumpT'?'TOP':'Bottom')+' fan pump '+(ST.pumps[a]?'RUN':'STOP'));render();save();break;
+   case 'pump4':{if(b==='t'){if(ST.lev.pAM){msg('Condensate pump in AUTO — switch to M to operate manually');break;}ST.pumps.p4=!ST.pumps.p4;}
+     else{if(ST.lev.pAM){msg('Condensate pump in AUTO — switch to M first');break;}ST.pumps.p4=b==='1';}msg('Condensate pump '+(ST.pumps.p4?'START':'STOP'));render();save();break;}
+   case 'motor':{const on=!el.classList.contains('run');ST.motors[b]=on;el.classList.toggle('run',on);msg(`Motor ${b} ${on?'运行 RUN':'停止 STOP'}`);save();break;}
+   case 'run':ST.running=b==='1';msg(ST.running?'流送系统 启动':'流送系统 停止');render();save();break;
+   case 'am':{const top=parseFloat(el.style.top)<500;ST.am[top?0:1]=b==='1';msg((top?'面层':'底层')+(b==='1'?' 手动':' 自动'));render();save();break;}
+   case 'man':{const top=parseFloat(el.style.top)<500,k=top?'lsxA':'lsxB';if(!ST.am[top?0:1]){msg('自动 mode — select 手动 first');break;}S[k]=Math.max(0,Math.min(100,S[k]+(+b)*5));msg((top?'面层':'底层')+' valve '+S[k].toFixed(2)+' %');render();save();break;}
+   case 'blower':modal((b==='1'?'网部':'压部')+'透平风机','Current: '+S['bA'+b].toFixed(1)+' A<br>Frequency: '+S['bP'+b].toFixed(1)+' %<br>Limit: '+S.gLim+' A<br><br>Click the motor symbol (M) to start/stop.');break;
+   case 'gtrend':modal('真空系统 趋势','<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th></th><th>1#</th><th>2#</th><th>3#</th><th>4#</th></tr><tr><td>Vacuum (mm)</td><td>'+[1,2,3,4].map(n=>S['v'+n].toFixed(1)).join('</td><td>')+'</td></tr></table>');break;
+   case 'gparam':form('真空系统 参数',[['gLim','电流最大 (A)',S.gLim],['gDel','延时 (S)',S.gDel],['gStep','降频 (HZ)',S.gStep]],o=>{Object.assign(S,o);render();save();msg('参数 saved');});break;
   }});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&k in S){const v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;msg(`${k} = ${v}`);render();}}if(e.target.id==='sel1'||e.target.id==='sel2')drawHist();});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur();if(e.key==='Escape')$('#modal').style.display='none';});
+document.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.dataset.old=e.target.value;});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fileIn'){const f=t.files[0];if(!f)return;f.text().then(x=>{try{apply(JSON.parse(x));render();save();msg('Parameters loaded from '+f.name);}catch(er){msg('Invalid parameter file');}});t.value='';return;}
+  if(t.id==='sel1'||t.id==='sel2'){drawHist();save();return;}
+  if(t.type==='checkbox'||t.tagName==='SELECT'){save();msg((t.closest('label')?t.closest('label').textContent.trim():'Selection')+' → '+(t.type==='checkbox'?(t.checked?'ON':'OFF'):t.value));return;}
+  if(t.tagName!=='INPUT')return;
+  const v=parseFloat(t.value);
+  if(isNaN(v)){t.value=t.dataset.old||'';msg('Invalid value');return;}
+  if(t.dataset.k&&t.dataset.k in S){S[t.dataset.k]=v;const l=keyLoop(t.dataset.k);if(l)arm(l);msg(`${t.dataset.k} = ${v}`);}
+  else if(t.dataset.p){P[t.dataset.p]=v;t.value=fmtP(t.dataset.p,v);msg(`${t.dataset.p} = ${t.value}`);}
+  render();save();});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(e.target.id==='lockpw'){$('[data-act="unlockgo"]').click();return;}if(e.target.classList.contains('mf')){$('[data-act="formok"]').click();return;}e.target.blur();}if(e.key==='Escape'&&!ST.locked)closeModal();});
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),tip=$('#tip');if(!t){tip.style.display='none';return;}const r=$('#app').getBoundingClientRect(),sx=r.width/1600,sy=r.height/900;
   tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=((e.clientX-r.left)/sx+12)+'px';tip.style.top=((e.clientY-r.top)/sy-26)+'px';});
 function fit(){const a=$('#app'),sx=innerWidth/1600,sy=innerHeight/900;a.style.transform=`scale(${sx},${sy})`;a.style.left='0px';a.style.top='0px';}
 function toggleFS(){const d=document;if(!d.fullscreenElement)(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen).call(d.documentElement);else (d.exitFullscreen||d.webkitExitFullscreen).call(d);}
-document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&e.target.tagName!=='INPUT'){e.preventDefault();toggleFS();}});
-document.addEventListener('dblclick',e=>{if(e.target.closest('#msgline,#hdr .a:not([data-act])')&&!e.target.closest('[data-act]'))toggleFS();});
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&e.target.tagName!=='INPUT'&&!e.ctrlKey&&!e.altKey){e.preventDefault();toggleFS();}});
+document.addEventListener('dblclick',e=>{if(e.target.closest('#msgline'))toggleFS();});
 document.addEventListener('fullscreenchange',fit);
 addEventListener('resize',fit);fit();
+
+/* ============================ start ============================ */
+S.bw0=S.bw;S.mp0=S.mp;
+bindParams();
+apply(load());
 for(let i=0;i<120;i++){ST.tr.bw.push(111.27+rnd(0.004));ST.tr.mp.push(3+rnd(0.003));['ash','flow','cons','steam'].forEach(k=>ST.tr[k].push(0));}
 const h0=location.hash.slice(1);nav(SCR[h0]?h0:'main',true);tick();setInterval(tick,500);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SCR[h])nav(h);});
+addEventListener('beforeunload',()=>{try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}});
 </script>
 </body>
 </html>
