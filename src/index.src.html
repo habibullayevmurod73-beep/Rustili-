@@ -1069,6 +1069,10 @@ function toggleFS(){const d=document;if(!d.fullscreenElement)(d.documentElement.
 document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&e.target.tagName!=='INPUT'&&!e.ctrlKey&&!e.altKey){e.preventDefault();toggleFS();}});
 document.addEventListener('dblclick',e=>{if(e.target.closest('#msgline'))toggleFS();});
 document.addEventListener('fullscreenchange',fit);
+// desktop conveniences: no browser context menu on the HMI, F1 help, Ctrl+S/O/P
+document.addEventListener('contextmenu',e=>{if(!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))e.preventDefault();});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),act=a=>{e.preventDefault();const d=document.createElement('div');d.dataset.act=a;document.body.appendChild(d);d.click();d.remove();};
+  if(e.key==='F1')act('help');else if(e.ctrlKey&&k==='s')act('save');else if(e.ctrlKey&&k==='o')act('open');else if(e.ctrlKey&&k==='p')act('print');});
 addEventListener('resize',fit);fit();
 
 /* ============================ start ============================ */

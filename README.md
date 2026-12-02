@@ -7,6 +7,9 @@ Single self-contained file: open it in any browser, Telegram, or a phone file vi
 - Viewers that do not run JavaScript (e.g. iPhone Quick Look / Telegram file preview) still show the Main screen as a picture.
 - Key `F` = full screen; on a phone held upright the screen rotates automatically.
 
+## Desktop launchers
+`launch/PCS7 QCS.bat` (Windows, full screen), `launch/PCS7 QCS (oyna).bat` (window) and `launch/PCS7 QCS.command` (macOS/Linux) open `index.html` as an app window in Edge or Chrome, without tabs or address bar. Put them next to `index.html`.
+
 ## Editing
 Edit `src/index.src.html`, then rebuild `index.html`:
 
