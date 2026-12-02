@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCS 7 QCS — Main</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1e1e1e;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#app{position:fixed;width:1600px;height:900px;transform-origin:0 0;background:#c9c9c9;user-select:none;overflow:hidden;
+  font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;color:#111}
+.a{position:absolute}
+.t{position:absolute;white-space:nowrap;font-size:15px;line-height:1}
+.up{border:2px solid;border-color:#f4f4f4 #8a8a8a #8a8a8a #f4f4f4}
+.dn{border:2px solid;border-color:#8a8a8a #f4f4f4 #f4f4f4 #8a8a8a}
+.grp{position:absolute;border:2px solid;border-color:#f6f6f6 #9a9a9a #9a9a9a #f6f6f6}
+.grp.in{border-color:#9a9a9a #f6f6f6 #f6f6f6 #9a9a9a}
+.f{position:absolute;border:2px solid;border-color:#f6f6f6;box-shadow:inset 1px 1px 0 #8e8e8e,inset -1px -1px 0 #9e9e9e;background:#c2c2c8;
+  color:#1a1a40;font:bold 14px Arial,sans-serif;text-align:center;outline:none;padding:0 2px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
+input.f{display:block}
+input.f:focus{background:#fff;color:#000}
+.f.w{background:#d2d2d4;justify-content:flex-start;text-align:left;font:19px Arial,sans-serif;color:#141414;padding-left:3px;}
+.f.l{color:#0c0c60}
+.f.red{background:#e01818;color:#fff}
+.f.yel{background:#f4f000;color:#000}
+.f.big{font:bold 34px Arial,sans-serif;background:#d4d4d6;color:#0a0a3c;justify-content:flex-start;padding-left:4px;border-color:#7c7c7c #fff #fff #7c7c7c}
+.b{position:absolute;border:2px solid;border-color:#fbfbfb #777 #777 #fbfbfb;background:#d6d6d6;font:14px "Segoe UI",Calibri,Arial;color:#111;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.b:active,.b.pr{border-color:#777 #fbfbfb #fbfbfb #777}
+.b.cy{background:#62e0e4}
+.b.mode{font:bold 14px "Courier New",monospace;background:#dcdcdc;background:repeating-conic-gradient(#cfcfcf 0 25%,#ececec 0 50%) 0 0/2px 2px;border:1px solid #333;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #888}
+
+.b.pm{background:#3c3c48;color:#fff;font:bold 12px Arial;border-color:#888 #222 #222 #888}
+.b.dk{background:linear-gradient(#5a5a68,#2e2e38);color:#fff}
+.b.doc{background:linear-gradient(#c4dcf6,#acc8ec);border-color:#f4f8ff #4a5a70 #4a5a70 #f4f8ff;font-size:16.5px;color:#0c0c18}
+.b.yel{background:#f2ee00;font:bold 16px "Courier New",monospace}
+.b.grn{background:#30e030}
+.b.cn{font:12px "SimSun","Microsoft YaHei",sans-serif}
+.led{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff 0,#ffc0c0 12%,#e81818 38%,#b80000 75%,#7a0000 100%);box-shadow:0 0 1px #400}
+.led.on{background:radial-gradient(circle at 40% 30%,#fff 0,#d8ffc8 12%,#5cf03c 38%,#20b020 75%,#0a6a0a 100%);box-shadow:0 0 1px #040}
+.lev{position:absolute;background:#f4f4f4;border:2px solid;border-color:#8a8a8a #fafafa #fafafa #8a8a8a;cursor:pointer}
+.lev .s{position:absolute;left:50%;margin-left:-2.5px;width:5px;top:8%;height:70%;background:#111}
+.lev .k{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ff9a9a 15%,#e00000 50%,#6a0000);box-shadow:1px 2px 1px rgba(0,0,0,.6)}
+.lev.on .k{bottom:auto;top:2px;background:radial-gradient(circle at 35% 35%,#d8ffd8,#22c822 55%,#086008)}
+.b.dk2{background:linear-gradient(#5c6070,#262a34);color:#fff;font:13px Arial;border:1px solid;border-color:#9aa0b0 #111 #111 #9aa0b0}
+.lev.lv2{background:#e6e6e6;border:2px solid;border-color:#fafafa #6a6a6a #6a6a6a #fafafa;box-shadow:inset 1px 1px 0 #bbb}
+.lev.lv2 .s{width:6px;margin-left:-3px;top:24%;height:52%;background:#111}
+.lev.lv2 .k{width:15px;height:15px;margin-left:-8px;bottom:18%;box-shadow:2px 2px 0 #222}
+.lev.lv2.on .s{top:28%}.lev.lv2.on .k{top:18%;bottom:auto}
+.wsel{appearance:none;-webkit-appearance:none;border:2px solid;border-color:#808080 #f0f0f0 #f0f0f0 #808080;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='.5' y='.5' width='13' height='13' fill='%23d4d0c8' stroke='%23808080'/%3E%3Cpath d='M4 5h6l-3 4z'/%3E%3C/svg%3E") no-repeat right 1px center;font-family:SimSun,serif}
+.tri{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #e41010}
+.hbtn{position:absolute;height:34px;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d2d2d2;font:bold 19px Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111}
+.hbtn.on{background:#5edce2}
+.hsq{position:absolute;height:34px;width:27px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2}
+.harr{position:absolute;width:32px;height:34px;border:2px solid;border-color:#f2f2f2 #8a8a8a #8a8a8a #f2f2f2;background:#d4d4d4;cursor:pointer}
+.harr:active{border-color:#8a8a8a #f2f2f2 #f2f2f2 #8a8a8a}
+.gbar{position:absolute;border:2px solid;border-color:#f2f2f2 #8a8a8a #8a8a8a #f2f2f2;background:#d4d4d4;font:bold 21px "SimSun","Songti SC","Microsoft YaHei",serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbar.on{background:linear-gradient(90deg,#4ccfe0 0,#7fdbe8 45%,#b9e6ec 85%,#cfe6ea 100%)}
+.gsq{position:absolute;width:27px;height:34px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2;font:bold 10px Arial;display:flex;align-items:center;justify-content:center}
+.gsq.A{background:#e01010;color:#fff}.gsq.W{background:#f4e800;color:#333}.gsq.S{background:#111;color:#ff0}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{background:#7a0000}}
+.tbb{position:absolute;top:853px;height:44px;border:1px solid;border-color:#e2e2e2 #a8a8a8 #a8a8a8 #e2e2e2;background:linear-gradient(#d4d4d4,#c6c6c6);border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tbb:active{border-color:#9a9a9a #f0f0f0 #f0f0f0 #9a9a9a}
+.tbb svg{width:var(--s,36px);height:var(--s,36px)}
+.screen{position:absolute;top:0;right:0;bottom:0;left:0;display:none}
+.screen.on{display:block}
+svg text{font-family:Arial,sans-serif}
+.clk{cursor:pointer}
+.mot circle{fill:#f4f4f4;stroke:#111;stroke-width:1.4}
+.mot.run circle{fill:#55dde6}
+.mot text{font:bold 11px Arial;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pipe{fill:none;stroke:#f2e600;stroke-width:2.5}
+.running .pipe{stroke-dasharray:9 5;animation:fl .8s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.vb{position:absolute;border:1px solid;border-color:#8c8c8c #fafafa #fafafa #8c8c8c;background:#ececec;font:bold 12px Arial;color:#0a0a78;text-align:right;padding-right:2px;line-height:12px}
+.u{position:absolute;font:9px Arial;color:#333}
+.cnl{position:absolute;border:1px solid #777;background:#e6e6e6;font:11px "SimSun","Microsoft YaHei",sans-serif;padding:1px 3px;white-space:nowrap}
+#modal{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.25);display:none;z-index:50}
+#modal .win{position:absolute;left:400px;top:200px;width:800px;height:470px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff}
+#modal .cap{height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px}
+#modal .body{position:absolute;left:10px;right:10px;top:36px;bottom:50px;background:#fff;border:2px inset #fff;padding:12px;font:14px Tahoma;overflow:auto;line-height:1.5}
+#tip{position:absolute;z-index:60;background:#ffffe1;border:1px solid #000;font:12px Tahoma;padding:2px 5px;pointer-events:none;display:none}
+@media print{html,body{background:#fff;overflow:visible}#app{transform:scale(.6)!important;left:0!important;top:0!important}#modal{display:none!important}}
+#mfoot .b{position:absolute}
+/*NOJS_SCALE*/
+</style>
+</head>
+<body>
+<!--NOSCRIPT-->
+<div id="app">
+  <div id="screens"><!--SNAP_SCREENS--></div>
+  <div id="hdr"><!--SNAP_HDR--></div>
+  <div id="modal"><div class="win"><div class="cap" id="mcap"></div><div class="b" style="right:4px;top:3px;width:22px;height:20px" data-act="close">✕</div><div class="body" id="mbody"></div><div id="mfoot"></div><div class="b" style="right:14px;bottom:12px;width:100px;height:28px" data-act="close">Close</div></div></div>
+  <div id="lock" style="position:absolute;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(20,20,30,.82);display:none;align-items:center;justify-content:center"><div style="background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;width:420px;padding:0 0 16px"><div style="height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px">Screen locked — gaoda</div><div style="padding:16px;font:14px Tahoma">Password: <input id="lockpw" type="password" style="width:180px"> <button data-act="unlockgo">Unlock</button><div id="lockerr" style="color:#c00;margin-top:6px"></div><div style="color:#555;font-size:12px;margin-top:6px">(password: gaoda)</div></div></div></div>
+  <input type="file" id="fileIn" accept=".json" style="display:none">
+  <div id="tip"></div>
+</div>
+<script>
+/* ============================ helpers ============================ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const box=(x1,y1,x2,y2)=>`left:${x1}px;top:${y1}px;width:${x2-x1}px;height:${y2-y1}px;`;
+const T=(x,y,t,st='',al='l')=>`<div class="t" style="left:${x}px;top:${y}px;transform:translate(${al=='l'?0:al=='r'?-100:-50}%,-50%);${st}">${t}</div>`;
+const F=(x1,y1,x2,y2,v,c='',k='',d)=>`<input class="f ${c}" style="${box(x1,y1,x2,y2)}" value="${v}"${k?` data-k="${k}"`:''}${d!=null?` data-d="${d}"`:''}>`;
+const R=(x1,y1,x2,y2,k,d=2,c='',sg=0,st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}${st}" data-k="${k}" data-d="${d}"${sg?' data-s="1"':''}></div>`;
+const V=(x1,y1,x2,y2,v,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}${st}">${v}</div>`;
+const B=(x1,y1,x2,y2,t,c='',a='',st='')=>`<div class="b ${c}" style="${box(x1,y1,x2,y2)}${st}" ${a}>${t}</div>`;
+const G=(x1,y1,x2,y2,c='')=>`<div class="grp ${c}" style="${box(x1,y1,x2,y2)}"></div>`;
+const LEV=(x1,y1,x2,y2,k)=>`<div class="lev" style="${box(x1,y1,x2,y2)}" data-act="lev:${k}" data-lev="${k}"><div class="s"></div><div class="k"></div></div>`;
+const LED=(cx,cy,k,r=11)=>`<div class="led" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px" data-led="${k}"></div>`;
+const MODE=(x1,y1,x2,y2,k)=>`<div class="b mode" style="${box(x1,y1,x2,y2)}" data-act="mode:${k}" data-k="${k}"></div>`;
+const PM=(x1,y1,x2,y2,x3,x4,k,st)=>B(x1,y1,x2,y2,'+','pm',`data-act="inc:${k}:${st}"`)+B(x3,y1,x4,y2,'-','pm',`data-act="inc:${k}:-${st}"`);
+const rnd=(a=1)=>(Math.random()-.5)*2*a;
+const fmt=(v,d=2,s=0)=>typeof v==='number'?((s&&v>=0)?'+':'')+v.toFixed(d):v;
+const TRI=(x,y)=>`<div class="tri" style="left:${x}px;top:${y}px"></div>`;
+
+/* ============================ state ============================ */
+const S={wid:9.0,pos:0,bwMeas:0,moist:0,speed:0,bw:111.27,bwSV:111.00,mp:3.00,mpSV:7.00,
+  bFicVal:0,bFicSV:80,bFicMode:'Manual',bCicVal:0,bCicSV:3.20,bCicMode:'Manual',
+  tFicVal:0,tFicSV:0,tFicMode:'Manual',tCicVal:0,tCicSV:3.50,tCicMode:'Manual',tCicPos:-0.2,
+  pic:30.16,picSV:30.00,picPos:46.0,picMode:'Auto',avg:111.27,pmax:0,pmin:0,pstd:0,
+  totMV:53.89,totSV:50.00,totPos:37.87,totMode:'Auto',sizMV:30.63,sizSV:30.00,sizPos:41.0,sizMode:'Auto',
+  s3MV:5.85,s3SV:30.00,s3Pos:2.52,s3Mode:'Auto',s2MV:19.79,s2SV:30.00,s2Pos:34.71,s2Mode:'Auto',s1MV:57.37,s1SV:30.00,s1Pos:104.7,s1Mode:'Auto',t4:77.25,
+  mixSig:3.98,chestSig:3.99,bwCur:15.5229,moiCur:4.0282,sTempCur:3.6404,sTemp:18.2018,mweight:0.0141,calVal:-31.0386,xmid:-0.0674,
+  workTime:11491,freq:35.0,enc:0,reelNo:1,
+  v1:0.1,v2:104.2,v3:0.2,v4:181.7,bA1:2.9,bP1:50.0,bA2:2.6,bP2:73.0,pt1:3.7,pt2:0.0,tm1:21.0,tm2:22.5,vib1:0.4,vib2:0.5,vib3:0.2,vib4:0.0,
+  lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0,bFicPos:0,tFicPos:0,bFicFlow:0,tFicFlow:0};
+for(const k of ['tot','siz','s3','s2','s1'])S[k+'MV0']=S[k+'MV'];
+const ST={lev:{bw:false,mp:true,scan:false,loop:false,flowT:false,flowB:false,flowC:false,heat:false,pAM:true,pM:false},
+  rad:true,dir:1,running:false,motors:{},prof:new Array(30).fill(null),prof2:new Array(30).fill(null),tr:{bw:[],mp:[],ash:[],flow:[],cons:[],steam:[]}};
+
+/* ============================ header & toolbar ============================ */
+const NAV=[['main','Main'],['ctrl','Control.param'],['sens','Sensor.param'],['hist','History trend'],['rep','Report'],['info','Information'],['flow','flow chart'],['steam','steam']];
+const arrowSvg=`<svg viewBox="0 0 28 30" width="28" height="30"><path d="M9 2h10v14h6L14 28 3 16h6z" fill="#f4f4f4" stroke="#555" stroke-width="1.6"/></svg>`;
+const IC={
+ play:'<polygon points="8,4 30,17 8,30" fill="#22b822" stroke="#0a6a0a" stroke-width="1.5"/>',
+ key:'<circle cx="12" cy="10" r="7" fill="#e8c040" stroke="#8a6a00"/><circle cx="12" cy="10" r="2.5" fill="#cdcdcd" stroke="#8a6a00"/><path d="M16 15 L28 29" stroke="#8a8a8a" stroke-width="4"/><path d="M23 23 l3 -3 M26 26 l3 -3" stroke="#8a8a8a" stroke-width="3"/><path d="M4 22 l5 8" stroke="#999" stroke-width="2"/>',
+ key0:'<circle cx="11" cy="13" r="6" fill="#e8b020" stroke="#8a6000"/><circle cx="11" cy="13" r="2" fill="#cdcdcd"/><path d="M16 13h13M24 13v5M28 13v4" stroke="#8a6000" stroke-width="3"/><path d="M5 20l6 10" stroke="#888" stroke-width="2"/>',
+ note:'<rect x="6" y="6" width="22" height="24" fill="#fff6b0" stroke="#a08000"/><path d="M10 14h14M10 19h14M10 24h14" stroke="#6a8"/><path d="M8 2l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0z" fill="#f0a000"/>',
+ prn:'<rect x="5" y="3" width="11" height="26" fill="#eef" stroke="#557"/><rect x="7" y="6" width="5" height="4" fill="#9c9"/><rect x="7" y="13" width="5" height="4" fill="#9c9"/><rect x="7" y="20" width="5" height="4" fill="#9c9"/><rect x="15" y="15" width="16" height="11" fill="#ccc" stroke="#555"/><rect x="18" y="11" width="10" height="5" fill="#fff" stroke="#555"/>',
+ trend:'<rect x="3" y="3" width="28" height="28" fill="#fff" stroke="#666"/><path d="M3 10h28M3 17h28M3 24h28M10 3v28M17 3v28M24 3v28" stroke="#bbb"/><path d="M5 8 L14 20 L20 15 L29 27" stroke="#111" stroke-width="1.6" fill="none"/><path d="M5 27 L13 15 L21 22 L29 10" stroke="#2a50c8" stroke-width="1.6" fill="none"/>',
+ trend0:'<rect x="3" y="4" width="28" height="26" fill="#f4f4f4" stroke="#888"/><path d="M3 12h28M3 20h28M12 4v26M21 4v26" stroke="#ccc"/><path d="M5 10 L13 22 L20 14 L29 24" stroke="#c00" stroke-width="2" fill="none"/><path d="M5 26 L13 16 L21 20 L29 8" stroke="#225" stroke-width="2" fill="none"/>',
+ therm:'<rect x="3" y="4" width="21" height="26" fill="#fff8d8" stroke="#8a7a40"/><path d="M6 10h15M6 14h15M6 18h15M6 22h15M6 26h15" stroke="#c9b878"/><rect x="3" y="4" width="21" height="3" fill="#d8a838"/><rect x="22" y="6" width="7" height="20" rx="3.5" fill="#fff" stroke="#555"/><circle cx="25.5" cy="27" r="4.5" fill="#d00" stroke="#700"/><rect x="24.5" y="12" width="2" height="14" fill="#d00"/>',
+ therm0:'<rect x="4" y="4" width="20" height="26" fill="url(#rb)" stroke="#888"/><rect x="22" y="6" width="6" height="18" rx="3" fill="#fff" stroke="#555"/><circle cx="25" cy="27" r="4" fill="#d00"/><rect x="24" y="13" width="2" height="12" fill="#d00"/>',
+ pic:'<rect x="4" y="6" width="16" height="14" fill="#8c8" stroke="#363"/><rect x="13" y="13" width="18" height="16" fill="#58c" stroke="#235"/><path d="M4 12h10l-4-5M14 12l-4 5" stroke="#1a8a1a" stroke-width="3" fill="none"/>',
+ l:'<path d="M2 17 L16 4 V11 H31 V23 H16 V30 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ l0:'<path d="M3 17 L15 6 V12 H31 V22 H15 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ u:'<path d="M17 2 L30 16 H23 V31 H11 V16 H4 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ u0:'<path d="M17 3 L28 15 H22 V31 H12 V15 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ d:'<path d="M17 32 L30 18 H23 V3 H11 V18 H4 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ d0:'<path d="M17 31 L28 19 H22 V3 H12 V19 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ r:'<path d="M32 17 L18 4 V11 H3 V23 H18 V30 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ r0:'<path d="M31 17 L19 6 V12 H3 V22 H19 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ back:'<rect x="4" y="16" width="20" height="14" fill="#58a8e0" stroke="#357"/><path d="M14 18 C14 8 26 6 28 16" stroke="#1a9a2a" stroke-width="4" fill="none"/><polygon points="6,9 18,6 14,18" fill="#1a9a2a"/>',
+ fwd:'<rect x="10" y="16" width="20" height="14" fill="#bbb" stroke="#888"/><path d="M20 18 C20 8 8 6 6 16" stroke="#999" stroke-width="4" fill="none"/><polygon points="28,9 16,6 20,18" fill="#999"/>',
+ store:'<rect x="12" y="9" width="20" height="16" fill="#5ab0e8" stroke="#357"/><path d="M2 17h14" stroke="#20a020" stroke-width="6"/><polygon points="14,10 22,17 14,24" fill="#20a020"/>',
+ recall:'<path d="M4 17h18" stroke="#aaa" stroke-width="8"/><polygon points="20,8 31,17 20,26" fill="#aaa"/>',
+ open:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="6" y="7" width="20" height="16" fill="#e0eefa" stroke="#57a"/><path d="M3 30 L7 16 H17 L19 19 H29 L25 30z" fill="#f0c040" stroke="#a07000"/>',
+ save:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="13" y="7" width="18" height="16" fill="#e0eefa" stroke="#57a"/><rect x="3" y="14" width="15" height="16" fill="#2a3aa8"/><rect x="6" y="14" width="9" height="6" fill="#fff"/><rect x="6" y="24" width="9" height="6" fill="#bbb"/>',
+ del:'<rect x="9" y="3" width="20" height="16" fill="#cfe2f6" stroke="#57a"/><rect x="13" y="8" width="18" height="16" fill="#e0eefa" stroke="#57a"/><path d="M3 15 L17 30 M17 15 L3 30" stroke="#e00" stroke-width="4"/>',
+ mon:'<rect x="5" y="3" width="24" height="17" fill="#666" stroke="#333"/><rect x="7" y="5" width="20" height="13" fill="#999"/><rect x="13" y="20" width="8" height="4" fill="#555"/><ellipse cx="22" cy="27" rx="7" ry="4" fill="#fff" stroke="#333"/><circle cx="22" cy="27" r="2" fill="#333"/>',
+ info:'<rect x="3" y="15" width="15" height="16" fill="#f0c040" stroke="#a07000"/><rect x="6" y="12" width="15" height="16" fill="#7ab4e8" stroke="#357"/><circle cx="22" cy="12" r="9" fill="#1c5ed0" stroke="#fff" stroke-width="1.5"/><text x="22" y="17" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">i</text>',
+ horn:'<polygon points="2,13 8,13 15,6 15,28 8,21 2,21" fill="#c9965a" stroke="#6a4a20"/><path d="M19 11q4 6 0 12M23 8q7 9 0 18" stroke="#58a8d8" stroke-width="2" fill="none"/><path d="M22 26l4 4 8-11" stroke="#22b022" stroke-width="3" fill="none"/>',
+ ack:'<path d="M2 18l5 7 9-13M10 18l5 7 9-13M18 18l5 7 9-13" stroke="#22b022" stroke-width="3.5" fill="none"/>',
+ gback:'<polygon points="28,4 28,30 6,17" fill="#22c022" stroke="#0a700a"/>',
+ net:'<rect x="12" y="3" width="10" height="8" fill="#2a2"/><rect x="2" y="23" width="10" height="8" fill="#2a2"/><rect x="22" y="23" width="10" height="8" fill="#2a2"/><path d="M17 11v6M7 17h20M7 17v6M27 17v6" stroke="#333" stroke-width="2"/>',
+ padl:'<rect x="7" y="15" width="20" height="16" fill="#f0b000" stroke="#a06000"/><path d="M11 15v-5a6 6 0 0 1 12 0v5" stroke="#888" stroke-width="3" fill="none"/>',
+ padu:'<rect x="7" y="15" width="20" height="16" fill="#f0b000" stroke="#a06000"/><path d="M11 15v-5a6 6 0 0 1 12 0" stroke="#888" stroke-width="3" fill="none"/>',
+ grid:'<rect x="4" y="4" width="26" height="26" fill="#cfe" stroke="#699"/><path d="M4 13h26M4 21h26M13 4v26M21 4v26" stroke="#699"/>',
+ user:'<rect x="4" y="4" width="26" height="26" fill="#ddd" stroke="#888"/><circle cx="17" cy="13" r="5" fill="#a77"/><path d="M8 29q9-14 18 0" fill="#557"/>',
+ pwr:'<rect x="3" y="3" width="28" height="28" rx="3" fill="#e02020"/><path d="M11 12a8 8 0 1 0 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M17 7v10" stroke="#fff" stroke-width="3"/>',
+ rep:'<rect x="4" y="6" width="22" height="22" fill="#eee" stroke="#555"/><rect x="8" y="10" width="14" height="4" fill="#c33"/><rect x="8" y="17" width="14" height="4" fill="#33c"/><rect x="18" y="20" width="12" height="10" fill="#d22"/>'
+};
+const ico=n=>`<svg viewBox="0 0 34 34"><defs><linearGradient id="arrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f33"/><stop offset=".33" stop-color="#fe3"/><stop offset=".66" stop-color="#3c3"/><stop offset="1" stop-color="#39f"/></linearGradient></defs>${IC[n]}</svg>`;
+function header(gd){
+  let h=`<div class="a" style="${box(0,0,1600,32)}background:#d0d0d0"></div>
+   <div class="a up" style="${box(3,4,22,24)}background:#e8d890" data-act="pictree" data-tip="Picture tree"></div>
+   <div class="a up" style="${box(27,4,48,24)}background:#ddd;font-size:12px;text-align:center;line-height:16px;color:#c00" data-act="alarms" data-tip="Alarm list">⚠</div>
+   ${gd?'':`<div class="a up" style="${box(54,4,73,24)}background:#ddd;font-size:11px;text-align:center;line-height:15px" data-act="fs" data-tip="Full screen (F)">⊖</div>`}
+   <div class="a dn" id="msgline" style="${box(103,3,1405,28)}background:#d8d8d8;font:12px Tahoma;line-height:20px;padding-left:6px;white-space:nowrap;overflow:hidden">&nbsp;</div>
+   <div class="a up" style="${box(1412,8,1431,27)}background:#e2e2e2;color:#090;font:bold 12px Arial;text-align:center;line-height:14px" data-act="ackall">✔</div>
+   <div class="a ${gd?'':'dn'}" id="clock" style="${box(1442,6,1596,28)}font:11px Tahoma;line-height:18px;text-align:center"></div>`;
+  if(!gd){
+    NAV.forEach(([id,t],i)=>{const x=5+(i%4)*352,y=i<4?37:100;
+      h+=`<div class="hbtn" id="nav-${id}" style="left:${x}px;top:${y}px;width:161px" data-act="nav:${id}">${t}</div>`;
+      for(let k=0;k<5;k++)h+=`<div class="hsq" data-sq="${id}${k}" data-act="alarms" style="left:${x+162+k*28}px;top:${y}px;cursor:pointer"></div>`;
+      h+=`<div class="harr" style="left:${x+307}px;top:${y}px" data-act="nav:${id}">${arrowSvg}</div>`;});
+    h+=`<div class="a" style="${box(1440,34,1600,70)}font:bold 33px Arial;color:#147c7a;letter-spacing:-1px;text-align:center">SIEMENS</div>
+      <div class="a" style="${box(1470,66,1598,104)}font:italic bold 36px Arial;color:#e6e200;text-shadow:1px 1px 0 #8a8a00;text-align:center">PCS 7</div>
+      <div class="a up" style="${box(1410,126,1430,146)}background:#ddd"></div>
+      <div class="a dn" style="${box(1442,126,1596,146)}font:10px Tahoma;text-align:center;line-height:16px">gaoda</div>
+      <div class="a" style="${box(0,147,1600,150)}background:#9a9a9a"></div>`;
+  }else{
+    h+=`<div class="gbar" id="gnav-vac" style="${box(5,30,570,72)}" data-act="nav:vac">真空系统</div>
+      <div class="gsq A blink" style="left:572px;top:34px">A</div><div class="gsq W" style="left:600px;top:34px">W</div><div class="gsq S" style="left:629px;top:34px">S</div><div class="gsq" style="left:658px;top:34px"></div>
+      <div class="harr" style="left:693px;top:34px" data-act="nav:vac">${arrowSvg}</div>
+      <div class="gbar" id="gnav-lsx" style="${box(5,78,570,120)}" data-act="nav:lsx">流送系统</div>
+      <div class="gsq" style="left:572px;top:82px"></div><div class="gsq" style="left:600px;top:82px"></div><div class="gsq S" style="left:629px;top:82px">S</div><div class="gsq" style="left:658px;top:82px"></div>
+      <div class="harr" style="left:693px;top:82px" data-act="nav:lsx">${arrowSvg}</div>
+      <div class="gbar" style="${box(735,46,1295,88)}cursor:default">说明</div><div class="gbar" style="${box(735,92,1295,132)}cursor:default"></div>
+      ${[0,1,2,3].map(k=>`<div class="gsq" style="left:${1300+k*28}px;top:50px"></div><div class="gsq" style="left:${1300+k*28}px;top:96px"></div>`).join('')}
+      <div class="harr" style="left:1418px;top:50px" data-act="help">${arrowSvg}</div><div class="harr" style="left:1418px;top:96px" data-act="help">${arrowSvg}</div>
+      <div class="a" style="${box(1462,54,1600,88)}font:bold 23px 'Microsoft YaHei',sans-serif;color:#1a50b0;white-space:nowrap"><span style="display:inline-block;background:#1a50b0;color:#fff;border-radius:3px;font:italic bold 20px Arial;padding:0 4px;margin-right:2px;vertical-align:3px">G</span>高达科技</div>
+      <div class="a" style="${box(1455,90,1598,104)}font:bold 11px Arial;color:#1a50b0;text-align:center">WWW.SCGDKJ.COM</div>
+      <div class="a up" style="${box(1452,120,1468,136)}background:#ddd"></div><div class="a dn" style="${box(1472,120,1596,138)}"></div>
+      <div class="a" style="${box(0,138,1600,140)}background:#a0a0a0"></div>`;
+  }
+  if(!gd){
+    h+=`<div class="a" style="${box(1586,152,1598,843)}background:#d8d8d8;border-left:1px solid #bbb"><div style="font-size:9px;text-align:center">˄</div><div style="position:absolute;bottom:0;width:100%;font-size:9px;text-align:center">˅</div></div>
+      <div class="a" style="${box(2,832,1586,846)}background:#d8d8d8;border-top:1px solid #bbb;font-size:10px;line-height:12px;padding-left:4px">&lsaquo;<span style="float:right;margin-right:4px">&rsaquo;</span></div>
+      <div class="a" style="${box(0,847,1600,900)}background:#cbcbcb;border-top:1px solid #eee"></div>`;
+    const TB=[['play',70,108,'nav:main','Runtime'],['key',152,190,'alarms','Loop in alarm'],['note',215,253,'pictree','Picture tree'],['prn',280,318,'print','Print'],
+      ['trend',345,383,'nav:hist','Trend'],['therm',420,458,'nav:sens','Process values'],['pic',485,523,'picsel','Picture selection'],
+      ['l',578,618,'navrel:-1','Left'],['u',628,668,'nav:main','Up'],['d',678,718,'nav:flow','Down'],['r',730,770,'navrel:1','Right'],
+      ['back',822,860,'back','Previous picture'],['fwd',880,918,'fwd','Next'],['store',945,985,'store','Store picture'],['recall',1002,1042,'recall','Recall'],
+      ['open',1072,1112,'open','Open'],['save',1128,1168,'save','Save'],['del',1185,1225,'reset','Delete (reset all parameters)'],
+      ['mon',1258,1298,'lock','Lock'],['info',1330,1370,'about','Info'],['horn',1407,1478,'horn','Horn ack'],['ack',1508,1578,'ackall','Acknowledge all']];
+    h+=TB.map(([n,x1,x2,a,t])=>`<div class="tbb" style="left:${x1}px;width:${x2-x1}px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
+  }else{
+    h+=`<div class="a" style="${box(0,860,1600,900)}background:#cfcfcf;border-top:1px solid #eee"></div>`;
+    const TB=[['gback',85,'nav:main','返回 PCS 7'],['therm',400,'gtrend','趋势'],['rep',487,'nav:rep','报表'],['net',743,'nav:vac','网络'],['padl',978,'lock','锁定'],['padu',1040,'unlock','解锁'],
+      ['grid',1143,'gparam','参数'],['user',1238,'user','用户'],['pwr',1333,'nav:main','退出'],['horn',1437,'horn','消音'],['ack',1527,'ackall','确认']];
+    h+=TB.map(([n,x,a,t])=>`<div class="tbb" style="left:${x-20}px;top:862px;width:40px;height:34px;border-color:transparent;background:none;--s:28px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
+  }
+  $('#hdr').innerHTML=h;
+}
+
+/* ============================ MAIN ============================ */
+function scrMain(){
+  let h='';
+  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div><div class="a" style="${box(5,153,192,186)}cursor:pointer" data-act="edit:wid:Paper width (m)"></div>`+T(158,174,'mm','font-size:11px');
+  h+=G(195,153,384,186)+T(278,168,'Positio','font-size:17px','r')+`<div class="f" style="${box(278,157,380,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="pos" data-d="1" data-s="1"></span></div>`+T(354,174,'mm','font-size:11px');
+  h+=G(403,155,600,188)+T(408,171,'Basis Weight','font-size:17px;color:#d01818')+`<div class="f" style="${box(513,158,598,186)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="bwMeas" data-d="2" data-s="1"></span></div>`+T(589,175,'g','font-size:11px');
+  h+=G(610,156,795,190)+T(621,173,'Moisture','font-size:17px;color:#d01818')+`<div class="f" style="${box(697,160,793,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="moist" data-d="2" data-s="1"></span></div>`+T(768,177,'%','font-size:11px');
+  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div><div class="a" style="${box(810,156,1007,190)}cursor:pointer" data-act="edit:speed:PM Speed (m/min)" data-tip="Click to enter PM speed"></div>`+T(964,177,'m/min','font-size:11px');
+  h+=T(15,193,'Diver','font-size:12px;color:#444')+T(53,193,'300','font-size:12px')+`<div class="a up" style="${box(82,187,95,199)}font-size:9px;line-height:8px;text-align:center">&lsaquo;</div>`
+    +`<div class="a" style="${box(95,188,916,198)}background:#dcdcdc;border:1px solid #aaa"><div id="scanThumb" class="a up" style="top:-1px;width:14px;height:10px;background:#c8c8c8"></div></div>`
+    +T(909,197,'&rsaquo;','font-size:12px')+T(920,200,'3800','font-size:12px')+T(958,200,'Operation','font-size:11px;color:#444');
+  h+=G(0,205,322,283)+T(3,228,'BW Control','font:bold 18px Arial;color:#0a0a3a')+R(105,210,232,248,'bw',2,'big',1)
+    +T(52,263,'SV','font-size:17px')+F(105,251,188,277,'111.00','w','bwSV')+T(190,266,'g/m2','font-size:11px')
+    +LEV(243,207,278,277,'bw')+T(282,219,'BW.A','font-size:11px')+T(282,268,'BW.M','font-size:11px');
+  h+=G(322,205,670,283)+T(365,221,'bottom FIC','font:bold 13px Arial')+R(450,210,532,236,'bFicVal',2,'w','','font-size:17px;justify-content:flex-start')
+    +MODE(557,223,635,243,'bFicMode')+T(380,237,'Flow<b>0.00</b>','font-size:8px')+T(380,249,'POS.<b>0.0</b>','font-size:8px')+T(442,252,'%','font-size:9px')
+    +B(382,258,447,276,'Flow','mode','data-act="flowbtn"')+F(450,253,532,279,'80.00','w','bFicSV')+T(537,268,'g/m2','font-size:11px')+PM(592,252,612,275,614,634,'bFicSV',1);
+  h+=G(673,205,1015,283)+T(707,227,'bottom CIC','font:bold 12px Arial')+R(805,214,885,240,'bCicVal',2,'w','','font-size:17px;justify-content:flex-start')
+    +MODE(913,224,990,243,'bCicMode')+T(685,253,'POS.<b>0.0</b>','font-size:8px')+T(745,253,'%','font-size:9px')
+    +T(782,266,'SV','font-size:17px')+F(807,253,885,278,'3.20','w','bCicSV')+T(887,266,'%','font-size:10px')+TRI(920,258)+PM(945,252,965,275,967,987,'bCicSV',0.05);
+  h+=`<svg id="chBW" class="a" style="left:0;top:290px" width="1010" height="240"></svg>`;
+  h+=T(193,538,'平均值 <span data-k="avg" data-d="2" style="font:11px SimSun,serif"></span>','font-size:12px;color:#1428d0')+T(399,536,'最大值 <span style="font:11px SimSun,serif" data-k="pmax" data-d="2"></span>','font-size:12px;color:#1428d0')
+    +T(602,535,'最小值 <span style="font:11px SimSun,serif" data-k="pmin" data-d="2"></span>','font-size:12px;color:#1428d0')+T(800,534,'均方差 <span style="font:11px SimSun,serif" data-k="pstd" data-d="2"></span>','font-size:12px;color:#1428d0');
+  h+=G(8,552,325,630)+T(14,583,'MP Control','font:bold 18px Arial;color:#0a0a3a')+R(113,562,235,598,'mp',2,'big',1)+T(60,612,'SV','font-size:17px')+F(113,600,193,624,'7.00','w','mpSV')+T(205,614,'%','font-size:11px')
+    +LEV(258,562,286,622,'mp')+T(288,572,'MP.A','font-size:11px')+T(288,614,'MP.M','font-size:11px');
+  h+=G(330,552,540,628)+T(343,569,'PIC Control','font:13px Arial')+R(417,556,473,582,'pic',2,'w','','font-size:18px')+MODE(481,560,533,578,'picMode')
+    +T(338,607,'POS.<b>46.0</b>&nbsp; %','font-size:8px')+F(417,592,473,617,'30.00','w','picSV')+PM(492,593,512,617,516,536,'picSV',0.5);
+  h+=G(545,550,768,626)+T(565,566,'TOP FIC','font:bold 11px Arial')+R(640,555,690,580,'tFicVal',2,'w','','font-size:17px')+MODE(700,557,755,575,'tFicMode')
+    +T(568,581,'Flow<b>0.00</b>','font-size:8px')+T(568,593,'POS.<b>0.0</b>','font-size:8px')+T(620,594,'%','font-size:9px')+B(560,602,622,618,'Flow','mode','data-act="flowbtn"')
+    +F(627,597,688,621,'0.00','w','tFicSV')+T(690,610,'g/m2','font-size:10px')+PM(720,596,740,620,743,763,'tFicSV',1);
+  h+=G(770,550,1015,626)+T(810,567,'TOP CIC','font:bold 11px Arial')+R(885,555,950,580,'tCicVal',2,'w','','font-size:17px')+MODE(957,555,1010,575,'tCicMode')
+    +T(787,593,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp; %','font-size:8px')+TRI(950,582)+T(862,606,'SV','font-size:17px')+F(885,593,948,618,'3.50','w','tCicSV')+T(950,607,'%','font-size:10px')
+    +PM(968,592,988,616,992,1012,'tCicSV',0.05);
+  h+=`<svg id="chMP" class="a" style="left:0;top:640px" width="1010" height="192"></svg>`;
+  h+=G(1018,152,1216,300)+LED(1053,183,'measure')+T(1035,209,'measure','font-size:13px')+LED(1168,183,'pbw')+T(1132,204,'Paper Break','font-size:13px')+T(1155,221,'Wet','font-size:13px')
+    +LED(1113,229,'zero')+T(1072,251,'Zero Signal','font-size:13px')+LED(1052,252,'shut')+T(1046,282,'Shut','font-size:13px')+LED(1168,252,'pb')+T(1128,278,'Paper Break','font-size:13px');
+  h+=G(1018,300,1216,396)+T(1124,321,'Correction','font-size:16px','c')+B(1038,340,1147,385,'Man<br>Correct','dk','data-act="mancorr"','font-size:16px')+LED(1175,362,'corr');
+  h+=G(1018,396,1216,565)+T(1117,411,'Radiuationk','font-size:16px','c')+T(1117,433,'Control','font-size:16px','c')
+    +B(1075,452,1157,478,'Measure','','id="bMeas" data-act="rad:1"','font-size:15px')+B(1077,495,1157,521,'Shut','','id="bShut" data-act="rad:0"','font-size:15px')+T(1111,544,'Auto measure','font-size:16px','c');
+  h+=G(1018,565,1216,640)+T(1121,584,'Trend Mode','font-size:16px','c')+B(1035,602,1197,632,'Real &amp; Previous','mode','id="bTrend" data-act="trendmode"','font-size:15px');
+  h+=G(1018,640,1216,716)+T(1131,663,'Paper Type','font-size:16px','c')+B(1071,680,1168,708,'type1','mode','id="bPtype" data-act="ptype"','font-size:15px');
+  h+=G(1018,716,1216,832)+T(1113,734,'Scan Control','font-size:16px','c')+LED(1085,760,'remote',10)+T(1122,760,'Remote','font-size:16px')
+    +T(1037,785,'Auto','font-size:15px')+LEV(1075,774,1102,832,'scan')+T(1117,785,'Fixed','font-size:15px')+LEV(1160,774,1187,832,'loop')+T(1020,825,'Manual','font-size:13px')+T(1118,825,'Loop','font-size:13px');
+  const TR=[['bw','BW Trend',160,265],['mp','MP Trend',280,386],['ash','ASH Trend',403,507],['flow','Flow Trend',524,628],['cons','Consistency Trend',645,749],['steam','Steam',765,870]];
+  h+=`<div class="a" style="${box(1220,152,1586,832)}overflow:hidden">`;
+  TR.forEach(([k,t,y1,y2])=>{h+=`<div class="a" style="left:8px;top:${y1-152}px;width:18px;height:${y2-y1}px;writing-mode:vertical-rl;font-size:11px;text-align:center">${t}</div><svg id="tr-${k}" class="a" style="left:27px;top:${y1-152}px" width="341" height="${y2-y1}"></svg>`;});
+  h+='</div>';
+  return h;
+}
+const TRCFG={bw:[111.20,111.35,0.05,2],mp:[2.90,3.10,0.05,2],ash:[0,10,2.5,1],flow:[0,10,2.5,1],cons:[0,10,2.5,1],steam:[0,10,2.5,1]};
+
+/* ============================ CONTROL.PARAM ============================ */
+function scrCtrl(){
+  let h=G(5,150,125,462)+`<div class="a up" style="${box(10,185,110,420)}background:#cfcfcf"></div>`+T(60,278,'Control','font-size:16px','c')+T(60,300,'Parameter','font-size:16px','c')+T(60,323,'Setting','font-size:16px','c');
+  h+=G(125,150,1590,272)+T(131,166,'Control Parameter Setting-Loop','font-size:19px');
+  const cx=[278,376,472,570,666,767,865,968,1070,1175,1277,1380],hd=['I','P','D','Sampling','Accuracy','W','Contr.Max.','Contr.Min.','SV Step','Polarity','PID result','Offset'];
+  hd.forEach((t,i)=>h+=T(cx[i],i<3?189:192,t,'font-size:16px','c'));
+  const r1=[['BW',207,['10.0','20.0','1.0','3.0','0.02','50.0','10.0','-10.0','0.05000','positive','0.0000','-80.0000']],['MP',239,['10.0','20.0','0.0','3.0','0.50','50.0','10.0','-10.0','0.05000','negative','0.0000','7.0000']]];
+  r1.forEach(([n,y,v])=>{h+=T(225,y+9,n,'font-size:15px','r');v.forEach((x,i)=>h+=i==9?B(cx[i]-41,y-1,cx[i]+41,y+24,x,'','data-act="pol"','font-size:15px'):F(cx[i]-42,y,cx[i]+42,y+25,x));});
+  h+=G(125,272,1228,462)+T(140,289,'Control Parameter Setting-Each Valve','font-size:19px');
+  const c2=[277,375,472,568,666,765,865,967,1068,1172],h2=['I','P','D','Sampling','Accuracy','W','SV Step','Polarity','PID result','Offset'];
+  h2.forEach((t,i)=>h+=T(c2[i],i<3?305:310,t,'font-size:16px','c'));
+  [['CIC',325,['8.0','20.0','0.0','4.0','0.05','100.0','0.05000','negative','0.0000','0.0000']],['FIC',368,['5.0','15.0','0.0','3.0','0.02','20.0','0.05000','positive','0.0000','4.0000']],['PIC',412,['10.0','20.0','0.0','3.0','0.02','80.0','0.05000','positive','6.9395','0.1257']]]
+   .forEach(([n,y,v])=>{h+=T(230,y+11,n,'font-size:15px','r');v.forEach((x,i)=>h+=i==7?B(c2[i]-40,y,c2[i]+40,y+26,x,'','data-act="pol"','font-size:15px'):F(c2[i]-42,y,c2[i]+42,y+26,x));});
+  h+=G(1230,280,1430,462)+T(1280,311,'Consis.low.lt.','font-size:12px','c')+T(1377,311,'Consis.up lt.','font-size:12px','c')+F(1240,348,1323,375,'-1.0')+F(1335,348,1418,375,'5.0')
+    +`<div class="a" style="${box(1238,388,1424,456)}font-size:11px;line-height:13px;color:#222">Note: when the concentration is outside the high limit or low limit, the flow valve will be in a state of no control.</div>`;
+  h+=G(1432,280,1590,462)+T(1440,304,'Flow control way','font-size:17px')+LEV(1440,352,1480,432,'flowC')+T(1486,360,'Vlave position','font-size:14px')+T(1490,380,'control','font-size:14px')+T(1486,423,'Flow control','font-size:14px');
+  h+=G(5,470,390,660)+T(196,489,'BW special curve contant','font-size:17px','c')+T(67,525,'B','font-size:15px','c')+T(188,525,'C','font-size:15px','c')+T(310,525,'D','font-size:15px','c')
+    +F(25,538,108,560,'+485.4946')+F(145,538,228,560,'+0.4682')+F(268,538,350,560,'-0.7499')+T(20,588,'x middle valueBW vaid data','font-size:15px')+T(265,588,'waiting time','font-size:15px')
+    +F(25,603,108,625,'-0.0671')+F(145,603,228,625,'0.10')+F(268,603,350,625,'30000')+T(356,615,'S','font-size:15px');
+  h+=G(393,470,572,660)+T(483,490,'MP special','font-size:17px','c')+T(483,515,'curve contant','font-size:17px','c')+B(413,530,552,650,'Moisture<br>Parameter<br>Setting','','data-act="moistset"','font-size:16px;line-height:22px');
+  h+=G(575,470,903,660)+`<div class="a" style="${box(578,472,900,490)}overflow:hidden"><div class="t" style="left:8px;top:2px;font-size:16px;transform:translateY(-35%)">important parameters of the system</div></div>`;
+  ['Zero position detected signal is high','with consistency two wires type','in scanning test','with BW valve position','With auto flow Cal.'].forEach((t,i)=>h+=`<label class="t" style="left:595px;top:${524+i*30}px;transform:translateY(-50%);font-size:15px;cursor:pointer;display:flex;align-items:center"><input type="checkbox" style="margin:0 12px 0 0;width:14px;height:14px">${t}</label>`);
+  h+=G(905,470,1228,660)+T(1058,494,'Cal.correct data','font-size:17px','c');
+  [['pulp radio','1.0000'],['paper width error','0.0000'],['BW Reference current','14.7715'],['Correct alarm error','20.0000'],['Correct data','1.0000']].forEach(([t,v],i)=>h+=T(1108,521+i*30.5,t,'font-size:14px','r')+F(1118,510+i*30.5,1200,534+i*30.5,v));
+  h+=G(1230,470,1590,630)+T(1414,498,'Heat baseboard','font-size:17px','c')+T(1250,537,'Pulse width:','font-size:15px')+F(1345,525,1425,550,'10')+T(1435,540,'s','font-size:14px')
+    +T(1250,574,'Duty cycle:','font-size:15px')+F(1345,560,1425,586,'40')+T(1433,573,'%','font-size:14px')+LEV(1460,515,1490,585,'heat')+T(1505,524,'ON','font-size:15px')+T(1505,573,'OFF','font-size:15px')
+    +T(1235,595,'Explain:','font-size:14px')+T(1235,616,'heat time=pulse width*duty cycle','font-size:14px');
+  h+=G(1230,630,1590,662)+T(1245,647,'Mechanical correction','font-size:17px')+B(1448,632,1570,661,'Start Machine','','data-act="mech"','font-size:15px');
+  h+=G(5,670,118,830)+T(60,760,'Paper','font-size:17px','c')+T(60,785,'selection','font-size:17px','c')+G(120,670,1590,830)+B(168,763,305,790,'TYPE&nbsp;&nbsp;1','yel','id="bType" data-act="ptype"');
+  const c3=[471,572,673,781,881];['BW slope','BW offset','SW','SBW','MP offset'].forEach((t,i)=>h+=T(c3[i],690,t,'font-size:15px','c'));
+  for(let r=0;r<4;r++){const y=705+r*32;h+=T(363,y+11,'TYPE '+(r+1),'font-size:15px');
+    ['+1.000','+0.00','+1.0000','+1.0000',r==0?'+3.0000':'+0.0000'].forEach((v,i)=>h+=F(c3[i]-41,y,c3[i]+41,y+24,v));}
+  return h;
+}
+
+/* ============================ SENSOR.PARAM ============================ */
+function scrSens(){
+  let h='';
+  const cons=(x0,x1,tc,lab,dpR,sigF,k,lowL,lowF,cols,yS,yC,yt)=>{let s=G(x0,152,x1,320)+T(tc,yt,lab,'font-size:16px','c')
+     +T(dpR,213,'Data point','font-size:15px','r')+F(cols[0][0],200,cols[0][1],226,'2')+T(sigF[0],213,'Signal','font-size:15px')+R(sigF[1],200,sigF[2],226,k,2)
+     +T(lowL,205,'Signal','font-size:14px','c')+T(lowL,222,'low lt.','font-size:14px','c')+F(lowF[0],200,lowF[1],226,'4.20')
+     +T(dpR,yS+13,'Signal','font-size:15px','r')+T(dpR,yC+13,'Consistency','font-size:15px','r');
+     ['4.00','20.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(cols[i][0],yS,cols[i][1],yS+26,v));['1.00','6.00','0.00','0.00','0.00'].forEach((v,i)=>s+=F(cols[i][0],yC,cols[i][1],yC+26,v));return s;};
+  h+=cons(5,648,348,'mixing Consistence(%)',133,[257,305,390],'mixSig',453,[477,558],[[137,220],[222,305],[307,390],[392,475],[477,560]],238,273,178);
+  h+=cons(650,1180,940,'chest consistence(%)',738,[858,905,988],'chestSig',1050,[1075,1157],[[742,823],[825,905],[907,988],[990,1072],[1075,1157]],235,270,177);
+  h+=G(1183,152,1383,320)+T(1190,178,'Steam pressure(bar)PIC','font-size:16px')+T(1222,232,'4mA','font-size:16px')+F(1277,218,1357,245,'0.0')+T(1213,271,'20mA','font-size:16px')+F(1277,258,1357,284,'1000.0');
+  h+=G(1385,152,1590,320)+T(1390,172,'Machine speed Cal.(m/m','font-size:16px')+T(1398,226,'4mA/0V','font-size:15px')+F(1500,213,1580,240,'0.0')+T(1405,265,'20mA/10V','font-size:15px')+F(1500,252,1580,278,'300.0');
+  h+=G(5,322,405,562)+T(215,349,'BW sensor data','font-size:18px','c');
+  [['BW sampling current','bwCur','mA'],['Zero current','14.7715','mA'],['Radiation close current','+4.0000','mA'],['x middle value','xmid',''],['Current Cal.value','calVal','g/m^2']].forEach(([t,k,u],i)=>{const y=[381,419,455,492,531][i];
+    h+=T(210,y,t,'font-size:15px','r')+(/^[a-z]/.test(k)?R(215,y-13,297,y+13,k,4):F(215,y-13,297,y+13,k))+T(302,y-2,u,'font-size:15px');});
+  h+=G(408,322,802,456)+T(605,341,'Radiation sources control','font-size:16px','c')+B(452,360,550,383,'Time reset','','data-act="radreset"','font-size:13px')+B(557,360,657,383,'Manual correct','','data-act="mancorr"','font-size:13px')
+    +T(712,366,'Radiation','font-size:11px;color:#444','c')+T(712,382,'sources control','font-size:11px;color:#444','c')
+    +T(556,404,'Correct period','font-size:13px','r')+F(565,390,645,415,'3600.0')+T(556,434,'Sampling time','font-size:13px','r')+F(565,420,645,445,'25.0')
+    +LED(664,414,'radled',6)+B(687,395,750,414,'Measure','','id="bMeas2" data-act="rad:1"','font-size:12px')+B(687,420,750,440,'Shut','','id="bShut2" data-act="rad:0"','font-size:12px');
+  h+=G(408,458,802,562)+T(593,477,'BW calibration sampling','font-size:16px','c')+B(423,508,518,538,'Start sampling','','data-act="sample"','font-size:13px')
+    +T(523,507,'Sampling middle value','font-size:13px')+T(585,538,'Sensor signal','font-size:13px')+R(683,495,770,519,'sampMid',4)+R(683,526,770,550,'sampSig',4);
+  h+=G(803,322,1303,562)+T(1083,346,'IR moisture sensor data','font-size:18px;text-decoration:underline','c');
+  [['MOI current','moiCur',390],['Zero current','4.0292',427],['Dry current','4.0247',467],['Zero current','4.0247',505]].forEach(([t,k,y])=>
+    h+=T(905,y,t,'font-size:15px','r')+(k=='moiCur'?R(912,y-13,990,y+13,k,4):F(912,y-13,990,y+13,k))+T(997,y,'mA','font-size:15px'));
+  h+=T(1175,394,'Sensor temp. current','font-size:15px','r')+R(1183,381,1265,407,'sTempCur',4)+T(1268,394,'mA','font-size:15px')
+    +T(1175,432,'Zero current','font-size:15px','r')+F(1183,419,1265,445,'3.5549')+T(1268,432,'mA','font-size:15px')
+    +T(1175,470,'Sensor temp.','font-size:15px','r')+R(1183,457,1265,483,'sTemp',4)+T(1270,472,'°C','font-size:15px');
+  h+=G(1305,322,1590,562)+T(1462,343,'IR moisture sensor data','font-size:17px','c');
+  [['Moisture weight','mweight','g'],['Moisture content','0.0000','%'],['Dry&nbsp; BW weight','0.0000','g'],['Static dry&nbsp; BW weight','-26.2714','g'],['BW','0.0000','g']].forEach(([t,k,u],i)=>{const y=[376,413,454,494,533][i];
+    h+=T(1463,y,t,'font-size:14px','r')+(k=='mweight'?R(1468,y-13,1550,y+13,k,4):F(1468,y-13,1550,y+13,k))+T(1555,y-2,u,'font-size:15px');});
+  h+=G(5,565,125,835)+T(65,704,'Control','font-size:19px','c')+T(65,730,'Parameter','font-size:19px','c')+T(65,755,'Setting','font-size:19px','c');
+  h+=G(125,565,718,770)+T(445,589,'BW','font-size:15px','c')+T(590,587,'MP','font-size:15px','c');
+  [['X scale Max.','3000.00','mm'],['X scale Min.','100.00','mm'],['Y axis scale','2.00',''],['Tolerance line +/-','2.00','']].forEach(([t,v,u],i)=>{const y=[620,658,697,736][i];
+    h+=T(368,y,t,'font-size:15px','r')+F(405,y-13,487,y+13,v)+T(493,y-2,u,'font-size:15px')+F(548,y-13,628,y+13,v)+T(636,y-2,u,'font-size:15px');});
+  h+=G(720,565,1375,770)+T(1113,581,'Scanning parameter','font-size:16px','c');
+  [['Start position','300.00'],['End position','3800.00'],['Fixed point deviation','1000.00'],['Fixed point','40.00'],['mm/pulse','0.75'],['Scanning speed','35.00']].forEach(([t,v],i)=>{const y=586+i*31.4;
+    h+=T(865,y,t,'font-size:13px','r')+F(872,y-13,950,y+13,v,'',i==5?'freq':'',2)+T(960,y-2,i==5?'%':'mm','font-size:15px');});
+  [['Moving back speed when paper break','15.00','%'],['Moving speed of scanning slow down','10.00','%'],['The distance of scanning slow down','100.00','mm']].forEach(([t,v,u],i)=>{const y=626+i*32;
+    h+=T(1240,y,t,'font-size:13px','r')+F(1245,y-13,1327,y+13,v)+T(1338,y,u,'font-size:15px');});
+  h+=B(1078,712,1250,741,'OK','','data-act="scanok"','font-size:18px');
+  h+=G(1378,565,1590,770)+T(1487,581,'Fixed point position','font-size:16px','c');
+  ['500.00','1000.00','1500.00','2000.00','2500.00'].forEach((v,i)=>h+=T(1405,611+i*31,'P'+(i+1),'font-size:15px','c')+F(1452,599+i*31,1548,623+i*31,v));
+  h+=G(125,772,422,835)+T(264,790,'Paper break valid range','font-size:16px','c')+T(162,826,'Start point','font-size:15px')+F(245,813,330,839,'500.0')+T(340,826,'mm','font-size:15px');
+  h+=G(425,772,718,835)+T(573,787,'Delay parameter(100ms)','font-size:16px','c')+T(515,821,'BW','font-size:14px','c')+T(625,821,'MP','font-size:14px','c');
+  h+=G(720,772,1215,835)+T(957,786,'CD partition parameter','font-size:16px','c')+T(743,820,'Number of lip','font-size:13px')+F(833,806,917,832,'2.00')+F(920,806,1005,832,'18.00')+T(1020,823,'Purpose:&nbsp; To align the','font-size:13px');
+  h+=G(1218,772,1590,835)+`<label class="t" style="left:1230px;top:830px;transform:translateY(-50%);font-size:13px"><input type="checkbox" style="margin:0 8px 0 0">Check the edge of paper automatically</label>`;
+  return `<div class="a" style="${box(0,150,1586,832)}overflow:hidden"><div class="a" style="left:0;top:-150px;width:1586px;height:1000px">${h}</div></div>`;
+}
+
+/* ============================ HISTORY ============================ */
+function scrHist(){
+  const tb=(y)=>{let s=`<div class="a" style="${box(252,y,1588,y+24)}background:#ececec;border-bottom:1px solid #999"></div>`;
+    const ic=['?','▤','⏮','⏪','⏩','⏭','🔍','✥','↕','1:1','📈','◷','⛔','✲','▣','▨'],xs=[267,288,313,334,355,374,401,421,441,460,481,501,527,553,573,593],act={0:'hhelp',1:'hruler',2:'hshift:-999',3:'hshift:-30',4:'hshift:30',5:'hshift:999',6:'hzoom:0.5',7:'hzoom:2',8:'hauto',9:'h11',10:'hpv',11:'hspan',12:'hstop',13:'hruler',14:'print',15:'hcsv'};
+    ic.forEach((c,i)=>s+=`<div class="t clk" style="left:${xs[i]}px;top:${y+12}px;transform:translate(-50%,-50%);font-size:${i==9?9:12}px;${i==12?'':'filter:grayscale(1) brightness(.55);'}${i==13?'background:#9ac;padding:1px;':''}" ${act[i]?`data-act="${act[i]}"`:''}>${c}</div>`);return s;};
+  let h=`<div class="a" style="${box(0,150,248,525)}background:#bdbdbd"></div><div class="a" style="${box(0,527,248,835)}background:#bdbdbd"></div>`;
+  h+=`<div class="a up" style="${box(8,265,233,380)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,290,'Date 1','font-size:18px','c')
+    +`<select id="sel1" class="f yel" style="${box(30,317,213,348)}font:bold 15px Arial;text-align-last:center"><option>BW Curve</option><option>MP Curve</option><option>Steam Curve</option></select>`;
+  h+=`<div class="a up" style="${box(8,648,232,762)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,675,'Date 2','font-size:18px','c')
+    +`<select id="sel2" class="f yel" style="${box(32,698,213,730)}font:bold 15px Arial;text-align-last:center"><option>MP Curve</option><option>BW Curve</option><option>Steam Curve</option></select>`;
+  h+=`<div class="a" style="${box(250,152,1590,458)}background:#d6d6d6;border:1px solid #888"></div>`+tb(155)+`<svg id="hc1" class="a" style="left:252px;top:180px" width="1336" height="276"></svg>`;
+  h+=`<div class="a" style="${box(250,460,1590,518)}background:#fff;border:1px solid #888;overflow:hidden"><table id="htab" style="width:1336px;font:10px Arial;border-collapse:collapse"></table></div>`;
+  h+=`<div class="a" style="${box(250,528,1590,835)}background:#d6d6d6;border:1px solid #888"></div>`+tb(531)+`<svg id="hc2" class="a" style="left:252px;top:556px" width="1336" height="278"></svg>`;
+  return h;
+}
+
+/* ============================ REPORT ============================ */
+function scrRep(){
+  let h=T(808,245,'Reel report data','font-size:29px','c')+G(20,290,1577,474);
+  h+=T(30,338,'Shift NO.','font-size:18px')+`<select class="f yel" style="${box(112,325,240,352)}font:bold 16px 'Courier New';appearance:none;-webkit-appearance:none;padding-left:4px"><option>First Group</option><option>Second Group</option><option>Third Group</option></select>`;
+  h+=T(110,396,'Reel NO.','font-size:18px','r')+R(113,377,240,407,'reelNo',0,'l');
+  const LBL=(xr,y,t)=>T(xr,y,t,'font-size:18px','r');
+  h+=LBL(395,335,'Machine speed')+R(405,323,528,354,'speed',2,'l')+LBL(640,337,'Reel weight')+V(646,325,768,355,'0.00','l')+LBL(897,340,'Average BW')+V(905,325,1027,355,'0.00','l')
+    +LBL(1205,338,'Paper break count')+V(1210,323,1333,354,'0.00','l')+LBL(1440,338,'Work time')+R(1449,323,1560,354,'workTime',2,'l');
+  h+=LBL(395,393,'Paper width')+V(405,377,528,408,'8.96','l')+LBL(640,394,'Reel length')+V(646,378,768,409,'0.00','l')+LBL(897,397,'Average MP')+V(905,379,1027,410,'0.00','l')+LBL(1205,395,'Paper break time')+V(1210,378,1333,409,'0.00','l');
+  h+=`<label class="t" style="left:805px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with auto machine speed</label>
+      <label class="t" style="left:1130px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with checking paper edge automaticly</label>`;
+  h+=`<div class="a" style="${box(668,490,885,556)}background:#fff;border:1px solid #bbb">
+     <select class="wsel" style="position:absolute;${box(8,8,98,24)}font-size:10px"><option></option><option>11</option><option>12</option></select><span class="t" style="left:100px;top:16px;transform:translateY(-50%);font-size:8px">M</span>
+     <select class="wsel" style="position:absolute;${box(113,8,203,24)}font-size:10px"><option></option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><span class="t" style="left:206px;top:16px;transform:translateY(-50%);font-size:8px">D</span>
+     <div class="b" style="${box(8,34,104,58)}font:9px SimSun,'Courier New',serif;border:1px solid #9a9a9a;background:#ececec" data-act="report:M(D)">M(D)Report</div><div class="b" style="${box(113,34,209,58)}font:9px SimSun,'Courier New',serif;border:1px solid #9a9a9a;background:#ececec" data-act="report:Group(Reel)">Group(Reel)Report</div></div>`;
+  return h;
+}
+
+/* ============================ INFORMATION (scanner) ============================ */
+function scrInfo(){
+  let h=G(8,155,336,832)+T(167,184,'Description Document','font-weight:bold;font-size:18px','c');
+  ['Connection wiring form','Scanner installation drawing','Scanner installation requirement','Scanner structure drawing','Connection drawing inside scanner','Installation manual','Operation manual']
+    .forEach((t,i)=>h+=B(28,269+i*49.5,318,296+i*49.5,t,'doc',`data-act="doc:${t}"`));
+  h+=G(338,155,1586,832)+T(984,192,'Real Time Picture','font-weight:bold;font-size:18px;color:#0e1e6e','c');
+  const hatchBox=(x1,y1,x2,y2)=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="url(#hatch)" stroke="#f4f4f4" stroke-width="3"/><rect x="${x1+2}" y="${y1+2}" width="${x2-x1-4}" height="${y2-y1-4}" fill="none" stroke="#555" stroke-width="1"/>`;
+  const dashes=(x,y,w)=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const xx=x+14+c*(w-28)/5+(r%2?10:0);s+=`<rect x="${xx}" y="${y+13+r*12}" width="${(w-28)/5-12}" height="3" fill="#222"/>`;}return s;};
+  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900">
+   <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#5a5a5a"/><rect width="1.6" height="4" fill="#858585"/></pattern>
+    <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c6c6c6"/><rect width="2" height="2" fill="#cdcdcd"/></pattern>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e4e4"/><stop offset=".15" stop-color="#d2d2d2"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset=".8" stop-color="#c8c8c8"/><stop offset=".9" stop-color="#a0a0a0"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient>
+    <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#e8e8e8"/><stop offset=".05" stop-color="#c2c2c2"/><stop offset=".9" stop-color="#b4b4b4"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+    <pattern id="floor" width="13" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><rect width="13" height="30" fill="#cdcdcd"/><rect width="5" height="30" fill="#262626"/></pattern>
+    <radialGradient id="rdot" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".4" stop-color="#f02020"/><stop offset="1" stop-color="#900"/></radialGradient><linearGradient id="redcyl" x1="0" x2="1"><stop offset="0" stop-color="#8a0000"/><stop offset=".35" stop-color="#ff4040"/><stop offset=".6" stop-color="#e01010"/><stop offset="1" stop-color="#7a0000"/></linearGradient><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#bcbcbc"/><stop offset=".35" stop-color="#fafafa"/><stop offset=".7" stop-color="#e6e6e6"/><stop offset="1" stop-color="#a8a8a8"/></linearGradient><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+   </defs>
+   <rect x="523" y="245" width="855" height="335" fill="url(#fine)"/>
+   <rect x="418" y="243" width="104" height="359" fill="#c4c4c4" stroke="#fafafa" stroke-width="3"/><rect x="420" y="245" width="100" height="355" fill="none" stroke="#8a8a8a" stroke-width="1"/>
+   ${hatchBox(433,265,510,359)}<text x="471" y="279" text-anchor="middle" font-size="12" fill="#fff">Frequency</text><text x="471" y="295" text-anchor="middle" font-size="12" fill="#fff">converter</text>
+   <rect x="450" y="320" width="40" height="18" fill="#e4e4e4" stroke="#999"/><text x="470" y="334" text-anchor="middle" font-size="13" fill="#9a9a9a" id="iFreq">35.0</text><text x="493" y="334" font-size="10" fill="#fff">%</text><text x="471" y="352" text-anchor="middle" font-size="12" fill="#fff">Speed</text>
+   ${hatchBox(433,380,510,472)}<text x="470" y="395" text-anchor="middle" font-size="12" fill="#fff">Encoder</text>
+   <rect x="452" y="429" width="39" height="18" fill="#e4e4e4" stroke="#999"/><text x="471" y="443" text-anchor="middle" font-size="12" fill="#9a9a9a" id="iEnc">0</text><text x="470" y="463" text-anchor="middle" font-size="12" fill="#fff">Position</text>
+   ${hatchBox(433,493,510,587)}<text x="469" y="511" text-anchor="middle" font-size="12" fill="#fff">Solenoid</text><text x="472" y="528" text-anchor="middle" font-size="12" fill="#fff">valve</text>
+   <path d="M457 568 V536 H485 l-4 4 H461 V564z" fill="#f8f8f8"/><path d="M485 536 V568 H457 l4 -4 H481 V540z" fill="#7a0000"/><rect id="iSol" x="461" y="540" width="20" height="24" fill="#e01010" class="clk" data-act="sol"/>
+   <rect x="523" y="395" width="11" height="33" fill="#f4f4f4" stroke="#888" stroke-width=".8"/><rect x="525.5" y="397.5" width="6" height="28" fill="url(#redcyl)"/>
+   <rect x="523" y="247" width="855" height="5" fill="#f6f6f6"/><path d="M523 252 H1360 q6 0 6 6 V318 q0 6 -6 6 H523z" fill="url(#beam)"/><line x1="523" y1="323" x2="1364" y2="323" stroke="#3a3a3a" stroke-width="2"/><line x1="523" y1="327" x2="1366" y2="327" stroke="#fafafa" stroke-width="1"/>
+   <line x1="523" y1="496" x2="1366" y2="496" stroke="#fafafa" stroke-width="2"/><path d="M523 499 H1360 q6 0 6 6 V566 q0 6 -6 6 H523z" fill="url(#beam)"/><line x1="523" y1="571" x2="1364" y2="571" stroke="#3a3a3a" stroke-width="2"/>
+   <line x1="714" y1="410" x2="1363" y2="412" stroke="#f6f6f6" stroke-width="2.5"/>
+   <rect x="1377" y="248" width="103" height="364" fill="url(#col)"/><line x1="1378" y1="248" x2="1378" y2="612" stroke="#f0f0f0" stroke-width="3"/><line x1="1377" y1="249" x2="1480" y2="249" stroke="#f0f0f0" stroke-width="2"/><line x1="1479" y1="248" x2="1479" y2="612" stroke="#555" stroke-width="2"/>
+   ${[[263,280],[293,368],[403,420],[433,450],[462,480]].map(([a,b])=>`<path d="M1483 ${a} h6 v${b-a} h-6 q3 -3 3 -6 v${b-a-12} q0 -3 -3 -6z" fill="#3a3a3a"/><path d="M1485 ${a+5} v${b-a-10}" stroke="#f2f2f2" stroke-width="2"/>`).join('')}
+   <rect x="532" y="573" width="25" height="15" fill="#d4d4d4"/><path d="M532 588 V573 H557" stroke="#fafafa" stroke-width="2" fill="none"/><path d="M557 573 V588 H532" stroke="#444" stroke-width="2" fill="none"/>
+   <rect x="1340" y="578" width="25" height="14" fill="#d4d4d4"/><path d="M1340 592 V578 H1365" stroke="#fafafa" stroke-width="2" fill="none"/><path d="M1365 578 V592 H1340" stroke="#444" stroke-width="2" fill="none"/>
+   <g id="iHead">
+     <rect x="558" y="255" width="97" height="58" fill="url(#hatch)" stroke="#f4f4f4" stroke-width="3"/><text x="606" y="276" text-anchor="middle" font-size="13" fill="#fff">Zero switch</text>
+     <rect x="600" y="280" width="13" height="27" rx="3" fill="url(#redcyl)"/><ellipse cx="606.5" cy="281" rx="6.5" ry="2" fill="#ff7070"/>
+     <rect x="565" y="328" width="87" height="163" fill="#d6d6d6" stroke="#eee" stroke-width="2"/><rect x="569" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/><rect x="642" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/>
+     <path d="M601 340 h15 l3 12 h-21z" fill="url(#cyl)" stroke="#333"/>
+     <path d="M586 352 h46 l7 10 v30 h-60 v-30z" fill="url(#cyl)" stroke="#333"/><text x="609" y="374" text-anchor="middle" font-size="9">P.B&#160;&#160;Switch</text>
+     <circle cx="588" cy="388" r="4.5" fill="url(#rdot)" stroke="#600" stroke-width=".6"/><circle cx="630" cy="388" r="4.5" fill="url(#rdot)" stroke="#600" stroke-width=".6"/>
+     <path d="M551 397 h115 l-10 10 h-95z" fill="url(#plate)" stroke="#333"/>
+     <path d="M561 413 h95 l10 10 h-115z" fill="url(#plate)" stroke="#333"/>
+     <path d="M579 423 h58 v28 l-12 12 h-34 l-12 -12z" fill="url(#cyl)" stroke="#333"/>
+     <path d="M600 463 h16 v8 l-3 6 h-10 l-3 -6z" fill="url(#cyl)" stroke="#333"/>
+   </g>
+   <rect x="384" y="597" width="168" height="71" fill="#111"/><rect x="389" y="602" width="160" height="66" fill="#f4f4f4"/><rect x="389" y="602" width="3" height="66" fill="#bbb"/>${dashes(387,600,165)}
+   <rect x="1345" y="611" width="170" height="65" fill="#111"/><rect x="1350" y="616" width="160" height="60" fill="#f4f4f4"/><rect x="1350" y="616" width="3" height="60" fill="#bbb"/>${dashes(1348,612,166)}
+   <path d="M362 679 H1548 L1535 703 H352z" fill="url(#floor)"/><path d="M372 667 H1552 L1548 676 H362z" fill="#262626"/>
+  </svg>`;
+  h+=T(558,594,'Limit switch','font-size:14px')+T(1263,600,'Limit switch','font-size:14px')+T(1502,274,'Power light','font-size:13px')+T(1502,331,'Touch screen','font-size:13px')+T(1502,447,'Panel buttom','font-size:13px');
+  return h;
+}
+
+/* ============================ FLOW CHART ============================ */
+function scrFlow(){
+  const pump=(x,y,id)=>`<g class="clk" data-act="${id}" id="${id}" transform="translate(${x},${y})"><path d="M-9 -18 h18 l4 8 h-26z" fill="#e8e8e8" stroke="#333"/><circle r="12" fill="#d01818" stroke="#333"/><text y="4" text-anchor="middle" font-size="11" fill="#111" font-style="italic">as</text><path d="M-12 8 l-3 8 h8z M12 8 l3 8 h-8z" fill="#333"/></g>`;
+  const hg=(x,y)=>`<path d="M${x-10} ${y-17} h20 l-20 34 h20z" fill="#fff" stroke="#333" stroke-width="1.5"/>`;
+  const valve=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-23 -8 L0 0 L-23 8z M23 -8 L0 0 L23 8z" fill="#f4f4f4" stroke="#555" stroke-width="1.3"/><line x1="0" y1="0" x2="0" y2="-17" stroke="#444"/><rect x="-17" y="-22" width="17" height="5" fill="#c8c8c8" stroke="#666" stroke-width=".7"/><rect x="0" y="-22" width="17" height="5" fill="#7ec8c0" stroke="#666" stroke-width=".7"/></g>`;
+  const tank=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1+12} Q${(x1+x2)/2} ${y1-6} ${x2} ${y1+12} V${y2} H${x1}z" fill="#5ff2f2" stroke="#2a7a7a" stroke-width="1.5"/>`;
+  let h=B(553,180,749,214,'Control parameter seting','cy','data-act="nav:ctrl"','font-size:14px');
+  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs><marker id="ay" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10z" fill="#f2e600"/></marker></defs>
+    ${tank(85,485,273,660)}${tank(905,595,1088,772)}
+    <polyline points="273,648 460,648" class="pipe"/><polyline points="476,628 476,452 545,452" class="pipe"/><polyline points="597,452 765,452" class="pipe" marker-end="url(#ay)"/>
+    <polyline points="349,430 349,620 375,648" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+    <polyline points="1088,760 1255,760" class="pipe"/><polyline points="1280,745 1280,566 1372,566" class="pipe"/><polyline points="1424,566 1568,566" class="pipe" marker-end="url(#ay)"/>
+    <polyline points="1122,560 1122,735 1145,760" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
+    ${hg(349,412)}${hg(1122,543)}${valve(571,453)}${valve(1398,566)}${pump(473,643,'pumpT')}${pump(1270,762,'pumpB')}
+  </svg>`;
+  h+=TRI(330,415)+TRI(1096,542);
+  h+=G(17,369,323,468)+T(128,390,'SV','font-size:16px;color:#e01010','r')+R(133,382,183,405,'tCicVal',2,'w','','font-size:17px')+MODE(193,386,267,404,'tCicMode')
+    +T(35,414,'topCIC','font-size:17px')+T(125,435,'SV','font-size:17px','r')+F(130,421,182,445,'3.50','w','tCicSV')+PM(220,420,248,443,256,285,'tCicSV',0.05)
+    +T(58,458,'POS. <b data-k="tCicPos" data-d="1"></b>&nbsp;&nbsp; %','font-size:10px');
+  h+=G(413,307,692,415)+T(582,320,'TOP FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(538,340,590,365,'tFicVal',2,'w','','font-size:18px')+MODE(600,344,655,361,'tFicMode')
+    +T(465,366,'Flow<b>0.00</b>','font-size:9px')+T(465,379,'POS.<b>0.0</b>','font-size:9px')+T(515,379,'%','font-size:9px')+B(457,388,520,403,'Flow','mode','data-act="flowbtn"','font-size:11px')
+    +F(522,383,580,408,'0.00','w','tFicSV')+T(590,397,'g/m2','font-size:10px')+PM(619,383,640,406,643,662,'tFicSV',1);
+  h+=`<div class="a dn" style="${box(700,312,742,393)}background:#f4f4f4"></div>`+LEV(704,316,738,389,'flowT')+T(745,320,'Vlave position','font-size:14px')+T(750,340,'control','font-size:14px');
+  h+=T(172,674,'TOP Machine chest','font-size:17px;color:#1a2a7a','c');
+  h+=G(803,488,1097,586)+T(902,511,'SV','font-size:16px;color:#e01010','r')+R(912,500,972,524,'bCicVal',2,'w','','font-size:17px')+MODE(992,509,1063,528,'bCicMode')
+    +T(815,530,'bottomCIC','font-size:16px')+T(908,551,'SV','font-size:17px','r')+F(912,538,972,562,'3.20','w','bCicSV')+T(975,551,'%','font-size:11px')+PM(1004,537,1037,560,1040,1070,'bCicSV',0.05)
+    +T(845,569,'POS.<b>0.0</b>','font-size:9px')+T(905,569,'%','font-size:9px');
+  h+=G(1137,422,1420,528)+T(1286,434,'BOTTOM FIC','font:bold 11px Arial;color:#0e1e6e','c')+R(1235,453,1315,478,'bFicVal',2,'w','','font-size:18px')+MODE(1339,464,1415,483,'bFicMode')
+    +T(1165,467,'Flow<b>0.00</b>','font-size:9px')+T(1165,485,'POS.<b>0.0</b>','font-size:9px')+T(1230,484,'%','font-size:9px')+B(1167,500,1230,517,'Flow','mode','data-act="flowbtn"','font-size:11px')
+    +F(1235,496,1315,520,'80.00','w','bFicSV')+T(1320,509,'g/m2','font-size:10px')+PM(1373,495,1392,517,1396,1415,'bFicSV',1);
+  h+=`<div class="a dn" style="${box(1430,437,1470,520)}background:#f4f4f4"></div>`+LEV(1434,441,1466,516,'flowB')+T(1475,445,'Vlave position','font-size:14px')+T(1480,465,'control','font-size:14px')+T(1477,508,'Flow control','font-size:14px');
+  h+=T(1009,793,'bottom Machine chest','font-size:17px;color:#1a2a7a','c');
+  return h;
+}
+
+/* ============================ STEAM ============================ */
+function scrSteam(){
+  const D={18:[317,445],17:[375,395],16:[421,445],15:[482,395],14:[533,445],13:[589,395],12:[729,445],11:[777,395],10:[830,445],9:[881,395],8:[937,445],7:[987,395],6:[1063,445],5:[1118,395],4:[1165,445],3:[1222,395],2:[1307,445],1:[1362,395]};
+  const dry=(n,[x,y])=>`<g transform="translate(${x},${y})"><circle r="27" fill="none" stroke="#111" stroke-width="2"/><circle r="9" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="1" cy="1" r="3.5" fill="none" stroke="#222"/>
+     <path d="M-2 -22 V-2 M2 2 L8 18" stroke="#222" stroke-width="1.1"/><rect x="-4.5" y="-17" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><rect x="5" y="9" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><text x="9" y="-8" font-size="13" fill="#10103a">${n}</text></g>`;
+  const ctlv=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-8 -6 L8 6 V-6 L-8 6z" fill="#fff" stroke="#444" stroke-width="1.2"/><circle cx="0" cy="-14" r="8" fill="url(#vball2)" stroke="#666"/><line x1="0" y1="-6" x2="0" y2="0" stroke="#444"/></g>`;
+  const ctlvH=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -9 H6 L-6 9 H6z" fill="#f4f4f4" stroke="#444" stroke-width="1.2"/><line x1="-14" y1="0" x2="0" y2="0" stroke="#444"/><circle cx="-15" cy="0" r="8.5" fill="url(#vball2)" stroke="#666"/></g>`;
+  const sep=(n,x1,y1,x2,y2,dx1,dy1,dx2,dy2,k)=>{const cx=(x1+x2)/2,rx=(x2-x1)/2;return `<path d="M${x1} ${y1+10} A${rx} 10 0 0 1 ${x2} ${y1+10} V${y2-10} A${rx} 10 0 0 1 ${x1} ${y2-10}z" fill="url(#brass)" stroke="#4a3a00" stroke-width="1.2"/>
+     <path d="M${x1} ${y1+10} A${rx} 10 0 0 0 ${x2} ${y1+10} M${x1} ${y2-10} A${rx} 10 0 0 0 ${x2} ${y2-10}" fill="none" stroke="#4a3a00" stroke-width="1"/>
+     <text x="${cx}" y="${y1+13}" text-anchor="middle" font-size="13" font-weight="bold" font-style="italic">${n}#</text>
+     <rect x="${dx1-1}" y="${dy1-2}" width="${dx2-dx1+4}" height="${dy2-dy1+4}" fill="#cacaca" stroke="#f4f4f4" stroke-width="2"/><rect x="${dx1}" y="${dy1-1}" width="${dx2-dx1+2}" height="${dy2-dy1+2}" fill="none" stroke="#888"/>
+     <text x="${(dx1+dx2)/2+1}" y="${dy2-6}" text-anchor="middle" font-size="21" fill="#141432" id="${k}"></text><text x="${dx2+6}" y="${dy1+17}" font-size="14">%</text>`;};
+  const drain=(x,y)=>`<path d="M${x} ${y-60} V${y}" stroke="#1c2ee0" stroke-width="2"/><path d="M${x-4} ${y-3} l4 7 4 -7z" fill="#1c2ee0"/><path d="M${x-17} ${y-7} h7 v18 h20 v-18 h7" stroke="#6a2a50" stroke-width="2" fill="none"/>`;
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset=".55" stop-color="#e0d050"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
+    <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
+    <linearGradient id="pipeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#888"/><stop offset=".45" stop-color="#f6f6f6"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="pumpb" cx=".4" cy=".35"><stop offset="0" stop-color="#d8e8e4"/><stop offset=".6" stop-color="#8eb0aa"/><stop offset="1" stop-color="#4a6a66"/></radialGradient><radialGradient id="vball2" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#dcecf4"/><stop offset="1" stop-color="#9ab"/></radialGradient><radialGradient id="vball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb" stop-opacity=".6"/></radialGradient><linearGradient id="tealV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#174848"/><stop offset=".5" stop-color="#6ab0aa"/><stop offset="1" stop-color="#123c3c"/></linearGradient><linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6462"/><stop offset=".22" stop-color="#8ccac4"/><stop offset=".4" stop-color="#a8dcd6"/><stop offset=".62" stop-color="#4c908c"/><stop offset="1" stop-color="#163e3e"/></linearGradient></defs>
+   <g stroke="#e81414" stroke-width="2" fill="none">
+     <path d="M88 193 H393 V200"/>
+     <path d="M440 186 H1330"/><path d="M440 186 V340"/><path d="M540 186 V340"/><path d="M586 186 V252"/><path d="M586 288 V368"/><path d="M880 186 V340"/><path d="M1128 186 V250"/><path d="M1128 285 V340"/><path d="M1330 186 V340"/>
+     <path d="M285 342 H552"/><path d="M722 343 H1003"/><path d="M1055 342 H1231"/><path d="M1280 340 H1388"/>`;
+  Object.values(D).forEach(([x,y])=>{const hy=x<560?342:x<1010?343:x<1240?342:340;if(x!==589)s+=`<path d="M${x} ${hy} V${y-28}"/>`;});
+  s+=`</g><g stroke="#e81414" fill="#e81414">${Object.values(D).map(([x,y])=>`<path d="M${x-4} ${y-34} l4 6 4-6z"/>`).join('')}</g>
+   <g stroke="#84f070" stroke-width="2" fill="none"><path d="M285 500 H565"/><path d="M723 500 H1003"/><path d="M1055 500 H1230"/><path d="M1280 500 H1375"/>`;
+  Object.values(D).forEach(([x,y])=>s+=`<path d="M${x} ${y+27} V494"/><path d="M${x-4} ${492} l4 7 4 -7z" fill="#84f070" stroke="none"/>`);
+  s+=`<path d="M476 500 V552 H452 V797 H230 V722"/><path d="M500 500 V640 H540"/><path d="M913 500 V545 H825 V632 H862"/><path d="M1145 500 V625 H1232"/><path d="M1340 500 V540 H1490 V690 H1465"/></g>
+   <g stroke="#1c2ee0" stroke-width="2" fill="none"><path d="M218 813 H1460 V672"/><path d="M608 680 H785 V795 H1160 V670 H1232"/><path d="M930 670 H1160"/><path d="M1300 670 H1460"/><path d="M218 813 V714"/></g>
+   <g stroke="#d040e0" stroke-width="2" fill="none"><path d="M575 612 V585 H620 V270 H594"/><path d="M895 600 V530 H1010 V278 H1120"/><path d="M1270 603 V308 H1308 V325"/></g>
+   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M230 661 H391"/><path d="M316 257 V225 H372"/><path d="M490 312 V252 H517"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
+   <rect x="580" y="252" width="11" height="36" fill="#fff" stroke="#999"/><rect x="1120" y="250" width="11" height="35" fill="#fff" stroke="#999"/>
+   <path d="M285 268 H455 Q472 268 472 294 Q472 320 455 320 H285 Q268 320 268 294 Q268 268 285 268z" fill="url(#teal)" stroke="#123c3c" stroke-width="1.2"/>
+   <rect x="281" y="266" width="6" height="56" rx="1.5" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="453" y="266" width="6" height="56" rx="1.5" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/>
+   <path d="M276 271 Q270 294 276 317 M464 271 Q470 294 464 317" stroke="#123c3c" stroke-width=".8" fill="none"/>
+   <path d="M305 263 h22 l-3 -5 h-16z" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="310" y="263" width="12" height="6" fill="#2a6666" stroke="#123c3c" stroke-width=".8"/><path d="M311 258 q5 -4 10 0" stroke="#123c3c" fill="#3a7a78"/><rect x="306" y="265" width="4" height="3" fill="#123c3c"/><rect x="322" y="265" width="4" height="3" fill="#123c3c"/>
+   <rect x="355" y="260" width="9" height="9" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="352" y="258" width="15" height="4" rx="1" fill="#3a7a78" stroke="#123c3c" stroke-width=".8"/>
+   <rect x="429" y="260" width="10" height="9" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="425" y="257" width="18" height="5" rx="1" fill="#3a7a78" stroke="#123c3c" stroke-width=".8"/>
+   <path d="M481 316 h20 l-3 -5 h-14z" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="484" y="316" width="14" height="8" rx="2" fill="#2a6666" stroke="#123c3c" stroke-width=".8"/><path d="M486 324 h10 l-2 6 h-6z" fill="#1e5050" stroke="#123c3c" stroke-width=".8"/><rect x="489" y="330" width="4" height="4" fill="#111"/>
+   <circle cx="661" cy="413" r="16" fill="#f8f8f8" stroke="#ccc"/><circle cx="645" cy="445" r="16" fill="#f8f8f8" stroke="#ccc"/>
+   ${ctlvH(395,232)}${ctlvH(540,252)}`;
+  Object.entries(D).forEach(([n,p])=>s+=dry(n,p));
+  s+=sep(3,539,607,608,717,546,645,598,675,'sep3')+sep(2,862,600,931,706,867,637,922,666,'sep2')+sep(1,1232,603,1301,710,1237,638,1292,668,'sep1');
+  s+=`<g>
+    <path d="M118 642 H232 Q244 642 244 679 Q244 716 232 716 H118 Q106 716 106 679 Q106 642 118 642z" fill="url(#brassV)" stroke="#4a3a00" stroke-width="1.2"/>
+    <path d="M125 643 V715 M226 643 V715" stroke="#4a3a00" stroke-width="1.3"/>
+    <path d="M118 642 Q106 642 106 679 Q106 716 118 716" fill="none" stroke="#f4ee9a" stroke-width="1" opacity=".6"/>
+    <rect x="145" y="659" width="54" height="33" fill="#c8c8c8" stroke="#f2f2f2" stroke-width="2"/><rect x="146" y="660" width="52" height="31" fill="none" stroke="#888" stroke-width="1"/>
+    <text x="172" y="683" text-anchor="middle" font-size="21" fill="#141432" id="t4txt"></text><text x="202" y="682" font-size="14">%</text>
+    <text x="207" y="658" text-anchor="middle" font-size="12" font-weight="bold" font-style="italic">4#</text></g>
+   <g class="clk" data-act="pump4:t">
+    <rect x="296" y="684" width="30" height="7" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/><rect x="295" y="681" width="4" height="13" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/>
+    <ellipse cx="327" cy="688" rx="23" ry="16" fill="url(#pumpb)" stroke="#2a4a48" stroke-width="1"/>
+    <rect x="336" y="671" width="30" height="7" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/><rect x="364" y="668" width="4" height="13" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/>
+    <rect x="325" y="677" width="24" height="18" rx="4" fill="#28e028" stroke="#1a7a1a" id="p4c"/><text x="337" y="691" text-anchor="middle" font-size="13" fill="#0a2a0a">as</text></g>
+   <g transform="translate(398,661)"><circle r="8" fill="#f4f4f4" stroke="#777"/><circle r="8" fill="url(#vball)"/><path d="M-10 9 L10 19 V9 L-10 19z" fill="#f4f4f4" stroke="#666" stroke-width="1.2"/><line x1="0" y1="8" x2="0" y2="14" stroke="#666"/></g>
+   <path d="M371 676 H427" stroke="#1c2ee0" stroke-width="2"/><path d="M432 676 l-7 -4 v8z" fill="#1c2ee0"/>
+   <path d="M241 690 H296" stroke="#1c2ee0" stroke-width="2"/>
+   <path d="M172 716 V776" stroke="#1c2ee0" stroke-width="2"/><path d="M168 773 l4 7 4 -7z" fill="#1c2ee0"/>
+   <path d="M155 771 h7 v18 h21 v-18 h7" stroke="#6a2a50" stroke-width="2" fill="none"/>
+   <circle cx="218" cy="714" r="2.5" fill="#1c2ee0"/><path d="M226 724 l4 -8 4 8z" fill="#7cf07c"/>
+   ${ctlv(398,668)}${ctlv(760,666)}${ctlv(1082,660)}${ctlv(1427,662)}
+   <g fill="#1c2ee0"><path d="M790 680 l-6 -4 v8z"/><path d="M1460 676 l-4 -6 h8z"/></g>
+   ${drain(570,776)}${drain(902,773)}${drain(1268,773)}
+  </svg>`;
+  const pid=(k,mv,auto,sv,pm,pos,lbl)=>(lbl?T(lbl[0],lbl[1],lbl[2],'font:bold 14px Arial'):'')+T(mv[0]-3,(mv[1]+mv[3])/2,'MV','font-size:16px','r')
+     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:20px;padding-left:2px;letter-spacing:-.5px')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
+     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2).replace('class="f w"','class="f w" style0').replace('style0 style="','style="font-size:20px;padding-left:2px;letter-spacing:-.5px;')+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
+     +T(pos[0],pos[1],'POS.','font-size:10px')+`<div class="t" style="left:${pos[0]+35}px;top:${pos[1]}px;transform:translateY(-50%);font:bold 14px Arial" data-k="${k}Pos" data-d="${k=='s1'||k=='siz'?1:2}"></div>`+T(pos[0]+82,pos[1]-2,'%','font-size:11px');
+  s+=pid('tot',[128,249,188,273],[196,252,246,271],[128,284,188,308],[190,225,230,262],[103,324],[113,231,'Total steam pressure']);
+  s+=pid('siz',[652,227,712,251],[716,229,773,249],[652,261,712,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
+  s+=pid('s3',[672,555,726,578],[737,556,795,573],[672,597,726,621],[728,765,768,803],[648,636]);
+  s+=pid('s2',[982,549,1038,572],[1048,551,1107,568],[982,592,1038,615],[1040,1077,1080,1115],[957,631]);
+  s+=pid('s1',[1348,555,1404,578],[1415,555,1473,572],[1348,597,1404,620],[1405,1442,1446,1482],[1325,635]);
+  s+=B(285,705,324,731,'start','dk2','data-act="pump4:1"')+B(346,705,385,731,'stop','dk2','data-act="pump4:0"')
+    +T(276,757,'A','font-size:12px;color:#333')+LEV(290,734,318,797,'pAM').replace('class="lev"','class="lev lv2"')+T(339,757,'M','font-size:12px;color:#333')+LEV(354,734,382,797,'pM').replace('class="lev"','class="lev lv2"');
+  return s;
+}
+
+/* ============================ 真空系统 ============================ */
+function scrVac(){
+  const tank=(n,x)=>`<g><rect x="${x+27}" y="307" width="33" height="12" fill="url(#metal)" stroke="#666"/>
+     <path d="M${x} 345 Q${x} 318 ${x+24} 318 H${x+63} Q${x+87} 318 ${x+87} 345 V460 H${x}z" fill="url(#blue)" stroke="#00106a"/>
+     <rect x="${x+8}" y="350" width="75" height="35" fill="#eef0fa" stroke="#9aa"/><text x="${x+45}" y="377" text-anchor="middle" font-size="25" font-weight="bold" fill="#111">${n}#</text>
+     <rect x="${x+12}" y="400" width="44" height="13" fill="#ffe800"/><text x="${x+34}" y="411" text-anchor="middle" font-size="12" font-weight="bold" id="vac${n}"></text><text x="${x+58}" y="411" font-size="8" fill="#6a7ab0">mm</text>
+     <rect x="${x+2}" y="380" width="13" height="76" fill="url(#metal)" stroke="#888"/><rect x="${x+3}" y="${n==2?420:446}" width="11" height="${n==2?35:9}" fill="#ffe800"/>
+     <rect x="${x+87}" y="390" width="12" height="30" fill="url(#metal)" stroke="#888"/><rect x="${x+97}" y="387" width="3" height="36" fill="url(#metal)" stroke="#888" stroke-width=".6"/>
+     <rect x="${x-42}" y="408" width="44" height="32" rx="6" fill="url(#metalV)" stroke="#666"/><rect x="${x-48}" y="402" width="8" height="44" fill="url(#metal)" stroke="#888"/><rect x="${x-12}" y="414" width="12" height="40" fill="url(#metal)" stroke="#888"/>
+     <rect x="${x-47}" y="383" width="8" height="8" fill="#22a022"/><text x="${x-43}" y="390" font-size="7" fill="#fff" text-anchor="middle">A</text>
+     <rect x="${x-34}" y="384" width="34" height="18" rx="3" fill="url(#metalV)" stroke="#777"/><path d="M${x-22} 385 v16 M${x-17} 385 v16 M${x-12} 385 v16" stroke="#999"/><g class="mot clk" data-act="motor:vm${n}" data-m="vm${n}" transform="translate(${x-33},393)"><circle r="10"/><text style="font-size:12px">M</text></g></g>`;
+  const blower=(x,y,k)=>`<g><path d="M${x} ${y} L${x+37} ${y+10} V${y+70} L${x} ${y+78}z" fill="url(#metal)" stroke="#555"/><rect x="${x+37}" y="${y}" width="33" height="83" fill="url(#metal)" stroke="#555"/>
+     <text x="${x+52}" y="${y+35}" text-anchor="middle" font-size="10">Gear</text><text x="${x+52}" y="${y+47}" text-anchor="middle" font-size="10">Box</text>
+     <path d="M${x+70} ${y+10} L${x+102} ${y} V${y+78} L${x+70} ${y+70}z" fill="url(#metal)" stroke="#555"/>
+     <path d="M${x+6} ${y+30} h22 M${x+6} ${y+47} h22 M${x+78} ${y+30} h20 M${x+78} ${y+47} h20" stroke="#444"/>
+     <rect x="${x+102}" y="${y+43}" width="70" height="14" fill="url(#metalV)" stroke="#777"/><rect x="${x+172}" y="${y+15}" width="25" height="68" rx="5" fill="url(#metal)" stroke="#555"/>
+     <rect x="${x+197}" y="${y+43}" width="10" height="14" fill="url(#metalV)"/><rect x="${x+207}" y="${y+28}" width="80" height="42" rx="4" fill="url(#green)" stroke="#064"/>
+     ${[0,1,2,3].map(i=>`<path d="M${x+212+i*6} ${y+30} v38" stroke="#0a6a0a"/>`).join('')}<rect x="${x+238}" y="${y+33}" width="8" height="8" fill="#22a022"/><text x="${x+242}" y="${y+40}" font-size="7" fill="#fff" text-anchor="middle">M</text>
+     <g class="mot clk run" data-act="motor:${k}" data-m="${k}" transform="translate(${x+258},${y+48})"><circle r="9"/><text>M</text></g>
+     <path d="M${x+44} ${y} v-22 M${x+57} ${y} v-22" stroke="#333" stroke-width="2"/><rect x="${x+40}" y="${y-29}" width="8" height="6" rx="1" fill="#555"/><rect x="${x+53}" y="${y-29}" width="8" height="6" rx="1" fill="#555"/><circle cx="${x+44}" cy="${y-31}" r="2" fill="#333"/><circle cx="${x+57}" cy="${y-31}" r="2" fill="#333"/>
+     <rect x="${x+32}" y="${y+83}" width="260" height="30" fill="none" stroke="#999"/>
+     <rect x="${x+80}" y="${y+90}" width="8" height="8" fill="#eee" stroke="#555"/><text x="${x+84}" y="${y+97}" font-size="7" text-anchor="middle">M</text>
+     <g class="mot clk" data-act="motor:o${k}" data-m="o${k}" transform="translate(${x+99},${y+98})"><circle r="8"/><text style="font-size:9px">M</text></g>
+     <rect x="${x+158}" y="${y+89}" width="8" height="8" fill="#22a022"/><rect x="${x+170}" y="${y+87}" width="17" height="20" fill="#f4f4f4" stroke="#555"/><path d="M${x+173} ${y+93}h11M${x+173} ${y+97}h11M${x+173} ${y+101}h11" stroke="#333"/></g>`;
+  const valveGrp=(hx,hy,tx)=>`<path d="M${hx-8} ${hy-12} h16 l-16 24 h16z" fill="#fff" stroke="#444"/><rect x="${hx+9}" y="${hy-11}" width="5" height="22" fill="#fff" stroke="#666"/>
+     <path d="M${tx} ${hy-6} v14 M${tx-5} ${hy+8} h10" stroke="#444"/><circle cx="${tx}" cy="${hy-8}" r="5" fill="#2a4a6a"/><path d="M${tx-6} ${hy} h12" stroke="#2a4a6a" stroke-width="3"/>`;
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="blue" x1="0" x2="1"><stop offset="0" stop-color="#0010b0"/><stop offset=".5" stop-color="#1238ff"/><stop offset="1" stop-color="#0010a0"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a7a0a"/><stop offset=".4" stop-color="#7af07a"/><stop offset="1" stop-color="#086008"/></linearGradient>
+    <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#7cf07c"/></marker></defs>
+    <text x="748" y="223" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">电流最大<tspan font-family="Arial" font-weight="bold" id="gLim">497A</tspan></text>
+    <text x="748" y="252" text-anchor="middle" font-size="22" font-family="SimSun,'Songti SC',serif">超过<tspan font-family="Arial" font-weight="bold" id="gLim2">497</tspan>后<tspan font-family="Arial" font-weight="bold" id="gDel">6S</tspan>自动降频<tspan font-family="Arial" font-weight="bold" id="gStep">1HZ</tspan></text>
+    <g stroke="#7cf07c" stroke-width="1.6" fill="none">
+     <path d="M272 272 H373 V307"/><path d="M272 272 V636 H316" marker-end="url(#ag)"/><path d="M475 274 H587 V307"/><path d="M475 274 V636 H424" marker-end="url(#ag)"/>
+     <path d="M840 276 H1165 V310"/><path d="M962 276 V310"/><path d="M840 276 V637 H906" marker-end="url(#ag)"/>
+     <path d="M210 533 H272"/><path d="M416 533 H475"/><path d="M780 523 H840"/>
+     <path d="M320 685 V820"/><path d="M910 705 V820"/></g>
+    ${tank(1,330)}${tank(2,543)}${tank(3,921)}${tank(4,1124)}
+    ${valveGrp(192,518,283)}${valveGrp(398,518,487)}${valveGrp(765,507,850)}
+    ${blower(318,600,'b1')}${blower(908,602,'b2')}
+  </svg>`;
+  const sf=(x1,y1,x2,y2,v,u,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:13px;color:#141414;justify-content:flex-end;padding-right:3px;${st}">${v}</div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const sk=(x1,y1,x2,y2,k,u,c='',d=1)=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:13px;color:#141414;justify-content:flex-end;padding-right:3px" data-k="${k}" data-d="${d}"></div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const mk=(x,y)=>`<div class="u" style="left:${x}px;top:${y}px;border:1px solid #666;padding:0 1px;font-size:7px;line-height:8px">M</div>`;
+  s+=sf(205,492,252,505,'0.0','%')+sf(205,506,252,519,'0.0','')+mk(254,507)+sf(205,520,252,533,'0.0','%');
+  s+=sf(415,492,462,505,'0.1','%')+sf(415,506,462,519,'0.0','')+mk(464,507)+sf(415,520,462,533,'0.0','%');
+  s+=sf(780,481,827,494,'0.0','%')+sf(780,495,827,508,'0.0','')+mk(829,496)+sf(780,509,827,522,'0.0','%');
+  s+=sf(286,487,337,500,'0.0','Kpa')+sf(483,491,537,504,'0.0','Kpa')+sf(843,491,895,504,'0.0','Kpa');
+  s+=sk(305,565,350,578,'vib1','um')+sk(390,565,432,578,'vib2','um')+sk(895,567,940,580,'vib3','um')+sk(980,567,1022,580,'vib4','um');
+  s+=sk(562,598,612,612,'bA1','A')+sk(562,613,612,626,'bP1','%')+sf(562,670,610,683,'19.0','°c')+sf(562,688,610,701,'17.0','°c')+sf(562,706,610,719,'18.0','°c');
+  s+=sk(1152,602,1200,616,'bA2','A')+sk(1152,617,1200,630,'bP2','%')+sf(1152,675,1200,688,'25.7','°c')+sf(1152,693,1200,706,'25.1','°c')+sf(1152,711,1200,724,'25.7','°c');
+  const lb='font-size:9px;font-weight:normal;color:#333;justify-content:center;padding:0';
+  const pt=(x,y,k1,k2)=>sf(x,y,x+32,y+13,'PT','','',lb)+sk(x+35,y,x+80,y+13,k1,'Kpa','red')+sf(x,y+18,x+32,y+31,'PDT','','',lb)+sf(x+35,y+18,x+80,y+31,'0.0','Kpa')+sf(x,y+36,x+32,y+49,'TEMP','','',lb+';font-size:8px')+sk(x+35,y+36,x+80,y+49,k2,'°c');
+  s+=pt(418,714,'pt1','tm1')+pt(1008,718,'pt2','tm2');
+  s+=`<div class="cnl clk" style="left:355px;top:819px" data-act="blower:1">网部透平风机</div><div class="cnl clk" style="left:1020px;top:824px" data-act="blower:2">压部透平风机</div>`;
+  return s;
+}
+
+/* ============================ 流送系统 ============================ */
+function scrLsx(){
+  const M=(id,x,y,run=1)=>`<g class="mot clk${run?' run':''}" data-act="motor:${id}" data-m="${id}" transform="translate(${x},${y})"><circle r="8"/><text style="font-size:10px">M</text></g>`;
+  const tag=(x,y,t)=>`<rect x="${x}" y="${y}" width="14" height="14" fill="#5ee6e6" stroke="#288"/><text x="${x+7}" y="${y+11}" text-anchor="middle" font-size="9" font-weight="bold">${t}</text>`;
+  const vessel=(x,y)=>`<g><path d="M${x+5} ${y+23} L${x+55} ${y} L${x+105} ${y+23}z" fill="url(#mt)" stroke="#666"/><rect x="${x-5}" y="${y+23}" width="118" height="13" rx="3" fill="url(#mt)" stroke="#666"/><rect x="${x}" y="${y+28}" width="108" height="3" fill="#999"/>
+     <rect x="${x+3}" y="${y+36}" width="102" height="157" fill="url(#mt)" stroke="#777"/><ellipse cx="${x+55}" cy="${y+145}" rx="14" ry="11" fill="url(#mt)" stroke="#333" stroke-width="1.5"/>
+     <rect x="${x-10}" y="${y+193}" width="128" height="11" fill="url(#mt)" stroke="#666"/>
+     <path d="M${x-50} ${y+163} h50 v20 h-50z" fill="url(#mtv)" stroke="#666"/><rect x="${x-54}" y="${y+158}" width="6" height="30" fill="url(#mt)" stroke="#666"/><rect x="${x-28}" y="${y+156}" width="6" height="34" fill="url(#mt)" stroke="#666"/>
+     <path d="M${x+105} ${y+165} h20 q12 0 12 -12 v-6 h8 v6 q0 26 -26 26 h-14z" fill="url(#mtv)" stroke="#666"/><rect x="${x+136}" y="${y+142}" width="14" height="6" fill="url(#mt)" stroke="#666"/></g>`;
+  const screenV=(x,y)=>`<g><rect x="${x+12}" y="${y}" width="58" height="20" rx="9" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+16}" width="68" height="64" fill="url(#mt)" stroke="#666"/><rect x="${x+73}" y="${y+28}" width="12" height="10" fill="url(#mtv)" stroke="#666"/>
+     <rect x="${x-2}" y="${y+78}" width="86" height="14" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+92}" width="68" height="6" fill="url(#mt)" stroke="#666"/><rect x="${x-10}" y="${y+98}" width="100" height="11" fill="url(#mt)" stroke="#666"/><circle cx="${x+33}" cy="${y+86}" r="6" fill="#e01010" stroke="#800"/></g>`;
+  const headbox=(x,y)=>{const X=x-1448,Yy=y-208;const P=pts=>pts.map(([a,b])=>`${a+X},${b+Yy}`).join(' ');return `<polygon points="${P([[1487,208],[1521,208],[1523,240],[1551,273],[1528,281],[1510,285],[1508,320],[1485,320],[1482,292],[1463,286],[1455,270],[1485,243]])}" fill="url(#mt)" stroke="#888"/>
+     <ellipse cx="${1504+X}" cy="${265+Yy}" rx="11" ry="21" fill="#d8e2f6" stroke="#557"/><ellipse cx="${1505+X}" cy="${222+Yy}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${1461+X}" cy="${278+Yy}" rx="9" ry="17" fill="#1a2a4a"/>`;};
+  const v=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -4 l12 8 v-8 l-12 8z" fill="#fff" stroke="#333"/><circle cy="-8" r="4" fill="#2a3a5a"/><path d="M-5 -6 h10" stroke="#2a3a5a" stroke-width="2"/></g>`;
+  const cleaners=(x1,x2,y,n,pitch)=>{let s=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/><rect x="${x1}" y="${y+95}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/>`;
+     for(let i=0;i<n;i++){const cx=x1+(x2-x1-(n-1)*pitch)/2+i*pitch;s+=`<rect x="${cx-3}" y="${y+12}" width="6" height="10" fill="#ddd" stroke="#666"/><rect x="${cx-7}" y="${y+22}" width="14" height="10" fill="url(#mt)" stroke="#555"/><path d="M${cx-6} ${y+32} h12 l-5 52 h-2z" fill="url(#mt)" stroke="#555"/><line x1="${cx}" y1="${y+84}" x2="${cx}" y2="${y+95}" stroke="#555"/>`;}return s;};
+  const tanks=(Y,ylw)=>`<path d="M149 ${Y+443} V${Y+343} q0 -6 6 -6 H216 V${Y+443}z" fill="url(#mt)" stroke="#666"/><path d="M250 ${Y+443} V${Y+337} H313 q6 0 6 6 V${Y+443}z" fill="url(#mt)" stroke="#666"/>
+     <path d="M152 ${Y+420} q32 10 64 0 M253 ${Y+420} q32 10 64 0" stroke="#888" fill="none"/>
+     <rect x="216" y="${Y+339}" width="14" height="104" fill="#fff" stroke="#555"/><rect x="217" y="${Y+442-ylw}" width="12" height="${ylw}" fill="#f2e600"/><rect x="236" y="${Y+339}" width="14" height="104" fill="#fff" stroke="#555"/><rect x="237" y="${Y+374}" width="12" height="68" fill="#33cc33"/>`;
+  const layer=(Y,p,top)=>{
+    let s=`<g>`;
+    const pl=pts=>`<polyline points="${pts.map(([x,y])=>`${x},${y+Y}`).join(' ')}" class="pipe"/>`;
+    s+=pl([[157,213],[210,213],[210,335]])+pl([[55,276],[278,276],[278,335]])+pl([[55,276],[55,300]])+pl([[55,318],[55,432],[160,432]])+pl([[372,285],[457,285],[457,437],[500,437]]);
+    if(top){
+      s+=pl([[690,428],[690,215],[1052,215],[1052,252]])+pl([[690,432],[745,432],[745,337],[775,337]])+pl([[690,455],[905,455],[935,460]])+pl([[935,252],[1052,252]])+pl([[935,252],[935,298]])+pl([[1060,252],[1167,252],[1167,375],[1195,375]])
+        +pl([[950,340],[950,400]])+pl([[1300,355],[1357,355],[1357,272],[1448,272]])+`<line x1="903" y1="${Y+405}" x2="903" y2="${Y+455}" stroke="#d040e0" stroke-width="2"/>`;
+    }else{
+      s+=pl([[690,437],[885,437],[885,365],[1180,365]])+pl([[1300,355],[1357,355],[1357,272],[1448,272]]);
+    }
+    s+=`</g>`;
+    s+=`<path d="M95 ${Y+232} V${Y+174} q31 -8 62 0 V${Y+232}z" fill="url(#mt)" stroke="#666"/><path d="M100 ${Y+210} h14 M110 ${Y+203} q4 7 0 14" stroke="#333" stroke-width="1.5" fill="none"/>`;
+    s+=M(p+'ag',210,Y+(top?220:245))+tanks(Y,top?12:65);
+    s+=M(p+'fan',45,Y+308)+`<rect x="38" y="${Y+293}" width="8" height="7" fill="#22a022"/><path d="M46 ${Y+293} l8 -4 v6z" fill="#c00"/>`+M(p+'dp',57,Y+431)+M(p+'p1',162,Y+410)+M(p+'p2',299,Y+411)
+      +M(p+'fp',362,Y+314)+`<rect x="342" y="${Y+300}" width="8" height="7" fill="#22a022"/><path d="M362 ${Y+298} l8 -4 v6z" fill="#c00"/>`+M(p+'fp2',370,Y+435);
+    s+=vessel(550,Y+262)+tag(517,Y+362,top?'A':'B')+`<line x1="524" y1="${Y+376}" x2="524" y2="${Y+426}" stroke="#f2e600" stroke-width="2"/><path d="M520 ${Y+424} l4 6 4-6z" fill="#f2e600"/>`;
+    s+=screenV(1215,Y+318)+M(p+'sc',1195,Y+397)+v(1180,Y+352)+v(1325,Y+352);
+    s+=headbox(1448,Y+208)+tag(1453,Y+330,top?'A':'B')+`<line x1="1458" y1="${Y+290}" x2="1462" y2="${Y+330}" stroke="#f2e600" stroke-width="2"/>`;
+    if(top){s+=cleaners(775,895,Y+300,6,19)+cleaners(978,1030,Y+300,2,25)+v(757,Y+325)+v(912,Y+297)+v(962,Y+330)+v(1037,Y+297)+M(p+'cp',953,Y+440)+M(p+'wp',1048,Y+441);}
+    return s;
+  };
+  let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
+    <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <linearGradient id="mtv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>
+    <text x="815" y="152" text-anchor="middle" font-size="13" font-family="SimSun,serif" font-weight="bold">面层流送</text><line x1="0" y1="158" x2="1590" y2="158" stroke="#888"/>
+    <line x1="0" y1="500" x2="1590" y2="500" stroke="#777" stroke-width="2"/><text x="813" y="516" text-anchor="middle" font-size="13" font-family="SimSun,serif" font-weight="bold">底层流送</text><line x1="0" y1="522" x2="1590" y2="522" stroke="#888"/>
+    ${layer(0,'面',true)}${layer(372,'底',false)}</svg>`;
+  const vb2=(x1,y1,x2,a,b,u='%')=>`<div class="vb" style="${box(x1,y1,x2,y1+13)}">${a}</div><div class="vb" style="${box(x1,y1+13,x2,y1+26)}">${b}</div><div class="u" style="left:${x2+3}px;top:${y1+1}px;border:1px solid #666;font-size:7px;padding:0 1px;line-height:8px">M</div><div class="u" style="left:${x2+3}px;top:${y1+15}px">${u}</div>`;
+  const va=(x1,y1,x2,v)=>`<div class="vb" style="${box(x1,y1,x2,y1+13)}">${v}</div><div class="u" style="left:${x2+3}px;top:${y1+2}px">A</div>`;
+  const lab=(x,y,t)=>`<div class="cnl" style="left:${x}px;top:${y}px;font-size:10px">${t}</div>`;
+  const L=(Y,p,top)=>{let h='';
+    h+=vb2(190,Y+(top?181:204),233,'0.0','100.0')+va(190,Y+(top?235:258),232,top?'0.0':'0.3');
+    h+=`<div class="t" style="left:62px;top:${Y+310}px;transform:translateY(-50%);font:bold 10px Arial">SV</div><div class="t" style="left:92px;top:${Y+310}px;transform:translateY(-50%);font:bold 11px Arial">${top?'4.3':'3.5'}</div>`
+      +`<div class="vb" style="${box(111,Y+304,156,Y+318)}" data-k="${top?'lsxA':'lsxB'}" data-d="2"></div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
+    h+=B(70,Y+324,111,Y+339,'自动','cn','data-act="am:0"','font-size:10px')+B(112,Y+324,153,Y+339,'手动','cn grn','data-act="am:1"','font-size:10px')
+      +B(69,Y+349,111,Y+363,'手动开','cn','data-act="man:1"','font-size:10px')+B(112,Y+349,153,Y+363,'手动关','cn','data-act="man:-1"','font-size:10px');
+    h+=`<div class="vb" style="${box(92,Y+374,134,Y+388)}">${top?'0.2':'0.0'}</div><div class="u" style="left:137px;top:${Y+376}px">%</div>`;
+    h+=vb2(38,Y+392,85,'0.0','100.0')+va(38,Y+446,82,'0.1');
+    h+=`<div class="vb" style="${box(159,Y+346,203,Y+359)}background:#f2e600;color:#000" data-k="${top?'lvA1':'lvB1'}" data-d="1"></div><div class="u" style="left:205px;top:${Y+348}px">m</div>`
+      +`<div class="vb" style="${box(254,Y+347,300,Y+360)}" data-k="${top?'lvA2':'lvB2'}" data-d="1"></div><div class="u" style="left:302px;top:${Y+349}px">m</div>`;
+    h+=vb2(148,Y+371,198,'0.0','100.0')+vb2(278,Y+373,326,'0.0','100.0')+va(140,Y+425,185,'0.1')+va(278,Y+427,318,'0.1');
+    h+=vb2(352,Y+397,397,'0.0',top?'0.0':'25.0')+va(352,Y+449,397,top?'0.1':'0.0');
+    h+=vb2(1178,Y+361,1220,'0.0',top?'100.0':'75.0')+va(1175,Y+413,1220,top?'0.1':'0.4');
+    h+=lab(40,Y+461,p+'倒浆泵')+lab(150,Y+463,p+'倒浆池')+lab(263,Y+464,p+'抄前池')+lab(355,Y+465,p+'抄前泵')+lab(580,Y+469,p+'白水槽')+lab(722,Y+470,p+'冲浆泵')+lab(1228,Y+476,p+'网前筛')+lab(1485,Y+481,p+'流浆箱');
+    if(top){h+=vb2(943,Y+403,990,'0.0','100.0')+va(932,Y+455,980,'0.4')+vb2(1040,Y+403,1085,'0.0','100.0')+va(1025,Y+456,1075,'0.0')
+      +lab(818,Y+471,'一段除渣器')+lab(920,Y+473,p+'除渣泵')+lab(975,Y+473,'二段除渣器')+lab(1035,Y+473,p+'白水泵');}
+    return h;};
+  s+=L(0,'面',true)+L(372,'底',false);
+  s+=B(652,195,698,210,'启动','cn','data-act="run:1"','font-size:11px')+B(758,196,805,212,'停止','cn grn','id="bStop" data-act="run:0"','font-size:11px');
+  return s;
+}
+
+/* ============================ build ============================ */
+const SCR={main:scrMain,ctrl:scrCtrl,sens:scrSens,hist:scrHist,rep:scrRep,info:scrInfo,flow:scrFlow,steam:scrSteam,vac:scrVac,lsx:scrLsx};
+$('#screens').innerHTML=Object.entries(SCR).map(([k,f])=>`<div class="screen" id="s-${k}">${f()}</div>`).join('');
+
+/* ============================ charts ============================ */
+function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid,rng=19,off=0,tol=2,ysc=2,prevD=null,xr=[100,3000]){
+  rng=rng*ysc/2;const w=x2-x1,h=y2-y1,y=v=>y1+h/2+off-(v-sv)/rng*h;
+  let g=`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#d6d6d6" stroke="#a0a0a0"/><path d="M${x1} ${y1} V${y2} H${x2}" stroke="#4a4a4a" stroke-width="1.5" fill="none"/>`;
+  for(let i=1;i<10;i++)g+=`<line x1="${x1+i*w/10}" y1="${y1}" x2="${x1+i*w/10}" y2="${y2}" stroke="#bcbcbc"/>`;
+  for(let i=1;i<24;i++)g+=`<line x1="${x1}" y1="${y1+i*h/24}" x2="${x2}" y2="${y1+i*h/24}" stroke="#cacaca"/>`;
+  g+=`<line x1="${x1}" x2="${x2}" y1="${y(sv+tol)}" y2="${y(sv+tol)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv-tol)}" y2="${y(sv-tol)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2c3cc8" stroke-width="1.3"/>
+    <text x="${x1-12}" y="${y(sv+tol)+3}" font-size="9" text-anchor="end">+${tol.toFixed(1)}</text><text x="${x1-3}" y="${y(sv)+3}" font-size="9" text-anchor="end">${sv.toFixed(1)}</text><text x="${x1-3}" y="${y(sv-tol)+3}" font-size="9" text-anchor="end">-${tol.toFixed(1)}</text>`;
+  if(prevD){const pp=prevD.map((v,i)=>v==null?null:`${(x1+i/(prevD.length-1)*w).toFixed(1)},${y(Math.max(sv-rng/2,Math.min(sv+rng/2,v))).toFixed(1)}`).filter(Boolean);if(pp.length>1)g+=`<polyline points="${pp.join(' ')}" fill="none" stroke="#1a8a1a" stroke-width="1.2"/>`;}
+  const pts=data.map((v,i)=>v==null?null:`${(x1+i/(data.length-1)*w).toFixed(1)},${y(Math.max(sv-rng/2,Math.min(sv+rng/2,v))).toFixed(1)}`).filter(Boolean);
+  if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#d01010" stroke-width="1.4"/>`;
+  if(mid!=null)g+=`<line x1="${x1+mid*w}" x2="${x1+mid*w}" y1="${y1}" y2="${y2}" stroke="#2050ff" stroke-dasharray="2 3"/>`;
+  if(labs)[...Array(11)].map((_,i)=>Math.round(xr[0]+i*(xr[1]-xr[0])/10)).forEach((v,i)=>g+=`<text x="${x1+7+i*(w-7)/10}" y="${y2+14}" font-size="9" text-anchor="middle">${v}</text>`);
+  svg.innerHTML=g;
+}
+function trendChart(svg,arr,[mn,mx,st,d]){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=50,top=8,h=Math.min(H-14,96);
+  const y=v=>top+h-(v-mn)/(mx-mn)*h;
+  let g=`<rect x="0.5" y="0.5" width="${W-1}" height="${H-1}" fill="#cfcfcf" stroke="#8a8a8a"/><rect x="${l}" y="${top}" width="${W-l-2}" height="${h}" fill="#d4d4d4"/><line x1="${l}" y1="${top}" x2="${l}" y2="${top+h}" stroke="#333"/>`;
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l-4}" x2="${l}" y1="${y(v)}" y2="${y(v)}" stroke="#333"/><line x1="${l}" x2="${W-2}" y1="${y(v)}" y2="${y(v)}" stroke="#bdbdbd"/><text x="${l-6}" y="${y(v)+3}" font-size="9" text-anchor="end">${v.toFixed(d)}</text>`;
+  if(arr.length>1)g+=`<polyline points="${arr.map((v,i)=>`${(W-2-(arr.length-1-i)*(W-l-2)/120).toFixed(1)},${y(Math.max(mn,Math.min(mx,v))).toFixed(1)}`).join(' ')}" fill="none" stroke="#111" stroke-width="1"/>`;
+  svg.innerHTML=g;
+}
+/* ============================ parameters bound to input fields ============================ */
+const PKEYS={
+ ctrl:(()=>{const m={};const rows=[['BW',0,['I','P','D','Samp','Acc','W','Max','Min','Step','Res','Off']],['MP',11,['I','P','D','Samp','Acc','W','Max','Min','Step','Res','Off']],
+   ['CIC',22,['I','P','D','Samp','Acc','W','Step','Res','Off']],['FIC',31,['I','P','D','Samp','Acc','W','Step','Res','Off']],['PIC',40,['I','P','D','Samp','Acc','W','Step','Res','Off']]];
+   rows.forEach(([n,o,c])=>c.forEach((k,i)=>m[o+i]='c'+n+k));
+   Object.assign(m,{49:'consLo',50:'consHi',51:'bwB',52:'bwC',53:'bwD',54:'bwXmid',55:'bwValid',56:'bwWait',62:'pulp',63:'widErr',64:'bwRef',65:'corrAlarm',66:'corrData',67:'heatPulse',68:'heatDuty'});
+   for(let r=0;r<4;r++)['Slope','Off','SW','SBW','MPOff'].forEach((k,i)=>m[69+r*5+i]='t'+(r+1)+k);return m;})(),
+ sens:{0:'mixDP',1:'mixLow',12:'chestDP',13:'chestLow',24:'pic4',25:'pic20',26:'spd4',27:'spd20',28:'zeroCur',29:'radClose',30:'corrPeriod',31:'sampTime',
+   40:'xMaxBW',41:'xMaxMP',42:'xMinBW',43:'xMinMP',44:'yBW',45:'yMP',46:'tolBW',47:'tolMP',48:'scanStart',49:'scanEnd',50:'fixDev',51:'fixPt',52:'mmPulse',53:'freq',
+   54:'backSpd',55:'slowSpd',56:'slowDist',57:'fp1',58:'fp2',59:'fp3',60:'fp4',61:'fp5',62:'pbStart',63:'lip1',64:'lip2'}
+};
+const RO={cBWRes:1,cMPRes:1,cCICRes:1,cFICRes:1,cPICRes:1};
+const P={};          // parameter values (numbers)
+const PFMT={};       // decimals & sign of each param
+function bindParams(){
+  Object.entries(PKEYS).forEach(([scr,map])=>{const ins=[...$$('#s-'+scr+' input:not([type=checkbox])')];
+    Object.entries(map).forEach(([i,k])=>{const e=ins[+i];if(!e)return;e.dataset.p=k;const v=e.value;
+      PFMT[k]={d:(v.split('.')[1]||'').length,s:v.startsWith('+')};P[k]=parseFloat(v);if(RO[k]){e.readOnly=true;e.style.cursor='default';}});});
+}
+const fmtP=(k,v)=>{const f=PFMT[k]||{d:2,s:0};return (f.s&&v>=0?'+':'')+(+v).toFixed(f.d);};
+function showParams(){$$('#s-'+cur+' input[data-p]').forEach(e=>{if(document.activeElement!==e)e.value=fmtP(e.dataset.p,P[e.dataset.p]);});}
+
+/* ============================ persistence ============================ */
+const LS='pcs7-qcs-replica-v1';
+const SAVEKEYS=['bwSV','mpSV','bFicSV','bCicSV','tFicSV','tCicSV','picSV','totSV','sizSV','s3SV','s2SV','s1SV','bFicMode','bCicMode','tFicMode','tCicMode','picMode','totMode','sizMode','s3Mode','s2Mode','s1Mode','speed','wid','freq','reelNo','workTime','lsxA','lsxB','gLim','gDel','gStep'];
+let saveT=0;
+function collect(){
+  const o={S:{},P:{...P},lev:{...ST.lev},motors:{...ST.motors},rad:ST.rad,ptype:ST.ptype,trendMode:ST.trendMode,armed:[...ARMED],extra:{...EX},
+    chk:$$('#screens input[type=checkbox]').map(e=>e.checked),pol:$$('[data-act="pol"]').map(e=>e.textContent),
+    sel:$$('#screens select').map(e=>e.value),flowbtn:$$('[data-act="flowbtn"]').map(e=>e.textContent),am:ST.am,running:ST.running,pumps:{...ST.pumps}};
+  SAVEKEYS.forEach(k=>o.S[k]=S[k]);return o;}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}},300);}
+function apply(o){if(!o)return;
+  Object.assign(S,o.S||{});Object.assign(P,o.P||{});Object.assign(ST.lev,o.lev||{});Object.assign(ST.motors,o.motors||{});Object.assign(EX,o.extra||{});
+  if(o.rad!=null)ST.rad=o.rad;if(o.ptype)ST.ptype=o.ptype;if(o.trendMode)ST.trendMode=o.trendMode;(o.armed||[]).forEach(a=>ARMED.add(a));
+  if(o.am)ST.am=o.am;if(o.running!=null)ST.running=o.running;Object.assign(ST.pumps,o.pumps||{});
+  const ck=$$('#screens input[type=checkbox]');(o.chk||[]).forEach((v,i)=>{if(ck[i])ck[i].checked=v});
+  const pl=$$('[data-act="pol"]');(o.pol||[]).forEach((v,i)=>{if(pl[i])pl[i].textContent=v});
+  const sl=$$('#screens select');(o.sel||[]).forEach((v,i)=>{if(sl[i]&&v!=null)sl[i].value=v});
+  const fb=$$('[data-act="flowbtn"]');(o.flowbtn||[]).forEach((v,i)=>{if(fb[i])fb[i].textContent=v});}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+
+/* ============================ alarms ============================ */
+const ALM=[];let hornOn=false,actx=null;
+function raise(id,text,cls='A',area='main'){let a=ALM.find(x=>x.id===id&&x.active);if(a)return;
+  ALM.unshift({id,text,cls,area,t:new Date(),active:true,ack:false});if(ALM.length>200)ALM.pop();hornOn=true;beep();alarmUI();}
+function clear(id){ALM.filter(x=>x.id===id&&x.active).forEach(x=>{x.active=false;x.tg=new Date()});alarmUI();}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25);}catch(e){}}
+setInterval(()=>{if(hornOn&&ALM.some(a=>!a.ack&&a.active))beep();},3000);
+function alarmUI(){
+  const un=ALM.filter(a=>!a.ack);const ml=$('#msgline');
+  if(ml){const top=ALM.find(a=>a.active&&!a.ack)||ALM.find(a=>a.active);
+    if(top&&!top.ack){ml.textContent=top.t.toLocaleTimeString('en-US')+'  '+top.text;ml.style.background=top.cls=='A'?'#ff5050':'#f4e800';ml.style.color=top.cls=='A'?'#fff':'#000';}
+    else{ml.style.background='#d8d8d8';ml.style.color='#000';}}
+  NAV.forEach(([id])=>{const has=un.filter(a=>a.area===id),act=ALM.filter(a=>a.area===id&&a.active);
+    const sq=$$(`[data-sq^="${id}"]`);if(!sq.length)return;
+    sq[0].style.background=has.some(a=>a.cls=='A')?'#e01010':act.some(a=>a.cls=='A')?'#a00000':'#d2d2d2';
+    sq[1].style.background=has.some(a=>a.cls=='W')?'#f4e800':act.some(a=>a.cls=='W')?'#b0a800':'#d2d2d2';
+    sq[0].classList.toggle('blink',has.some(a=>a.cls=='A'));});
+  const gA=$('.gsq.A');if(gA)gA.classList.toggle('blink',un.some(a=>a.area==='vac'||a.area==='lsx'));
+}
+function alarmList(){
+  const rows=ALM.map((a,i)=>`<tr style="color:${a.cls=='A'?'#c00':'#806000'};${a.ack?'opacity:.6':''}"><td>${a.t.toLocaleString('en-US')}</td><td>${a.cls=='A'?'Alarm':'Warning'}</td><td>${a.text}</td><td>${a.active?'Active':'Gone '+(a.tg?a.tg.toLocaleTimeString('en-US'):'')}</td><td>${a.ack?'Ack':`<button data-act="ack1:${i}">Ack</button>`}</td></tr>`).join('');
+  modal('Alarm list',`<button data-act="ackall">Acknowledge all</button> <button data-act="almclear">Delete gone alarms</button><table border=1 cellpadding=3 style="border-collapse:collapse;width:100%;margin-top:8px;font-size:12px"><tr><th>Time</th><th>Class</th><th>Text</th><th>State</th><th></th></tr>${rows||'<tr><td colspan=5>No alarms</td></tr>'}</table>`);}
+
+/* ============================ history log ============================ */
+const LOG=[];const LOGDT=5000;
+(function prefill(){const now=Date.now();for(let t=now-4*3600e3;t<now;t+=LOGDT){const sd=Math.sin(t/97000)+Math.sin(t/31000)*.5;
+  LOG.push({t,bw:111.27+sd*.004,bwSV:111,mp:3+sd*.004,mpSV:7,tot:53.89+sd*.3,totSV:50,spd:0});}})();
+function logSample(){LOG.push({t:Date.now(),bw:S.bw,bwSV:S.bwSV,mp:S.mp,mpSV:S.mpSV,tot:S.totMV,totSV:S.totSV,spd:S.speed});if(LOG.length>20000)LOG.shift();}
+const HC={'BW Curve':['bw','bwSV','MassLagPid_DB_SV','Mass_Water_DB_AvgMass',[111.0,111.25,0.025]],'MP Curve':['mp','mpSV','MP_SV','MP_PV',[3,7,0.5]],'Steam Curve':['tot','totSV','TOT_SV','TOT_PV',[45,60,1.5]]};
+const HV={span:60,off:0,stop:false,auto:false,ruler:.5,pv:true,frozen:null};
+function histChart(svg,which,tab){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=48,w=W-l-2,h=H-52;
+  const [kp,ks,tn1,tn2,rg]=HC[which];const now=HV.frozen||Date.now();const t1=now-HV.off*60000,t0=t1-HV.span*60000;
+  const pts=LOG.filter(r=>r.t>=t0&&r.t<=t1);let [mn,mx,st]=rg;
+  if(HV.auto&&pts.length){mn=Math.min(...pts.map(r=>Math.min(r[kp],r[ks])));mx=Math.max(...pts.map(r=>Math.max(r[kp],r[ks])));const pad=(mx-mn)*.1||.05;mn-=pad;mx+=pad;st=(mx-mn)/10;}
+  const y=v=>5+h-(v-mn)/(mx-mn)*h,inr=v=>v>=mn-1e-9&&v<=mx+1e-9,X=t=>l+(t-t0)/(t1-t0)*w;
+  let g=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="#cfcfcf"/>`;
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#c2c2c2"/><text x="${l-3}" y="${y(v)+3}" font-size="8" text-anchor="end">${v.toFixed(4)}</text>`;
+  g+=`<line x1="${l}" x2="${l+w}" y1="${5+h}" y2="${5+h}" stroke="#333"/>`;
+  for(let i=0;i<=20;i++){const t=new Date(t0+i*(t1-t0)/20),xx=l+i*w/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
+  const seg=k=>{let out='',cur=[];pts.forEach(r=>{if(inr(r[k]))cur.push(`${X(r.t).toFixed(1)},${y(r[k]).toFixed(1)}`);else{if(cur.length>1)out+=`<polyline points="${cur.join(' ')}" fill="none" stroke="COL" stroke-width="1"/>`;cur=[];}});if(cur.length>1)out+=`<polyline points="${cur.join(' ')}" fill="none" stroke="COL" stroke-width="1"/>`;return out;};
+  g+=seg(ks).replace(/COL/g,'#222');if(HV.pv)g+=seg(kp).replace(/COL/g,'#d01010');
+  const rx=l+HV.ruler*w;g+=`<line x1="${rx}" x2="${rx}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
+  g+=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="transparent" data-hc="${svg.id}" style="cursor:crosshair"/>`;
+  svg.innerHTML=g;
+  if(tab){const tr=t0+HV.ruler*(t1-t0);let r=pts[0];pts.forEach(p=>{if(Math.abs(p.t-tr)<Math.abs((r?r.t:0)-tr))r=p});
+    const ts=new Date(r?r.t:tr).toLocaleString('en-US').replace(',','');
+    $('#htab').innerHTML=`<colgroup><col style="width:24px"><col style="width:178px"><col style="width:374px"><col style="width:376px"><col style="width:181px"><col></colgroup>
+     <tr style="background:#eee;color:#444"><td></td><td align=center>Name</td><td align=center>Tag name Y</td><td align=center>X value/time stamp</td><td align=center>Y value</td><td></td></tr>
+     <tr><td>1</td><td align=center style="color:#888">SV</td><td align=center>HistryData\\${tn1}</td><td align=center>${ts}</td><td align=center>${r?r[ks].toFixed(4):''}</td><td></td></tr>
+     <tr style="color:#d01010"><td>2</td><td align=center>PV</td><td align=center>HistryData\\${tn2}</td><td align=center>${ts}</td><td align=center>${r?r[kp].toFixed(4):''}</td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>`;}
+}
+function drawHist(){histChart($('#hc1'),$('#sel1').value,1);histChart($('#hc2'),$('#sel2').value,0);}
+function histCSV(){const [kp,ks]=HC[$('#sel1').value];const t1=(HV.frozen||Date.now())-HV.off*60000,t0=t1-HV.span*60000;
+  download('history.csv','time,SV,PV\n'+LOG.filter(r=>r.t>=t0&&r.t<=t1).map(r=>`${new Date(r.t).toLocaleString('en-US').replace(',','')},${r[ks].toFixed(4)},${r[kp].toFixed(4)}`).join('\n'));}
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
+
+/* ============================ render ============================ */
+const EX={sampMid:0,sampSig:0};const RC={};const TOUCH=matchMedia('(pointer:coarse)').matches;const TICK=TOUCH?1000:500;
+function render(){
+  if(!RC[cur])RC[cur]=[...document.querySelectorAll('#s-'+cur+' [data-k], #hdr [data-k]')];
+  RC[cur].forEach(e=>{const k=e.dataset.k;if(!(k in S))return;const v=S[k];
+    if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);});
+  showParams();
+  $$('#s-'+cur+' [data-lev]').forEach(e=>e.classList.toggle('on',!!ST.lev[e.dataset.lev]));
+  [1,2,3].forEach(n=>$('#sep'+n).textContent=S['s'+n+'MV'].toFixed(2));$('#t4txt').textContent=S.t4.toFixed(2);
+  [1,2,3,4].forEach(n=>$('#vac'+n).textContent=S['v'+n].toFixed(1));
+  const blinkOn=Date.now()%1000<500;
+  const leds={measure:ST.rad&&S.speed>0&&ST.lev.scan,pbw:S.speed>0,zero:S.pos<=300.5,shut:!ST.rad,pb:S.speed<=0,corr:ST.corr?blinkOn:true,remote:true,radled:ST.rad};
+  $$('[data-led]').forEach(e=>e.classList.toggle('on',!!leds[e.dataset.led]));
+  ['#bMeas','#bMeas2'].forEach(s=>$(s).classList.toggle('cy',ST.rad));['#bShut','#bShut2'].forEach(s=>$(s).classList.toggle('cy',!ST.rad));
+  $$('[data-m]').forEach(e=>{if(e.dataset.m in ST.motors)e.classList.toggle('run',ST.motors[e.dataset.m])});
+  $('#scanThumb').style.left=(Math.min(3800,S.pos)/3800*805)+'px';
+  $('#iHead').setAttribute('transform',`translate(${Math.max(0,Math.min(3500,S.pos-300))/3500*690},0)`);
+  $('#iEnc').textContent=Math.round(S.enc);$('#iFreq').textContent=S.freq.toFixed(1);
+  $('#s-lsx').classList.toggle('running',ST.running);
+  $('#bStop').classList.toggle('grn',!ST.running);$$('[data-act="run:1"]').forEach(b=>b.classList.toggle('grn',ST.running));
+  $('#bTrend').textContent=ST.trendMode;$('#bPtype').textContent='type'+ST.ptype;$('#bType').innerHTML='TYPE&nbsp;&nbsp;'+ST.ptype;
+  $('#p4c').setAttribute('fill',ST.pumps.p4?'#28e028':'#d01818');
+  ['pumpT','pumpB'].forEach(k=>{const c=$('#'+k+' circle');if(c)c.setAttribute('fill',ST.pumps[k]?'#20c020':'#d01818')});
+  $('#iSol').setAttribute('fill',ST.pumps.sol?'#20c020':'#e01010');
+  $$('[data-act^="am:"]').forEach(b=>{const top=parseFloat(b.style.top)<500,man=ST.am[top?0:1];b.classList.toggle('grn',(b.dataset.act==='am:1')===man);});
+  $('#gLim').textContent=S.gLim+'A';$('#gLim2').textContent=S.gLim;$('#gDel').textContent=S.gDel+'S';$('#gStep').textContent=S.gStep+'HZ';
+  if($('#msgline')&&!$('#msgline').dataset.init){$('#msgline').dataset.init=1;alarmUI();}
+}
+function drawCharts(){if(cur!=='main')return;
+  const xr=[P.xMinBW??100,P.xMaxBW??3000];
+  profileChart($('#chBW'),ST.prof,S.bwSV,35,5,998,218,1,ST.lev.scan?Math.min(1,Math.max(0,(S.pos-xr[0])/(xr[1]-xr[0]))):null,19,0,P.tolBW??2,P.yBW??2,ST.trendMode!=='Real'?ST.prevProf:null,xr);
+  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null,32,10,P.tolMP??2,P.yMP??2,ST.trendMode!=='Real'?ST.prevProf2:null,[P.xMinMP??100,P.xMaxMP??3000]);
+  Object.keys(TRCFG).forEach(k=>trendChart($('#tr-'+k),ST.tr[k],TRCFG[k]));
+}
+
+/* ============================ process simulation ============================ */
+const ARMED=new Set();   // loops the operator has touched → controller becomes active
+Object.assign(S,{gLim:497,gDel:6,gStep:1,lsxA:1.00,lsxB:1.00,sampMid:0,sampSig:0,bFicFlow:0,tFicFlow:0,bFicPos:0,tFicPos:0});
+Object.assign(ST,{ptype:1,trendMode:'Real & Previous',prevProf:new Array(30).fill(null),prevProf2:new Array(30).fill(null),corr:false,mech:null,am:[true,true],
+  pumps:{p4:true,pumpT:false,pumpB:false,sol:false},stored:null,next:[],locked:false});
+const LOOPG=0.5;const LOOPB={};['tot','siz','s3','s2','s1'].forEach(k=>LOOPB[k]=S[k+'MV0']-LOOPG*S[k+'Pos']);
+function clockText(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()} ${d.toLocaleTimeString('en-US')}`;}
+function scanTarget(){if(ST.mech)return ST.mech[0];if(ST.corr)return 0;if(!ST.lev.scan)return null;
+  if(!ST.lev.loop)return P.fixDev??1000;return null;}
+function tick(){
+  const d=new Date();$('#clock').textContent=clockText();const dt=.5;
+  const run=S.speed>0;
+  /* BW / MP loops */
+  const bwA=ST.lev.bw&&ARMED.has('bw'),mpA=ST.lev.mp&&ARMED.has('mp');
+  const kBW=Math.min(.3,(P.cBWP??20)/((P.cBWI??10)*100)),kMP=Math.min(.3,(P.cMPP??20)/((P.cMPI??10)*100));
+  S.bw+=(bwA?(S.bwSV-S.bw)*kBW:(S.bw0-S.bw)*.2)+rnd(.012);S.mp+=(mpA?(S.mpSV-S.mp)*kMP:(S.mp0-S.mp)*.3)+rnd(.006);
+  if(bwA)S.bw0=S.bw;if(mpA)S.mp0=S.mp;
+  /* scanner */
+  const vmax=(S.freq||0)*1.6*(TICK/500)*(ST.corr||ST.mech?2:1),tg=scanTarget(),lo=P.scanStart??300,hi=P.scanEnd??3800;
+  if(tg!=null){const dd=tg-S.pos;S.pos+=Math.sign(dd)*Math.min(Math.abs(dd),vmax);
+    if(ST.mech&&Math.abs(tg-S.pos)<1){ST.mech.shift();if(!ST.mech.length){ST.mech=null;msg('Mechanical correction finished');}}}
+  else if(ST.lev.scan){S.pos+=ST.dir*vmax;if(S.pos>=hi){S.pos=hi;ST.dir=-1;}if(S.pos<=lo){S.pos=lo;ST.dir=1;ST.prevProf=[...ST.prof];ST.prevProf2=[...ST.prof2];}}
+  S.enc=Math.max(0,(S.pos-300)/(P.mmPulse||0.75));
+  const onSheet=S.pos>=lo&&S.pos<=hi&&!ST.corr,meas=ST.rad&&onSheet&&ST.lev.scan;
+  if(meas){const xr0=P.xMinBW??100,xr1=P.xMaxBW??3000,i=Math.round((S.pos-xr0)/(xr1-xr0)*29);
+    const t=ST.ptype,sl=P['t'+t+'Slope']??1,of=P['t'+t+'Off']??0,mo=P['t'+t+'MPOff']??0;
+    if(i>=0&&i<30){ST.prof[i]=S.bw*sl+of+rnd(.25);ST.prof2[i]=S.mp+(t==1?0:mo)+rnd(.05);}
+    S.bwMeas=run?S.bw*sl+of-S.bwSV:0;S.moist=run?S.mp-S.mpSV:0;}else{S.bwMeas=0;S.moist=0;}
+  const pv=ST.prof.filter(v=>v!=null);if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}else{S.avg=S.bw;}
+  /* steam loops: MV = base + gain*POS (first order), PI in Auto once armed */
+  for(const k of ['tot','siz','s3','s2','s1']){
+    if(S[k+'Mode']==='Auto'&&ARMED.has(k)){const e=S[k+'SV']-S[k+'MV'];S[k+'Pos']=Math.max(0,Math.min(110,S[k+'Pos']+e*.08));}
+    const ss=LOOPB[k]+LOOPG*S[k+'Pos'];S[k+'MV0']+=(ss-S[k+'MV0'])*.08;S[k+'MV']=S[k+'MV0']+rnd(.04);}
+  /* PIC */
+  if(S.picMode==='Auto'&&ARMED.has('pic')){S.picPos=Math.max(0,Math.min(100,S.picPos+(S.picSV-S.pic)*.2));}
+  S.pic+=((30.16+(S.picPos-46)*.3)-S.pic)*.15+rnd(.03);
+  /* FIC / CIC – need fan pump running */
+  [['tFic','pumpT','tCic'],['bFic','pumpB','bCic']].forEach(([f,pm,c])=>{const on=ST.pumps[pm];
+    if(S[f+'Mode']==='Auto'&&ARMED.has(f))S[f+'Pos']=Math.max(0,Math.min(100,S[f+'Pos']+(S[f+'SV']-S[f+'Val'])*.05));
+    const tgt=on?S[f+'Pos']*1.2:0;S[f+'Val']+=(tgt-S[f+'Val'])*.15;if(S[f+'Val']<.005)S[f+'Val']=0;S[f+'Flow']=S[f+'Val'];
+    const ctgt=on?(S[c+'Mode']==='Auto'&&ARMED.has(c)?S[c+'SV']:S[c+'Val']):0;S[c+'Val']+=(ctgt-S[c+'Val'])*.1;if(S[c+'Val']<.005)S[c+'Val']=0;});
+  /* condensate tank 4# */
+  if(ST.lev.pAM){if(S.t4>80)ST.pumps.p4=true;if(S.t4<70)ST.pumps.p4=false;}
+  S.t4=Math.max(0,Math.min(100,S.t4+(ST.pumps.p4?-.12:.08)+rnd(.02)));
+  /* sensors */
+  S.bwCur=15.5229+(S.bw-111.27)*.05+rnd(.002);S.moiCur=4.0282+rnd(.0004);S.sTemp=18.2018+rnd(.008);S.mixSig=3.98+rnd(.004);S.chestSig=3.99+rnd(.004);S.calVal=-31.0386+rnd(.04);S.xmid=-0.0674+rnd(.0004);
+  /* vacuum */
+  ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?S[k]+([0.1,104.2,0.2,181.7][j]-S[k])*.2+rnd([0.05,1.2,0.05,1.2][j]):S[k]*0.8)});
+  S.bA1=ST.motors.b1!==false?2.9+rnd(.05):0;S.bA2=ST.motors.b2!==false?2.6+rnd(.05):0;S.bP1=ST.motors.b1!==false?50:0;S.bP2=ST.motors.b2!==false?73:0;
+  S.vib1=ST.motors.b1!==false?0.4+rnd(.04):0;S.vib2=ST.motors.b1!==false?0.5+rnd(.04):0;S.vib3=ST.motors.b2!==false?0.2+rnd(.04):0;S.vib4=Math.abs(rnd(.03));
+  S.tm1=21+rnd(.08);S.tm2=22.5+rnd(.08);
+  /* approach flow */
+  if(ST.running){S.lvA1=Math.min(4,S.lvA1+0.004*(S.lsxA/50+.5));S.lvB1=Math.max(.2,S.lvB1-0.002);}
+  /* time */
+  if(run)S.workTime+=TICK/1000/3600;
+  /* alarms */
+  const tolB=P.tolBW??2;Math.abs(S.avg-S.bwSV)>tolB&&pv.length?raise('bwtol','BW average out of tolerance ('+S.avg.toFixed(2)+' g/m2)','A','main'):clear('bwtol');
+  !ST.rad?raise('rad','Radiation source closed (Shut)','W','main'):clear('rad');
+  S.t4>92?raise('t4hi','4# condensate tank level high '+S.t4.toFixed(1)+'%','A','steam'):clear('t4hi');
+  S.t4<8?raise('t4lo','4# condensate tank level low','W','steam'):clear('t4lo');
+  [1,2,3,4].forEach(n=>ST.motors['vm'+n]===false?raise('vm'+n,n+'# 真空泵 停止 (vacuum pump stopped)','A','vac'):clear('vm'+n));
+  [1,2].forEach(n=>ST.motors['b'+n]===false?raise('b'+n,(n==1?'网部':'压部')+'透平风机 停止 (turbo blower stopped)','A','vac'):clear('b'+n));
+  ['tot','siz','s3','s2','s1'].forEach(k=>S[k+'Pos']>=105?raise('sat'+k,k.toUpperCase()+' steam valve saturated (POS '+S[k+'Pos'].toFixed(1)+'%)','W','steam'):clear('sat'+k));
+  const mixLo=P.mixLow??4.2;S.speed>0&&S.mixSig<mixLo?raise('mixlo','Mixing consistency signal below low limit ('+S.mixSig.toFixed(2)+' mA)','W','sens'):clear('mixlo');
+  if(d.getSeconds()%5===0&&!ST.logged){logSample();ST.logged=1;}else if(d.getSeconds()%5)ST.logged=0;
+  const T=ST.tr,push=(a,v)=>{a.push(v);if(a.length>121)a.shift()};push(T.bw,S.bw);push(T.mp,S.mp);push(T.flow,S.bFicVal/10);push(T.cons,S.bCicVal);push(T.steam,S.totMV/10);push(T.ash,0);
+  render();drawCharts();if(!HV.stop&&cur==='hist'&&d.getSeconds()%2===0)drawHist();
+  if(d.getSeconds()%10===0)save();
+}
+
+/* ============================ navigation ============================ */
+let cur='',prev=[];const ORDER=NAV.map(n=>n[0]);const ALLSCR=[...ORDER,'vac','lsx'];
+const SNAME={main:'Main',ctrl:'Control.param',sens:'Sensor.param',hist:'History trend',rep:'Report',info:'Information',flow:'flow chart',steam:'steam',vac:'真空系统',lsx:'流送系统'};
+function nav(id,noHist){
+  if(!SCR[id])return;if(!noHist&&cur&&cur!==id){prev.push(cur);ST.next=[];}
+  const gd=id==='vac'||id==='lsx',wasGd=cur==='vac'||cur==='lsx';const first=!cur;cur=id;
+  if(first||gd!==wasGd){header(gd);$('#clock').textContent=clockText();alarmUI();}
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  $$('.hbtn').forEach(n=>n.classList.toggle('on',n.id==='nav-'+id));$$('.gbar[id]').forEach(n=>n.classList.toggle('on',n.id==='gnav-'+id));
+  document.title=gd?'高达科技 — '+SNAME[id]:'PCS 7 QCS — '+SNAME[id];
+  if(id==='hist')drawHist();
+  if(LIVE){render();drawCharts();}
+}
+function msg(t){const m=$('#msgline');if(m){m.textContent=new Date().toLocaleTimeString('en-US')+'  '+t;m.style.background='#d8d8d8';m.style.color='#000';}}
+function modal(c,b,foot=''){$('#mcap').textContent=c;$('#mbody').innerHTML=b;$('#mfoot').innerHTML=foot;$('#modal').style.display='block';}
+function closeModal(){$('#modal').style.display='none';}
+function screensList(){return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${ALLSCR.map(k=>`<div class="b" style="position:relative;height:34px;font-size:15px" data-act="navc:${k}">${SNAME[k]}</div>`).join('')}</div>`;}
+function form(title,fields,onOk){
+  modal(title,`<table style="width:100%;font-size:14px">${fields.map(([k,l,v,u=''])=>`<tr><td style="padding:4px">${l}</td><td><input class="mf" data-f="${k}" value="${v}" style="width:140px;font:bold 14px Arial;padding:2px 4px"></td><td>${u}</td></tr>`).join('')}</table>`,
+    `<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="formok">Apply</div>`);
+  FORMOK=()=>{const o={};let bad=false;$$('.mf').forEach(e=>{const v=parseFloat(e.value);if(isNaN(v)){bad=true;e.style.background='#fcc';}else o[e.dataset.f]=v;});if(bad)return false;onOk(o);return true;};}
+let FORMOK=null;
+function arm(k){ARMED.add(k);}
+const keyLoop=k=>({bwSV:'bw',mpSV:'mp',bFicSV:'bFic',bCicSV:'bCic',tFicSV:'tFic',tCicSV:'tCic',picSV:'pic',totSV:'tot',sizSV:'siz',s3SV:'s3',s2SV:'s2',s1SV:'s1'})[k];
+const MODE2LOOP={bFicMode:'bFic',bCicMode:'bCic',tFicMode:'tFic',tCicMode:'tCic',picMode:'pic',totMode:'tot',sizMode:'siz',s3Mode:'s3',s2Mode:'s2',s1Mode:'s1'};
+const DOCS={'Connection wiring form':'<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>Terminal</th><th>Signal</th><th>Description</th></tr><tr><td>X1:1-2</td><td>24 VDC</td><td>Scanner power</td></tr><tr><td>X2:1-2</td><td>4–20 mA</td><td>BW sensor</td></tr><tr><td>X2:3-4</td><td>4–20 mA</td><td>IR moisture sensor</td></tr><tr><td>X3:1-2</td><td>DI</td><td>Zero switch</td></tr><tr><td>X3:3-4</td><td>DI</td><td>Limit switches</td></tr><tr><td>X4</td><td>RS485</td><td>Frequency converter</td></tr></table>',
+ 'Scanner installation drawing':'Scan range 300–3800 mm. Install after the dryer section before the reel.','Scanner installation requirement':'Ambient 0–50 °C; level ≤1 mm/m; air 0.4–0.6 MPa; PE ground ≤4 Ω.',
+ 'Scanner structure drawing':'Upper/lower beam, measuring head (BW source + detector, IR moisture), frequency converter + encoder drive, purge solenoid valve, limit switches.',
+ 'Connection drawing inside scanner':'Head cable chain → JB1 → ET200 → PROFIBUS DP → AS.','Installation manual':'1. Base plates 2. Columns and beams 3. Head carriage 4. Cables/air 5. Zero standardisation.',
+ 'Operation manual':`<b>Main</b> — BW/MP profiles. BW.A/BW.M and MP.A/MP.M levers switch the BW and MP loops to Auto; type SV or use +/-; Auto/Manual buttons switch each valve loop. Click <b>PM Speed</b> to enter machine speed (measurement needs speed &gt; 0). Scan Control: Auto/Manual starts the scanner, Fixed/Loop selects loop scanning or parking at the fixed point.<br>
+ <b>Control.param / Sensor.param</b> — every white field is editable; press Enter. Scan range, scanning speed, X/Y scale and tolerance lines act immediately.<br>
+ <b>History trend</b> — click the curve to move the ruler; toolbar: ⏮⏪⏩⏭ move, 🔍/✥ zoom, ↕ auto-scale, 1:1 reset, 📈 hide PV, ◷ time span, ⛔ stop, ▣ print, ▨ CSV export.<br>
+ <b>steam</b> — Auto/Manual per loop; in Manual +/- moves the valve (POS). Condensate pump: A = level control, M = start/stop buttons.<br>
+ Toolbar: Save/Open store all parameters to a file, Delete resets everything, lock, alarm list, print. Settings are kept in the browser automatically. Key <b>F</b> = full screen.`};
+function reportHTML(kind){
+  const now=new Date();let rows=[];
+  if(kind==='M(D)'){const m=$$('#s-rep .wsel')[0].value,dd=$$('#s-rep .wsel')[1].value;
+    for(let i=0;i<7;i++){const day=new Date(now-i*864e5);if(m&&+m!==day.getMonth()+1)continue;if(dd&&+dd!==day.getDate())continue;
+      const L=LOG.filter(r=>new Date(r.t).toDateString()===day.toDateString());rows.push([day.toLocaleDateString('en-US'),L]);}}
+  else{['First Group','Second Group','Third Group'].forEach((g,i)=>{const L=LOG.filter(r=>{const h=new Date(r.t).getHours();return Math.floor(((h+16)%24)/8)===i;});rows.push([g,L]);});}
+  const av=(L,k)=>L.length?(L.reduce((a,r)=>a+r[k],0)/L.length):0;
+  const body=rows.map(([n,L])=>`<tr><td>${n}</td><td>${L.length}</td><td>${av(L,'spd').toFixed(2)}</td><td>${av(L,'bw').toFixed(2)}</td><td>${av(L,'mp').toFixed(2)}</td><td>${av(L,'tot').toFixed(2)}</td><td>0</td></tr>`).join('');
+  return `<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th>${kind==='M(D)'?'Date':'Shift'}</th><th>Samples</th><th>Speed</th><th>Avg BW</th><th>Avg MP</th><th>Steam</th><th>Breaks</th></tr>${body||'<tr><td colspan=7>No data for this selection</td></tr>'}</table>`;}
+
+/* ============================ actions ============================ */
+document.addEventListener('click',e=>{
+  const hc=e.target.closest('[data-hc]');if(hc){const r=hc.getBoundingClientRect();HV.ruler=Math.max(0,Math.min(1,ROT?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width));drawHist();return;}
+  const el=e.target.closest('[data-act]');if(!el)return;if(ST.locked&&!el.closest('#lock'))return;
+  const parts=el.dataset.act.split(':'),[a,b,c]=parts;
+  switch(a){
+   case 'nav':nav(b);break;case 'navc':closeModal();nav(b);break;
+   case 'navrel':{const i=ORDER.indexOf(cur);nav(ORDER[((i<0?0:i)+(+b)+8)%8]);break;}
+   case 'back':if(prev.length){ST.next.push(cur);nav(prev.pop(),true);}else msg('No previous picture');break;
+   case 'fwd':if(ST.next.length){prev.push(cur);nav(ST.next.pop(),true);}else msg('No next picture');break;
+   case 'store':ST.stored=cur;msg('Picture stored: '+SNAME[cur]);break;
+   case 'recall':if(ST.stored)nav(ST.stored);else msg('No picture stored');break;
+   case 'pictree':modal('Picture tree',screensList());break;
+   case 'picsel':modal('Picture selection',screensList());break;
+   case 'fs':toggleFS();break;
+   case 'mode':{S[b]=S[b]==='Auto'?'Manual':'Auto';if(MODE2LOOP[b])arm(MODE2LOOP[b]);msg(`${b.replace('Mode','')} → ${S[b]}`);render();save();break;}
+   case 'inc':{const loop=keyLoop(b);if(loop)arm(loop);
+     if(['tot','siz','s3','s2','s1'].includes(loop)&&S[loop+'Mode']==='Manual'){S[loop+'Pos']=Math.max(0,Math.min(110,S[loop+'Pos']+(c.startsWith('-')?-1:1)));msg(`${loop.toUpperCase()} POS = ${S[loop+'Pos'].toFixed(1)} % (Manual)`);}
+     else if(['tFic','bFic'].includes(loop)&&S[loop+'Mode']==='Manual'){S[loop+'Pos']=Math.max(0,Math.min(100,S[loop+'Pos']+(c.startsWith('-')?-1:1)));msg(`${loop} POS = ${S[loop+'Pos'].toFixed(1)} % (Manual)`);}
+     else{S[b]=+(S[b]+(+c)).toFixed(4);msg(`${b} = ${S[b]}`);}render();save();break;}
+   case 'lev':{if(b==='pAM'||b==='pM'){ST.lev.pAM=b==='pAM';ST.lev.pM=b==='pM';msg('Condensate pump '+(ST.lev.pAM?'AUTO (level control)':'MANUAL'));}
+     else{ST.lev[b]=!ST.lev[b];if(b==='bw'||b==='mp')arm(b);
+       const names={bw:['BW.M','BW.A'],mp:['MP.M','MP.A'],scan:['Scan Manual','Scan Auto'],loop:['Fixed point','Loop scan'],heat:['Heat OFF','Heat ON'],flowT:['TOP valve position control','TOP flow control'],flowB:['Bottom valve position control','Bottom flow control'],flowC:['Valve position control','Flow control']};
+       msg((names[b]||[b+' OFF',b+' ON'])[ST.lev[b]?1:0]);}render();save();break;}
+   case 'rad':ST.rad=b==='1';msg(ST.rad?'Radiation source: Measure':'Radiation source: Shut');render();save();break;
+   case 'mancorr':if(ST.corr)break;ST.corr=true;msg('Manual correction: head moving off-sheet…');setTimeout(()=>{msg('Manual correction: standardising…');},2500);setTimeout(()=>{ST.corr=false;S.calVal=-31.0386;msg('Manual correction finished');},6000);break;
+   case 'radreset':ST.radT=0;msg('Radiation source timer reset');break;
+   case 'sample':{if(ST.samp)break;ST.samp=1;msg('BW calibration sampling… '+(P.sampTime??25)+' s');const acc=[];const iv=setInterval(()=>{acc.push(S.bwCur)},250);
+     setTimeout(()=>{clearInterval(iv);ST.samp=0;S.sampMid=acc.reduce((a,b)=>a+b,0)/acc.length;S.sampSig=S.bwCur;msg('Sampling finished: middle value '+S.sampMid.toFixed(4));render();},Math.min(10000,(P.sampTime??25)*400));break;}
+   case 'scanok':ST.dir=1;S.pos=Math.max(S.pos,0);msg(`Scanning parameters applied: ${P.scanStart}–${P.scanEnd} mm, speed ${S.freq}%`);save();break;
+   case 'mech':ST.mech=[0,P.scanEnd??3800,P.scanStart??300];msg('Mechanical correction: scanner travelling end to end…');break;
+   case 'moistset':form('Moisture Parameter Setting',[['mA','Moisture slope A',EX.mA??1,''],['mB','Moisture offset B',EX.mB??0,'%'],['mDry','Dry current',EX.mDry??4.0247,'mA'],['mZero','Zero current',EX.mZero??4.0292,'mA'],['mT','Temperature comp.',EX.mT??0,'%/°C']],o=>{Object.assign(EX,o);msg('Moisture parameters saved');save();});break;
+   case 'trendmode':ST.trendMode=ST.trendMode==='Real'?'Real & Previous':'Real';msg('Trend mode: '+ST.trendMode);render();save();break;
+   case 'ptype':ST.ptype=ST.ptype%4+1;msg('Paper type '+ST.ptype+' selected');render();save();break;
+   case 'pol':el.textContent=el.textContent==='positive'?'negative':'positive';msg('Polarity → '+el.textContent);save();break;
+   case 'flowbtn':el.textContent=el.textContent==='Flow'?'Pos.':'Flow';msg('Control way: '+(el.textContent==='Flow'?'flow':'valve position'));save();break;
+   case 'ackall':ALM.forEach(x=>x.ack=true);hornOn=false;msg('All alarms acknowledged');alarmUI();if($('#modal').style.display==='block'&&$('#mcap').textContent==='Alarm list')alarmList();break;
+   case 'ack1':ALM[+b].ack=true;alarmUI();alarmList();break;
+   case 'almclear':for(let i=ALM.length-1;i>=0;i--)if(!ALM[i].active)ALM.splice(i,1);alarmUI();alarmList();break;
+   case 'alarms':alarmList();break;
+   case 'horn':hornOn=false;msg('Horn acknowledged');break;
+   case 'print':closeModal();setTimeout(()=>window.print(),50);break;
+   case 'save':download('pcs7-parameters.json',JSON.stringify(collect(),null,1),'application/json');msg('Parameters saved to file pcs7-parameters.json');break;
+   case 'open':$('#fileIn').click();break;
+   case 'reset':modal('Delete','Reset ALL parameters, set values and switch positions to factory values?',`<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="resetok">Yes, reset</div>`);break;
+   case 'resetok':try{localStorage.removeItem(LS)}catch(e){}location.reload();break;
+   case 'lock':ST.locked=true;$('#lock').style.display='flex';$('#lockpw').value='';setTimeout(()=>$('#lockpw').focus(),50);break;
+   case 'unlockgo':if($('#lockpw').value==='gaoda'||$('#lockpw').value===''){ST.locked=false;$('#lock').style.display='none';msg('Screen unlocked');}else{$('#lockerr').textContent='Wrong password';}break;
+   case 'unlock':msg('Screen is not locked');break;
+   case 'user':modal('User','Logged on user: <b>gaoda</b><br>Role: Operator<br>Station: OS01<br><br>Lock screen password: <b>gaoda</b>');break;
+   case 'about':modal('Information','PCS 7 QCS Operator Station — HTML replica.<br>All values are simulated in the browser. Settings are kept automatically in this browser (use Save/Open on the toolbar to move them to another PC).');break;
+   case 'help':modal('说明 / Help',DOCS['Operation manual']);break;
+   case 'doc':modal(el.dataset.act.slice(4),DOCS[el.dataset.act.slice(4)]||'');break;
+   case 'close':closeModal();break;
+   case 'formok':if(FORMOK&&FORMOK())closeModal();break;
+   case 'edit':{const k=b,lab=c;form(lab,[[k,lab,S[k]]],o=>{S[k]=o[k];msg(`${lab} = ${o[k]}`);render();save();});break;}
+   case 'report':modal(b+' Report — '+$('#s-rep select').value,reportHTML(b==='M(D)'?'M(D)':'G'),`<div class="b" style="position:absolute;right:124px;bottom:12px;width:100px;height:28px" data-act="print">Print</div>`);break;
+   case 'hshift':{const v=+b;if(v===-999)HV.off=Math.max(0,(Date.now()-LOG[0].t)/60000-HV.span);else if(v===999)HV.off=0;else HV.off=Math.max(0,HV.off+v*HV.span/60);drawHist();break;}
+   case 'hzoom':HV.span=Math.max(5,Math.min(240,HV.span*(+b)));msg('Time span '+HV.span+' min');drawHist();break;
+   case 'hauto':HV.auto=!HV.auto;msg('Y auto-scale '+(HV.auto?'ON':'OFF'));drawHist();break;
+   case 'h11':HV.span=60;HV.off=0;HV.auto=false;HV.ruler=.5;HV.pv=true;drawHist();msg('Trend view reset');break;
+   case 'hpv':HV.pv=!HV.pv;drawHist();break;
+   case 'hspan':form('Time range',[['span','Time span (min)',HV.span],['off','Offset back (min)',HV.off.toFixed(0)]],o=>{HV.span=Math.max(5,Math.min(240,o.span));HV.off=Math.max(0,o.off);drawHist();});break;
+   case 'hstop':HV.stop=!HV.stop;HV.frozen=HV.stop?Date.now():null;msg(HV.stop?'Trend stopped':'Trend running');drawHist();break;
+   case 'hruler':HV.ruler=.5;drawHist();break;
+   case 'hcsv':histCSV();break;
+   case 'hhelp':modal('Trend help',DOCS['Operation manual']);break;
+   case 'sol':ST.pumps.sol=!ST.pumps.sol;msg('Solenoid valve '+(ST.pumps.sol?'OPEN (air purge)':'CLOSED'));render();save();break;
+   case 'pumpT':case 'pumpB':ST.pumps[a]=!ST.pumps[a];if(ST.pumps[a])arm(a==='pumpT'?'tFic':'bFic');msg((a=='pumpT'?'TOP':'Bottom')+' fan pump '+(ST.pumps[a]?'RUN':'STOP'));render();save();break;
+   case 'pump4':{if(b==='t'){if(ST.lev.pAM){msg('Condensate pump in AUTO — switch to M to operate manually');break;}ST.pumps.p4=!ST.pumps.p4;}
+     else{if(ST.lev.pAM){msg('Condensate pump in AUTO — switch to M first');break;}ST.pumps.p4=b==='1';}msg('Condensate pump '+(ST.pumps.p4?'START':'STOP'));render();save();break;}
+   case 'motor':{const on=!el.classList.contains('run');ST.motors[b]=on;el.classList.toggle('run',on);msg(`Motor ${b} ${on?'运行 RUN':'停止 STOP'}`);save();break;}
+   case 'run':ST.running=b==='1';msg(ST.running?'流送系统 启动':'流送系统 停止');render();save();break;
+   case 'am':{const top=parseFloat(el.style.top)<500;ST.am[top?0:1]=b==='1';msg((top?'面层':'底层')+(b==='1'?' 手动':' 自动'));render();save();break;}
+   case 'man':{const top=parseFloat(el.style.top)<500,k=top?'lsxA':'lsxB';if(!ST.am[top?0:1]){msg('自动 mode — select 手动 first');break;}S[k]=Math.max(0,Math.min(100,S[k]+(+b)*5));msg((top?'面层':'底层')+' valve '+S[k].toFixed(2)+' %');render();save();break;}
+   case 'blower':modal((b==='1'?'网部':'压部')+'透平风机','Current: '+S['bA'+b].toFixed(1)+' A<br>Frequency: '+S['bP'+b].toFixed(1)+' %<br>Limit: '+S.gLim+' A<br><br>Click the motor symbol (M) to start/stop.');break;
+   case 'gtrend':modal('真空系统 趋势','<table border=1 cellpadding=4 style="border-collapse:collapse;width:100%"><tr><th></th><th>1#</th><th>2#</th><th>3#</th><th>4#</th></tr><tr><td>Vacuum (mm)</td><td>'+[1,2,3,4].map(n=>S['v'+n].toFixed(1)).join('</td><td>')+'</td></tr></table>');break;
+   case 'gparam':form('真空系统 参数',[['gLim','电流最大 (A)',S.gLim],['gDel','延时 (S)',S.gDel],['gStep','降频 (HZ)',S.gStep]],o=>{Object.assign(S,o);render();save();msg('参数 saved');});break;
+  }});
+document.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.dataset.old=e.target.value;});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fileIn'){const f=t.files[0];if(!f)return;f.text().then(x=>{try{apply(JSON.parse(x));render();save();msg('Parameters loaded from '+f.name);}catch(er){msg('Invalid parameter file');}});t.value='';return;}
+  if(t.id==='sel1'||t.id==='sel2'){drawHist();save();return;}
+  if(t.type==='checkbox'||t.tagName==='SELECT'){save();msg((t.closest('label')?t.closest('label').textContent.trim():'Selection')+' → '+(t.type==='checkbox'?(t.checked?'ON':'OFF'):t.value));return;}
+  if(t.tagName!=='INPUT')return;
+  const v=parseFloat(t.value);
+  if(isNaN(v)){t.value=t.dataset.old||'';msg('Invalid value');return;}
+  if(t.dataset.k&&t.dataset.k in S){S[t.dataset.k]=v;const l=keyLoop(t.dataset.k);if(l)arm(l);msg(`${t.dataset.k} = ${v}`);}
+  else if(t.dataset.p){P[t.dataset.p]=v;t.value=fmtP(t.dataset.p,v);msg(`${t.dataset.p} = ${t.value}`);}
+  render();save();});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(e.target.id==='lockpw'){$('[data-act="unlockgo"]').click();return;}if(e.target.classList.contains('mf')){$('[data-act="formok"]').click();return;}e.target.blur();}if(e.key==='Escape'&&!ST.locked)closeModal();});
+document.addEventListener('mousemove',e=>{const t=ROT||TOUCH?null:e.target.closest('[data-tip]'),tip=$('#tip');if(!t){tip.style.display='none';return;}const r=$('#app').getBoundingClientRect(),sx=r.width/1600,sy=r.height/900;
+  tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=((e.clientX-r.left)/sx+12)+'px';tip.style.top=((e.clientY-r.top)/sy-26)+'px';});
+let ROT=false;
+function fit(){const a=$("#app"),de=document.documentElement,W=de.clientWidth||innerWidth,H=de.clientHeight||innerHeight;ROT=H>W*1.1;a.style.left='0px';a.style.top='0px';
+  if(ROT)a.style.transform=`translate(${W}px,0) rotate(90deg) scale(${H/1600},${W/900})`;else a.style.transform=`scale(${W/1600},${H/900})`;}
+function toggleFS(){const d=document;if(!d.fullscreenElement)(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen).call(d.documentElement);else (d.exitFullscreen||d.webkitExitFullscreen).call(d);}
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&e.target.tagName!=='INPUT'&&!e.ctrlKey&&!e.altKey){e.preventDefault();toggleFS();}});
+document.addEventListener('dblclick',e=>{if(e.target.closest('#msgline'))toggleFS();});
+document.addEventListener('fullscreenchange',fit);
+addEventListener('resize',fit);fit();
+
+/* ============================ start ============================ */
+S.bw0=S.bw;S.mp0=S.mp;
+bindParams();
+apply(load());
+for(let i=0;i<120;i++){ST.tr.bw.push(111.27+rnd(0.004));ST.tr.mp.push(3+rnd(0.003));['ash','flow','cons','steam'].forEach(k=>ST.tr[k].push(0));}
+let LIVE=false;const h0=location.hash.slice(1);nav(SCR[h0]?h0:'main',true);LIVE=true;tick();setInterval(tick,TICK);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SCR[h])nav(h);});
+addEventListener('beforeunload',()=>{try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}});
+</script>
+</body>
+</html>
