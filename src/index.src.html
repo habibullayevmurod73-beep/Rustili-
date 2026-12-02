@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="nojs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -81,20 +81,24 @@ svg text{font-family:Arial,sans-serif}
 #tip{position:absolute;z-index:60;background:#ffffe1;border:1px solid #000;font:12px Tahoma;padding:2px 5px;pointer-events:none;display:none}
 @media print{html,body{background:#fff;overflow:visible}#app{transform:scale(.6)!important;left:0!important;top:0!important}#modal{display:none!important}}
 #mfoot .b{position:absolute}
+#njbar{display:none}
+.nojs #njbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#ffe800;color:#000;font:15px -apple-system,Arial,sans-serif;padding:8px 10px;text-align:center}
+#rot,#sx{transform-origin:0 0}
 /*NOJS_SCALE*/
 </style>
 </head>
 <body>
-<!--NOSCRIPT-->
-<div id="app">
+<div id="njbar">&#9888; Bu faqat ko&#39;rinish. Tugmalar ishlashi uchun faylni <b>Safari</b> yoki <b>Chrome</b>da oching: ulashish tugmasi &rarr; &laquo;Safari&#39;da ochish&raquo; / &laquo;Открыть в браузере&raquo;.</div>
+<div id="rot"><div id="sx"><div id="app">
   <div id="screens"><!--SNAP_SCREENS--></div>
   <div id="hdr"><!--SNAP_HDR--></div>
   <div id="modal"><div class="win"><div class="cap" id="mcap"></div><div class="b" style="right:4px;top:3px;width:22px;height:20px" data-act="close">✕</div><div class="body" id="mbody"></div><div id="mfoot"></div><div class="b" style="right:14px;bottom:12px;width:100px;height:28px" data-act="close">Close</div></div></div>
   <div id="lock" style="position:absolute;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(20,20,30,.82);display:none;align-items:center;justify-content:center"><div style="background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;width:420px;padding:0 0 16px"><div style="height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 14px Tahoma;line-height:26px;padding-left:8px">Screen locked — gaoda</div><div style="padding:16px;font:14px Tahoma">Password: <input id="lockpw" type="password" style="width:180px"> <button data-act="unlockgo">Unlock</button><div id="lockerr" style="color:#c00;margin-top:6px"></div><div style="color:#555;font-size:12px;margin-top:6px">(password: gaoda)</div></div></div></div>
   <input type="file" id="fileIn" accept=".json" style="display:none">
   <div id="tip"></div>
-</div>
+</div></div></div>
 <script>
+document.documentElement.className='';
 /* ============================ helpers ============================ */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const box=(x1,y1,x2,y2)=>`left:${x1}px;top:${y1}px;width:${x2-x1}px;height:${y2-y1}px;`;
