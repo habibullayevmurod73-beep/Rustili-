@@ -42,6 +42,11 @@ input.f:focus{background:#fff;color:#000}
 .lev .s{position:absolute;left:50%;margin-left:-2px;width:4px;top:8%;height:70%;background:#111}
 .lev .k{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a9a,#d80000 55%,#6a0000)}
 .lev.on .k{bottom:auto;top:2px;background:radial-gradient(circle at 35% 35%,#d8ffd8,#22c822 55%,#086008)}
+.b.dk2{background:linear-gradient(#5c6070,#262a34);color:#fff;font:13px Arial;border:1px solid;border-color:#9aa0b0 #111 #111 #9aa0b0}
+.lev.lv2{background:#e6e6e6;border:2px solid;border-color:#fafafa #6a6a6a #6a6a6a #fafafa;box-shadow:inset 1px 1px 0 #bbb}
+.lev.lv2 .s{width:6px;margin-left:-3px;top:24%;height:52%;background:#111}
+.lev.lv2 .k{width:15px;height:15px;margin-left:-8px;bottom:18%;box-shadow:2px 2px 0 #222}
+.lev.lv2.on .s{top:28%}.lev.lv2.on .k{top:18%;bottom:auto}
 .tri{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #e41010}
 .hbtn{position:absolute;height:34px;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d2d2d2;font:bold 19px Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111}
 .hbtn.on{background:#5edce2}
@@ -111,6 +116,7 @@ const S={wid:9.0,pos:0,bwMeas:0,moist:0,speed:0,bw:111.27,bwSV:111.00,mp:3.00,mp
   workTime:11491,freq:35.0,enc:0,reelNo:1,
   v1:0.1,v2:104.2,v3:0.2,v4:181.7,bA1:2.9,bP1:50.0,bA2:2.6,bP2:73.0,pt1:3.7,pt2:0.0,tm1:21.0,tm2:22.5,vib1:0.4,vib2:0.5,vib3:0.2,vib4:0.0,
   lvA1:0.3,lvA2:3.1,lvB1:3.4,lvB2:3.0};
+for(const k of ['tot','siz','s3','s2','s1'])S[k+'MV0']=S[k+'MV'];
 const ST={lev:{bw:false,mp:true,scan:false,loop:false,flowT:false,flowB:false,flowC:false,heat:false,pAM:true,pM:false},
   rad:true,dir:1,running:false,motors:{},prof:new Array(30).fill(null),prof2:new Array(30).fill(null),tr:{bw:[],mp:[],ash:[],flow:[],cons:[],steam:[]}};
 
@@ -463,17 +469,19 @@ function scrFlow(){
 /* ============================ STEAM ============================ */
 function scrSteam(){
   const D={18:[317,445],17:[375,395],16:[421,445],15:[482,395],14:[533,445],13:[589,395],12:[729,445],11:[777,395],10:[830,445],9:[881,395],8:[937,445],7:[987,395],6:[1063,445],5:[1118,395],4:[1165,445],3:[1222,395],2:[1307,445],1:[1362,395]};
-  const dry=(n,[x,y])=>`<g transform="translate(${x},${y})"><circle r="27" fill="none" stroke="#111" stroke-width="1.8"/><circle r="10" fill="none" stroke="#222" stroke-width="1.2"/><circle r="4" fill="none" stroke="#222"/>
-     <path d="M-2 -10 v-8 h4 v8 M-6 -4 a7 7 0 0 1 12 0" fill="none" stroke="#222" stroke-width="1.2"/><path d="M0 10 v6 M-3 16 h6" stroke="#222" stroke-width="1.4"/><text x="9" y="-10" font-size="12">${n}</text></g>`;
-  const ctlv=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-8 -6 L8 6 V-6 L-8 6z" fill="#fff" stroke="#444" stroke-width="1.2"/><circle cx="0" cy="-14" r="8" fill="#f4f4f4" stroke="#666"/><line x1="0" y1="-6" x2="0" y2="0" stroke="#444"/></g>`;
-  const sep=(n,x1,y1,x2,y2,dx1,dy1,dx2,dy2,k)=>`<path d="M${x1} ${y1+12} Q${(x1+x2)/2} ${y1-8} ${x2} ${y1+12} V${y2-12} Q${(x1+x2)/2} ${y2+8} ${x1} ${y2-12}z" fill="url(#brass)" stroke="#5a4a00"/>
-     <text x="${(x1+x2)/2}" y="${y1+12}" text-anchor="middle" font-size="12" font-weight="bold" font-style="italic">${n}#</text>
-     <rect x="${dx1}" y="${dy1}" width="${dx2-dx1}" height="${dy2-dy1}" fill="#f8f8f8" stroke="#999"/><text x="${(dx1+dx2)/2}" y="${dy2-7}" text-anchor="middle" font-size="18" fill="#10206a" id="${k}"></text><text x="${dx2+2}" y="${dy1+18}" font-size="12">%</text>`;
-  const drain=(x,y)=>`<path d="M${x} ${y-30} V${y}" stroke="#1c2ee0" stroke-width="2"/><path d="M${x-15} ${y-6} V${y+8} H${x+15} V${y-6}" stroke="#1c2ee0" stroke-width="2" fill="none"/><path d="M${x-4} ${y-2} l4 6 4-6" stroke="#1c2ee0" fill="none"/>`;
+  const dry=(n,[x,y])=>`<g transform="translate(${x},${y})"><circle r="27" fill="none" stroke="#111" stroke-width="2"/><circle r="9" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="1" cy="1" r="3.5" fill="none" stroke="#222"/>
+     <path d="M-2 -22 V-2 M2 2 L8 18" stroke="#222" stroke-width="1.1"/><rect x="-4.5" y="-17" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><rect x="5" y="9" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><text x="9" y="-8" font-size="13" fill="#10103a">${n}</text></g>`;
+  const ctlv=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-8 -6 L8 6 V-6 L-8 6z" fill="#fff" stroke="#444" stroke-width="1.2"/><circle cx="0" cy="-14" r="8" fill="url(#vball2)" stroke="#666"/><line x1="0" y1="-6" x2="0" y2="0" stroke="#444"/></g>`;
+  const sep=(n,x1,y1,x2,y2,dx1,dy1,dx2,dy2,k)=>{const cx=(x1+x2)/2,rx=(x2-x1)/2;return `<path d="M${x1} ${y1+10} A${rx} 10 0 0 1 ${x2} ${y1+10} V${y2-10} A${rx} 10 0 0 1 ${x1} ${y2-10}z" fill="url(#brass)" stroke="#4a3a00" stroke-width="1.2"/>
+     <path d="M${x1} ${y1+10} A${rx} 10 0 0 0 ${x2} ${y1+10} M${x1} ${y2-10} A${rx} 10 0 0 0 ${x2} ${y2-10}" fill="none" stroke="#4a3a00" stroke-width="1"/>
+     <text x="${cx}" y="${y1+13}" text-anchor="middle" font-size="13" font-weight="bold" font-style="italic">${n}#</text>
+     <rect x="${dx1-1}" y="${dy1-2}" width="${dx2-dx1+4}" height="${dy2-dy1+4}" fill="#cacaca" stroke="#f4f4f4" stroke-width="2"/><rect x="${dx1}" y="${dy1-1}" width="${dx2-dx1+2}" height="${dy2-dy1+2}" fill="none" stroke="#888"/>
+     <text x="${(dx1+dx2)/2+1}" y="${dy2-6}" text-anchor="middle" font-size="21" fill="#141432" id="${k}"></text><text x="${dx2+6}" y="${dy1+17}" font-size="14">%</text>`;};
+  const drain=(x,y)=>`<path d="M${x} ${y-60} V${y}" stroke="#1c2ee0" stroke-width="2"/><path d="M${x-4} ${y-3} l4 7 4 -7z" fill="#1c2ee0"/><path d="M${x-17} ${y-7} h7 v18 h20 v-18 h7" stroke="#6a2a50" stroke-width="2" fill="none"/>`;
   let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
     <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset=".55" stop-color="#e0d050"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
     <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
-    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e5a5a"/><stop offset=".35" stop-color="#9ad6d2"/><stop offset=".55" stop-color="#5aa6a2"/><stop offset="1" stop-color="#174848"/></linearGradient></defs>
+    <linearGradient id="pipeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#888"/><stop offset=".45" stop-color="#f6f6f6"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="pumpb" cx=".4" cy=".35"><stop offset="0" stop-color="#d8e8e4"/><stop offset=".6" stop-color="#8eb0aa"/><stop offset="1" stop-color="#4a6a66"/></radialGradient><radialGradient id="vball2" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#dcecf4"/><stop offset="1" stop-color="#9ab"/></radialGradient><radialGradient id="vball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb" stop-opacity=".6"/></radialGradient><linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e5a5a"/><stop offset=".35" stop-color="#9ad6d2"/><stop offset=".55" stop-color="#5aa6a2"/><stop offset="1" stop-color="#174848"/></linearGradient></defs>
    <g stroke="#e81414" stroke-width="2" fill="none">
      <path d="M88 193 H395 V222"/><path d="M395 238 V272"/>
      <path d="M440 186 H1330"/><path d="M440 186 V340"/><path d="M540 186 V340"/><path d="M586 186 V252"/><path d="M586 288 V368"/><path d="M880 186 V340"/><path d="M1128 186 V250"/><path d="M1128 285 V340"/><path d="M1330 186 V340"/>
@@ -481,11 +489,11 @@ function scrSteam(){
   Object.values(D).forEach(([x,y])=>{const hy=x<560?342:x<1010?343:x<1240?342:340;if(x!==589)s+=`<path d="M${x} ${hy} V${y-28}"/>`;});
   s+=`</g><g stroke="#e81414" fill="#e81414">${Object.values(D).map(([x,y])=>`<path d="M${x-4} ${y-34} l4 6 4-6z"/>`).join('')}</g>
    <g stroke="#84f070" stroke-width="2" fill="none"><path d="M285 500 H565"/><path d="M723 500 H1003"/><path d="M1055 500 H1230"/><path d="M1280 500 H1375"/>`;
-  Object.values(D).forEach(([x,y])=>s+=`<path d="M${x} ${y+27} V500"/>`);
-  s+=`<path d="M476 500 V548 H455 V800 H230 V700"/><path d="M500 500 V640 H540"/><path d="M913 500 V545 H825 V632 H862"/><path d="M1145 500 V625 H1232"/><path d="M1340 500 V540 H1490 V690 H1465"/></g>
-   <g stroke="#1c2ee0" stroke-width="2" fill="none"><path d="M218 812 H1460 V672"/><path d="M240 675 H295"/><path d="M370 676 H425"/><path d="M608 680 H785 V795 H1160 V670 H1232"/><path d="M930 670 H1160"/><path d="M1300 670 H1460"/><path d="M218 812 V715"/></g>
+  Object.values(D).forEach(([x,y])=>s+=`<path d="M${x} ${y+27} V494"/><path d="M${x-4} ${492} l4 7 4 -7z" fill="#84f070" stroke="none"/>`);
+  s+=`<path d="M476 500 V552 H452 V797 H230 V722"/><path d="M500 500 V640 H540"/><path d="M913 500 V545 H825 V632 H862"/><path d="M1145 500 V625 H1232"/><path d="M1340 500 V540 H1490 V690 H1465"/></g>
+   <g stroke="#1c2ee0" stroke-width="2" fill="none"><path d="M218 813 H1460 V672"/><path d="M608 680 H785 V795 H1160 V670 H1232"/><path d="M930 670 H1160"/><path d="M1300 670 H1460"/><path d="M218 813 V714"/></g>
    <g stroke="#d040e0" stroke-width="2" fill="none"><path d="M575 612 V585 H620 V270 H594"/><path d="M895 600 V530 H1010 V278 H1120"/><path d="M1270 603 V308 H1308 V325"/></g>
-   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M240 660 H398"/><path d="M314 260 V225 H372"/><path d="M490 300 V252 H520"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
+   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M230 661 H391"/><path d="M314 260 V225 H372"/><path d="M490 300 V252 H520"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
    <rect x="580" y="252" width="11" height="36" fill="#fff" stroke="#999"/><rect x="1120" y="250" width="11" height="35" fill="#fff" stroke="#999"/>
    <rect x="270" y="268" width="200" height="52" rx="22" fill="url(#teal)" stroke="#174848"/><rect x="268" y="276" width="6" height="36" fill="#1e5a5a"/><rect x="466" y="276" width="6" height="36" fill="#1e5a5a"/>
    <path d="M306 268 v-8 h20 v8 M352 268 v-6 h14 v6 M430 268 v-8 h16 v8" fill="#1e5a5a" stroke="#174848"/><path d="M300 318 l-6 10 h24 l-6 -10 M440 318 l-6 10 h24 l-6 -10" fill="#174848"/>
@@ -493,24 +501,40 @@ function scrSteam(){
    <circle cx="661" cy="413" r="16" fill="#f8f8f8" stroke="#ccc"/><circle cx="645" cy="445" r="16" fill="#f8f8f8" stroke="#ccc"/>
    ${ctlv(390,230)}${ctlv(536,252)}`;
   Object.entries(D).forEach(([n,p])=>s+=dry(n,p));
-  s+=sep(3,540,612,608,716,545,648,590,676,'sep3')+sep(2,862,600,930,705,867,637,922,664,'sep2')+sep(1,1232,603,1300,708,1237,638,1292,665,'sep1');
-  s+=`<rect x="112" y="645" width="124" height="70" rx="10" fill="url(#brassV)" stroke="#5a4a00"/><path d="M114 650 q-8 15 0 60 M234 650 q8 15 0 60" stroke="#5a4a00" stroke-width="5" fill="none"/><rect x="145" y="660" width="55" height="30" fill="#f8f8f8" stroke="#999"/><text x="172" y="682" text-anchor="middle" font-size="18" fill="#10206a" id="t4txt"></text><text x="202" y="680" font-size="12">%</text><text x="198" y="658" font-size="11" font-style="italic" font-weight="bold">4#</text>
-   <g transform="translate(332,688)" class="clk" data-act="pump4:t"><ellipse cx="-12" cy="0" rx="26" ry="9" fill="#58a898" stroke="#244"/><rect x="10" y="-6" width="28" height="12" fill="#cfcfcf" stroke="#555"/><circle cx="3" cy="0" r="10" fill="#28e028" stroke="#064" id="p4c"/><text x="3" y="4" text-anchor="middle" font-size="11" font-style="italic">as</text></g>
+  s+=sep(3,539,607,608,717,546,645,598,675,'sep3')+sep(2,862,600,931,706,867,637,922,666,'sep2')+sep(1,1232,603,1301,710,1237,638,1292,668,'sep1');
+  s+=`<g>
+    <path d="M118 642 H232 Q244 642 244 679 Q244 716 232 716 H118 Q106 716 106 679 Q106 642 118 642z" fill="url(#brassV)" stroke="#4a3a00" stroke-width="1.2"/>
+    <path d="M125 643 V715 M226 643 V715" stroke="#4a3a00" stroke-width="1.3"/>
+    <path d="M118 642 Q106 642 106 679 Q106 716 118 716" fill="none" stroke="#f4ee9a" stroke-width="1" opacity=".6"/>
+    <rect x="145" y="659" width="54" height="33" fill="#c8c8c8" stroke="#f2f2f2" stroke-width="2"/><rect x="146" y="660" width="52" height="31" fill="none" stroke="#888" stroke-width="1"/>
+    <text x="172" y="683" text-anchor="middle" font-size="21" fill="#141432" id="t4txt"></text><text x="202" y="682" font-size="14">%</text>
+    <text x="207" y="658" text-anchor="middle" font-size="12" font-weight="bold" font-style="italic">4#</text></g>
+   <g class="clk" data-act="pump4:t">
+    <rect x="296" y="684" width="30" height="7" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/><rect x="295" y="681" width="4" height="13" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/>
+    <ellipse cx="327" cy="688" rx="23" ry="16" fill="url(#pumpb)" stroke="#2a4a48" stroke-width="1"/>
+    <rect x="336" y="671" width="30" height="7" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/><rect x="364" y="668" width="4" height="13" fill="url(#pipeg)" stroke="#555" stroke-width=".8"/>
+    <rect x="325" y="677" width="24" height="18" rx="4" fill="#28e028" stroke="#1a7a1a" id="p4c"/><text x="337" y="691" text-anchor="middle" font-size="13" fill="#0a2a0a">as</text></g>
+   <g transform="translate(398,661)"><circle r="8" fill="#f4f4f4" stroke="#777"/><circle r="8" fill="url(#vball)"/><path d="M-10 9 L10 19 V9 L-10 19z" fill="#f4f4f4" stroke="#666" stroke-width="1.2"/><line x1="0" y1="8" x2="0" y2="14" stroke="#666"/></g>
+   <path d="M371 676 H427" stroke="#1c2ee0" stroke-width="2"/><path d="M432 676 l-7 -4 v8z" fill="#1c2ee0"/>
+   <path d="M241 690 H296" stroke="#1c2ee0" stroke-width="2"/>
+   <path d="M172 716 V776" stroke="#1c2ee0" stroke-width="2"/><path d="M168 773 l4 7 4 -7z" fill="#1c2ee0"/>
+   <path d="M155 771 h7 v18 h21 v-18 h7" stroke="#6a2a50" stroke-width="2" fill="none"/>
+   <circle cx="218" cy="714" r="2.5" fill="#1c2ee0"/><path d="M226 724 l4 -8 4 8z" fill="#7cf07c"/>
    ${ctlv(398,668)}${ctlv(760,666)}${ctlv(1082,660)}${ctlv(1427,662)}
-   <g fill="#1c2ee0"><path d="M425 676 l-6 -4 v8z"/><path d="M790 680 l-6 -4 v8z"/><path d="M1460 676 l-4 -6 h8z"/></g>
-   ${drain(172,778)}${drain(570,776)}${drain(902,773)}${drain(1268,773)}
+   <g fill="#1c2ee0"><path d="M790 680 l-6 -4 v8z"/><path d="M1460 676 l-4 -6 h8z"/></g>
+   ${drain(570,776)}${drain(902,773)}${drain(1268,773)}
   </svg>`;
   const pid=(k,mv,auto,sv,pm,pos,lbl)=>(lbl?T(lbl[0],lbl[1],lbl[2],'font:bold 14px Arial'):'')+T(mv[0]-3,(mv[1]+mv[3])/2,'MV','font-size:16px','r')
-     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:21px')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
-     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2).replace('class="f w"','class="f w" style0').replace('style0 style="','style="font-size:21px;')+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
-     +T(pos[0],pos[1],'POS.','font-size:10px')+`<div class="t" style="left:${pos[0]+35}px;top:${pos[1]}px;transform:translateY(-50%);font-size:14px" data-k="${k}Pos" data-d="${k=='s1'||k=='siz'?1:2}"></div>`+T(pos[0]+82,pos[1]-2,'%','font-size:11px');
+     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:20px;padding-left:2px;letter-spacing:-.5px')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
+     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2).replace('class="f w"','class="f w" style0').replace('style0 style="','style="font-size:20px;padding-left:2px;letter-spacing:-.5px;')+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
+     +T(pos[0],pos[1],'POS.','font-size:10px')+`<div class="t" style="left:${pos[0]+35}px;top:${pos[1]}px;transform:translateY(-50%);font:bold 14px Arial" data-k="${k}Pos" data-d="${k=='s1'||k=='siz'?1:2}"></div>`+T(pos[0]+82,pos[1]-2,'%','font-size:11px');
   s+=pid('tot',[128,249,188,273],[196,252,246,271],[128,284,188,308],[190,225,230,262],[103,324],[113,231,'Total steam pressure']);
-  s+=pid('siz',[652,227,705,251],[716,229,773,249],[652,261,705,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
-  s+=pid('s3',[672,555,713,578],[737,556,795,573],[672,597,725,621],[728,765,768,803],[648,636]);
-  s+=pid('s2',[982,549,1037,572],[1048,551,1107,568],[982,592,1037,615],[1040,1077,1080,1115],[957,631]);
-  s+=pid('s1',[1348,555,1403,578],[1415,555,1473,572],[1348,597,1403,620],[1405,1442,1446,1482],[1325,635]);
-  s+=B(284,707,323,731,'start','dk','data-act="pump4:1"','font-size:11px')+B(344,707,383,731,'stop','dk','data-act="pump4:0"','font-size:11px')
-    +T(276,758,'A','font-size:11px')+`<div class="a dn" style="${box(289,737,321,797)}background:#f4f4f4"></div>`+LEV(292,740,318,794,'pAM')+T(340,758,'M','font-size:11px')+`<div class="a dn" style="${box(352,737,384,797)}background:#f4f4f4"></div>`+LEV(355,740,381,794,'pM');
+  s+=pid('siz',[652,227,712,251],[716,229,773,249],[652,261,712,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
+  s+=pid('s3',[672,555,726,578],[737,556,795,573],[672,597,726,621],[728,765,768,803],[648,636]);
+  s+=pid('s2',[982,549,1038,572],[1048,551,1107,568],[982,592,1038,615],[1040,1077,1080,1115],[957,631]);
+  s+=pid('s1',[1348,555,1404,578],[1415,555,1473,572],[1348,597,1404,620],[1405,1442,1446,1482],[1325,635]);
+  s+=B(285,705,324,731,'start','dk2','data-act="pump4:1"')+B(346,705,385,731,'stop','dk2','data-act="pump4:0"')
+    +T(276,757,'A','font-size:12px;color:#333')+LEV(290,734,318,797,'pAM').replace('class="lev"','class="lev lv2"')+T(339,757,'M','font-size:12px;color:#333')+LEV(354,734,382,797,'pM').replace('class="lev"','class="lev lv2"');
   return s;
 }
 
@@ -726,8 +750,8 @@ function tick(){
   if(ST.lev.scan){S.pos+=ST.dir*S.freq*1.6;if(S.pos>=3800){S.pos=3800;ST.dir=-1}if(S.pos<=300){S.pos=300;ST.dir=1}S.enc=(S.pos-300)/0.75;
     const i=Math.max(0,Math.min(29,Math.round((S.pos-100)/100)));ST.prof[i]=S.bw+rnd(0.25);ST.prof2[i]=S.mp+rnd(0.05);}
   const pv=ST.prof.filter(v=>v!=null);if(pv.length){S.avg=pv.reduce((a,b)=>a+b,0)/pv.length;S.pmax=Math.max(...pv);S.pmin=Math.min(...pv);S.pstd=Math.sqrt(pv.reduce((a,b)=>a+(b-S.avg)**2,0)/pv.length);}else S.avg=S.bw;
-  for(const k of ['tot','siz','s3','s2','s1']){if(S[k+'Mode']==='Auto'){const e=S[k+'SV']-S[k+'MV'];S[k+'Pos']=Math.max(0,Math.min(110,S[k+'Pos']+e*0.01));}S[k+'MV']+=rnd(0.05);}
-  S.pic+=(S.picMode==='Auto'?(S.picSV+0.16-S.pic)*0.2:0)+rnd(0.03);S.t4=Math.max(0,Math.min(100,S.t4+rnd(0.15)));
+  for(const k of ['tot','siz','s3','s2','s1']){S[k+'MV']=S[k+'MV0']+rnd(0.04);}
+  S.pic+=(S.picMode==='Auto'?(S.picSV+0.16-S.pic)*0.2:0)+rnd(0.03);S.t4=77.25+rnd(0.04);
   S.bwCur=15.5229+rnd(0.002);S.moiCur=4.0282+rnd(0.0004);S.sTemp=18.2018+rnd(0.008);S.mixSig=3.98+rnd(0.004);S.chestSig=3.99+rnd(0.004);S.calVal=-31.0386+rnd(0.04);S.xmid=-0.0674+rnd(0.0004);
   ['v1','v2','v3','v4'].forEach((k,j)=>{const on=ST.motors['vm'+(j+1)]!==false;S[k]=Math.max(0,on?[0.1,104.2,0.2,181.7][j]+rnd([0.05,1.2,0.05,1.2][j]):S[k]*0.8)});
   S.bA1=ST.motors.b1!==false?2.9+rnd(0.05):0;S.bA2=ST.motors.b2!==false?2.6+rnd(0.05):0;S.vib1=0.4+rnd(0.04);S.vib2=0.5+rnd(0.04);S.vib3=0.2+rnd(0.04);S.vib4=Math.abs(rnd(0.03));
