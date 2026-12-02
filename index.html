@@ -15,29 +15,29 @@ html,body{margin:0;height:100%;background:#1e1e1e;overflow:hidden}
 .dn{border:2px solid;border-color:#8a8a8a #f4f4f4 #f4f4f4 #8a8a8a}
 .grp{position:absolute;border:2px solid;border-color:#f6f6f6 #9a9a9a #9a9a9a #f6f6f6}
 .grp.in{border-color:#9a9a9a #f6f6f6 #f6f6f6 #9a9a9a}
-.f{position:absolute;border:1px solid;border-color:#8c8c8c #fbfbfb #fbfbfb #8c8c8c;box-shadow:inset 1px 1px 0 #b4b4b4;background:#e4e4e4;
+.f{position:absolute;border:2px solid;border-color:#f6f6f6;box-shadow:inset 1px 1px 0 #8e8e8e,inset -1px -1px 0 #9e9e9e;background:#c2c2c8;
   color:#0a0a78;font:bold 14px Arial,sans-serif;text-align:center;outline:none;padding:0 2px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
 input.f{display:block}
 input.f:focus{background:#fff;color:#000}
-.f.w{background:#f2f2f2}
-.f.l{background:#dcdcec}
+.f.w{background:#d2d2d4;justify-content:flex-start;text-align:left;font:19px Arial,sans-serif;color:#0c0c50;padding-left:3px;}
+.f.l{color:#0c0c60}
 .f.red{background:#e01818;color:#fff}
 .f.yel{background:#f4f000;color:#000}
-.f.big{font-size:30px;background:#efefef;color:#0a0a6e}
+.f.big{font:bold 34px Arial,sans-serif;background:#d4d4d6;color:#0a0a3c;justify-content:flex-start;padding-left:4px;border-color:#7c7c7c #fff #fff #7c7c7c}
 .b{position:absolute;border:2px solid;border-color:#fbfbfb #777 #777 #fbfbfb;background:#d6d6d6;font:14px "Segoe UI",Calibri,Arial;color:#111;cursor:pointer;padding:0;
   display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
 .b:active,.b.pr{border-color:#777 #fbfbfb #fbfbfb #777}
 .b.cy{background:#62e0e4}
-.b.mode{font:bold 12px "Courier New",monospace;background:#dcdcdc}
-.b.mode.cy{background:#62e0e4}
+.b.mode{font:bold 14px "Courier New",monospace;background:repeating-conic-gradient(#cfcfcf 0 25%,#ececec 0 50%) 0 0/2px 2px;border:1px solid #333;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #888}
+
 .b.pm{background:#3c3c48;color:#fff;font:bold 12px Arial;border-color:#888 #222 #222 #888}
 .b.dk{background:linear-gradient(#5a5a68,#2e2e38);color:#fff}
 .b.doc{background:#b8d4f2;border-color:#e8f2ff #8aa8c8 #8aa8c8 #e8f2ff;font-size:16px}
 .b.yel{background:#f2ee00;font:bold 16px "Courier New",monospace}
 .b.grn{background:#30e030}
 .b.cn{font:12px "SimSun","Microsoft YaHei",sans-serif}
-.led{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffb0b0 0,#e81010 45%,#7a0000 100%)}
-.led.on{background:radial-gradient(circle at 38% 35%,#e0ffe0 0,#28e028 45%,#0a6a0a 100%)}
+.led{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff 0,#ffc0c0 12%,#e81818 38%,#b80000 75%,#7a0000 100%);box-shadow:0 0 1px #400}
+.led.on{background:radial-gradient(circle at 40% 30%,#fff 0,#d8ffc8 12%,#5cf03c 38%,#20b020 75%,#0a6a0a 100%);box-shadow:0 0 1px #040}
 .lev{position:absolute;background:#f4f4f4;border:2px solid;border-color:#8a8a8a #fafafa #fafafa #8a8a8a;cursor:pointer}
 .lev .s{position:absolute;left:50%;margin-left:-2px;width:4px;top:8%;height:70%;background:#111}
 .lev .k{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a9a,#d80000 55%,#6a0000)}
@@ -206,15 +206,15 @@ function header(gd){
 /* ============================ MAIN ============================ */
 function scrMain(){
   let h='';
-  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div>`+T(158,174,'mm','font-size:11px');
-  h+=G(195,153,384,186)+T(278,168,'Positio','font-size:17px','r')+`<div class="f" style="${box(278,157,380,183)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="pos" data-d="1" data-s="1"></span></div>`+T(354,174,'mm','font-size:11px');
-  h+=G(403,155,600,188)+T(408,171,'Basis Weight','font-size:17px;color:#d01818')+`<div class="f" style="${box(513,158,598,186)}justify-content:flex-start;font-size:17px;color:#d01818;background:#cfcfcf"><span data-k="bwMeas" data-d="2" data-s="1"></span></div>`+T(589,175,'g','font-size:11px');
-  h+=G(610,156,795,190)+T(621,173,'Moisture','font-size:17px;color:#d01818')+`<div class="f" style="${box(697,160,793,188)}justify-content:flex-start;font-size:17px;color:#d01818;background:#cfcfcf"><span data-k="moist" data-d="2" data-s="1"></span></div>`+T(768,177,'%','font-size:11px');
-  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font-size:17px;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div>`+T(964,177,'m/min','font-size:11px');
+  h+=G(5,153,192,186)+T(80,170,'Wid','font-size:17px','r')+`<div class="f" style="${box(80,157,186,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="wid" data-d="1" data-s="1"></span></div>`+T(158,174,'mm','font-size:11px');
+  h+=G(195,153,384,186)+T(278,168,'Positio','font-size:17px','r')+`<div class="f" style="${box(278,157,380,183)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="pos" data-d="1" data-s="1"></span></div>`+T(354,174,'mm','font-size:11px');
+  h+=G(403,155,600,188)+T(408,171,'Basis Weight','font-size:17px;color:#d01818')+`<div class="f" style="${box(513,158,598,186)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="bwMeas" data-d="2" data-s="1"></span></div>`+T(589,175,'g','font-size:11px');
+  h+=G(610,156,795,190)+T(621,173,'Moisture','font-size:17px;color:#d01818')+`<div class="f" style="${box(697,160,793,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;color:#c01818;background:#cfcfcf"><span data-k="moist" data-d="2" data-s="1"></span></div>`+T(768,177,'%','font-size:11px');
+  h+=G(810,156,1007,190)+T(820,173,'PM Speed','font-size:17px')+`<div class="f" style="${box(905,160,1005,188)}justify-content:flex-start;font:500 21px Arial;color:#101030;background:#cfcfcf"><span data-k="speed" data-d="1"></span></div>`+T(964,177,'m/min','font-size:11px');
   h+=T(15,193,'Diver','font-size:12px;color:#444')+T(53,193,'300','font-size:12px')+`<div class="a up" style="${box(82,187,95,199)}font-size:9px;line-height:8px;text-align:center">&lsaquo;</div>`
     +`<div class="a" style="${box(95,188,916,198)}background:#dcdcdc;border:1px solid #aaa"><div id="scanThumb" class="a up" style="top:-1px;width:14px;height:10px;background:#c8c8c8"></div></div>`
     +T(909,197,'&rsaquo;','font-size:12px')+T(920,200,'3800','font-size:12px')+T(958,200,'Operation','font-size:11px;color:#444');
-  h+=G(0,205,322,283)+T(3,228,'BW Control','font:bold 17px Arial;color:#10106a')+R(105,210,232,248,'bw',2,'big',1)
+  h+=G(0,205,322,283)+T(3,228,'BW Control','font:bold 18px Arial;color:#0a0a3a')+R(105,210,232,248,'bw',2,'big',1)
     +T(52,263,'SV','font-size:17px')+F(105,251,188,277,'111.00','w','bwSV')+T(190,266,'g/m2','font-size:11px')
     +LEV(243,207,278,277,'bw')+T(282,219,'BW.A','font-size:11px')+T(282,268,'BW.M','font-size:11px');
   h+=G(322,205,670,283)+T(365,221,'bottom FIC','font:bold 13px Arial')+R(450,210,532,236,'bFicVal',2,'w','','font-size:17px;justify-content:flex-start')
@@ -226,7 +226,7 @@ function scrMain(){
   h+=`<svg id="chBW" class="a" style="left:0;top:290px" width="1010" height="240"></svg>`;
   h+=T(193,538,'平均值 <span data-k="avg" data-d="2" style="font:11px SimSun,serif"></span>','font-size:12px;color:#1428d0')+T(399,536,'最大值 <span style="font:11px SimSun,serif" data-k="pmax" data-d="2"></span>','font-size:12px;color:#1428d0')
     +T(602,535,'最小值 <span style="font:11px SimSun,serif" data-k="pmin" data-d="2"></span>','font-size:12px;color:#1428d0')+T(800,534,'均方差 <span style="font:11px SimSun,serif" data-k="pstd" data-d="2"></span>','font-size:12px;color:#1428d0');
-  h+=G(8,552,325,630)+T(14,583,'MP Control','font:bold 17px Arial;color:#10106a')+R(113,562,235,598,'mp',2,'big',1)+T(60,612,'SV','font-size:17px')+F(113,600,193,624,'7.00','w','mpSV')+T(205,614,'%','font-size:11px')
+  h+=G(8,552,325,630)+T(14,583,'MP Control','font:bold 18px Arial;color:#0a0a3a')+R(113,562,235,598,'mp',2,'big',1)+T(60,612,'SV','font-size:17px')+F(113,600,193,624,'7.00','w','mpSV')+T(205,614,'%','font-size:11px')
     +LEV(258,562,286,622,'mp')+T(288,572,'MP.A','font-size:11px')+T(288,614,'MP.M','font-size:11px');
   h+=G(330,552,540,628)+T(343,569,'PIC Control','font:13px Arial')+R(417,556,473,582,'pic',2,'w','','font-size:18px')+MODE(481,560,533,578,'picMode')
     +T(338,607,'POS.<b>46.0</b>&nbsp; %','font-size:8px')+F(417,592,473,617,'30.00','w','picSV')+PM(492,593,512,617,516,536,'picSV',0.5);
@@ -257,12 +257,12 @@ const TRCFG={bw:[111.20,111.35,0.05,2],mp:[2.90,3.10,0.05,2],ash:[0,10,2.5,1],fl
 /* ============================ CONTROL.PARAM ============================ */
 function scrCtrl(){
   let h=G(5,150,125,462)+`<div class="a up" style="${box(10,185,110,420)}background:#cfcfcf"></div>`+T(60,278,'Control','font-size:16px','c')+T(60,300,'Parameter','font-size:16px','c')+T(60,323,'Setting','font-size:16px','c');
-  h+=G(125,150,1590,272)+T(131,166,'Control Parameter Setting-Loop','font-size:18px');
+  h+=G(125,150,1590,272)+T(131,166,'Control Parameter Setting-Loop','font-size:19px');
   const cx=[278,376,472,570,666,767,865,968,1070,1175,1277,1380],hd=['I','P','D','Sampling','Accuracy','W','Contr.Max.','Contr.Min.','SV Step','Polarity','PID result','Offset'];
   hd.forEach((t,i)=>h+=T(cx[i],i<3?189:192,t,'font-size:16px','c'));
   const r1=[['BW',207,['10.0','20.0','1.0','3.0','0.02','50.0','10.0','-10.0','0.05000','positive','0.0000','-80.0000']],['MP',239,['10.0','20.0','0.0','3.0','0.50','50.0','10.0','-10.0','0.05000','negative','0.0000','7.0000']]];
   r1.forEach(([n,y,v])=>{h+=T(225,y+9,n,'font-size:15px','r');v.forEach((x,i)=>h+=i==9?B(cx[i]-41,y-1,cx[i]+41,y+24,x,'','data-act="pol"','font-size:15px'):F(cx[i]-42,y,cx[i]+42,y+25,x));});
-  h+=G(125,272,1228,462)+T(140,289,'Control Parameter Setting-Each Valve','font-size:18px');
+  h+=G(125,272,1228,462)+T(140,289,'Control Parameter Setting-Each Valve','font-size:19px');
   const c2=[277,375,472,568,666,765,865,967,1068,1172],h2=['I','P','D','Sampling','Accuracy','W','SV Step','Polarity','PID result','Offset'];
   h2.forEach((t,i)=>h+=T(c2[i],i<3?305:310,t,'font-size:16px','c'));
   [['CIC',325,['8.0','20.0','0.0','4.0','0.05','100.0','0.05000','negative','0.0000','0.0000']],['FIC',368,['5.0','15.0','0.0','3.0','0.02','20.0','0.05000','positive','0.0000','4.0000']],['PIC',412,['10.0','20.0','0.0','3.0','0.02','80.0','0.05000','positive','6.9395','0.1257']]]
@@ -342,7 +342,7 @@ function scrSens(){
 function scrHist(){
   const tb=(y)=>{let s=`<div class="a" style="${box(252,y,1588,y+24)}background:#ececec;border-bottom:1px solid #999"></div>`;
     const ic=['?','▤','⏮','⏪','⏩','⏭','🔍','✥','↕','1:1','📈','◷','⛔','✲','▣','▨'],xs=[267,288,313,334,355,374,401,421,441,460,481,501,527,553,573,593],act={2:'hshift:-60',3:'hshift:-10',4:'hshift:10',5:'hshift:60',12:'hstop'};
-    ic.forEach((c,i)=>s+=`<div class="t clk" style="left:${xs[i]}px;top:${y+12}px;transform:translate(-50%,-50%);font-size:${i==9?9:12}px;${i==12?'color:#d00;':''}${i==13?'background:#9ac;':''}" ${act[i]?`data-act="${act[i]}"`:''}>${c}</div>`);return s;};
+    ic.forEach((c,i)=>s+=`<div class="t clk" style="left:${xs[i]}px;top:${y+12}px;transform:translate(-50%,-50%);font-size:${i==9?9:12}px;${i==12?'':'filter:grayscale(1) brightness(.55);'}${i==13?'background:#9ac;padding:1px;':''}" ${act[i]?`data-act="${act[i]}"`:''}>${c}</div>`);return s;};
   let h=`<div class="a" style="${box(0,150,248,525)}background:#bdbdbd"></div><div class="a" style="${box(0,527,248,835)}background:#bdbdbd"></div>`;
   h+=`<div class="a up" style="${box(8,265,233,380)}background:#a8a8a8;border-color:#fafafa #888 #888 #fafafa"></div>`+T(120,290,'Date 1','font-size:18px','c')
     +`<select id="sel1" class="f yel" style="${box(30,317,213,348)}font:bold 15px Arial;text-align-last:center"><option>BW Curve</option><option>MP Curve</option><option>Steam Curve</option></select>`;
@@ -357,7 +357,7 @@ function scrHist(){
 /* ============================ REPORT ============================ */
 function scrRep(){
   let h=T(808,245,'Reel report data','font-size:29px','c')+G(20,290,1577,474);
-  h+=T(30,338,'Shift NO.','font-size:18px')+`<select class="f yel" style="${box(112,325,240,352)}font:bold 15px 'Courier New'"><option>First Group</option><option>Second Group</option><option>Third Group</option></select>`;
+  h+=T(30,338,'Shift NO.','font-size:18px')+`<select class="f yel" style="${box(112,325,240,352)}font:bold 16px 'Courier New';appearance:none;-webkit-appearance:none;padding-left:4px"><option>First Group</option><option>Second Group</option><option>Third Group</option></select>`;
   h+=T(110,396,'Reel NO.','font-size:18px','r')+R(113,377,240,407,'reelNo',0,'l');
   const LBL=(xr,y,t)=>T(xr,y,t,'font-size:18px','r');
   h+=LBL(395,335,'Machine speed')+R(405,323,528,354,'speed',2,'l')+LBL(640,337,'Reel weight')+V(646,325,768,355,'0.00','l')+LBL(897,340,'Average BW')+V(905,325,1027,355,'0.00','l')
@@ -382,12 +382,12 @@ function scrInfo(){
   const dashes=(x,y,w)=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const xx=x+14+c*(w-28)/5+(r%2?10:0);s+=`<rect x="${xx}" y="${y+13+r*12}" width="${(w-28)/5-12}" height="3" fill="#222"/>`;}return s;};
   h+=`<svg class="a" style="left:0;top:0" width="1600" height="900">
    <defs>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#626262"/><rect width="2.2" height="6" fill="#7a7a7a"/></pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#5a5a5a"/><rect width="1.6" height="4" fill="#858585"/></pattern>
     <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c6c6c6"/><rect width="2" height="2" fill="#cdcdcd"/></pattern>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f8f8"/><stop offset=".08" stop-color="#d8d8d8"/><stop offset=".45" stop-color="#bebebe"/><stop offset=".85" stop-color="#cfcfcf"/><stop offset=".93" stop-color="#9a9a9a"/><stop offset="1" stop-color="#555"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e4e4"/><stop offset=".15" stop-color="#d2d2d2"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset=".8" stop-color="#c8c8c8"/><stop offset=".9" stop-color="#a0a0a0"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient>
     <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#e8e8e8"/><stop offset=".05" stop-color="#c2c2c2"/><stop offset=".9" stop-color="#b4b4b4"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
-    <pattern id="floor" width="14" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="14" height="30" fill="#cfcfcf"/><rect width="7" height="30" fill="#2a2a2a"/></pattern>
-    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+    <pattern id="floor" width="13" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><rect width="13" height="30" fill="#cdcdcd"/><rect width="5" height="30" fill="#262626"/></pattern>
+    <radialGradient id="rdot" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".4" stop-color="#f02020"/><stop offset="1" stop-color="#900"/></radialGradient><linearGradient id="redcyl" x1="0" x2="1"><stop offset="0" stop-color="#8a0000"/><stop offset=".35" stop-color="#ff4040"/><stop offset=".6" stop-color="#e01010"/><stop offset="1" stop-color="#7a0000"/></linearGradient><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#bcbcbc"/><stop offset=".35" stop-color="#fafafa"/><stop offset=".7" stop-color="#e6e6e6"/><stop offset="1" stop-color="#a8a8a8"/></linearGradient><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
    </defs>
    <rect x="523" y="245" width="855" height="335" fill="url(#fine)"/>
    <rect x="418" y="243" width="104" height="359" fill="#c4c4c4" stroke="#fafafa" stroke-width="3"/><rect x="420" y="245" width="100" height="355" fill="none" stroke="#8a8a8a" stroke-width="1"/>
@@ -396,30 +396,30 @@ function scrInfo(){
    ${hatchBox(433,380,510,472)}<text x="470" y="395" text-anchor="middle" font-size="12" fill="#fff">Encoder</text>
    <rect x="452" y="429" width="39" height="18" fill="#e4e4e4" stroke="#999"/><text x="471" y="443" text-anchor="middle" font-size="12" fill="#9a9a9a" id="iEnc">0</text><text x="470" y="463" text-anchor="middle" font-size="12" fill="#fff">Position</text>
    ${hatchBox(433,493,510,587)}<text x="469" y="511" text-anchor="middle" font-size="12" fill="#fff">Solenoid</text><text x="472" y="528" text-anchor="middle" font-size="12" fill="#fff">valve</text>
-   <rect x="457" y="536" width="27" height="31" fill="#f4f4f4"/><rect id="iSol" x="460" y="539" width="22" height="26" fill="#e01010" class="clk" data-act="sol"/>
-   <rect x="524" y="396" width="10" height="31" fill="#f4f4f4"/><rect x="526" y="398" width="6" height="27" fill="#d01010"/>
-   <rect x="523" y="247" width="854" height="80" fill="url(#beam)"/><line x1="523" y1="247" x2="1377" y2="247" stroke="#fafafa" stroke-width="3"/>
-   <rect x="523" y="497" width="854" height="83" fill="url(#beam)"/><line x1="523" y1="497" x2="1377" y2="497" stroke="#fafafa" stroke-width="3"/>
+   <path d="M457 568 V536 H485 l-4 4 H461 V564z" fill="#f8f8f8"/><path d="M485 536 V568 H457 l4 -4 H481 V540z" fill="#7a0000"/><rect id="iSol" x="461" y="540" width="20" height="24" fill="#e01010" class="clk" data-act="sol"/>
+   <rect x="523" y="395" width="11" height="33" fill="#f4f4f4" stroke="#888" stroke-width=".8"/><rect x="525.5" y="397.5" width="6" height="28" fill="url(#redcyl)"/>
+   <rect x="523" y="247" width="855" height="5" fill="#f6f6f6"/><path d="M523 252 H1360 q6 0 6 6 V318 q0 6 -6 6 H523z" fill="url(#beam)"/><line x1="523" y1="323" x2="1364" y2="323" stroke="#3a3a3a" stroke-width="2"/><line x1="523" y1="327" x2="1366" y2="327" stroke="#fafafa" stroke-width="1"/>
+   <line x1="523" y1="496" x2="1366" y2="496" stroke="#fafafa" stroke-width="2"/><path d="M523 499 H1360 q6 0 6 6 V566 q0 6 -6 6 H523z" fill="url(#beam)"/><line x1="523" y1="571" x2="1364" y2="571" stroke="#3a3a3a" stroke-width="2"/>
    <line x1="714" y1="410" x2="1363" y2="412" stroke="#f6f6f6" stroke-width="2.5"/>
    <rect x="1377" y="248" width="103" height="364" fill="url(#col)"/><line x1="1378" y1="248" x2="1378" y2="612" stroke="#f0f0f0" stroke-width="3"/><line x1="1377" y1="249" x2="1480" y2="249" stroke="#f0f0f0" stroke-width="2"/><line x1="1479" y1="248" x2="1479" y2="612" stroke="#555" stroke-width="2"/>
-   ${[[263,280],[293,368],[403,420],[433,450],[462,480]].map(([a,b])=>`<rect x="1482" y="${a}" width="8" height="${b-a}" fill="#9a9a9a"/><rect x="1482" y="${a}" width="3" height="${b-a}" fill="#f2f2f2"/>`).join('')}
-   <rect x="532" y="573" width="25" height="15" fill="#d8d8d8" stroke="#666"/><rect x="532" y="573" width="25" height="4" fill="#f4f4f4"/>
-   <rect x="1340" y="580" width="25" height="12" fill="#d8d8d8" stroke="#666"/><rect x="1340" y="580" width="25" height="4" fill="#f4f4f4"/>
+   ${[[263,280],[293,368],[403,420],[433,450],[462,480]].map(([a,b])=>`<path d="M1483 ${a} h6 v${b-a} h-6 q3 -3 3 -6 v${b-a-12} q0 -3 -3 -6z" fill="#3a3a3a"/><path d="M1485 ${a+5} v${b-a-10}" stroke="#f2f2f2" stroke-width="2"/>`).join('')}
+   <rect x="532" y="573" width="25" height="15" fill="#d4d4d4"/><path d="M532 588 V573 H557" stroke="#fafafa" stroke-width="2" fill="none"/><path d="M557 573 V588 H532" stroke="#444" stroke-width="2" fill="none"/>
+   <rect x="1340" y="578" width="25" height="14" fill="#d4d4d4"/><path d="M1340 592 V578 H1365" stroke="#fafafa" stroke-width="2" fill="none"/><path d="M1365 578 V592 H1340" stroke="#444" stroke-width="2" fill="none"/>
    <g id="iHead">
      <rect x="558" y="255" width="97" height="58" fill="url(#hatch)" stroke="#f4f4f4" stroke-width="3"/><text x="606" y="276" text-anchor="middle" font-size="13" fill="#fff">Zero switch</text>
-     <rect x="599" y="280" width="15" height="25" fill="#f4f4f4"/><rect x="601" y="282" width="11" height="22" fill="#e01010"/>
+     <rect x="600" y="280" width="13" height="27" rx="3" fill="url(#redcyl)"/><ellipse cx="606.5" cy="281" rx="6.5" ry="2" fill="#ff7070"/>
      <rect x="565" y="328" width="87" height="163" fill="#d6d6d6" stroke="#eee" stroke-width="2"/><rect x="569" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/><rect x="642" y="333" width="6" height="152" fill="#e8e8e8" stroke="#aaa" stroke-width=".8"/>
-     <path d="M601 340 h15 l3 12 h-21z" fill="#eaeaea" stroke="#333"/>
-     <path d="M586 352 h46 l7 10 v30 h-60 v-30z" fill="#eeeeee" stroke="#333"/><text x="609" y="374" text-anchor="middle" font-size="9">P.B&#160;&#160;Switch</text>
-     <circle cx="588" cy="388" r="4" fill="#e01010" stroke="#700"/><circle cx="630" cy="388" r="4" fill="#e01010" stroke="#700"/>
+     <path d="M601 340 h15 l3 12 h-21z" fill="url(#cyl)" stroke="#333"/>
+     <path d="M586 352 h46 l7 10 v30 h-60 v-30z" fill="url(#cyl)" stroke="#333"/><text x="609" y="374" text-anchor="middle" font-size="9">P.B&#160;&#160;Switch</text>
+     <circle cx="588" cy="388" r="4.5" fill="url(#rdot)" stroke="#600" stroke-width=".6"/><circle cx="630" cy="388" r="4.5" fill="url(#rdot)" stroke="#600" stroke-width=".6"/>
      <path d="M551 397 h115 l-10 10 h-95z" fill="url(#plate)" stroke="#333"/>
      <path d="M561 413 h95 l10 10 h-115z" fill="url(#plate)" stroke="#333"/>
-     <path d="M579 423 h58 v28 l-12 12 h-34 l-12 -12z" fill="#eeeeee" stroke="#333"/>
-     <path d="M600 463 h16 v8 l-3 6 h-10 l-3 -6z" fill="#eaeaea" stroke="#333"/>
+     <path d="M579 423 h58 v28 l-12 12 h-34 l-12 -12z" fill="url(#cyl)" stroke="#333"/>
+     <path d="M600 463 h16 v8 l-3 6 h-10 l-3 -6z" fill="url(#cyl)" stroke="#333"/>
    </g>
-   <rect x="387" y="607" width="165" height="61" fill="#f4f4f4" stroke="#111" stroke-width="3"/><rect x="390" y="610" width="159" height="5" fill="#bbb"/>${dashes(387,607,165)}
-   <rect x="1348" y="613" width="166" height="63" fill="#f4f4f4" stroke="#111" stroke-width="3"/><rect x="1351" y="616" width="160" height="5" fill="#bbb"/>${dashes(1348,613,166)}
-   <path d="M360 676 H1552 L1540 706 H352z" fill="url(#floor)"/><path d="M372 667 H1552 V680 H360z" fill="#2a2a2a"/>
+   <rect x="384" y="597" width="168" height="71" fill="#111"/><rect x="389" y="602" width="160" height="66" fill="#f4f4f4"/><rect x="389" y="602" width="3" height="66" fill="#bbb"/>${dashes(387,600,165)}
+   <rect x="1345" y="611" width="170" height="65" fill="#111"/><rect x="1350" y="616" width="160" height="60" fill="#f4f4f4"/><rect x="1350" y="616" width="3" height="60" fill="#bbb"/>${dashes(1348,612,166)}
+   <path d="M362 679 H1548 L1535 703 H352z" fill="url(#floor)"/><path d="M372 667 H1552 L1548 676 H362z" fill="#262626"/>
   </svg>`;
   h+=T(558,594,'Limit switch','font-size:14px')+T(1263,600,'Limit switch','font-size:14px')+T(1502,274,'Power light','font-size:13px')+T(1502,331,'Touch screen','font-size:13px')+T(1502,447,'Panel buttom','font-size:13px');
   return h;
@@ -494,22 +494,22 @@ function scrSteam(){
    ${ctlv(390,230)}${ctlv(536,252)}`;
   Object.entries(D).forEach(([n,p])=>s+=dry(n,p));
   s+=sep(3,540,612,608,716,545,648,590,676,'sep3')+sep(2,862,600,930,705,867,637,922,664,'sep2')+sep(1,1232,603,1300,708,1237,638,1292,665,'sep1');
-  s+=`<rect x="108" y="643" width="132" height="70" rx="30" fill="url(#brassV)" stroke="#5a4a00"/><rect x="145" y="660" width="55" height="30" fill="#f8f8f8" stroke="#999"/><text x="172" y="682" text-anchor="middle" font-size="18" fill="#10206a" id="t4txt"></text><text x="202" y="680" font-size="12">%</text><text x="198" y="658" font-size="11" font-style="italic" font-weight="bold">4#</text>
+  s+=`<rect x="112" y="645" width="124" height="70" rx="10" fill="url(#brassV)" stroke="#5a4a00"/><path d="M114 650 q-8 15 0 60 M234 650 q8 15 0 60" stroke="#5a4a00" stroke-width="5" fill="none"/><rect x="145" y="660" width="55" height="30" fill="#f8f8f8" stroke="#999"/><text x="172" y="682" text-anchor="middle" font-size="18" fill="#10206a" id="t4txt"></text><text x="202" y="680" font-size="12">%</text><text x="198" y="658" font-size="11" font-style="italic" font-weight="bold">4#</text>
    <g transform="translate(332,688)" class="clk" data-act="pump4:t"><ellipse cx="-12" cy="0" rx="26" ry="9" fill="#58a898" stroke="#244"/><rect x="10" y="-6" width="28" height="12" fill="#cfcfcf" stroke="#555"/><circle cx="3" cy="0" r="10" fill="#28e028" stroke="#064" id="p4c"/><text x="3" y="4" text-anchor="middle" font-size="11" font-style="italic">as</text></g>
    ${ctlv(398,668)}${ctlv(760,666)}${ctlv(1082,660)}${ctlv(1427,662)}
    <g fill="#1c2ee0"><path d="M425 676 l-6 -4 v8z"/><path d="M790 680 l-6 -4 v8z"/><path d="M1460 676 l-4 -6 h8z"/></g>
    ${drain(172,778)}${drain(570,776)}${drain(902,773)}${drain(1268,773)}
   </svg>`;
   const pid=(k,mv,auto,sv,pm,pos,lbl)=>(lbl?T(lbl[0],lbl[1],lbl[2],'font:bold 14px Arial'):'')+T(mv[0]-3,(mv[1]+mv[3])/2,'MV','font-size:16px','r')
-     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:18px;justify-content:flex-start')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
-     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2)+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
+     +R(mv[0],mv[1],mv[2],mv[3],k+'MV',2,'w','','font-size:21px')+MODE(auto[0],auto[1],auto[2],auto[3],k+'Mode')
+     +T(sv[0]-3,(sv[1]+sv[3])/2,'SV','font-size:16px','r')+F(sv[0],sv[1],sv[2],sv[3],'0','w',k+'SV',2).replace('class="f w"','class="f w" style0').replace('style0 style="','style="font-size:21px;')+PM(pm[0],sv[1]+1,pm[1],sv[3]-1,pm[2],pm[3],k+'SV',0.5)
      +T(pos[0],pos[1],'POS.','font-size:10px')+`<div class="t" style="left:${pos[0]+35}px;top:${pos[1]}px;transform:translateY(-50%);font-size:14px" data-k="${k}Pos" data-d="${k=='s1'||k=='siz'?1:2}"></div>`+T(pos[0]+82,pos[1]-2,'%','font-size:11px');
-  s+=pid('tot',[128,249,188,273],[197,252,256,270],[128,284,188,308],[190,225,230,262],[103,324],[113,231,'Total steam pressure']);
-  s+=pid('siz',[652,227,705,251],[715,229,773,248],[652,261,705,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
+  s+=pid('tot',[128,249,188,273],[196,252,246,271],[128,284,188,308],[190,225,230,262],[103,324],[113,231,'Total steam pressure']);
+  s+=pid('siz',[652,227,705,251],[716,229,773,249],[652,261,705,286],[714,745,748,776],[626,300],[605,211,'After sizing steam pressure']);
   s+=pid('s3',[672,555,713,578],[737,556,795,573],[672,597,725,621],[728,765,768,803],[648,636]);
   s+=pid('s2',[982,549,1037,572],[1048,551,1107,568],[982,592,1037,615],[1040,1077,1080,1115],[957,631]);
   s+=pid('s1',[1348,555,1403,578],[1415,555,1473,572],[1348,597,1403,620],[1405,1442,1446,1482],[1325,635]);
-  s+=B(285,710,322,728,'start','dk','data-act="pump4:1"','font-size:10px')+B(345,710,382,728,'stop','dk','data-act="pump4:0"','font-size:10px')
+  s+=B(284,707,323,731,'start','dk','data-act="pump4:1"','font-size:11px')+B(344,707,383,731,'stop','dk','data-act="pump4:0"','font-size:11px')
     +T(276,758,'A','font-size:11px')+`<div class="a dn" style="${box(289,737,321,797)}background:#f4f4f4"></div>`+LEV(292,740,318,794,'pAM')+T(340,758,'M','font-size:11px')+`<div class="a dn" style="${box(352,737,384,797)}background:#f4f4f4"></div>`+LEV(355,740,381,794,'pM');
   return s;
 }
@@ -533,7 +533,7 @@ function scrVac(){
      <rect x="${x+197}" y="${y+43}" width="10" height="14" fill="url(#metalV)"/><rect x="${x+207}" y="${y+28}" width="80" height="42" rx="4" fill="url(#green)" stroke="#064"/>
      ${[0,1,2,3].map(i=>`<path d="M${x+212+i*6} ${y+30} v38" stroke="#0a6a0a"/>`).join('')}<rect x="${x+238}" y="${y+33}" width="8" height="8" fill="#22a022"/><text x="${x+242}" y="${y+40}" font-size="7" fill="#fff" text-anchor="middle">M</text>
      <g class="mot clk run" data-act="motor:${k}" data-m="${k}" transform="translate(${x+258},${y+48})"><circle r="9"/><text>M</text></g>
-     <rect x="${x+42}" y="${y-28}" width="4" height="20" fill="#333"/><rect x="${x+38}" y="${y-30}" width="12" height="4" fill="#333"/><rect x="${x+55}" y="${y-28}" width="4" height="20" fill="#333"/><rect x="${x+51}" y="${y-30}" width="12" height="4" fill="#333"/>
+     <path d="M${x+44} ${y} v-22 M${x+57} ${y} v-22" stroke="#333" stroke-width="2"/><rect x="${x+40}" y="${y-29}" width="8" height="6" rx="1" fill="#555"/><rect x="${x+53}" y="${y-29}" width="8" height="6" rx="1" fill="#555"/><circle cx="${x+44}" cy="${y-31}" r="2" fill="#333"/><circle cx="${x+57}" cy="${y-31}" r="2" fill="#333"/>
      <rect x="${x+32}" y="${y+83}" width="260" height="30" fill="none" stroke="#999"/>
      <rect x="${x+80}" y="${y+90}" width="8" height="8" fill="#eee" stroke="#555"/><text x="${x+84}" y="${y+97}" font-size="7" text-anchor="middle">M</text>
      <g class="mot clk" data-act="motor:o${k}" data-m="o${k}" transform="translate(${x+99},${y+98})"><circle r="8"/><text style="font-size:9px">M</text></g>
@@ -585,12 +585,14 @@ function scrLsx(){
      <path d="M${x+105} ${y+165} h20 q12 0 12 -12 v-6 h8 v6 q0 26 -26 26 h-14z" fill="url(#mtv)" stroke="#666"/><rect x="${x+136}" y="${y+142}" width="14" height="6" fill="url(#mt)" stroke="#666"/></g>`;
   const screenV=(x,y)=>`<g><rect x="${x+12}" y="${y}" width="58" height="20" rx="9" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+16}" width="68" height="64" fill="url(#mt)" stroke="#666"/><rect x="${x+73}" y="${y+28}" width="12" height="10" fill="url(#mtv)" stroke="#666"/>
      <rect x="${x-2}" y="${y+78}" width="86" height="14" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+92}" width="68" height="6" fill="url(#mt)" stroke="#666"/><rect x="${x-10}" y="${y+98}" width="100" height="11" fill="url(#mt)" stroke="#666"/><circle cx="${x+33}" cy="${y+86}" r="6" fill="#e01010" stroke="#800"/></g>`;
-  const headbox=(x,y)=>`<path d="M${x+34} ${y} h22 v38 l42 26 h-6 l-36 8 v44 h-22 v-40 l-24 -10 v-22 l24 -10z" fill="url(#mt)" stroke="#888"/><ellipse cx="${x+44}" cy="${y+56}" rx="9" ry="17" fill="#cfdcf4" stroke="#557"/><ellipse cx="${x+45}" cy="${y+14}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${x+8}" cy="${y+62}" rx="9" ry="15" fill="#1a2a4a"/>`;
+  const headbox=(x,y)=>{const X=x-1448,Yy=y-208;const P=pts=>pts.map(([a,b])=>`${a+X},${b+Yy}`).join(' ');return `<polygon points="${P([[1490,208],[1518,208],[1522,240],[1547,272],[1522,282],[1520,305],[1490,305],[1486,285],[1460,280],[1452,264],[1486,245]])}" fill="url(#mt)" stroke="#888"/>
+     <ellipse cx="${1497+X}" cy="${262+Yy}" rx="10" ry="18" fill="#d8e2f6" stroke="#557"/><ellipse cx="${1504+X}" cy="${222+Yy}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${1459+X}" cy="${272+Yy}" rx="8" ry="13" fill="#1a2a4a"/>`;};
   const v=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -4 l12 8 v-8 l-12 8z" fill="#fff" stroke="#333"/><circle cy="-8" r="4" fill="#2a3a5a"/><path d="M-5 -6 h10" stroke="#2a3a5a" stroke-width="2"/></g>`;
   const cleaners=(x1,x2,y,n,pitch)=>{let s=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/><rect x="${x1}" y="${y+95}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/>`;
      for(let i=0;i<n;i++){const cx=x1+(x2-x1-(n-1)*pitch)/2+i*pitch;s+=`<rect x="${cx-3}" y="${y+12}" width="6" height="10" fill="#ddd" stroke="#666"/><rect x="${cx-7}" y="${y+22}" width="14" height="10" fill="url(#mt)" stroke="#555"/><path d="M${cx-6} ${y+32} h12 l-5 52 h-2z" fill="url(#mt)" stroke="#555"/><line x1="${cx}" y1="${y+84}" x2="${cx}" y2="${y+95}" stroke="#555"/>`;}return s;};
-  const tanks=(Y,ylw)=>`<path d="M140 ${Y+344} q60 -14 120 0 v100 h-120z" fill="url(#mt)" stroke="#666"/><path d="M255 ${Y+344} q30 -12 60 0 v100 h-60z" fill="url(#mt)" stroke="#666"/>
-     <rect x="213" y="${Y+339}" width="12" height="103" fill="#fff" stroke="#555"/><rect x="213" y="${Y+339+103-ylw}" width="12" height="${ylw}" fill="#f2e600"/><rect x="237" y="${Y+339}" width="13" height="103" fill="#fff" stroke="#555"/><rect x="237" y="${Y+375}" width="13" height="67" fill="#33cc33"/>`;
+  const tanks=(Y,ylw)=>`<path d="M149 ${Y+443} V${Y+343} q0 -6 6 -6 H216 V${Y+443}z" fill="url(#mt)" stroke="#666"/><path d="M250 ${Y+443} V${Y+337} H313 q6 0 6 6 V${Y+443}z" fill="url(#mt)" stroke="#666"/>
+     <path d="M152 ${Y+420} q32 10 64 0 M253 ${Y+420} q32 10 64 0" stroke="#888" fill="none"/>
+     <rect x="216" y="${Y+339}" width="14" height="104" fill="#fff" stroke="#555"/><rect x="217" y="${Y+442-ylw}" width="12" height="${ylw}" fill="#f2e600"/><rect x="236" y="${Y+339}" width="14" height="104" fill="#fff" stroke="#555"/><rect x="237" y="${Y+374}" width="12" height="68" fill="#33cc33"/>`;
   const layer=(Y,p,top)=>{
     let s=`<g>`;
     const pl=pts=>`<polyline points="${pts.map(([x,y])=>`${x},${y+Y}`).join(' ')}" class="pipe"/>`;
@@ -602,8 +604,8 @@ function scrLsx(){
       s+=pl([[690,437],[885,437],[885,365],[1180,365]])+pl([[1300,355],[1357,355],[1357,272],[1448,272]]);
     }
     s+=`</g>`;
-    s+=`<rect x="95" y="${Y+170}" width="62" height="60" fill="url(#mt)" stroke="#666"/><path d="M101 ${Y+195} h10 M104 ${Y+192} l6 3 -6 3" stroke="#333" stroke-width="1.5" fill="none"/>`;
-    s+=M(p+'ag',210,Y+220)+tanks(Y,top?12:65);
+    s+=`<path d="M95 ${Y+232} V${Y+174} q31 -8 62 0 V${Y+232}z" fill="url(#mt)" stroke="#666"/><path d="M100 ${Y+210} h14 M110 ${Y+203} q4 7 0 14" stroke="#333" stroke-width="1.5" fill="none"/>`;
+    s+=M(p+'ag',210,Y+(top?220:245))+tanks(Y,top?12:65);
     s+=M(p+'fan',45,Y+308)+`<rect x="38" y="${Y+293}" width="8" height="7" fill="#22a022"/><path d="M46 ${Y+293} l8 -4 v6z" fill="#c00"/>`+M(p+'dp',57,Y+431)+M(p+'p1',162,Y+410)+M(p+'p2',299,Y+411)
       +M(p+'fp',362,Y+314)+`<rect x="342" y="${Y+300}" width="8" height="7" fill="#22a022"/><path d="M362 ${Y+298} l8 -4 v6z" fill="#c00"/>`+M(p+'fp2',370,Y+435);
     s+=vessel(550,Y+262)+tag(517,Y+362,top?'A':'B')+`<line x1="524" y1="${Y+376}" x2="524" y2="${Y+426}" stroke="#f2e600" stroke-width="2"/><path d="M520 ${Y+424} l4 6 4-6z" fill="#f2e600"/>`;
@@ -622,14 +624,14 @@ function scrLsx(){
   const va=(x1,y1,x2,v)=>`<div class="vb" style="${box(x1,y1,x2,y1+13)}">${v}</div><div class="u" style="left:${x2+3}px;top:${y1+2}px">A</div>`;
   const lab=(x,y,t)=>`<div class="cnl" style="left:${x}px;top:${y}px;font-size:10px">${t}</div>`;
   const L=(Y,p,top)=>{let h='';
-    h+=vb2(190,Y+181,233,'0.0','100.0')+va(190,Y+235,232,top?'0.0':'0.3');
+    h+=vb2(190,Y+(top?181:204),233,'0.0','100.0')+va(190,Y+(top?235:258),232,top?'0.0':'0.3');
     h+=`<div class="t" style="left:62px;top:${Y+310}px;transform:translateY(-50%);font:bold 10px Arial">SV</div><div class="t" style="left:92px;top:${Y+310}px;transform:translateY(-50%);font:bold 11px Arial">${top?'4.3':'3.5'}</div>`
-      +`<div class="vb" style="${box(125,Y+304,156,Y+318)}">1.00</div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
-    h+=B(75,Y+325,107,Y+339,'自动','cn','data-act="am:0"','font-size:10px')+B(113,Y+325,152,Y+339,'手动','cn grn','data-act="am:1"','font-size:10px')
-      +B(70,Y+349,108,Y+363,'手动开','cn','data-act="msg:手动开"','font-size:10px')+B(113,Y+349,150,Y+363,'手动关','cn','data-act="msg:手动关"','font-size:10px');
-    h+=`<div class="t" style="left:115px;top:${Y+382}px;transform:translateY(-50%);font:bold 11px Arial">${top?'0.2':'0.0'}</div><div class="u" style="left:138px;top:${Y+377}px">%</div>`;
+      +`<div class="vb" style="${box(111,Y+304,156,Y+318)}">1.00</div><div class="u" style="left:159px;top:${Y+306}px">%</div>`;
+    h+=B(70,Y+324,111,Y+339,'自动','cn','data-act="am:0"','font-size:10px')+B(112,Y+324,153,Y+339,'手动','cn grn','data-act="am:1"','font-size:10px')
+      +B(69,Y+349,111,Y+363,'手动开','cn','data-act="msg:手动开"','font-size:10px')+B(112,Y+349,153,Y+363,'手动关','cn','data-act="msg:手动关"','font-size:10px');
+    h+=`<div class="vb" style="${box(92,Y+374,134,Y+388)}">${top?'0.2':'0.0'}</div><div class="u" style="left:137px;top:${Y+376}px">%</div>`;
     h+=vb2(38,Y+392,85,'0.0','100.0')+va(38,Y+446,82,'0.1');
-    h+=`<div class="vb" style="${box(178,Y+346,210,Y+359)}background:#f2e600;color:#000" data-k="${top?'lvA1':'lvB1'}" data-d="1"></div><div class="u" style="left:212px;top:${Y+348}px">m</div>`
+    h+=`<div class="vb" style="${box(159,Y+346,203,Y+359)}background:#f2e600;color:#000" data-k="${top?'lvA1':'lvB1'}" data-d="1"></div><div class="u" style="left:205px;top:${Y+348}px">m</div>`
       +`<div class="vb" style="${box(254,Y+347,300,Y+360)}" data-k="${top?'lvA2':'lvB2'}" data-d="1"></div><div class="u" style="left:302px;top:${Y+349}px">m</div>`;
     h+=vb2(148,Y+371,198,'0.0','100.0')+vb2(278,Y+373,326,'0.0','100.0')+va(140,Y+425,185,'0.1')+va(278,Y+427,318,'0.1');
     h+=vb2(352,Y+397,397,'0.0',top?'0.0':'25.0')+va(352,Y+449,397,top?'0.1':'0.0');
@@ -673,15 +675,15 @@ let hOff=0,hStop=false;
 function histChart(svg,which,tab){
   const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),l=48,w=W-l-2,h=H-52;
   const cfg={'BW Curve':[111.0,111.25,0.025,4,'bw'],'MP Curve':[3,7,0.5,4,'mp'],'Steam Curve':[45,60,1.5,4,'tot']}[which];
-  const [mn,mx,st,dd,kp]=cfg,y=v=>5+h-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*h;
+  const [mn,mx,st,dd,kp]=cfg,y=v=>5+h-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*h,inr=v=>v>=mn-1e-9&&v<=mx+1e-9;
   let g=`<rect x="${l}" y="5" width="${w}" height="${h}" fill="#cfcfcf"/>`;
   for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${l}" x2="${l+w}" y1="${y(v)}" y2="${y(v)}" stroke="#c2c2c2"/><text x="${l-3}" y="${y(v)+3}" font-size="8" text-anchor="end">${v.toFixed(dd)}</text>`;
-  const now=Date.now()-hOff*60000,t0=now-60*60000;
+  const now=Math.floor((Date.now()-hOff*60000)/180000)*180000,t0=now-60*60000;
   g+=`<line x1="${l}" x2="${l+w}" y1="${5+h}" y2="${5+h}" stroke="#333"/>`;
   for(let i=0;i<=20;i++){const t=new Date(t0+i*3*60000),xx=l+22+i*(w-30)/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
   g+=`<line x1="${l+w/2}" x2="${l+w/2}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
   const sv=kp=='bw'?111:kp=='mp'?7:50,pts=[],pts2=[];
-  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.02:kp=='mp'?3+sd*.05:53.9+sd;pts.push(`${l+i*w/200},${y(sv)}`);pts2.push(`${l+i*w/200},${y(pv)}`);}
+  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.02:kp=='mp'?3+sd*.05:53.9+sd;if(inr(sv))pts.push(`${l+i*w/200},${y(sv)}`);if(inr(pv))pts2.push(`${l+i*w/200},${y(pv)}`);}
   g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#222" stroke-width="1"/><polyline points="${pts2.join(' ')}" fill="none" stroke="#d01010" stroke-width="1"/>`;
   svg.innerHTML=g;
   if(tab){const ts=new Date(now-30*60000).toLocaleString('en-US').replace(',','');
@@ -696,7 +698,7 @@ function drawHist(){histChart($('#hc1'),$('#sel1').value,1);histChart($('#hc2'),
 function render(){
   $$('[data-k]').forEach(e=>{const k=e.dataset.k;if(!(k in S))return;const v=S[k];
     if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=fmt(v,+(e.dataset.d??2),e.dataset.s);}else e.textContent=fmt(v,+(e.dataset.d??2),e.dataset.s);
-    if(e.classList.contains('mode'))e.classList.toggle('cy',v==='Auto');});
+    });
   $$('[data-lev]').forEach(e=>e.classList.toggle('on',!!ST.lev[e.dataset.lev]));
   [1,2,3].forEach(n=>$('#sep'+n).textContent=S['s'+n+'MV'].toFixed(2));$('#t4txt').textContent=S.t4.toFixed(2);
   [1,2,3,4].forEach(n=>$('#vac'+n).textContent=S['v'+n].toFixed(1));
