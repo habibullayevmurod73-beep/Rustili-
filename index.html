@@ -16,10 +16,10 @@ html,body{margin:0;height:100%;background:#1e1e1e;overflow:hidden}
 .grp{position:absolute;border:2px solid;border-color:#f6f6f6 #9a9a9a #9a9a9a #f6f6f6}
 .grp.in{border-color:#9a9a9a #f6f6f6 #f6f6f6 #9a9a9a}
 .f{position:absolute;border:2px solid;border-color:#f6f6f6;box-shadow:inset 1px 1px 0 #8e8e8e,inset -1px -1px 0 #9e9e9e;background:#c2c2c8;
-  color:#0a0a78;font:bold 14px Arial,sans-serif;text-align:center;outline:none;padding:0 2px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  color:#1a1a40;font:bold 14px Arial,sans-serif;text-align:center;outline:none;padding:0 2px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center}
 input.f{display:block}
 input.f:focus{background:#fff;color:#000}
-.f.w{background:#d2d2d4;justify-content:flex-start;text-align:left;font:19px Arial,sans-serif;color:#0c0c50;padding-left:3px;}
+.f.w{background:#d2d2d4;justify-content:flex-start;text-align:left;font:19px Arial,sans-serif;color:#141414;padding-left:3px;}
 .f.l{color:#0c0c60}
 .f.red{background:#e01818;color:#fff}
 .f.yel{background:#f4f000;color:#000}
@@ -32,35 +32,36 @@ input.f:focus{background:#fff;color:#000}
 
 .b.pm{background:#3c3c48;color:#fff;font:bold 12px Arial;border-color:#888 #222 #222 #888}
 .b.dk{background:linear-gradient(#5a5a68,#2e2e38);color:#fff}
-.b.doc{background:#b8d4f2;border-color:#e8f2ff #8aa8c8 #8aa8c8 #e8f2ff;font-size:16px}
+.b.doc{background:linear-gradient(#c4dcf6,#acc8ec);border-color:#f4f8ff #4a5a70 #4a5a70 #f4f8ff;font-size:16.5px;color:#0c0c18}
 .b.yel{background:#f2ee00;font:bold 16px "Courier New",monospace}
 .b.grn{background:#30e030}
 .b.cn{font:12px "SimSun","Microsoft YaHei",sans-serif}
 .led{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff 0,#ffc0c0 12%,#e81818 38%,#b80000 75%,#7a0000 100%);box-shadow:0 0 1px #400}
 .led.on{background:radial-gradient(circle at 40% 30%,#fff 0,#d8ffc8 12%,#5cf03c 38%,#20b020 75%,#0a6a0a 100%);box-shadow:0 0 1px #040}
 .lev{position:absolute;background:#f4f4f4;border:2px solid;border-color:#8a8a8a #fafafa #fafafa #8a8a8a;cursor:pointer}
-.lev .s{position:absolute;left:50%;margin-left:-2px;width:4px;top:8%;height:70%;background:#111}
-.lev .k{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a9a,#d80000 55%,#6a0000)}
+.lev .s{position:absolute;left:50%;margin-left:-2.5px;width:5px;top:8%;height:70%;background:#111}
+.lev .k{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;bottom:2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ff9a9a 15%,#e00000 50%,#6a0000);box-shadow:1px 2px 1px rgba(0,0,0,.6)}
 .lev.on .k{bottom:auto;top:2px;background:radial-gradient(circle at 35% 35%,#d8ffd8,#22c822 55%,#086008)}
 .b.dk2{background:linear-gradient(#5c6070,#262a34);color:#fff;font:13px Arial;border:1px solid;border-color:#9aa0b0 #111 #111 #9aa0b0}
 .lev.lv2{background:#e6e6e6;border:2px solid;border-color:#fafafa #6a6a6a #6a6a6a #fafafa;box-shadow:inset 1px 1px 0 #bbb}
 .lev.lv2 .s{width:6px;margin-left:-3px;top:24%;height:52%;background:#111}
 .lev.lv2 .k{width:15px;height:15px;margin-left:-8px;bottom:18%;box-shadow:2px 2px 0 #222}
 .lev.lv2.on .s{top:28%}.lev.lv2.on .k{top:18%;bottom:auto}
+.wsel{appearance:none;-webkit-appearance:none;border:2px solid;border-color:#808080 #f0f0f0 #f0f0f0 #808080;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='.5' y='.5' width='13' height='13' fill='%23d4d0c8' stroke='%23808080'/%3E%3Cpath d='M4 5h6l-3 4z'/%3E%3C/svg%3E") no-repeat right 1px center;font-family:SimSun,serif}
 .tri{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #e41010}
 .hbtn{position:absolute;height:34px;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d2d2d2;font:bold 19px Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111}
 .hbtn.on{background:#5edce2}
 .hsq{position:absolute;height:34px;width:27px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2}
 .harr{position:absolute;width:32px;height:34px;border:2px solid;border-color:#f2f2f2 #8a8a8a #8a8a8a #f2f2f2;background:#d4d4d4;cursor:pointer}
 .harr:active{border-color:#8a8a8a #f2f2f2 #f2f2f2 #8a8a8a}
-.gbar{position:absolute;border:2px solid;border-color:#f2f2f2 #9a9a9a #9a9a9a #f2f2f2;background:#d4d4d4;font:20px "SimSun","Songti SC","Microsoft YaHei",serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbar{position:absolute;border:2px solid;border-color:#f2f2f2 #8a8a8a #8a8a8a #f2f2f2;background:#d4d4d4;font:bold 21px "SimSun","Songti SC","Microsoft YaHei",serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .gbar.on{background:linear-gradient(90deg,#4ccfe0 0,#7fdbe8 45%,#b9e6ec 85%,#cfe6ea 100%)}
 .gsq{position:absolute;width:27px;height:34px;border:1px solid;border-color:#f2f2f2 #a2a2a2 #a2a2a2 #f2f2f2;background:#d2d2d2;font:bold 10px Arial;display:flex;align-items:center;justify-content:center}
 .gsq.A{background:#e01010;color:#fff}.gsq.W{background:#f4e800;color:#333}.gsq.S{background:#111;color:#ff0}
 .blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{background:#7a0000}}
-.tbb{position:absolute;top:853px;height:44px;border:1px solid;border-color:#f0f0f0 #9a9a9a #9a9a9a #f0f0f0;background:#cdcdcd;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tbb{position:absolute;top:853px;height:44px;border:1px solid;border-color:#e2e2e2 #a8a8a8 #a8a8a8 #e2e2e2;background:linear-gradient(#d4d4d4,#c6c6c6);border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .tbb:active{border-color:#9a9a9a #f0f0f0 #f0f0f0 #9a9a9a}
-.tbb svg{width:34px;height:34px}
+.tbb svg{width:var(--s,36px);height:var(--s,36px)}
 .screen{position:absolute;inset:0;display:none}
 .screen.on{display:block}
 svg text{font-family:Arial,sans-serif}
@@ -125,16 +126,23 @@ const NAV=[['main','Main'],['ctrl','Control.param'],['sens','Sensor.param'],['hi
 const arrowSvg=`<svg viewBox="0 0 28 30" width="28" height="30"><path d="M9 2h10v14h6L14 28 3 16h6z" fill="#f4f4f4" stroke="#555" stroke-width="1.6"/></svg>`;
 const IC={
  play:'<polygon points="8,4 30,17 8,30" fill="#22b822" stroke="#0a6a0a" stroke-width="1.5"/>',
- key:'<circle cx="11" cy="13" r="6" fill="#e8b020" stroke="#8a6000"/><circle cx="11" cy="13" r="2" fill="#cdcdcd"/><path d="M16 13h13M24 13v5M28 13v4" stroke="#8a6000" stroke-width="3"/><path d="M5 20l6 10" stroke="#888" stroke-width="2"/>',
+ key:'<circle cx="12" cy="10" r="7" fill="#e8c040" stroke="#8a6a00"/><circle cx="12" cy="10" r="2.5" fill="#cdcdcd" stroke="#8a6a00"/><path d="M16 15 L28 29" stroke="#8a8a8a" stroke-width="4"/><path d="M23 23 l3 -3 M26 26 l3 -3" stroke="#8a8a8a" stroke-width="3"/><path d="M4 22 l5 8" stroke="#999" stroke-width="2"/>',
+ key0:'<circle cx="11" cy="13" r="6" fill="#e8b020" stroke="#8a6000"/><circle cx="11" cy="13" r="2" fill="#cdcdcd"/><path d="M16 13h13M24 13v5M28 13v4" stroke="#8a6000" stroke-width="3"/><path d="M5 20l6 10" stroke="#888" stroke-width="2"/>',
  note:'<rect x="6" y="6" width="22" height="24" fill="#fff6b0" stroke="#a08000"/><path d="M10 14h14M10 19h14M10 24h14" stroke="#6a8"/><path d="M8 2l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0z" fill="#f0a000"/>',
  prn:'<rect x="5" y="3" width="11" height="26" fill="#eef" stroke="#557"/><rect x="7" y="6" width="5" height="4" fill="#9c9"/><rect x="7" y="13" width="5" height="4" fill="#9c9"/><rect x="7" y="20" width="5" height="4" fill="#9c9"/><rect x="15" y="15" width="16" height="11" fill="#ccc" stroke="#555"/><rect x="18" y="11" width="10" height="5" fill="#fff" stroke="#555"/>',
- trend:'<rect x="3" y="4" width="28" height="26" fill="#f4f4f4" stroke="#888"/><path d="M3 12h28M3 20h28M12 4v26M21 4v26" stroke="#ccc"/><path d="M5 10 L13 22 L20 14 L29 24" stroke="#c00" stroke-width="2" fill="none"/><path d="M5 26 L13 16 L21 20 L29 8" stroke="#225" stroke-width="2" fill="none"/>',
- therm:'<rect x="4" y="4" width="20" height="26" fill="url(#rb)" stroke="#888"/><rect x="22" y="6" width="6" height="18" rx="3" fill="#fff" stroke="#555"/><circle cx="25" cy="27" r="4" fill="#d00"/><rect x="24" y="13" width="2" height="12" fill="#d00"/>',
+ trend:'<rect x="3" y="3" width="28" height="28" fill="#fff" stroke="#666"/><path d="M3 10h28M3 17h28M3 24h28M10 3v28M17 3v28M24 3v28" stroke="#bbb"/><path d="M5 8 L14 20 L20 15 L29 27" stroke="#111" stroke-width="1.6" fill="none"/><path d="M5 27 L13 15 L21 22 L29 10" stroke="#2a50c8" stroke-width="1.6" fill="none"/>',
+ trend0:'<rect x="3" y="4" width="28" height="26" fill="#f4f4f4" stroke="#888"/><path d="M3 12h28M3 20h28M12 4v26M21 4v26" stroke="#ccc"/><path d="M5 10 L13 22 L20 14 L29 24" stroke="#c00" stroke-width="2" fill="none"/><path d="M5 26 L13 16 L21 20 L29 8" stroke="#225" stroke-width="2" fill="none"/>',
+ therm:'<rect x="3" y="4" width="21" height="26" fill="#fff8d8" stroke="#8a7a40"/><path d="M6 10h15M6 14h15M6 18h15M6 22h15M6 26h15" stroke="#c9b878"/><rect x="3" y="4" width="21" height="3" fill="#d8a838"/><rect x="22" y="6" width="7" height="20" rx="3.5" fill="#fff" stroke="#555"/><circle cx="25.5" cy="27" r="4.5" fill="#d00" stroke="#700"/><rect x="24.5" y="12" width="2" height="14" fill="#d00"/>',
+ therm0:'<rect x="4" y="4" width="20" height="26" fill="url(#rb)" stroke="#888"/><rect x="22" y="6" width="6" height="18" rx="3" fill="#fff" stroke="#555"/><circle cx="25" cy="27" r="4" fill="#d00"/><rect x="24" y="13" width="2" height="12" fill="#d00"/>',
  pic:'<rect x="4" y="6" width="16" height="14" fill="#8c8" stroke="#363"/><rect x="13" y="13" width="18" height="16" fill="#58c" stroke="#235"/><path d="M4 12h10l-4-5M14 12l-4 5" stroke="#1a8a1a" stroke-width="3" fill="none"/>',
- l:'<path d="M3 17 L15 6 V12 H31 V22 H15 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
- u:'<path d="M17 3 L28 15 H22 V31 H12 V15 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
- d:'<path d="M17 31 L28 19 H22 V3 H12 V19 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
- r:'<path d="M31 17 L19 6 V12 H3 V22 H19 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ l:'<path d="M2 17 L16 4 V11 H31 V23 H16 V30 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ l0:'<path d="M3 17 L15 6 V12 H31 V22 H15 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ u:'<path d="M17 2 L30 16 H23 V31 H11 V16 H4 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ u0:'<path d="M17 3 L28 15 H22 V31 H12 V15 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ d:'<path d="M17 32 L30 18 H23 V3 H11 V18 H4 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ d0:'<path d="M17 31 L28 19 H22 V3 H12 V19 H6 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
+ r:'<path d="M32 17 L18 4 V11 H3 V23 H18 V30 Z" fill="url(#arrg)" stroke="#5e5e5e" stroke-width="1.4"/>',
+ r0:'<path d="M31 17 L19 6 V12 H3 V22 H19 V28 Z" fill="#c4c4c4" stroke="#7a7a7a" stroke-width="1.5"/>',
  back:'<rect x="4" y="16" width="20" height="14" fill="#58a8e0" stroke="#357"/><path d="M14 18 C14 8 26 6 28 16" stroke="#1a9a2a" stroke-width="4" fill="none"/><polygon points="6,9 18,6 14,18" fill="#1a9a2a"/>',
  fwd:'<rect x="10" y="16" width="20" height="14" fill="#bbb" stroke="#888"/><path d="M20 18 C20 8 8 6 6 16" stroke="#999" stroke-width="4" fill="none"/><polygon points="28,9 16,6 20,18" fill="#999"/>',
  store:'<rect x="12" y="9" width="20" height="16" fill="#5ab0e8" stroke="#357"/><path d="M2 17h14" stroke="#20a020" stroke-width="6"/><polygon points="14,10 22,17 14,24" fill="#20a020"/>',
@@ -155,7 +163,7 @@ const IC={
  pwr:'<rect x="3" y="3" width="28" height="28" rx="3" fill="#e02020"/><path d="M11 12a8 8 0 1 0 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M17 7v10" stroke="#fff" stroke-width="3"/>',
  rep:'<rect x="4" y="6" width="22" height="22" fill="#eee" stroke="#555"/><rect x="8" y="10" width="14" height="4" fill="#c33"/><rect x="8" y="17" width="14" height="4" fill="#33c"/><rect x="18" y="20" width="12" height="10" fill="#d22"/>'
 };
-const ico=n=>`<svg viewBox="0 0 34 34"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f33"/><stop offset=".33" stop-color="#fe3"/><stop offset=".66" stop-color="#3c3"/><stop offset="1" stop-color="#39f"/></linearGradient></defs>${IC[n]}</svg>`;
+const ico=n=>`<svg viewBox="0 0 34 34"><defs><linearGradient id="arrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f33"/><stop offset=".33" stop-color="#fe3"/><stop offset=".66" stop-color="#3c3"/><stop offset="1" stop-color="#39f"/></linearGradient></defs>${IC[n]}</svg>`;
 function header(gd){
   let h=`<div class="a" style="${box(0,0,1600,32)}background:#d0d0d0"></div>
    <div class="a up" style="${box(3,4,22,24)}background:#e8d890" data-act="msg:Overview"></div>
@@ -203,8 +211,8 @@ function header(gd){
   }else{
     h+=`<div class="a" style="${box(0,860,1600,900)}background:#cfcfcf;border-top:1px solid #eee"></div>`;
     const TB=[['gback',85,'nav:main','返回 PCS 7'],['therm',400,'msg:趋势','趋势'],['rep',487,'msg:报表','报表'],['net',743,'nav:vac','网络'],['padl',978,'msg:锁定','锁定'],['padu',1040,'msg:解锁','解锁'],
-      ['grid',1143,'msg:参数','参数'],['user',1247,'msg:用户','用户'],['pwr',1333,'msg:退出 — 禁止','退出'],['horn',1442,'msg:消音','消音'],['ack',1540,'ackall','确认']];
-    h+=TB.map(([n,x,a,t])=>`<div class="tbb" style="left:${x-20}px;top:862px;width:40px;height:36px;border-color:transparent;background:none" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
+      ['grid',1143,'msg:参数','参数'],['user',1238,'msg:用户','用户'],['pwr',1333,'msg:退出 — 禁止','退出'],['horn',1437,'msg:消音','消音'],['ack',1527,'ackall','确认']];
+    h+=TB.map(([n,x,a,t])=>`<div class="tbb" style="left:${x-20}px;top:862px;width:40px;height:34px;border-color:transparent;background:none;--s:28px" data-act="${a}" data-tip="${t}">${ico(n)}</div>`).join('');
   }
   $('#hdr').innerHTML=h;
 }
@@ -334,7 +342,7 @@ function scrSens(){
     h+=T(865,y,t,'font-size:13px','r')+F(872,y-13,950,y+13,v,'',i==5?'freq':'',2)+T(960,y-2,i==5?'%':'mm','font-size:15px');});
   [['Moving back speed when paper break','15.00','%'],['Moving speed of scanning slow down','10.00','%'],['The distance of scanning slow down','100.00','mm']].forEach(([t,v,u],i)=>{const y=626+i*32;
     h+=T(1240,y,t,'font-size:13px','r')+F(1245,y-13,1327,y+13,v)+T(1338,y,u,'font-size:15px');});
-  h+=B(1078,720,1250,748,'OK','','data-act="msg:Scanning parameters applied"','font-size:18px');
+  h+=B(1078,712,1250,741,'OK','','data-act="msg:Scanning parameters applied"','font-size:18px');
   h+=G(1378,565,1590,770)+T(1487,581,'Fixed point position','font-size:16px','c');
   ['500.00','1000.00','1500.00','2000.00','2500.00'].forEach((v,i)=>h+=T(1405,611+i*31,'P'+(i+1),'font-size:15px','c')+F(1452,599+i*31,1548,623+i*31,v));
   h+=G(125,772,422,835)+T(264,790,'Paper break valid range','font-size:16px','c')+T(162,826,'Start point','font-size:15px')+F(245,813,330,839,'500.0')+T(340,826,'mm','font-size:15px');
@@ -372,9 +380,9 @@ function scrRep(){
   h+=`<label class="t" style="left:805px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with auto machine speed</label>
       <label class="t" style="left:1130px;top:452px;transform:translateY(-50%);font-size:18px;display:flex;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0 12px 0 0">with checking paper edge automaticly</label>`;
   h+=`<div class="a" style="${box(668,490,885,556)}background:#fff;border:1px solid #bbb">
-     <select style="position:absolute;${box(8,8,98,24)}font-size:10px"><option></option><option>11</option><option>12</option></select><span class="t" style="left:100px;top:16px;transform:translateY(-50%);font-size:8px">M</span>
-     <select style="position:absolute;${box(113,8,203,24)}font-size:10px"><option></option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><span class="t" style="left:206px;top:16px;transform:translateY(-50%);font-size:8px">D</span>
-     <div class="b" style="${box(8,34,104,58)}font:8px 'Courier New'" data-act="report:M(D)">M(D)Report</div><div class="b" style="${box(113,34,209,58)}font:8px 'Courier New'" data-act="report:Group(Reel)">Group(Reel)Report</div></div>`;
+     <select class="wsel" style="position:absolute;${box(8,8,98,24)}font-size:10px"><option></option><option>11</option><option>12</option></select><span class="t" style="left:100px;top:16px;transform:translateY(-50%);font-size:8px">M</span>
+     <select class="wsel" style="position:absolute;${box(113,8,203,24)}font-size:10px"><option></option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><span class="t" style="left:206px;top:16px;transform:translateY(-50%);font-size:8px">D</span>
+     <div class="b" style="${box(8,34,104,58)}font:9px SimSun,'Courier New',serif;border:1px solid #9a9a9a;background:#ececec" data-act="report:M(D)">M(D)Report</div><div class="b" style="${box(113,34,209,58)}font:9px SimSun,'Courier New',serif;border:1px solid #9a9a9a;background:#ececec" data-act="report:Group(Reel)">Group(Reel)Report</div></div>`;
   return h;
 }
 
@@ -435,10 +443,10 @@ function scrInfo(){
 function scrFlow(){
   const pump=(x,y,id)=>`<g class="clk" data-act="${id}" id="${id}" transform="translate(${x},${y})"><path d="M-9 -18 h18 l4 8 h-26z" fill="#e8e8e8" stroke="#333"/><circle r="12" fill="#d01818" stroke="#333"/><text y="4" text-anchor="middle" font-size="11" fill="#111" font-style="italic">as</text><path d="M-12 8 l-3 8 h8z M12 8 l3 8 h-8z" fill="#333"/></g>`;
   const hg=(x,y)=>`<path d="M${x-10} ${y-17} h20 l-20 34 h20z" fill="#fff" stroke="#333" stroke-width="1.5"/>`;
-  const valve=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-26 -9 L0 0 L-26 9z M26 -9 L0 0 L26 9z" fill="#fff" stroke="#444" stroke-width="1.5"/><line x1="0" y1="0" x2="0" y2="-18" stroke="#444"/><rect x="-16" y="-24" width="32" height="5" fill="#a8d8d0" stroke="#555"/></g>`;
+  const valve=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-23 -8 L0 0 L-23 8z M23 -8 L0 0 L23 8z" fill="#f4f4f4" stroke="#555" stroke-width="1.3"/><line x1="0" y1="0" x2="0" y2="-17" stroke="#444"/><rect x="-17" y="-22" width="17" height="5" fill="#c8c8c8" stroke="#666" stroke-width=".7"/><rect x="0" y="-22" width="17" height="5" fill="#7ec8c0" stroke="#666" stroke-width=".7"/></g>`;
   const tank=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1+12} Q${(x1+x2)/2} ${y1-6} ${x2} ${y1+12} V${y2} H${x1}z" fill="#5ff2f2" stroke="#2a7a7a" stroke-width="1.5"/>`;
   let h=B(553,180,749,214,'Control parameter seting','cy','data-act="nav:ctrl"','font-size:14px');
-  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs><marker id="ay" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f2e600"/></marker></defs>
+  h+=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs><marker id="ay" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10z" fill="#f2e600"/></marker></defs>
     ${tank(85,485,273,660)}${tank(905,595,1088,772)}
     <polyline points="273,648 460,648" class="pipe"/><polyline points="476,628 476,452 545,452" class="pipe"/><polyline points="597,452 765,452" class="pipe" marker-end="url(#ay)"/>
     <polyline points="349,430 349,620 375,648" fill="none" stroke="#f4f4f4" stroke-width="2.5"/>
@@ -472,6 +480,7 @@ function scrSteam(){
   const dry=(n,[x,y])=>`<g transform="translate(${x},${y})"><circle r="27" fill="none" stroke="#111" stroke-width="2"/><circle r="9" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="1" cy="1" r="3.5" fill="none" stroke="#222"/>
      <path d="M-2 -22 V-2 M2 2 L8 18" stroke="#222" stroke-width="1.1"/><rect x="-4.5" y="-17" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><rect x="5" y="9" width="5" height="7" rx="2" fill="#f4f4f4" stroke="#222" stroke-width="1"/><text x="9" y="-8" font-size="13" fill="#10103a">${n}</text></g>`;
   const ctlv=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-8 -6 L8 6 V-6 L-8 6z" fill="#fff" stroke="#444" stroke-width="1.2"/><circle cx="0" cy="-14" r="8" fill="url(#vball2)" stroke="#666"/><line x1="0" y1="-6" x2="0" y2="0" stroke="#444"/></g>`;
+  const ctlvH=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -9 H6 L-6 9 H6z" fill="#f4f4f4" stroke="#444" stroke-width="1.2"/><line x1="-14" y1="0" x2="0" y2="0" stroke="#444"/><circle cx="-15" cy="0" r="8.5" fill="url(#vball2)" stroke="#666"/></g>`;
   const sep=(n,x1,y1,x2,y2,dx1,dy1,dx2,dy2,k)=>{const cx=(x1+x2)/2,rx=(x2-x1)/2;return `<path d="M${x1} ${y1+10} A${rx} 10 0 0 1 ${x2} ${y1+10} V${y2-10} A${rx} 10 0 0 1 ${x1} ${y2-10}z" fill="url(#brass)" stroke="#4a3a00" stroke-width="1.2"/>
      <path d="M${x1} ${y1+10} A${rx} 10 0 0 0 ${x2} ${y1+10} M${x1} ${y2-10} A${rx} 10 0 0 0 ${x2} ${y2-10}" fill="none" stroke="#4a3a00" stroke-width="1"/>
      <text x="${cx}" y="${y1+13}" text-anchor="middle" font-size="13" font-weight="bold" font-style="italic">${n}#</text>
@@ -481,9 +490,9 @@ function scrSteam(){
   let s=`<svg class="a" style="left:0;top:0" width="1600" height="900"><defs>
     <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset=".55" stop-color="#e0d050"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
     <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a10"/><stop offset=".4" stop-color="#f0e680"/><stop offset="1" stop-color="#6a5a08"/></linearGradient>
-    <linearGradient id="pipeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#888"/><stop offset=".45" stop-color="#f6f6f6"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="pumpb" cx=".4" cy=".35"><stop offset="0" stop-color="#d8e8e4"/><stop offset=".6" stop-color="#8eb0aa"/><stop offset="1" stop-color="#4a6a66"/></radialGradient><radialGradient id="vball2" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#dcecf4"/><stop offset="1" stop-color="#9ab"/></radialGradient><radialGradient id="vball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb" stop-opacity=".6"/></radialGradient><linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e5a5a"/><stop offset=".35" stop-color="#9ad6d2"/><stop offset=".55" stop-color="#5aa6a2"/><stop offset="1" stop-color="#174848"/></linearGradient></defs>
+    <linearGradient id="pipeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#888"/><stop offset=".45" stop-color="#f6f6f6"/><stop offset="1" stop-color="#777"/></linearGradient><radialGradient id="pumpb" cx=".4" cy=".35"><stop offset="0" stop-color="#d8e8e4"/><stop offset=".6" stop-color="#8eb0aa"/><stop offset="1" stop-color="#4a6a66"/></radialGradient><radialGradient id="vball2" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#dcecf4"/><stop offset="1" stop-color="#9ab"/></radialGradient><radialGradient id="vball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb" stop-opacity=".6"/></radialGradient><linearGradient id="tealV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#174848"/><stop offset=".5" stop-color="#6ab0aa"/><stop offset="1" stop-color="#123c3c"/></linearGradient><linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6462"/><stop offset=".22" stop-color="#8ccac4"/><stop offset=".4" stop-color="#a8dcd6"/><stop offset=".62" stop-color="#4c908c"/><stop offset="1" stop-color="#163e3e"/></linearGradient></defs>
    <g stroke="#e81414" stroke-width="2" fill="none">
-     <path d="M88 193 H395 V222"/><path d="M395 238 V272"/>
+     <path d="M88 193 H393 V200"/>
      <path d="M440 186 H1330"/><path d="M440 186 V340"/><path d="M540 186 V340"/><path d="M586 186 V252"/><path d="M586 288 V368"/><path d="M880 186 V340"/><path d="M1128 186 V250"/><path d="M1128 285 V340"/><path d="M1330 186 V340"/>
      <path d="M285 342 H552"/><path d="M722 343 H1003"/><path d="M1055 342 H1231"/><path d="M1280 340 H1388"/>`;
   Object.values(D).forEach(([x,y])=>{const hy=x<560?342:x<1010?343:x<1240?342:340;if(x!==589)s+=`<path d="M${x} ${hy} V${y-28}"/>`;});
@@ -493,13 +502,17 @@ function scrSteam(){
   s+=`<path d="M476 500 V552 H452 V797 H230 V722"/><path d="M500 500 V640 H540"/><path d="M913 500 V545 H825 V632 H862"/><path d="M1145 500 V625 H1232"/><path d="M1340 500 V540 H1490 V690 H1465"/></g>
    <g stroke="#1c2ee0" stroke-width="2" fill="none"><path d="M218 813 H1460 V672"/><path d="M608 680 H785 V795 H1160 V670 H1232"/><path d="M930 670 H1160"/><path d="M1300 670 H1460"/><path d="M218 813 V714"/></g>
    <g stroke="#d040e0" stroke-width="2" fill="none"><path d="M575 612 V585 H620 V270 H594"/><path d="M895 600 V530 H1010 V278 H1120"/><path d="M1270 603 V308 H1308 V325"/></g>
-   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M230 661 H391"/><path d="M314 260 V225 H372"/><path d="M490 300 V252 H520"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
+   <g stroke="#111" stroke-width="1.5" stroke-dasharray="5 3" fill="none"><path d="M230 661 H391"/><path d="M316 257 V225 H372"/><path d="M490 312 V252 H517"/><path d="M610 660 H760"/><path d="M930 652 H1082"/><path d="M1300 654 H1427"/></g>
    <rect x="580" y="252" width="11" height="36" fill="#fff" stroke="#999"/><rect x="1120" y="250" width="11" height="35" fill="#fff" stroke="#999"/>
-   <rect x="270" y="268" width="200" height="52" rx="22" fill="url(#teal)" stroke="#174848"/><rect x="268" y="276" width="6" height="36" fill="#1e5a5a"/><rect x="466" y="276" width="6" height="36" fill="#1e5a5a"/>
-   <path d="M306 268 v-8 h20 v8 M352 268 v-6 h14 v6 M430 268 v-8 h16 v8" fill="#1e5a5a" stroke="#174848"/><path d="M300 318 l-6 10 h24 l-6 -10 M440 318 l-6 10 h24 l-6 -10" fill="#174848"/>
-   <path d="M480 310 h16 l-3 10 h-10z" fill="#2a6a6a"/><rect x="483" y="320" width="10" height="10" fill="#1e5a5a"/><path d="M486 330 l2 6 2-6" fill="#111"/>
+   <path d="M285 268 H455 Q472 268 472 294 Q472 320 455 320 H285 Q268 320 268 294 Q268 268 285 268z" fill="url(#teal)" stroke="#123c3c" stroke-width="1.2"/>
+   <rect x="281" y="266" width="6" height="56" rx="1.5" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="453" y="266" width="6" height="56" rx="1.5" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/>
+   <path d="M276 271 Q270 294 276 317 M464 271 Q470 294 464 317" stroke="#123c3c" stroke-width=".8" fill="none"/>
+   <path d="M305 263 h22 l-3 -5 h-16z" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="310" y="263" width="12" height="6" fill="#2a6666" stroke="#123c3c" stroke-width=".8"/><path d="M311 258 q5 -4 10 0" stroke="#123c3c" fill="#3a7a78"/><rect x="306" y="265" width="4" height="3" fill="#123c3c"/><rect x="322" y="265" width="4" height="3" fill="#123c3c"/>
+   <rect x="355" y="260" width="9" height="9" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="352" y="258" width="15" height="4" rx="1" fill="#3a7a78" stroke="#123c3c" stroke-width=".8"/>
+   <rect x="429" y="260" width="10" height="9" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="425" y="257" width="18" height="5" rx="1" fill="#3a7a78" stroke="#123c3c" stroke-width=".8"/>
+   <path d="M481 316 h20 l-3 -5 h-14z" fill="url(#tealV)" stroke="#123c3c" stroke-width=".8"/><rect x="484" y="316" width="14" height="8" rx="2" fill="#2a6666" stroke="#123c3c" stroke-width=".8"/><path d="M486 324 h10 l-2 6 h-6z" fill="#1e5050" stroke="#123c3c" stroke-width=".8"/><rect x="489" y="330" width="4" height="4" fill="#111"/>
    <circle cx="661" cy="413" r="16" fill="#f8f8f8" stroke="#ccc"/><circle cx="645" cy="445" r="16" fill="#f8f8f8" stroke="#ccc"/>
-   ${ctlv(390,230)}${ctlv(536,252)}`;
+   ${ctlvH(395,232)}${ctlvH(540,252)}`;
   Object.entries(D).forEach(([n,p])=>s+=dry(n,p));
   s+=sep(3,539,607,608,717,546,645,598,675,'sep3')+sep(2,862,600,931,706,867,637,922,666,'sep2')+sep(1,1232,603,1301,710,1237,638,1292,668,'sep1');
   s+=`<g>
@@ -541,14 +554,14 @@ function scrSteam(){
 /* ============================ 真空系统 ============================ */
 function scrVac(){
   const tank=(n,x)=>`<g><rect x="${x+27}" y="307" width="33" height="12" fill="url(#metal)" stroke="#666"/>
-     <path d="M${x} 330 Q${x+43} 304 ${x+87} 330 V460 H${x}z" fill="url(#blue)" stroke="#00106a"/>
-     <rect x="${x+30}" y="357" width="55" height="28" fill="#f4f4f4" stroke="#999"/><text x="${x+46}" y="378" text-anchor="middle" font-size="21" font-weight="bold">${n}#</text>
+     <path d="M${x} 345 Q${x} 318 ${x+24} 318 H${x+63} Q${x+87} 318 ${x+87} 345 V460 H${x}z" fill="url(#blue)" stroke="#00106a"/>
+     <rect x="${x+8}" y="350" width="75" height="35" fill="#eef0fa" stroke="#9aa"/><text x="${x+45}" y="377" text-anchor="middle" font-size="25" font-weight="bold" fill="#111">${n}#</text>
      <rect x="${x+12}" y="400" width="44" height="13" fill="#ffe800"/><text x="${x+34}" y="411" text-anchor="middle" font-size="12" font-weight="bold" id="vac${n}"></text><text x="${x+58}" y="411" font-size="8" fill="#6a7ab0">mm</text>
-     <rect x="${x+2}" y="380" width="13" height="76" fill="url(#metal)" stroke="#888"/><rect x="${x+15}" y="${n%2?452:440}" width="8" height="12" fill="#ffe800"/>
-     <rect x="${x+87}" y="390" width="12" height="30" fill="url(#metal)" stroke="#888"/>
+     <rect x="${x+2}" y="380" width="13" height="76" fill="url(#metal)" stroke="#888"/><rect x="${x+3}" y="${n==2?420:446}" width="11" height="${n==2?35:9}" fill="#ffe800"/>
+     <rect x="${x+87}" y="390" width="12" height="30" fill="url(#metal)" stroke="#888"/><rect x="${x+97}" y="387" width="3" height="36" fill="url(#metal)" stroke="#888" stroke-width=".6"/>
      <rect x="${x-42}" y="408" width="44" height="32" rx="6" fill="url(#metalV)" stroke="#666"/><rect x="${x-48}" y="402" width="8" height="44" fill="url(#metal)" stroke="#888"/><rect x="${x-12}" y="414" width="12" height="40" fill="url(#metal)" stroke="#888"/>
      <rect x="${x-47}" y="383" width="8" height="8" fill="#22a022"/><text x="${x-43}" y="390" font-size="7" fill="#fff" text-anchor="middle">A</text>
-     <g class="mot clk run" data-act="motor:vm${n}" data-m="vm${n}" transform="translate(${x-30},393)"><circle r="9"/><text>M</text></g></g>`;
+     <rect x="${x-34}" y="384" width="34" height="18" rx="3" fill="url(#metalV)" stroke="#777"/><path d="M${x-22} 385 v16 M${x-17} 385 v16 M${x-12} 385 v16" stroke="#999"/><g class="mot clk" data-act="motor:vm${n}" data-m="vm${n}" transform="translate(${x-33},393)"><circle r="10"/><text style="font-size:12px">M</text></g></g>`;
   const blower=(x,y,k)=>`<g><path d="M${x} ${y} L${x+37} ${y+10} V${y+70} L${x} ${y+78}z" fill="url(#metal)" stroke="#555"/><rect x="${x+37}" y="${y}" width="33" height="83" fill="url(#metal)" stroke="#555"/>
      <text x="${x+52}" y="${y+35}" text-anchor="middle" font-size="10">Gear</text><text x="${x+52}" y="${y+47}" text-anchor="middle" font-size="10">Box</text>
      <path d="M${x+70} ${y+10} L${x+102} ${y} V${y+78} L${x+70} ${y+70}z" fill="url(#metal)" stroke="#555"/>
@@ -581,8 +594,8 @@ function scrVac(){
     ${valveGrp(192,518,283)}${valveGrp(398,518,487)}${valveGrp(765,507,850)}
     ${blower(318,600,'b1')}${blower(908,602,'b2')}
   </svg>`;
-  const sf=(x1,y1,x2,y2,v,u,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:12px;justify-content:flex-end;padding-right:3px;${st}">${v}</div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
-  const sk=(x1,y1,x2,y2,k,u,c='',d=1)=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:12px;justify-content:flex-end;padding-right:3px" data-k="${k}" data-d="${d}"></div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const sf=(x1,y1,x2,y2,v,u,c='',st='')=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:13px;color:#141414;justify-content:flex-end;padding-right:3px;${st}">${v}</div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
+  const sk=(x1,y1,x2,y2,k,u,c='',d=1)=>`<div class="f ${c}" style="${box(x1,y1,x2,y2)}font-size:13px;color:#141414;justify-content:flex-end;padding-right:3px" data-k="${k}" data-d="${d}"></div>`+(u?`<div class="u" style="left:${x2+2}px;top:${y1+2}px">${u}</div>`:'');
   const mk=(x,y)=>`<div class="u" style="left:${x}px;top:${y}px;border:1px solid #666;padding:0 1px;font-size:7px;line-height:8px">M</div>`;
   s+=sf(205,492,252,505,'0.0','%')+sf(205,506,252,519,'0.0','')+mk(254,507)+sf(205,520,252,533,'0.0','%');
   s+=sf(415,492,462,505,'0.1','%')+sf(415,506,462,519,'0.0','')+mk(464,507)+sf(415,520,462,533,'0.0','%');
@@ -609,8 +622,8 @@ function scrLsx(){
      <path d="M${x+105} ${y+165} h20 q12 0 12 -12 v-6 h8 v6 q0 26 -26 26 h-14z" fill="url(#mtv)" stroke="#666"/><rect x="${x+136}" y="${y+142}" width="14" height="6" fill="url(#mt)" stroke="#666"/></g>`;
   const screenV=(x,y)=>`<g><rect x="${x+12}" y="${y}" width="58" height="20" rx="9" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+16}" width="68" height="64" fill="url(#mt)" stroke="#666"/><rect x="${x+73}" y="${y+28}" width="12" height="10" fill="url(#mtv)" stroke="#666"/>
      <rect x="${x-2}" y="${y+78}" width="86" height="14" fill="url(#mt)" stroke="#666"/><rect x="${x+7}" y="${y+92}" width="68" height="6" fill="url(#mt)" stroke="#666"/><rect x="${x-10}" y="${y+98}" width="100" height="11" fill="url(#mt)" stroke="#666"/><circle cx="${x+33}" cy="${y+86}" r="6" fill="#e01010" stroke="#800"/></g>`;
-  const headbox=(x,y)=>{const X=x-1448,Yy=y-208;const P=pts=>pts.map(([a,b])=>`${a+X},${b+Yy}`).join(' ');return `<polygon points="${P([[1490,208],[1518,208],[1522,240],[1547,272],[1522,282],[1520,305],[1490,305],[1486,285],[1460,280],[1452,264],[1486,245]])}" fill="url(#mt)" stroke="#888"/>
-     <ellipse cx="${1497+X}" cy="${262+Yy}" rx="10" ry="18" fill="#d8e2f6" stroke="#557"/><ellipse cx="${1504+X}" cy="${222+Yy}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${1459+X}" cy="${272+Yy}" rx="8" ry="13" fill="#1a2a4a"/>`;};
+  const headbox=(x,y)=>{const X=x-1448,Yy=y-208;const P=pts=>pts.map(([a,b])=>`${a+X},${b+Yy}`).join(' ');return `<polygon points="${P([[1487,208],[1521,208],[1523,240],[1551,273],[1528,281],[1510,285],[1508,320],[1485,320],[1482,292],[1463,286],[1455,270],[1485,243]])}" fill="url(#mt)" stroke="#888"/>
+     <ellipse cx="${1504+X}" cy="${265+Yy}" rx="11" ry="21" fill="#d8e2f6" stroke="#557"/><ellipse cx="${1505+X}" cy="${222+Yy}" rx="3" ry="6" fill="#fff" stroke="#555"/><ellipse cx="${1461+X}" cy="${278+Yy}" rx="9" ry="17" fill="#1a2a4a"/>`;};
   const v=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-6 -4 l12 8 v-8 l-12 8z" fill="#fff" stroke="#333"/><circle cy="-8" r="4" fill="#2a3a5a"/><path d="M-5 -6 h10" stroke="#2a3a5a" stroke-width="2"/></g>`;
   const cleaners=(x1,x2,y,n,pitch)=>{let s=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/><rect x="${x1}" y="${y+95}" width="${x2-x1}" height="12" fill="url(#mtv)" stroke="#666"/>`;
      for(let i=0;i<n;i++){const cx=x1+(x2-x1-(n-1)*pitch)/2+i*pitch;s+=`<rect x="${cx-3}" y="${y+12}" width="6" height="10" fill="#ddd" stroke="#666"/><rect x="${cx-7}" y="${y+22}" width="14" height="10" fill="url(#mt)" stroke="#555"/><path d="M${cx-6} ${y+32} h12 l-5 52 h-2z" fill="url(#mt)" stroke="#555"/><line x1="${cx}" y1="${y+84}" x2="${cx}" y2="${y+95}" stroke="#555"/>`;}return s;};
@@ -674,9 +687,9 @@ const SCR={main:scrMain,ctrl:scrCtrl,sens:scrSens,hist:scrHist,rep:scrRep,info:s
 $('#screens').innerHTML=Object.entries(SCR).map(([k,f])=>`<div class="screen" id="s-${k}">${f()}</div>`).join('');
 
 /* ============================ charts ============================ */
-function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid){
-  const w=x2-x1,h=y2-y1,rng=19,y=v=>y1+h/2-(v-sv)/rng*h;
-  let g=`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#d6d6d6" stroke="#a0a0a0"/>`;
+function profileChart(svg,data,sv,x1,y1,x2,y2,labs,mid,rng=19,off=0){
+  const w=x2-x1,h=y2-y1,y=v=>y1+h/2+off-(v-sv)/rng*h;
+  let g=`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#d6d6d6" stroke="#a0a0a0"/><path d="M${x1} ${y1} V${y2} H${x2}" stroke="#4a4a4a" stroke-width="1.5" fill="none"/>`;
   for(let i=1;i<10;i++)g+=`<line x1="${x1+i*w/10}" y1="${y1}" x2="${x1+i*w/10}" y2="${y2}" stroke="#bcbcbc"/>`;
   for(let i=1;i<24;i++)g+=`<line x1="${x1}" y1="${y1+i*h/24}" x2="${x2}" y2="${y1+i*h/24}" stroke="#cacaca"/>`;
   g+=`<line x1="${x1}" x2="${x2}" y1="${y(sv+2)}" y2="${y(sv+2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv-2)}" y2="${y(sv-2)}" stroke="#f0e400" stroke-width="2"/><line x1="${x1}" x2="${x2}" y1="${y(sv)}" y2="${y(sv)}" stroke="#2c3cc8" stroke-width="1.3"/>
@@ -707,7 +720,7 @@ function histChart(svg,which,tab){
   for(let i=0;i<=20;i++){const t=new Date(t0+i*3*60000),xx=l+22+i*(w-30)/20;g+=`<line x1="${xx}" x2="${xx}" y1="${5+h}" y2="${9+h}" stroke="#333"/><text x="${xx}" y="${h+22}" font-size="7" text-anchor="middle">${t.toLocaleTimeString('en-US')}</text><text x="${xx}" y="${h+31}" font-size="7" text-anchor="middle">${t.getMonth()+1}/${t.getDate()}/${t.getFullYear()}</text>`;}
   g+=`<line x1="${l+w/2}" x2="${l+w/2}" y1="5" y2="${5+h}" stroke="#444"/><line x1="8" x2="40" y1="${h+20}" y2="${h+20}" stroke="#444"/><line x1="8" x2="40" y1="${h+24}" y2="${h+24}" stroke="#d01010"/>`;
   const sv=kp=='bw'?111:kp=='mp'?7:50,pts=[],pts2=[];
-  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.02:kp=='mp'?3+sd*.05:53.9+sd;if(inr(sv))pts.push(`${l+i*w/200},${y(sv)}`);if(inr(pv))pts2.push(`${l+i*w/200},${y(pv)}`);}
+  for(let i=0;i<=200;i++){const t=t0+i*18000,sd=Math.sin(t/97000)+Math.sin(t/31000)*.5,pv=kp=='bw'?111.27+sd*.004:kp=='mp'?3+sd*.004:53.9+sd*.3;if(inr(sv))pts.push(`${l+i*w/200},${y(sv)}`);if(inr(pv))pts2.push(`${l+i*w/200},${y(pv)}`);}
   g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#222" stroke-width="1"/><polyline points="${pts2.join(' ')}" fill="none" stroke="#d01010" stroke-width="1"/>`;
   svg.innerHTML=g;
   if(tab){const ts=new Date(now-30*60000).toLocaleString('en-US').replace(',','');
@@ -738,7 +751,7 @@ function render(){
 }
 function drawCharts(){
   profileChart($('#chBW'),ST.prof,S.bwSV,35,5,998,218,1,ST.lev.scan?Math.min(1,Math.max(0,(S.pos-100)/2900)):null);
-  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null);
+  profileChart($('#chMP'),ST.prof2,S.mpSV,38,5,998,192,0,null,32,10);
   Object.keys(TRCFG).forEach(k=>trendChart($('#tr-'+k),ST.tr[k],TRCFG[k]));
 }
 
