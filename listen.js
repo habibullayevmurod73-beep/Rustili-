@@ -169,11 +169,11 @@ function lsSay(text, sp, rate){
     let done = false; const fin = () => { if (!done) { done = true; clearTimeout(tm); res(); } };
     const u = utter(text, false, sp[2]); u.rate = Math.min(1.6, rate * sp[3]); u.onend = fin; u.onerror = fin;
     const tm = setTimeout(fin, est * 1.8 + 1500);
-    try { speechSynthesis.speak(u); } catch(e) { fin(); }
+    try { keepU.push(u); if (keepU.length > 20) keepU.splice(0, 10); speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) { fin(); }
   });
 }
 async function lsPlay(x, from, rate, onLine){
-  const tok = ++lsTok; try { speechSynthesis.cancel(); } catch(e) {}
+  const tok = ++lsTok; try { if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); await new Promise(r => setTimeout(r, 150)); } } catch(e) {}
   for (let k = from; k < x.l.length; k++) {
     if (tok !== lsTok) return false;
     onLine && onLine(k);

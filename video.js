@@ -139,14 +139,74 @@
 .vbtn b{display:block;font-size:16px}
 .vbtn small{opacity:.85}
 .vchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+/* toʻliq ekran (har qanday telefonda ishlaydi) */
+.vp.vfull{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;display:flex;flex-direction:column;height:100vh;height:100dvh;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.vp.vfull .vstage{flex:1;height:auto;min-height:0}
+.vp.vfull .vscene{padding:56px 22px 110px;max-width:760px;margin:0 auto}
+.vp.vfull .v-ru{font-size:32px}.vp.vfull .v-card{font-size:20px}.vp.vfull .vcap{font-size:17px}
+body.vfull-on{overflow:hidden}
+/* sahna oʻtishlari */
+.vscene.enter{animation:vinF .6s cubic-bezier(.2,.8,.2,1)}
+.vscene.enterb{animation:vinB .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes vinF{from{opacity:0;transform:translateX(46px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vinB{from{opacity:0;transform:translateX(-46px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.vghost{pointer-events:none;z-index:1;animation:voutF .5s cubic-bezier(.4,0,.6,1) forwards}
+.vghost.back{animation-name:voutB}
+@keyframes voutF{to{opacity:0;transform:translateX(-50px) scale(.95);filter:blur(5px)}}
+@keyframes voutB{to{opacity:0;transform:translateX(50px) scale(.95);filter:blur(5px)}}
+.vscene{z-index:2}
+.vflash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16),transparent 70%);animation:vflash .7s ease-out forwards}
+@keyframes vflash{from{opacity:1}to{opacity:0}}
+/* jonli fon */
+.vglow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.10),transparent 40%),radial-gradient(circle at 70% 70%,rgba(255,255,255,.07),transparent 45%);animation:vdrift 18s ease-in-out infinite alternate}
+@keyframes vdrift{from{transform:translate(-4%,-3%) rotate(0)}to{transform:translate(4%,3%) rotate(8deg)}}
+/* gapirayotganda toʻlqin */
+.vwave{position:absolute;left:54px;bottom:64px;display:flex;gap:3px;align-items:flex-end;height:22px;z-index:3;opacity:0;transition:opacity .25s}
+.vwave.on{opacity:1}
+.vwave i{display:block;width:4px;height:5px;border-radius:3px;background:#fde68a}
+.vwave.on i{animation:vwv .5s ease-in-out infinite alternate}
+.vwave i:nth-child(2){animation-delay:.12s}.vwave i:nth-child(3){animation-delay:.24s}.vwave i:nth-child(4){animation-delay:.08s}.vwave i:nth-child(5){animation-delay:.18s}
+@keyframes vwv{to{height:20px}}
+/* subtitr silliq chiqishi */
+.vcap b{animation:vcapin .25s ease-out}
+@keyframes vcapin{from{opacity:0;transform:translateY(6px)}}
+.vw{transition:opacity .35s,transform .35s cubic-bezier(.2,1.4,.4,1),color .12s,text-shadow .12s}
+.vw.on{text-shadow:0 0 14px rgba(253,230,138,.65)}
+/* ikki marta bosish belgisi */
+.vseek{position:absolute;top:50%;z-index:7;width:76px;height:76px;margin-top:-38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:30px;pointer-events:none;animation:vseek .6s ease-out forwards}
+.vseek.l{left:8%}.vseek.r{right:8%}.vseek.c{left:50%;margin-left:-38px}
+@keyframes vseek{from{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.15)}}
+/* boshqaruv */
+.vbar{height:24px;padding:9px 12px}
+.vbar .tr{height:5px}
+.vbar .th{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(129,140,248,.35);transition:left .3s;pointer-events:none}
+.vtime{white-space:nowrap;font-size:11.5px}
+.vctl{gap:2px;padding:4px 6px 10px}
+.vctl button{min-width:36px;height:42px;font-size:19px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vctl #vfs{font-size:22px;background:rgba(255,255,255,.1)}
+.vctl .uz{font-size:12px;font-weight:800}
+.vbig{touch-action:manipulation}
 `;
   document.head.appendChild(st);
 })();
 
 /* ---------- Ovozlar ---------- */
-let uzVoice = null;
-function vLoadUz(){ try { const vs = speechSynthesis.getVoices(); uzVoice = vs.find(v => /^uz/i.test(v.lang)) || null; } catch(e) {} }
+/* Oʻzbekcha ovoz: haqiqiy uz ovozi boʻlmasa — turkcha ovoz (lotin yozuvini yaxshi oʻqiydi) */
+let uzVoice = null, uzIsTr = false, vRuVoice = null;
+function vLoadUz(){
+  try {
+    const vs = speechSynthesis.getVoices();
+    const uz = vs.find(v => /^uz/i.test(v.lang)), tr = vs.find(v => /^tr/i.test(v.lang) && v.localService) || vs.find(v => /^tr/i.test(v.lang)) || vs.find(v => /^(az|kk)/i.test(v.lang));
+    uzVoice = uz || tr || null; uzIsTr = !uz && !!tr;
+    const ru = vs.filter(v => /^ru/i.test(v.lang));
+    /* Video uchun mahalliy (internetsiz) ovoz afzal — kechikish va uzilish boʻlmaydi */
+    vRuVoice = (typeof S !== "undefined" && S.voice && ru.find(v => v.name === S.voice)) || ru.find(v => v.localService && /google/i.test(v.name)) || ru.find(v => v.localService) || ru[0] || null;
+  } catch(e) {}
+}
 if ("speechSynthesis" in window) { vLoadUz(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", vLoadUz); }
+const uzForTr = s => s.replace(/([oO])[ʻ'‘`ʼ]/g, "$1").replace(/([gG])[ʻ'‘`ʼ]/g, "$1").replace(/[ʼ’]/g, "")
+  .replace(/j/g, "c").replace(/J/g, "C").replace(/sh/g, "ş").replace(/S[hH]/g, "Ş").replace(/ch/g, "ç").replace(/C[hH]/g, "Ç")
+  .replace(/q/g, "k").replace(/Q/g, "K").replace(/x/g, "h").replace(/X/g, "H");
 
 const CYR = /[А-Яа-яЁё]/, LAT = /[A-Za-zʻʼ']/;
 /* Matnni rus va oʻzbek boʻlaklarga ajratish */
@@ -162,6 +222,15 @@ function vSplit(text){
   });
   return out.filter(s => /[A-Za-zА-Яа-яЁё0-9]/.test(s.x));
 }
+/* Uzun matnni gap/boʻlaklarga boʻlish (Chrome uzun matnni yarim yoʻlda uzib qoʻyadi) */
+function vChunks(text){
+  const out = [];
+  String(text).split(/(?<=[.!?;:…])\s+/).forEach(p => {
+    while (p.length > 170) { let k = p.lastIndexOf(", ", 150); if (k < 40) k = p.lastIndexOf(" ", 150); if (k < 40) k = 150; out.push(p.slice(0, k + 1)); p = p.slice(k + 1).trim(); }
+    if (p.trim()) out.push(p);
+  });
+  return out.length ? out : [String(text)];
+}
 
 /* ---------- Pleyer holati ---------- */
 const VP = { sc:[], idx:0, step:0, tok:0, playing:false, speed:1, subs:true, rendered:false, key:"", title:"", next:null, back:null, score:0, total:0, done:false };
@@ -171,35 +240,80 @@ function vCap(segs){
   const c = $("#vcap"); if (!c) return;
   c.innerHTML = VP.subs && segs ? segs.map(s => `<b class="${s.l === "ru" ? "ru" : ""}">${esc(s.x)}</b>`).join(" ") : "";
 }
-function vTalk(on){ const t = $("#vtc"); if (t) t.classList.toggle("talk", !!on); }
+function vTalk(on){ const t = $("#vtc"); if (t) t.classList.toggle("talk", !!on); const w = $("#vwv"); if (w) w.classList.toggle("on", !!on); }
 
-/* Bitta boʻlakni aytish (ovoz boʻlmasa — oʻqish vaqti kutiladi) */
-function vSayOne(text, lang, o){
-  o = o || {};
+/* ---------- Ishonchli nutq dvigateli ---------- */
+const vUtts = [];          /* havolalarni saqlaymiz — aks holda Chrome onend chaqirmay qoʻyadi */
+let vLastCancel = 0, vUnlocked = false, vDead = 0;
+function vCancel(){
+  if (!("speechSynthesis" in window)) return;
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); vLastCancel = Date.now(); } } catch(e) {}
+}
+/* Foydalanuvchi bosganda darhol (gesture ichida) ovoz dvigatelini “uygʻotish” */
+function vUnlock(){
+  if (!("speechSynthesis" in window)) return;
+  try { speechSynthesis.resume(); } catch(e) {}
+  if (vUnlocked) return; vUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "ru-RU"; vUtts.push(u); speechSynthesis.speak(u); } catch(e) {}
+}
+function vVoicesReady(){
+  if (!("speechSynthesis" in window) || speechSynthesis.getVoices().length) { vLoadUz(); return Promise.resolve(); }
+  return new Promise(r => { let n = 0; const t = setInterval(() => { if (speechSynthesis.getVoices().length || ++n > 15) { clearInterval(t); vLoadUz(); r(); } }, 100); });
+}
+/* Bitta boʻlakni gapirish. Natija: "ok" | "fail" | "stop" */
+function vUtter(text, lang, o, onB){
   return new Promise(res => {
     const tok = VP.tok;
-    const voiced = lang === "ru" || (lang === "uz" && uzVoice && S.vUz !== false);
-    const est = Math.max(650, text.length * (lang === "ru" ? 80 : 62) / (o.slow ? 0.6 : 1));
-    let done = false, wt = null, h = null;
-    const fin = () => { if (done) return; done = true; clearTimeout(h); clearInterval(wt); setTimeout(() => res(tok === VP.tok), 220 / VP.speed); };
-    h = setTimeout(() => (o.fin || fin)(), voiced ? (est * 2.2 + 2500) / VP.speed : est / VP.speed);
-    if (o.words) {
-      const ws = o.words, total = ws.reduce((a, w) => a + w.textContent.length + 1, 0); let t0 = Date.now(), cur = -1;
-      const mark = k => { if (k === cur) return; cur = k; ws.forEach((w, j) => w.classList.toggle("on", j === k)); };
-      o.mark = mark;
-      wt = setInterval(() => { if (tok !== VP.tok) return; const el = (Date.now() - t0) * VP.speed / (est * 0.95); let acc = 0, k = 0; for (; k < ws.length; k++) { acc += (ws[k].textContent.length + 1) / total; if (acc >= el) break; } mark(Math.min(k, ws.length - 1)); }, 90);
-      const end = fin; o.fin = () => { mark(-1); end(); };
-    }
-    if (!voiced || !("speechSynthesis" in window)) return;
+    let u;
     try {
-      let u;
-      if (lang === "ru") { u = utter(text, o.slow, o.pitch); u.rate = Math.min(2, (o.slow ? 0.6 : S.rate) * VP.speed); }
-      else { u = new SpeechSynthesisUtterance(text); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, 0.95 * VP.speed); }
-      if (o.words) u.onboundary = e => { if (e.name && e.name !== "word") return; clearInterval(wt); let acc = 0, k = 0; for (; k < o.words.length; k++) { acc += o.words[k].textContent.length + 1; if (acc > e.charIndex) break; } o.mark(Math.min(k, o.words.length - 1)); };
-      u.onend = o.fin || fin; u.onerror = o.fin || fin;
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    } catch(e) { fin(); }
+      if (lang === "ru") { u = utter(text, o.slow, o.pitch); if (vRuVoice) u.voice = vRuVoice; u.rate = Math.min(2, (o.slow ? 0.6 : S.rate) * VP.speed); }
+      else { u = new SpeechSynthesisUtterance(uzIsTr ? uzForTr(text) : text); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, (uzIsTr ? 0.9 : 0.95) * VP.speed); }
+    } catch(e) { return res("fail"); }
+    const est = Math.max(700, text.length * 72 / (u.rate || 1));
+    let started = false, ended = false, sw = null, ew = null;
+    const end = r => { if (ended) return; ended = true; clearTimeout(sw); clearTimeout(ew); res(tok !== VP.tok ? "stop" : r); };
+    u.onstart = () => { started = true; clearTimeout(sw); o.onStart && o.onStart(est); ew = setTimeout(() => end("ok"), est * 2.2 + 2500); };
+    u.onend = () => end(started ? "ok" : "fail");
+    u.onerror = e => end(e && (e.error === "interrupted" || e.error === "canceled") ? "stop" : "fail");
+    if (onB) u.onboundary = onB;
+    const go = () => {
+      if (tok !== VP.tok) return end("stop");
+      vUtts.push(u); if (vUtts.length > 30) vUtts.splice(0, 10);
+      try { speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) { return end("fail"); }
+      /* Boshlanmasa — qayta urinamiz (Android ba'zan birinchi gapni yutib yuboradi) */
+      sw = setTimeout(() => { if (!started) end("fail"); }, o.retry ? 4000 : 2200);
+    };
+    const gap = Date.now() - vLastCancel;
+    gap < 150 ? setTimeout(go, 150 - gap) : go();
   });
+}
+/* Bitta boʻlakni aytish (ovoz boʻlmasa — oʻqish vaqti kutiladi) */
+async function vSayOne(text, lang, o){
+  o = o || {};
+  const tok = VP.tok;
+  const voiced = "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && uzVoice && S.vUz !== false));
+  const estAll = Math.max(650, text.length * (lang === "ru" ? 80 : 58) / (o.slow ? 0.6 : 1));
+  /* Karaoke: soʻzlarni ovoz bilan sinxron yoritish */
+  const ws = o.words || null; let cur = -1, timer = null;
+  const mark = k => { if (!ws || k === cur) return; cur = k; ws.forEach((w, j) => w.classList.toggle("on", j === k)); };
+  const total = ws ? ws.reduce((a, w) => a + w.textContent.length + 1, 0) : 0;
+  const runTimer = (from, to, dur) => { if (!ws) return; clearInterval(timer); const t0 = Date.now(); timer = setInterval(() => { if (tok !== VP.tok) return clearInterval(timer); const el = from + Math.min(1, (Date.now() - t0) / dur) * (to - from); let acc = 0, k = 0; for (; k < ws.length; k++) { acc += (ws[k].textContent.length + 1) / total; if (acc >= el) break; } mark(Math.min(k, ws.length - 1)); }, 80); };
+  const stopAll = r => { clearInterval(timer); mark(-1); return r; };
+  if (!voiced) { runTimer(0, 1, estAll / VP.speed); const ok = await vWait(estAll); return stopAll(ok && tok === VP.tok); }
+  const chunks = vChunks(text); let off = 0, gotB = false;
+  for (const ch of chunks) {
+    const base = off, frac0 = text.length ? base / text.length : 0, fracN = text.length ? Math.min(1, (base + ch.length) / text.length) : 1;
+    const onB = ws ? e => { if (e.name && e.name !== "word") return; if (!gotB) { gotB = true; clearInterval(timer); } let acc = 0, k = 0; const ci = base + e.charIndex; for (; k < ws.length; k++) { acc += ws[k].textContent.length + 1; if (acc > ci) break; } mark(Math.min(k, ws.length - 1)); } : null;
+    const oo = Object.assign({}, o, { onStart: est => { if (!gotB) runTimer(frac0, fracN, est * 0.92); } });
+    let r = await vUtter(ch, lang, oo, onB);
+    if (r === "fail" && tok === VP.tok) { vCancel(); await new Promise(z => setTimeout(z, 200)); r = await vUtter(ch, lang, Object.assign(oo, { retry:1 }), onB); }
+    if (r === "stop" || tok !== VP.tok) return stopAll(false);
+    if (r === "fail") { vDead++; const ok = await vWait(Math.max(600, ch.length * 75)); if (!ok) return stopAll(false); }
+    else vDead = 0;
+    off += ch.length + 1;
+  }
+  stopAll(true);
+  return vWait(90);
 }
 
 /* ---------- Qadamlarni bajarish ---------- */
@@ -257,9 +371,18 @@ async function vExec(st){
 /* ---------- Pleyer ---------- */
 function vRender(){
   const s = VP.sc[VP.idx], sc = $("#vsc"); if (!s || !sc) return;
-  sc.className = "vscene"; void sc.offsetWidth; sc.classList.add("enter");
+  const st = $("#vst"), last = VP._last, back = last != null && VP.idx < last;
+  $$("#vst .vghost, #vst .vflash").forEach(e => e.remove());
+  if (last != null && last !== VP.idx && sc.innerHTML) {
+    const g = document.createElement("div"); g.className = "vscene vghost" + (back ? " back" : ""); g.innerHTML = sc.innerHTML; g.removeAttribute("id");
+    g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    st.insertBefore(g, sc); g.scrollTop = sc.scrollTop; setTimeout(() => g.remove(), 560);
+    if ((VP.sc[last] || {}).bg !== s.bg) { const f = document.createElement("div"); f.className = "vflash"; st.insertBefore(f, sc); setTimeout(() => f.remove(), 750); }
+  }
+  VP._last = VP.idx;
+  sc.className = "vscene"; void sc.offsetWidth; sc.classList.add(back ? "enterb" : "enter");
   sc.innerHTML = s.html; sc.scrollTop = 0;
-  $("#vst").className = "vstage b" + (s.bg ?? 0);
+  st.className = "vstage b" + (s.bg ?? 0);
   $("#vchap").textContent = s.ch || VP.title;
   $("#vnum").textContent = `${VP.idx + 1}/${VP.sc.length}`;
   $$(".v-rep").forEach(e => e.remove());
@@ -272,6 +395,7 @@ function vProg(){
   const f = $("#vbar .fl"); if (!f) return;
   const s = VP.sc[VP.idx], frac = (VP.idx + (s && s.steps.length ? Math.min(1, VP.step / s.steps.length) : 0)) / VP.sc.length;
   f.style.width = (frac * 100).toFixed(1) + "%";
+  const th = $("#vbar .th"); if (th) th.style.left = (frac * 100).toFixed(1) + "%";
   const tm = $("#vtime"); if (tm) { const tot = VP.dur, cur = Math.round(tot * frac); tm.textContent = `${fmtT(cur)} / ${fmtT(tot)}`; }
 }
 const fmtT = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -282,7 +406,9 @@ function vUI(){
 async function vRun(){
   if (VP.playing) return;
   const tok = ++VP.tok; VP.playing = true; vUI();
-  if ("speechSynthesis" in window) try { speechSynthesis.resume(); } catch(e) {}
+  vUnlock(); vDead = 0;            /* bosish (gesture) ichida — darhol */
+  await vVoicesReady();
+  if (tok !== VP.tok) return;
   while (VP.idx < VP.sc.length) {
     if (!VP.rendered) vRender();
     const s = VP.sc[VP.idx];
@@ -298,7 +424,7 @@ async function vRun(){
   VP.playing = false; VP.ended = true; vUI(); vFinish();
 }
 function vPause(){
-  VP.tok++; VP.playing = false; stopSpeak(); vTalk(false);
+  VP.tok++; VP.playing = false; seqToken++; vCancel(); vTalk(false);
   if (VP._quizCancel) VP._quizCancel();
   $$(".v-rep").forEach(e => e.remove());
   $$("#vsc .vw.on").forEach(w => w.classList.remove("on"));
@@ -337,30 +463,30 @@ function vDur(sc){
 }
 
 function videoPlayer(scenes, o){
-  stopSpeak();
+  seqToken++; vCancel();
   Object.assign(VP, { sc:scenes, idx:0, step:0, playing:false, rendered:false, key:o.key, title:o.title, next:o.next || null, back:o.back, score:0, total:0, done:false, ended:false });
-  VP.tok++; VP.dur = vDur(scenes);
+  VP.tok++; VP.dur = vDur(scenes); VP._last = null;
   const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ";
   const fl = Array.from({ length:14 }, (_, k) => `<span style="left:${(k * 7.3) % 100}%;font-size:${28 + (k * 13) % 50}px;animation-duration:${14 + (k * 5) % 16}s;animation-delay:-${(k * 3.1) % 14}s">${letters[(k * 7) % letters.length]}</span>`).join("");
   page(`🎬 ${esc(o.title)}`, `
   <div class="vp" id="vp">
-    <div class="vstage b0" id="vst"><div class="vfloat">${fl}</div>
+    <div class="vstage b0" id="vst"><div class="vglow"></div><div class="vfloat">${fl}</div>
       <div class="vchap" id="vchap"></div><div class="vnum" id="vnum"></div>
       <div class="vscene" id="vsc"></div>
-      <div class="vteach" id="vtc">${o.teacher || "👩‍🏫"}</div>
+      <div class="vteach" id="vtc">${o.teacher || "👩‍🏫"}</div><div class="vwave" id="vwv"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="vcap" id="vcap"></div>
       <div class="vbig" id="vbig"><i>▶</i><small>Video darsni boshlash · ${fmtT(VP.dur)}</small></div>
     </div>
-    <div class="vbar" id="vbar"><div class="tr"><div class="fl"></div>${(() => { const seen = new Set(); return scenes.map((s, k) => { if (!s.ch || seen.has(s.ch) || !k) { seen.add(s.ch); return ""; } seen.add(s.ch); return `<span class="mk" style="left:${k / scenes.length * 100}%"></span>`; }).join(""); })()}</div></div>
+    <div class="vbar" id="vbar"><div class="tr"><div class="fl"></div><div class="th"></div>${(() => { const seen = new Set(); return scenes.map((s, k) => { if (!s.ch || seen.has(s.ch) || !k) { seen.add(s.ch); return ""; } seen.add(s.ch); return `<span class="mk" style="left:${k / scenes.length * 100}%"></span>`; }).join(""); })()}</div></div>
     <div class="vctl">
       <button id="vpv" title="Oldingi">⏮</button><button id="vpp" title="Ijro / pauza">▶</button><button id="vnx" title="Keyingi">⏭</button>
       <span class="vtime" id="vtime"></span><span class="gr"></span>
-      <button class="sp" id="vsp">1×</button><button id="vcc" class="on" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
+      <button class="sp" id="vsp">${VP.speed}×</button>${uzVoice ? `<button class="uz ${S.vUz !== false ? "on" : ""}" id="vuz" title="Oʻzbekcha ovoz">🗣UZ</button>` : ""}<button id="vcc" class="${VP.subs ? "on" : ""}" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
     </div>
   </div>
-  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha soʻzlar ovoz bilan aytiladi, tushuntirish subtitrda chiqadi${uzVoice ? " va oʻzbekcha ovozda oʻqiladi" : ""}. Istalgan joyda ⏸ bosib toʻxtating.</div>
+  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha soʻzlar ovoz bilan aytiladi, tushuntirish subtitrda chiqadi${uzVoice ? (uzIsTr ? " va oʻqib beriladi (telefonda oʻzbek ovozi yoʻq — turkcha ovoz ishlatiladi; 🗣UZ tugmasi bilan oʻchirish mumkin)" : " va oʻzbekcha ovozda oʻqiladi") : " (telefonda oʻzbek ovozi topilmadi — tushuntirishni subtitrdan oʻqing)"}.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
   <div class="sec-t">📑 Video boblari</div>
-  <div id="vch"></div>`, () => { vPause(); (o.back || home)(); });
+  <div id="vch"></div>`, () => { vPause(); vFull(false); (o.back || home)(); });
   vRender();
   $("#vbig").onclick = () => vRun();
   $("#vpp").onclick = () => VP.playing ? vPause() : vRun();
@@ -368,12 +494,46 @@ function videoPlayer(scenes, o){
   $("#vpv").onclick = () => vGo(VP.step > 1 || !VP.idx ? VP.idx : VP.idx - 1);
   $("#vsp").onclick = e => { const sp = [1, 1.25, 0.75], k = (sp.indexOf(VP.speed) + 1) % sp.length; VP.speed = sp[k]; e.target.textContent = VP.speed + "×"; };
   $("#vcc").onclick = e => { VP.subs = !VP.subs; e.target.classList.toggle("on", VP.subs); if (!VP.subs) vCap(null); };
-  $("#vfs").onclick = () => { const v = $("#vp"); try { document.fullscreenElement ? document.exitFullscreen() : (v.requestFullscreen || v.webkitRequestFullscreen).call(v); } catch(e) {} };
+  $("#vfs").onclick = e => { e.stopPropagation(); vFull(); };
+  const uzb = $("#vuz"); if (uzb) uzb.onclick = () => { S.vUz = S.vUz === false; uzb.classList.toggle("on", S.vUz !== false); save(); toast(S.vUz !== false ? "🗣 Oʻzbekcha ovoz yoqildi" : "🔇 Oʻzbekcha ovoz oʻchirildi (faqat subtitr)"); };
   $("#vbar").onclick = e => { const r = $("#vbar .tr").getBoundingClientRect(); vGo(Math.floor(Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * VP.sc.length)); };
-  $("#vsc").addEventListener("click", e => { if (e.target.closest("button")) return; if (VP.playing && !VP.sc[VP.idx].steps.some(s => s.t === "quiz")) vPause(); else if (!VP.playing) vRun(); });
+  /* Bosish: 1 marta — pauza/ijro; 2 marta chap/oʻng — oldingi/keyingi sahna, oʻrtasi — toʻliq ekran; surish — sahna almashtirish */
+  let tapT = null, tapX = 0, sx = null, sy = 0;
+  const stg = $("#vst");
+  const seekFx = (cls, ic) => { const d = document.createElement("div"); d.className = "vseek " + cls; d.textContent = ic; stg.appendChild(d); setTimeout(() => d.remove(), 650); };
+  stg.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive:true });
+  stg.addEventListener("touchend", e => {
+    if (sx == null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { VP._swiped = Date.now(); if (dx < 0) { seekFx("r", "⏩"); vGo(VP.idx + 1); } else { seekFx("l", "⏪"); vGo(VP.idx - 1); } }
+  }, { passive:true });
+  stg.addEventListener("click", e => {
+    if (e.target.closest("button, .qo, .vbig, a")) return;
+    if (VP._swiped && Date.now() - VP._swiped < 400) return;
+    const r = stg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (tapT) { clearTimeout(tapT); tapT = null;
+      if (x < .33 && tapX < .33) { seekFx("l", "⏪"); return vGo(VP.idx - 1); }
+      if (x > .67 && tapX > .67) { seekFx("r", "⏩"); return vGo(VP.idx + 1); }
+      seekFx("c", "⛶"); return vFull();
+    }
+    tapX = x;
+    tapT = setTimeout(() => { tapT = null; if (VP.playing && !VP.sc[VP.idx].steps.some(s => s.t === "quiz")) { vPause(); seekFx("c", "⏸"); } else if (!VP.playing) { vRun(); seekFx("c", "▶"); } }, 260);
+  });
 }
+/* Toʻliq ekran: CSS orqali (har qanday telefonda, ilova rejimida ham) + imkon boʻlsa tizim toʻliq ekrani */
+function vFull(force){
+  const v = $("#vp"); if (!v) return;
+  const on = force != null ? force : !v.classList.contains("vfull");
+  v.classList.toggle("vfull", on); document.body.classList.toggle("vfull-on", on);
+  const b = $("#vfs"); if (b) b.textContent = on ? "🗗" : "⛶";
+  try {
+    if (on && !document.fullscreenElement) { const r = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen; if (r) { const pr = r.call(document.documentElement); if (pr && pr.catch) pr.catch(() => {}); } }
+    if (!on && (document.fullscreenElement || document.webkitFullscreenElement)) { const x = document.exitFullscreen || document.webkitExitFullscreen; const pr = x && x.call(document); if (pr && pr.catch) pr.catch(() => {}); }
+  } catch(e) {}
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) { const v = $("#vp"); if (v && v.classList.contains("vfull")) vFull(false); } });
+document.addEventListener("keydown", e => { if (!$("#vp")) return; if (e.key === "Escape") vFull(false); else if (e.key === " " && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); VP.playing ? vPause() : vRun(); } else if (e.key === "ArrowRight") vGo(VP.idx + 1); else if (e.key === "ArrowLeft") vGo(VP.idx - 1); else if (e.key === "f") vFull(); });
 /* Sahifadan chiqilganda ovozni toʻxtatish */
-window.addEventListener("popstate", () => { if (VP.playing) vPause(); });
+window.addEventListener("popstate", () => { if (VP.playing) vPause(); if (document.body.classList.contains("vfull-on")) { document.body.classList.remove("vfull-on"); try { document.fullscreenElement && document.exitFullscreen().catch(() => {}); } catch(e) {} } });
 document.addEventListener("visibilitychange", () => { if (document.hidden && VP.playing) vPause(); });
 
 /* ============================================================

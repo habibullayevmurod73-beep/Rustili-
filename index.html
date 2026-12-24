@@ -466,19 +466,27 @@ function utter(text, slow, pitch){
   u.lang = "ru-RU"; if (ruVoice) u.voice = ruVoice; u.rate = slow ? 0.55 : S.rate; if (pitch) u.pitch = pitch;
   return u;
 }
+/* Android Chrome: cancel()dan keyin darhol speak() — gap yutilib ketadi. Shu sababli qisqa tanaffus va havolani saqlash */
+const keepU = [];
+function speakNow(u){
+  keepU.push(u); if (keepU.length > 20) keepU.splice(0, 10);
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
+  if (busy) { speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) {} }, 130); }
+  else { try { speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) {} }
+}
 function speak(text, slow){
   if (!("speechSynthesis" in window)) { toast("Bu brauzerda ovoz yoʻq"); return; }
-  seqToken++; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, slow));
+  seqToken++; speakNow(utter(text, slow));
 }
 function speakSeq(items, onItem){
   if (!("speechSynthesis" in window)) return;
-  const tok = ++seqToken; speechSynthesis.cancel(); let i = 0;
+  const tok = ++seqToken; let i = 0, first = true;
   const next = () => {
     if (tok !== seqToken) return;
     if (i >= items.length) { onItem && onItem(-1); return; }
     onItem && onItem(i);
-    const u = utter(items[i].text, items[i].slow, items[i].pitch); u.onend = () => { i++; setTimeout(next, 350); }; u.onerror = u.onend;
-    speechSynthesis.speak(u);
+    const u = utter(items[i].text, items[i].slow, items[i].pitch); u.onend = () => { i++; setTimeout(next, 300); }; u.onerror = u.onend;
+    if (first) { first = false; speakNow(u); } else { keepU.push(u); speechSynthesis.speak(u); }
   };
   next();
 }
