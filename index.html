@@ -313,6 +313,7 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="duel.js"></script>
 <script src="online.js"></script>
 <script src="speak.js"></script>
+<script src="video.js"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -339,7 +340,7 @@ const dkey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.ge
 const today = () => dkey(new Date());
 const dayNum = k => { if (!k) return null; const [y, m, d] = k.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 const defSt = () => ({ perfect:0, speak:0, dlg:{}, txt:{}, matchBest:0, goals:0 });
-const defState = () => ({ xp:0, streak:0, best:0, lastDay:null, day:today(), dayXp:0, goal:50, lessons:{}, srs:{}, theme:"auto", rate:0.85, sound:true, translit:true, voice:"", quizzes:0, correct:0, answered:0, hist:{}, ach:{}, mist:{}, fav:{}, st:defSt(), td:{}, path:{} });
+const defState = () => ({ xp:0, streak:0, best:0, lastDay:null, day:today(), dayXp:0, goal:50, lessons:{}, srs:{}, theme:"auto", rate:0.85, sound:true, translit:true, voice:"", quizzes:0, correct:0, answered:0, hist:{}, ach:{}, mist:{}, fav:{}, st:defSt(), td:{}, path:{}, vid:{} });
 let S = defState();
 function loadState(raw){ const o = JSON.parse(raw); const s = Object.assign(defState(), o); s.st = Object.assign(defSt(), o.st || {}); s.best = Math.max(s.best || 0, s.streak || 0); return s; }
 try { const raw = localStorage.getItem(KEY); if (raw) S = loadState(raw); } catch(e) {}
@@ -583,6 +584,7 @@ function home(){
     ${plan("p2", "cards", "🃏 Soʻzlar", due ? `${due} ta soʻzni takrorlash vaqti keldi` : "10 ta yangi soʻz oʻrganing")}
     ${plan("p3", "practice", "🧠 Aqlli mashq", "Zaif joylaringiz boʻyicha 10 ta savol")}
   </div>
+  <button class="vbtn" id="q10" style="margin-top:12px"><div class="pl">🎬</div><div class="grow"><b>Video darslar</b><small>Har bir mavzu — animatsiya, ovoz va subtitr bilan · ${Object.keys(S.vid || {}).length} ta koʻrildi</small></div><span style="font-size:22px">▶</span></button>
   <button class="item" id="coachB" style="background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);color:#fff;margin-top:12px"><div class="ico" style="background:rgba(255,255,255,.25);font-size:30px">🗣</div><div class="grow"><div class="t" style="font-size:17px">Gapirishni oʻrganish</div><div class="s" style="color:#fff;opacity:.95">Suhbatdosh bilan gaplashing — xatolaringiz tuzatiladi</div></div><span style="font-size:22px">›</span></button>
   <button class="item" id="kidsB" style="background:linear-gradient(135deg,#f472b6,#fb923c,#facc15);color:#fff;margin-top:12px"><div class="ico" style="background:rgba(255,255,255,.25);font-size:30px">🧸</div><div class="grow"><div class="t" style="font-size:17px">Bolalar uchun oʻyinlar</div><div class="s" style="color:#fff;opacity:.95">Sharlar, xotira, sanash, hayvonlar ovozi…</div></div><span style="font-size:22px">›</span></button>
   <div class="grid3" style="margin-top:12px">
@@ -615,6 +617,7 @@ function home(){
   $("#q7").onclick = () => { setTab("practice"); blitz("all", practice); };
   $("#q8").onclick = () => { setTab("practice"); const d = dueWords(); autoListen((d.length >= 5 ? shuffle(d) : weakWords(VOCAB)).slice(0, 25), "🎧 Avto-tinglash", practice); };
   $("#q9").onclick = () => { setTab("course"); placement(); };
+  $("#q10").onclick = () => { setTab("course"); videoHub(home); };
   $("#q5").onclick = () => { setTab("course"); abcView(course); };
   $("#q6").onclick = () => { setTab("course"); courseTab = "ref"; course(); };
 }
@@ -787,12 +790,14 @@ function openLesson(i, back){
   const l = LESSONS[i], pos = ORDER.indexOf(i), nx = ORDER[pos + 1], pv = ORDER[pos - 1];
   page(`${l.i} ${esc(l.t)}`, `
   <div class="row" style="justify-content:space-between"><span class="badge">${LESSON_LV[i]} · ${pos + 1}/${LESSONS.length}-dars</span>${S.lessons[i] ? `<span class="badge" style="background:var(--okSoft);color:var(--ok)">✓ Tugatilgan</span>` : ""}</div>
+  ${vBtn("lv", S.vid && S.vid["l" + i] ? "✅ Koʻrilgan · yana koʻrish" : "Animatsiya, ovoz va mini-test bilan")}
   <div class="card lesson">${l.body}</div>
   <div class="sec-t">Misollar — bosib tinglang 🔊</div>
   <div class="card" id="exs">${exHTML(l.ex)}</div>
   <div class="row"><button class="btn sec" id="la">▶ Tinglash</button><button class="btn sec" id="lal">🎧 Avto-rejim</button></div>
   <button class="btn mt" id="lq">✍️ Mustahkamlash testi</button>
   <div class="row mt">${pv !== undefined ? `<button class="btn sec" id="lp">‹ Oldingi</button>` : ""}${nx !== undefined ? `<button class="btn sec" id="ln">Keyingi ›</button>` : ""}</div>`, back);
+  $("#lv").onclick = () => videoLesson(i, () => openLesson(i, back));
   $("#lal").onclick = () => autoListen(l.ex.map(([ru, uz]) => ({ ru, uz })), `🎧 ${l.t}`, () => openLesson(i, back));
   $("#la").onclick = () => { const rows = $$("#exs .ex"); speakSeq(l.ex.map(e => ({ text: e[0] })), k => rows.forEach((r, j) => r.style.background = j === k ? "var(--priSoft)" : "")); };
   $("#lq").onclick = () => {
@@ -833,6 +838,7 @@ function openDialog(i, mode){
   page(`${d.i} ${esc(d.t)}`, `
   <div class="seg" id="dm"><button class="${mode.role < 0 ? "on" : ""}" data-r="-1">👂 Tinglash</button><button class="${mode.role === 0 ? "on" : ""}" data-r="0">🎭 ${esc(d.roles[0])}</button><button class="${mode.role === 1 ? "on" : ""}" data-r="1">🎭 ${esc(d.roles[1])}</button></div>
   ${mode.role >= 0 ? `<div class="tip small">🎤 Sizning rolingiz: <b>${esc(d.roles[mode.role])}</b>. Oʻzbekcha maʼnoga qarab ruschasini ayting: 🎤 ni bosing va gapiring. Qiynalsangiz, 👁 bilan koʻring.</div>` : ""}
+  ${mode.role < 0 ? vBtn("dv", "Animatsiyali suhbat + siz gapirasiz") : ""}
   <div id="dl">${d.l.map(([w, r, u], k) => { const hide = w === mode.role && !said[k];
     return `<div class="bub ${w === 1 ? "me" : "you"}"><div class="who">${esc(d.roles[w])}</div>
       ${hide ? `<div style="font-weight:600">${esc(u)}</div><div class="r blur">${esc(r)}</div><div class="row" style="margin-top:6px"><button class="spk" data-mic="${k}">🎤</button><button class="spk" data-peek="${k}">👁</button></div><div data-out="${k}"></div>`
@@ -841,6 +847,7 @@ function openDialog(i, mode){
   <button class="btn mt" id="df">✅ Suhbatni tugatdim</button>`, course);
   $("#dm").onclick = e => { const b = e.target.closest("[data-r]"); if (b) re({ role: +b.dataset.r, said: {} }); };
   $("#dt").onclick = () => re({ hideTr: !mode.hideTr });
+  { const v = $("#dv"); if (v) v.onclick = () => videoDialog(i, () => openDialog(i)); }
   $("#dp").onclick = () => { const bs = $$(".bub"); speakSeq(d.l.map(([w, r]) => ({ text: r, pitch: w ? 1.25 : 0.85 })), k => bs.forEach((b, j) => b.classList.toggle("play", j === k))); };
   $$("[data-peek]").forEach(b => b.onclick = () => { const k = +b.dataset.peek; said[k] = 1; re({}); speak(d.l[k][1]); });
   $$("[data-mic]").forEach(b => { const k = +b.dataset.mic; bindMic(b, d.l[k][1], $(`[data-out="${k}"]`), ok => {
@@ -854,11 +861,13 @@ function openText(i, showAll){
   const t = TEXTS[i];
   page(`${t.i} ${esc(t.t)}`, `
   <div class="row"><span class="badge">${t.lv}</span><span class="muted small">Gapni bosing — tinglang va tarjimasini koʻring</span></div>
+  ${vBtn("tv", "Gapma-gap: ovoz, tarjima va toʻliq tinglash")}
   <div class="card reading" id="rd">${t.s.map(([r, u], k) => `<span class="sent" data-s="${k}"><span>${esc(r)}</span><span class="x" style="display:${showAll ? "block" : "none"}">${S.translit ? `<span class="tr" style="display:block">[${esc(tr(r))}]</span>` : ""}<span class="u">${esc(u)}</span></span></span>`).join("")}</div>
   <div class="row"><button class="btn sec" id="tp">▶ Tinglash</button><button class="btn sec" id="ta">${showAll ? "🙈 Yashirish" : "👁 Tarjima"}</button></div>
   <button class="btn mt" id="tq">❓ Savollarga javob berish</button>`, course);
   $("#rd").onclick = e => { const s = e.target.closest("[data-s]"); if (!s) return; speak(t.s[+s.dataset.s][0]); const x = s.querySelector(".x"); x.style.display = x.style.display === "none" ? "block" : "none"; };
   $("#ta").onclick = () => openText(i, !showAll);
+  $("#tv").onclick = () => videoText(i, () => openText(i));
   $("#tp").onclick = () => { const ss = $$(".sent"); speakSeq(t.s.map(s => ({ text: s[0] })), k => ss.forEach((s, j) => s.classList.toggle("play", j === k))); };
   $("#tq").onclick = () => {
     const items = t.q.map(([q, ...o]) => ({ kind:"choice", q, a:o[0], opts:shuffle(o) }));
@@ -872,6 +881,7 @@ function abcView(back){
   page("🔤 Alifbo", `
   <div class="card"><b>Rus alifbosi — 33 harf</b><p class="muted small" style="margin:6px 0 0">Harfni bosing — talaffuzini va misol soʻzni eshitasiz.</p>
   <div class="legend"><span style="--c:var(--ok)">Lotincha bilan bir xil</span><span style="--c:var(--warn)">Aldamchi!</span><span style="--c:var(--pri)">Yangi harf</span></div></div>
+  ${vBtn("av", "33 harf — har biri alohida sahnada")}
   <div class="abc" id="abc">${ABC.map((l, i) => `<button class="letter ${l[4]}" data-i="${i}"><b>${l[0]}</b><small>${esc(l[1])}</small></button>`).join("")}</div>
   <div id="ld"></div>
   <div class="card"><b>⚠️ Aldamchi harflar</b><p class="muted small" style="margin:6px 0">Lotin harflariga oʻxshaydi, lekin boshqacha oʻqiladi:</p>
@@ -881,6 +891,7 @@ function abcView(back){
   $("#abc").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const l = ABC[+b.dataset.i]; speak(l[2]);
     $("#ld").innerHTML = `<div class="card fade"><div class="row"><div style="font-size:48px;font-weight:900;color:var(--pri);min-width:90px">${l[0]}</div><div class="grow"><div><b>Oʻqilishi:</b> ${esc(l[1])}</div><div style="font-size:20px;font-weight:700;margin-top:4px">${esc(l[2])}</div><div class="muted">${esc(l[3])}</div></div><button class="spk" data-say="${esc(l[2])}">🔊</button></div></div>`;
     $("#ld").scrollIntoView({ behavior:"smooth", block:"nearest" }); };
+  $("#av").onclick = () => videoAbc(() => abcView(back));
   $("#aq").onclick = () => startQuiz("abc", "all", () => abcView(back), pct => { if (pct >= .7) { S.path.abc = 1; save(); } });
 }
 

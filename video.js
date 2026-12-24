@@ -1,0 +1,589 @@
+"use strict";
+/* ============================================================
+   🎬 VIDEO DARSLAR — har bir mavzu boʻyicha animatsiyali,
+   ovozli va subtitrli video-darslik (internetsiz ishlaydi)
+   ============================================================ */
+
+/* ---------- Uslublar ---------- */
+(() => {
+  const st = document.createElement("style");
+  st.textContent = `
+.vp{background:#0b0d1e;border-radius:20px;overflow:hidden;box-shadow:0 10px 34px rgba(20,20,60,.35);margin-top:6px;color:#fff;position:relative}
+.vp:fullscreen{border-radius:0;display:flex;flex-direction:column}
+.vp:fullscreen .vstage{flex:1;height:auto}
+.vstage{position:relative;height:min(64vh,520px);min-height:340px;overflow:hidden;transition:background .8s}
+.vstage.b0{background:radial-gradient(circle at 20% 15%,#4f46e5 0,#1e1b4b 55%,#0b0d1e 100%)}
+.vstage.b1{background:radial-gradient(circle at 80% 10%,#0ea5e9 0,#0c2a4a 55%,#06101f 100%)}
+.vstage.b2{background:radial-gradient(circle at 15% 85%,#db2777 0,#3b0d2e 55%,#12060f 100%)}
+.vstage.b3{background:radial-gradient(circle at 85% 80%,#059669 0,#063326 55%,#03120d 100%)}
+.vstage.b4{background:radial-gradient(circle at 50% 0%,#d97706 0,#3d2304 55%,#140b01 100%)}
+.vstage.b5{background:radial-gradient(circle at 50% 50%,#7c3aed 0,#2a0f52 60%,#0d0520 100%)}
+.vfloat{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vfloat span{position:absolute;bottom:-60px;font-weight:800;color:rgba(255,255,255,.07);animation:vfl linear infinite}
+@keyframes vfl{to{transform:translateY(-120vh) rotate(40deg)}}
+.vscene{position:absolute;inset:0;padding:44px 18px 96px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;overflow:auto}
+.vscene.enter{animation:vin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:scale(.94) translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.vchap{position:absolute;top:10px;left:12px;right:60px;font-size:12px;font-weight:700;letter-spacing:.3px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.vnum{position:absolute;top:8px;right:12px;font-size:11px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:99px;z-index:3}
+.vi{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.vi.in{opacity:1;transform:none}
+.vhl{background:rgba(250,204,21,.28)!important;box-shadow:0 0 0 2px rgba(250,204,21,.7);border-radius:6px;transition:.2s}
+.vcap{position:absolute;left:12px;right:12px;bottom:12px;min-height:22px;text-align:center;font-size:15px;line-height:1.35;z-index:4;pointer-events:none}
+.vcap b{display:inline;background:rgba(0,0,0,.72);padding:3px 8px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+.vcap b.ru{color:#fde68a;font-weight:800}
+.vteach{position:absolute;left:10px;bottom:52px;font-size:38px;z-index:3;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));transition:transform .3s}
+.vteach.talk{animation:vtalk .38s ease-in-out infinite alternate}
+@keyframes vtalk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg) scale(1.05)}}
+.vbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(5,6,20,.55);z-index:6;cursor:pointer;backdrop-filter:blur(2px)}
+.vbig i{font-style:normal;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#818cf8,#c084fc);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 0 0 rgba(167,139,250,.6);animation:vpulse 1.6s infinite}
+@keyframes vpulse{70%{box-shadow:0 0 0 22px rgba(167,139,250,0)}100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}}
+.vbig small{font-size:13px;opacity:.85}
+.vbar{position:relative;height:16px;cursor:pointer;background:#0b0d1e;padding:6px 12px}
+.vbar .tr{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+.vbar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#818cf8,#f472b6);transition:width .3s}
+.vbar .mk{position:absolute;top:-2px;width:3px;height:8px;background:rgba(255,255,255,.55);border-radius:2px}
+.vctl{display:flex;align-items:center;gap:4px;padding:4px 8px 10px;background:#0b0d1e}
+.vctl button{color:#fff;min-width:38px;height:38px;border-radius:10px;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.vctl button:active{background:rgba(255,255,255,.12)}
+.vctl .sp{font-size:13px;font-weight:700}
+.vctl .on{background:rgba(255,255,255,.16)}
+.vctl .gr{flex:1}
+.vtime{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+/* sahnalar */
+.v-intro{text-align:center}
+.v-ic{font-size:64px;animation:vbob 2.2s ease-in-out infinite}
+@keyframes vbob{50%{transform:translateY(-8px) rotate(4deg)}}
+.v-lv{display:inline-block;margin:6px auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.15);padding:3px 10px;border-radius:99px}
+.v-t{font-size:26px;margin:8px 0 4px;line-height:1.2;background:linear-gradient(90deg,#fff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-s{font-size:15px;opacity:.85}
+.v-plan{list-style:none;padding:0;margin:14px auto 0;max-width:340px;text-align:left}
+.v-plan li{background:rgba(255,255,255,.09);margin:5px 0;padding:7px 12px;border-radius:10px;font-size:14px}
+.v-h{text-align:center}
+.v-h .n{font-size:13px;opacity:.7;font-weight:700;letter-spacing:2px}
+.v-h .t{font-size:28px;font-weight:800;margin-top:6px;line-height:1.2}
+.v-h .ln{height:4px;width:0;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,#818cf8,#f472b6);transition:width .8s}
+.v-h .ln.in{width:120px}
+.v-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;font-size:18px;line-height:1.55}
+.v-card .ru,.v-tb .ru,.v-box .ru{color:#fde68a;font-weight:800}
+.v-card b{color:#c7d2fe}
+.v-sm{font-size:15px!important}
+.v-tb{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:16px}
+.v-tb td,.v-tb th{padding:8px 10px;background:rgba(255,255,255,.08);text-align:left}
+.v-tb th{background:rgba(129,140,248,.35);font-size:13px}
+.v-tb tr td:first-child,.v-tb tr th:first-child{border-radius:10px 0 0 10px}
+.v-tb tr td:last-child,.v-tb tr th:last-child{border-radius:0 10px 10px 0}
+.v-tb tr.vi{transform:translateX(-24px)}
+.v-tb tr.vi.in{transform:none}
+.v-box{border-radius:16px;padding:16px;font-size:17px;line-height:1.5;border-left:5px solid}
+.v-box.tip{background:rgba(16,185,129,.16);border-color:#34d399}
+.v-box.warn{background:rgba(245,158,11,.16);border-color:#fbbf24}
+.v-box.rule{background:rgba(129,140,248,.16);border-color:#a5b4fc}
+.v-box .bi{font-size:30px;margin-bottom:4px}
+.v-box .ln{margin:6px 0}
+.v-ex{text-align:center}
+.v-ru{font-size:27px;font-weight:800;line-height:1.35}
+.vw{display:inline-block;opacity:0;transform:translateY(18px) scale(.8);transition:opacity .35s,transform .35s cubic-bezier(.2,1.4,.4,1),color .15s}
+.vw.in{opacity:1;transform:none}
+.vw.on{color:#fde68a;transform:scale(1.12)}
+.v-tr2{margin-top:8px;font-size:15px;opacity:.75;font-style:italic}
+.v-uz{margin-top:12px;font-size:18px;background:rgba(255,255,255,.1);display:inline-block;padding:8px 14px;border-radius:12px}
+.v-rep{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,6,20,.86);z-index:5;animation:vin .3s}
+.v-rep .mic{font-size:54px;animation:vbob 1s infinite}
+.v-rep .rt{font-size:20px;font-weight:800;margin:6px 0}
+.v-rep .rs{font-size:22px;color:#fde68a;font-weight:800;text-align:center;padding:0 16px}
+.v-rep .cd{margin-top:14px;width:160px;height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}
+.v-rep .cd i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#34d399,#818cf8);transform-origin:left;animation:vcd linear forwards}
+@keyframes vcd{to{transform:scaleX(0)}}
+.v-q .qq{font-size:19px;font-weight:700;text-align:center;margin-bottom:14px}
+.v-q .qo{display:block;width:100%;margin:7px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:17px;text-align:left;transition:.2s}
+.v-q .qo.ok{background:rgba(16,185,129,.45);border-color:#34d399}
+.v-q .qo.bad{background:rgba(239,68,68,.45);border-color:#f87171;animation:vshake .4s}
+@keyframes vshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.v-q .qbadge{display:inline-block;font-size:12px;background:rgba(255,255,255,.15);padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.v-end{text-align:center}
+.v-end .st{font-size:40px;letter-spacing:4px}
+.v-end .bt{display:block;width:100%;margin:8px 0;padding:12px;border-radius:14px;font-weight:700;font-size:16px;background:rgba(255,255,255,.12);color:#fff}
+.v-end .bt.pri{background:linear-gradient(135deg,#818cf8,#c084fc)}
+.v-end ul{list-style:none;padding:0;margin:10px 0;text-align:left;font-size:14px}
+.v-end li{padding:4px 0}
+.v-dl{display:flex;flex-direction:column;gap:10px}
+.v-bub{max-width:86%;padding:10px 14px;border-radius:18px;font-size:18px;line-height:1.4}
+.v-bub.you{align-self:flex-start;background:rgba(255,255,255,.13);border-bottom-left-radius:4px}
+.v-bub.me{align-self:flex-end;background:linear-gradient(135deg,rgba(129,140,248,.75),rgba(192,132,252,.75));border-bottom-right-radius:4px}
+.v-bub .who{font-size:11px;opacity:.7;font-weight:700}
+.v-bub .r{font-weight:700}
+.v-bub .u{font-size:14px;opacity:.85;margin-top:3px}
+.v-bub.old{opacity:.4;transform:scale(.95)}
+.v-bub.vi{transform:translateY(20px) scale(.9)}
+.v-bub.vi.in{transform:none}
+.v-avs{display:flex;justify-content:center;gap:40px;margin-top:14px}
+.v-avs div{text-align:center;font-size:44px}
+.v-avs small{display:block;font-size:13px}
+.v-let{text-align:center}
+.v-let .L{font-size:110px;font-weight:900;line-height:1;background:linear-gradient(135deg,#fff,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;animation:vzoom .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes vzoom{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.v-let .tag{display:inline-block;font-size:13px;padding:3px 12px;border-radius:99px;margin:8px 0;font-weight:700}
+.v-let .tag.same{background:rgba(16,185,129,.35)}.v-let .tag.new{background:rgba(129,140,248,.4)}.v-let .tag.false{background:rgba(245,158,11,.45)}
+.v-let .w{font-size:30px;font-weight:800;color:#fde68a}
+.vlist .item .t small{font-weight:400}
+.vhero{background:linear-gradient(135deg,#312e81,#7c3aed 60%,#db2777);color:#fff;border-radius:20px;padding:18px;margin:8px 0 14px;position:relative;overflow:hidden}
+.vhero h2{margin:0 0 4px;font-size:21px}
+.vhero p{margin:0;opacity:.9;font-size:14px}
+.vhero .pb{height:8px;border-radius:8px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.vhero .pb i{display:block;height:100%;background:#fde68a;border-radius:8px}
+.vhero .big{position:absolute;right:-6px;top:-8px;font-size:80px;opacity:.25}
+.vbtn{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:18px;margin:6px 0 4px;background:linear-gradient(135deg,#4338ca,#7c3aed 55%,#db2777);color:#fff;text-align:left;box-shadow:0 8px 22px rgba(124,58,237,.35)}
+.vbtn .pl{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.vbtn b{display:block;font-size:16px}
+.vbtn small{opacity:.85}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+`;
+  document.head.appendChild(st);
+})();
+
+/* ---------- Ovozlar ---------- */
+let uzVoice = null;
+function vLoadUz(){ try { const vs = speechSynthesis.getVoices(); uzVoice = vs.find(v => /^uz/i.test(v.lang)) || null; } catch(e) {} }
+if ("speechSynthesis" in window) { vLoadUz(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", vLoadUz); }
+
+const CYR = /[А-Яа-яЁё]/, LAT = /[A-Za-zʻʼ']/;
+/* Matnni rus va oʻzbek boʻlaklarga ajratish */
+function vSplit(text){
+  const out = [];
+  String(text).replace(/\s+/g, " ").trim().split(" ").forEach(tok => {
+    if (!tok) return;
+    const l = CYR.test(tok) ? "ru" : LAT.test(tok) ? "uz" : null;
+    const last = out[out.length - 1];
+    if (last && (l === null || last.l === l)) last.x += " " + tok;
+    else if (l === null && !last) out.push({ l:"uz", x:tok });
+    else out.push({ l:l || "uz", x:tok });
+  });
+  return out.filter(s => /[A-Za-zА-Яа-яЁё0-9]/.test(s.x));
+}
+
+/* ---------- Pleyer holati ---------- */
+const VP = { sc:[], idx:0, step:0, tok:0, playing:false, speed:1, subs:true, rendered:false, key:"", title:"", next:null, back:null, score:0, total:0, done:false };
+
+function vWait(ms){ const tok = VP.tok; return new Promise(r => setTimeout(() => r(tok === VP.tok), ms / VP.speed)); }
+function vCap(segs){
+  const c = $("#vcap"); if (!c) return;
+  c.innerHTML = VP.subs && segs ? segs.map(s => `<b class="${s.l === "ru" ? "ru" : ""}">${esc(s.x)}</b>`).join(" ") : "";
+}
+function vTalk(on){ const t = $("#vtc"); if (t) t.classList.toggle("talk", !!on); }
+
+/* Bitta boʻlakni aytish (ovoz boʻlmasa — oʻqish vaqti kutiladi) */
+function vSayOne(text, lang, o){
+  o = o || {};
+  return new Promise(res => {
+    const tok = VP.tok;
+    const voiced = lang === "ru" || (lang === "uz" && uzVoice && S.vUz !== false);
+    const est = Math.max(650, text.length * (lang === "ru" ? 80 : 62) / (o.slow ? 0.6 : 1));
+    let done = false, wt = null, h = null;
+    const fin = () => { if (done) return; done = true; clearTimeout(h); clearInterval(wt); setTimeout(() => res(tok === VP.tok), 220 / VP.speed); };
+    h = setTimeout(() => (o.fin || fin)(), voiced ? (est * 2.2 + 2500) / VP.speed : est / VP.speed);
+    if (o.words) {
+      const ws = o.words, total = ws.reduce((a, w) => a + w.textContent.length + 1, 0); let t0 = Date.now(), cur = -1;
+      const mark = k => { if (k === cur) return; cur = k; ws.forEach((w, j) => w.classList.toggle("on", j === k)); };
+      o.mark = mark;
+      wt = setInterval(() => { if (tok !== VP.tok) return; const el = (Date.now() - t0) * VP.speed / (est * 0.95); let acc = 0, k = 0; for (; k < ws.length; k++) { acc += (ws[k].textContent.length + 1) / total; if (acc >= el) break; } mark(Math.min(k, ws.length - 1)); }, 90);
+      const end = fin; o.fin = () => { mark(-1); end(); };
+    }
+    if (!voiced || !("speechSynthesis" in window)) return;
+    try {
+      let u;
+      if (lang === "ru") { u = utter(text, o.slow, o.pitch); u.rate = Math.min(2, (o.slow ? 0.6 : S.rate) * VP.speed); }
+      else { u = new SpeechSynthesisUtterance(text); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, 0.95 * VP.speed); }
+      if (o.words) u.onboundary = e => { if (e.name && e.name !== "word") return; clearInterval(wt); let acc = 0, k = 0; for (; k < o.words.length; k++) { acc += o.words[k].textContent.length + 1; if (acc > e.charIndex) break; } o.mark(Math.min(k, o.words.length - 1)); };
+      u.onend = o.fin || fin; u.onerror = o.fin || fin;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch(e) { fin(); }
+  });
+}
+
+/* ---------- Qadamlarni bajarish ---------- */
+const vq = s => s ? $("#vsc").querySelector(s) : null;
+async function vExec(st){
+  if (!$("#vsc")) { VP.tok++; VP.playing = false; return false; }
+  if (st.t === "show") { const els = $("#vsc").querySelectorAll(st.s); els.forEach(e => e.classList.add("in")); return vWait(st.ms ?? 420); }
+  if (st.t === "wait") return vWait(st.ms);
+  if (st.t === "say") {
+    const segs = st.l === "mix" ? vSplit(st.x) : [{ l:st.l, x:st.x }];
+    const hl = vq(st.hl); if (hl) hl.classList.add("vhl");
+    vTalk(true); vCap(st.cap ? [{ l:"uz", x:st.cap }] : segs);
+    let ok = true;
+    for (const s of segs) {
+      const o = { slow:st.slow, pitch:st.pitch };
+      if (st.kar) o.words = [...$("#vsc").querySelectorAll(".vw")];
+      ok = await vSayOne(s.x, s.l, o); if (!ok) break;
+    }
+    if (hl) hl.classList.remove("vhl"); vTalk(false);
+    return ok;
+  }
+  if (st.t === "words") {
+    const ws = [...$("#vsc").querySelectorAll(".vw")];
+    for (const w of ws) { w.classList.add("in"); if (!(await vWait(110))) return false; }
+    return vWait(250);
+  }
+  if (st.t === "rep") {
+    const n = st.x.split(" ").length, ms = (2200 + n * 520) / VP.speed;
+    const d = document.createElement("div"); d.className = "v-rep";
+    d.innerHTML = `<div class="mic">🎙</div><div class="rt">Endi siz takrorlang!</div><div class="rs">${esc(st.x)}</div><div class="cd"><i style="animation-duration:${ms}ms"></i></div>`;
+    $("#vst").appendChild(d); vCap([{ l:"uz", x:"Ovoz chiqarib ayting 👄" }]);
+    const ok = await vWait(ms * VP.speed); d.remove(); return ok;
+  }
+  if (st.t === "quiz") {
+    const tok = VP.tok; vCap([{ l:"uz", x:"Javobni tanlang 👆" }]);
+    const ans = await new Promise(res => {
+      $$("#vsc .qo").forEach(b => b.onclick = () => res(b));
+      VP._quizCancel = () => res(null);
+    });
+    VP._quizCancel = null;
+    if (!ans || tok !== VP.tok) return false;
+    const right = ans.dataset.a === "1"; VP.total++; if (right) VP.score++;
+    $$("#vsc .qo").forEach(b => { b.onclick = null; if (b.dataset.a === "1") b.classList.add("ok"); });
+    if (!right) ans.classList.add("bad");
+    beep(right); if (right) burst(ans, ["⭐","✨","🎉"]);
+    vCap([{ l:"uz", x:right ? "✅ Toʻgʻri! Barakalla!" : "❌ Afsus. Toʻgʻri javob yashil rangda." }]);
+    const a = st.a; if (CYR.test(a)) await vSayOne(a.replace(/[«»]/g, ""), "ru"); else await vWait(900);
+    return vWait(900);
+  }
+  if (st.t === "fx") { if (st.f === "confetti") { try { confetti(); } catch(e) {} } return vWait(300); }
+  if (st.t === "done") { vFinish(); return true; }
+  return true;
+}
+
+/* ---------- Pleyer ---------- */
+function vRender(){
+  const s = VP.sc[VP.idx], sc = $("#vsc"); if (!s || !sc) return;
+  sc.className = "vscene"; void sc.offsetWidth; sc.classList.add("enter");
+  sc.innerHTML = s.html; sc.scrollTop = 0;
+  $("#vst").className = "vstage b" + (s.bg ?? 0);
+  $("#vchap").textContent = s.ch || VP.title;
+  $("#vnum").textContent = `${VP.idx + 1}/${VP.sc.length}`;
+  $$(".v-rep").forEach(e => e.remove());
+  vCap(null); VP.rendered = true;
+  $$("#vsc [data-goto]").forEach(b => b.onclick = e => { e.stopPropagation(); vGo(+b.dataset.goto); });
+  if (s.bind) s.bind(sc);
+  vProg(); vChapList();
+}
+function vProg(){
+  const f = $("#vbar .fl"); if (!f) return;
+  const s = VP.sc[VP.idx], frac = (VP.idx + (s && s.steps.length ? Math.min(1, VP.step / s.steps.length) : 0)) / VP.sc.length;
+  f.style.width = (frac * 100).toFixed(1) + "%";
+  const tm = $("#vtime"); if (tm) { const tot = VP.dur, cur = Math.round(tot * frac); tm.textContent = `${fmtT(cur)} / ${fmtT(tot)}`; }
+}
+const fmtT = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+function vUI(){
+  const p = $("#vpp"); if (p) p.textContent = VP.playing ? "⏸" : "▶";
+  const b = $("#vbig"); if (b) b.style.display = VP.playing || VP.ended ? "none" : "flex";
+}
+async function vRun(){
+  if (VP.playing) return;
+  const tok = ++VP.tok; VP.playing = true; vUI();
+  if ("speechSynthesis" in window) try { speechSynthesis.resume(); } catch(e) {}
+  while (VP.idx < VP.sc.length) {
+    if (!VP.rendered) vRender();
+    const s = VP.sc[VP.idx];
+    while (VP.step < s.steps.length) {
+      await vExec(s.steps[VP.step]);
+      if (tok !== VP.tok) return;
+      VP.step++; vProg();
+    }
+    if (VP.idx >= VP.sc.length - 1) break;
+    if (!(await vWait(450)) || tok !== VP.tok) return;
+    VP.idx++; VP.step = 0; VP.rendered = false;
+  }
+  VP.playing = false; VP.ended = true; vUI(); vFinish();
+}
+function vPause(){
+  VP.tok++; VP.playing = false; stopSpeak(); vTalk(false);
+  if (VP._quizCancel) VP._quizCancel();
+  $$(".v-rep").forEach(e => e.remove());
+  $$("#vsc .vw.on").forEach(w => w.classList.remove("on"));
+  vUI();
+}
+function vGo(k){
+  const was = VP.playing; vPause(); VP.ended = false;
+  VP.idx = Math.max(0, Math.min(VP.sc.length - 1, k)); VP.step = 0; VP.rendered = false; vRender();
+  if (was || k > 0) vRun();
+}
+function vFinish(){
+  if (VP.done) return; VP.done = true;
+  S.vid = S.vid || {}; const first = !S.vid[VP.key]; S.vid[VP.key] = 1;
+  markToday("lesson"); addXp(first ? 15 : 3); save(); checkAch();
+  toast(first ? "🎬 Video dars koʻrildi! +15 XP" : "🎬 Takrorlash +3 XP");
+}
+function vChapList(){
+  const box = $("#vch"); if (!box) return;
+  const seen = new Set(); let html = "";
+  VP.sc.forEach((s, k) => { if (!s.ch || seen.has(s.ch)) return; seen.add(s.ch); const cur = VP.sc[VP.idx] && VP.sc[VP.idx].ch === s.ch;
+    html += `<button class="item" data-vk="${k}" style="${cur ? "border:2px solid var(--pri)" : ""}"><div class="ico">${cur ? "▶" : seen.size}</div><div class="grow"><div class="t">${esc(s.ch)}</div></div></button>`; });
+  box.innerHTML = html;
+  $$("#vch [data-vk]").forEach(b => b.onclick = () => { vGo(+b.dataset.vk); window.scrollTo({ top:0, behavior:"smooth" }); });
+}
+function vDur(sc){
+  let t = 0;
+  sc.forEach(s => s.steps.forEach(st => {
+    if (st.t === "say") { const segs = st.l === "mix" ? vSplit(st.x) : [{ l:st.l, x:st.x }]; segs.forEach(g => t += Math.max(0.65, g.x.length * (g.l === "ru" ? 0.08 : 0.062) / (st.slow ? 0.6 : 1)) + 0.22); }
+    else if (st.t === "rep") t += 2.2 + st.x.split(" ").length * 0.52;
+    else if (st.t === "quiz") t += 6;
+    else if (st.t === "wait") t += st.ms / 1000;
+    else if (st.t === "show") t += (st.ms ?? 420) / 1000;
+    else if (st.t === "words") t += 0.4 + 0.11 * 6;
+  }) + 0.45);
+  return Math.round(t);
+}
+
+function videoPlayer(scenes, o){
+  stopSpeak();
+  Object.assign(VP, { sc:scenes, idx:0, step:0, playing:false, rendered:false, key:o.key, title:o.title, next:o.next || null, back:o.back, score:0, total:0, done:false, ended:false });
+  VP.tok++; VP.dur = vDur(scenes);
+  const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ";
+  const fl = Array.from({ length:14 }, (_, k) => `<span style="left:${(k * 7.3) % 100}%;font-size:${28 + (k * 13) % 50}px;animation-duration:${14 + (k * 5) % 16}s;animation-delay:-${(k * 3.1) % 14}s">${letters[(k * 7) % letters.length]}</span>`).join("");
+  page(`🎬 ${esc(o.title)}`, `
+  <div class="vp" id="vp">
+    <div class="vstage b0" id="vst"><div class="vfloat">${fl}</div>
+      <div class="vchap" id="vchap"></div><div class="vnum" id="vnum"></div>
+      <div class="vscene" id="vsc"></div>
+      <div class="vteach" id="vtc">${o.teacher || "👩‍🏫"}</div>
+      <div class="vcap" id="vcap"></div>
+      <div class="vbig" id="vbig"><i>▶</i><small>Video darsni boshlash · ${fmtT(VP.dur)}</small></div>
+    </div>
+    <div class="vbar" id="vbar"><div class="tr"><div class="fl"></div>${(() => { const seen = new Set(); return scenes.map((s, k) => { if (!s.ch || seen.has(s.ch) || !k) { seen.add(s.ch); return ""; } seen.add(s.ch); return `<span class="mk" style="left:${k / scenes.length * 100}%"></span>`; }).join(""); })()}</div></div>
+    <div class="vctl">
+      <button id="vpv" title="Oldingi">⏮</button><button id="vpp" title="Ijro / pauza">▶</button><button id="vnx" title="Keyingi">⏭</button>
+      <span class="vtime" id="vtime"></span><span class="gr"></span>
+      <button class="sp" id="vsp">1×</button><button id="vcc" class="on" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
+    </div>
+  </div>
+  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha soʻzlar ovoz bilan aytiladi, tushuntirish subtitrda chiqadi${uzVoice ? " va oʻzbekcha ovozda oʻqiladi" : ""}. Istalgan joyda ⏸ bosib toʻxtating.</div>
+  <div class="sec-t">📑 Video boblari</div>
+  <div id="vch"></div>`, () => { vPause(); (o.back || home)(); });
+  vRender();
+  $("#vbig").onclick = () => vRun();
+  $("#vpp").onclick = () => VP.playing ? vPause() : vRun();
+  $("#vnx").onclick = () => vGo(VP.idx + 1);
+  $("#vpv").onclick = () => vGo(VP.step > 1 || !VP.idx ? VP.idx : VP.idx - 1);
+  $("#vsp").onclick = e => { const sp = [1, 1.25, 0.75], k = (sp.indexOf(VP.speed) + 1) % sp.length; VP.speed = sp[k]; e.target.textContent = VP.speed + "×"; };
+  $("#vcc").onclick = e => { VP.subs = !VP.subs; e.target.classList.toggle("on", VP.subs); if (!VP.subs) vCap(null); };
+  $("#vfs").onclick = () => { const v = $("#vp"); try { document.fullscreenElement ? document.exitFullscreen() : (v.requestFullscreen || v.webkitRequestFullscreen).call(v); } catch(e) {} };
+  $("#vbar").onclick = e => { const r = $("#vbar .tr").getBoundingClientRect(); vGo(Math.floor(Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * VP.sc.length)); };
+  $("#vsc").addEventListener("click", e => { if (e.target.closest("button")) return; if (VP.playing && !VP.sc[VP.idx].steps.some(s => s.t === "quiz")) vPause(); else if (!VP.playing) vRun(); });
+}
+/* Sahifadan chiqilganda ovozni toʻxtatish */
+window.addEventListener("popstate", () => { if (VP.playing) vPause(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && VP.playing) vPause(); });
+
+/* ============================================================
+   SAHNA YASOVCHILAR
+   ============================================================ */
+const vTxt = el => el.textContent.replace(/\s+/g, " ").trim();
+/* Elementni oʻqish qadamlari: oʻzbekcha matn + ruscha boʻlaklar (yoritib) */
+function vNarr(root, steps){
+  let buf = "";
+  const flush = () => { const x = buf.replace(/\s+/g, " ").trim(); buf = ""; if (/[A-Za-zА-Яа-яЁё0-9]/.test(x)) steps.push({ t:"say", l:"mix", x }); };
+  const walk = n => {
+    if (n.nodeType === 3) { buf += n.textContent; return; }
+    if (n.nodeType !== 1) return;
+    if (n.tagName === "BR") { buf += ". "; return; }
+    if (n.classList.contains("ru") && n.dataset.n) { flush(); const x = vTxt(n); if (x) steps.push({ t:"say", l:CYR.test(x) ? "ru" : "mix", x, hl:`[data-n="${n.dataset.n}"]` }); return; }
+    n.childNodes.forEach(walk);
+  };
+  root.childNodes.forEach(walk); flush();
+  return steps;
+}
+let vN = 0;
+function vTag(root){ root.querySelectorAll(".ru, td, th").forEach(e => { if (!e.dataset.n) e.dataset.n = "n" + (++vN); }); }
+const vEnd = (o) => ({ ch:"🏁 Yakun", bg:5, html:`<div class="v-end">
+  <div class="st vi" data-k="s">⭐⭐⭐</div><h2 class="v-t vi" data-k="t" style="font-size:24px">Barakalla!</h2>
+  <div class="vi" data-k="m" style="opacity:.9">${o.msg}</div>
+  ${o.list && o.list.length ? `<ul class="vi" data-k="l">${o.list.map(x => `<li>✅ ${esc(x)}</li>`).join("")}</ul>` : ""}
+  <div class="vi" data-k="b">${o.btns}</div></div>`,
+  steps:[{ t:"show", s:'[data-k="s"]' }, { t:"fx", f:"confetti" }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"mix", x:o.say }, { t:"show", s:'[data-k="m"], [data-k="l"]' }, { t:"show", s:'[data-k="b"]' }, { t:"done" }],
+  bind:o.bind });
+
+/* ---------- Dars videosi ---------- */
+function lessonScenes(i){
+  const l = LESSONS[i], lv = LESSON_LV[i], sc = [];
+  const tmp = document.createElement("div"); tmp.innerHTML = l.body; vTag(tmp);
+  const heads = [...tmp.querySelectorAll("h3")].map(vTxt);
+  const plan = (heads.length ? heads : ["Qoida", "Misollar"]).slice(0, 5);
+  sc.push({ ch:"🎬 Kirish", bg:0, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">${l.i}</div><div class="v-lv vi" data-k="v">${lv} · ${ORDER.indexOf(i) + 1}-dars</div>
+    <h2 class="v-t vi" data-k="t">${esc(l.t)}</h2><div class="v-s vi" data-k="s">${esc(l.s)}</div>
+    <ul class="v-plan">${plan.map((h, k) => `<li class="vi" data-k="p${k}">${k + 1}. ${esc(h)}</li>`).join("")}<li class="vi" data-k="px">${plan.length + 1}. Misollar va mini-test</li></ul></div>`,
+    steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"mix", x:`Assalomu alaykum! Bugungi video darsimiz mavzusi: ${l.t}.` }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"mix", x:l.s },
+      ...plan.map((_, k) => ({ t:"show", s:`[data-k="p${k}"]`, ms:260 })), { t:"show", s:'[data-k="px"]' }, { t:"say", l:"uz", x:"Darsni diqqat bilan koʻring, keyin oʻzingizni sinab koʻrasiz. Boshladik!" }] });
+  let ch = "📘 Qoida", bg = 1, sec = 0, pbuf = [];
+  const pushCard = nodes => {
+    const box = document.createElement("div"); nodes.forEach(n => box.appendChild(n.cloneNode(true)));
+    const len = vTxt(box).length; if (!len) return;
+    const steps = [{ t:"show", s:'[data-k="c"]' }]; vNarr(box, steps);
+    sc.push({ ch, bg, html:`<div class="v-card vi ${len > 260 ? "v-sm" : ""}" data-k="c">${box.innerHTML}</div>`, steps });
+  };
+  const flushP = () => { if (pbuf.length) { pushCard(pbuf); pbuf = []; } };
+  [...tmp.childNodes].forEach(n => {
+    if (n.nodeType === 3) { if (n.textContent.trim()) pbuf.push(n); return; }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName;
+    if (tag === "H3") { flushP(); sec++; ch = `${sec}. ${vTxt(n)}`; bg = 1 + sec % 4;
+      sc.push({ ch, bg, html:`<div class="v-h"><div class="n vi" data-k="n">${sec}-QISM</div><div class="t vi" data-k="t">${n.innerHTML}</div><div class="ln" data-k="l"></div></div>`,
+        steps:[{ t:"show", s:'[data-k="n"]' }, { t:"show", s:'[data-k="t"], [data-k="l"]', ms:600 }, { t:"say", l:"mix", x:vTxt(n) }] }); return; }
+    if (tag === "P") { flushP(); pushCard([n]); return; }
+    if (tag === "TABLE") { flushP();
+      const rows = [...n.querySelectorAll("tr")], head = rows[0] && rows[0].querySelector("th") ? rows.shift() : null;
+      for (let s = 0; s < rows.length; s += 4) {
+        const chunk = rows.slice(s, s + 4), steps = [];
+        const html = `<table class="v-tb">${head ? head.outerHTML : ""}${chunk.map((r, k) => `<tr class="vi" data-k="r${k}">${r.innerHTML}</tr>`).join("")}</table>`;
+        if (head && !s) steps.push({ t:"say", l:"mix", x:[...head.children].map(vTxt).join(", ") });
+        chunk.forEach((r, k) => { steps.push({ t:"show", s:`[data-k="r${k}"]`, ms:300 });
+          [...r.children].forEach(c => { const x = vTxt(c); if (!x || !/[A-Za-zА-Яа-яЁё0-9]/.test(x)) return; steps.push({ t:"say", l:CYR.test(x) && !LAT.test(x) ? "ru" : "mix", x, hl:`[data-n="${c.dataset.n}"]` }); }); });
+        sc.push({ ch, bg, html, steps });
+      }
+      return; }
+    if (tag === "DIV" || tag === "UL" || tag === "OL") { flushP();
+      const kind = n.classList.contains("warn") ? "warn" : n.classList.contains("tip") ? "tip" : "rule";
+      const icon = kind === "warn" ? "⚠️" : kind === "tip" ? "💡" : "📌";
+      const parts = tag === "DIV" ? n.innerHTML.split(/<br\s*\/?>/i) : [...n.children].map(li => li.innerHTML);
+      const steps = [{ t:"show", s:'[data-k="b"]' }];
+      const html = `<div class="v-box ${kind} vi" data-k="b"><div class="bi">${icon}</div>${parts.map((p, k) => `<div class="ln vi" data-k="l${k}">${p}</div>`).join("")}</div>`;
+      parts.forEach((p, k) => { const d = document.createElement("div"); d.innerHTML = p; steps.push({ t:"show", s:`[data-k="l${k}"]`, ms:250 }); vNarr(d, steps); });
+      sc.push({ ch, bg, html, steps }); return; }
+    pbuf.push(n);
+  });
+  flushP();
+  /* Misollar */
+  const exs = l.ex.slice(0, 8);
+  sc.push({ ch:"🗣 Misollar", bg:3, html:`<div class="v-h"><div class="n vi" data-k="n">AMALIYOT</div><div class="t vi" data-k="t">Misollar bilan mustahkamlaymiz</div><div class="ln" data-k="l"></div></div>`,
+    steps:[{ t:"show", s:'[data-k="n"]' }, { t:"show", s:'[data-k="t"], [data-k="l"]', ms:600 }, { t:"say", l:"uz", x:"Endi qoidani misollarda koʻramiz. Tinglang va takrorlang." }] });
+  exs.forEach(([r, u], k) => {
+    const ws = r.split(" ");
+    const steps = [{ t:"words" }, { t:"say", l:"ru", x:r, kar:1 }, { t:"show", s:'[data-k="tr"]', ms:200 }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:u, cap:u }, { t:"say", l:"ru", x:r, slow:1, kar:1 }];
+    if (k % 2 === 0 || k === exs.length - 1) steps.push({ t:"rep", x:r });
+    sc.push({ ch:"🗣 Misollar", bg:3, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">Misol ${k + 1}/${exs.length}</div>
+      <div class="v-ru">${ws.map(w => `<span class="vw">${esc(w)}</span>`).join(" ")}</div>
+      <div class="v-tr2 vi" data-k="tr">[${esc(tr(r))}]</div><div class="v-uz vi" data-k="u">${esc(u)}</div></div>`, steps });
+  });
+  /* Mini-test */
+  const qs = l.q.slice(0, 3);
+  qs.forEach(([q, a, ...o], k) => {
+    const opts = shuffle([a, ...o]);
+    sc.push({ ch:"✅ Mini-test", bg:4, html:`<div class="v-q"><div class="center"><span class="qbadge">Savol ${k + 1}/${qs.length}</span></div><div class="qq vi" data-k="q">${esc(q)}</div>
+      ${opts.map((x, j) => `<button class="qo vi" data-k="o${j}" data-a="${x === a ? 1 : 0}">${esc(x)}</button>`).join("")}</div>`,
+      steps:[{ t:"show", s:'[data-k="q"]' }, { t:"say", l:"mix", x:q.replace(/[«»]/g, "") }, ...opts.map((_, j) => ({ t:"show", s:`[data-k="o${j}"]`, ms:180 })), { t:"quiz", a }] });
+  });
+  const pos = ORDER.indexOf(i), nx = ORDER[pos + 1];
+  sc.push(vEnd({ msg:`<b>${esc(l.t)}</b> mavzusini koʻrib chiqdingiz.`, list:plan, say:"Barakalla! Video dars tugadi. Endi mustahkamlash testini ishlang yoki keyingi videoga oʻting.",
+    btns:`<button class="bt pri" data-x="test">✍️ Mustahkamlash testi</button>${nx !== undefined ? `<button class="bt" data-x="next">▶ Keyingi video: ${esc(LESSONS[nx].t)}</button>` : ""}<button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
+    bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.x; vPause();
+      if (x === "again") return vGo(0);
+      if (x === "next") return videoLesson(nx, VP.back);
+      openLesson(i, VP.back); setTimeout(() => { const q = $("#lq"); if (q) q.click(); }, 50); }) }));
+  return sc;
+}
+function videoLesson(i, back){
+  const l = LESSONS[i];
+  videoPlayer(lessonScenes(i), { key:"l" + i, title:l.t, back: back || videoHub });
+}
+
+/* ---------- Suhbat videosi ---------- */
+function dialogScenes(i){
+  const d = DIALOGS[i], sc = [], av = ["🧑‍💼", "🙋"];
+  sc.push({ ch:"🎬 Kirish", bg:2, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">${d.i}</div><div class="v-lv vi" data-k="v">${d.lv} · Video suhbat</div>
+    <h2 class="v-t vi" data-k="t">${esc(d.t)}</h2><div class="v-avs vi" data-k="a"><div>${av[0]}<small>${esc(d.roles[0])}</small></div><div>${av[1]}<small>${esc(d.roles[1])}</small></div></div></div>`,
+    steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"mix", x:`Video suhbat: ${d.t}.` }, { t:"show", s:'[data-k="a"]' }, { t:"say", l:"uz", x:"Avval suhbatni tinglaymiz, soʻng oʻzingiz gapirasiz." }] });
+  d.l.forEach(([w, r, u], k) => {
+    const prev = d.l.slice(Math.max(0, k - 2), k);
+    sc.push({ ch:"👂 Tinglash", bg:2, html:`<div class="v-dl">${prev.map(([pw, pr]) => `<div class="v-bub ${pw === 1 ? "me" : "you"} old"><div class="who">${esc(d.roles[pw])}</div><div class="r">${esc(pr)}</div></div>`).join("")}
+      <div class="v-bub ${w === 1 ? "me" : "you"} vi" data-k="b"><div class="who">${av[w]} ${esc(d.roles[w])}</div><div class="r v-ru" style="font-size:20px">${r.split(" ").map(x => `<span class="vw in">${esc(x)}</span>`).join(" ")}</div><div class="u vi" data-k="u">${esc(u)}</div></div></div>`,
+      steps:[{ t:"show", s:'[data-k="b"]' }, { t:"say", l:"ru", x:r, pitch:w ? 1.12 : 0.88, kar:1 }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:u, cap:u }] });
+  });
+  const me = d.l.map((x, k) => [x, k]).filter(([x]) => x[0] === 1);
+  sc.push({ ch:"🎭 Endi siz gapirasiz", bg:5, html:`<div class="v-h"><div class="n vi" data-k="n">SIZNING NAVBATINGIZ</div><div class="t vi" data-k="t">🎭 Siz — ${esc(d.roles[1])}</div><div class="ln" data-k="l"></div></div>`,
+    steps:[{ t:"show", s:'[data-k="n"]' }, { t:"show", s:'[data-k="t"], [data-k="l"]', ms:600 }, { t:"say", l:"uz", x:"Endi siz gapirasiz. Oʻzbekcha maʼnoni koʻrib, ruschasini ovoz chiqarib ayting." }] });
+  me.forEach(([[, r, u], k]) => {
+    const p = d.l[k - 1];
+    sc.push({ ch:"🎭 Endi siz gapirasiz", bg:5, html:`<div class="v-dl">${p ? `<div class="v-bub you vi" data-k="p"><div class="who">${av[0]} ${esc(d.roles[0])}</div><div class="r">${esc(p[1])}</div></div>` : ""}
+      <div class="v-bub me vi" data-k="b"><div class="who">${av[1]} Siz</div><div class="u" style="font-size:17px;opacity:1">🇺🇿 ${esc(u)}</div><div class="r vi" data-k="r" style="margin-top:6px">${esc(r)}</div></div></div>`,
+      steps:[...(p ? [{ t:"show", s:'[data-k="p"]' }, { t:"say", l:"ru", x:p[1], pitch:0.88 }] : []), { t:"show", s:'[data-k="b"]' }, { t:"rep", x:"🇺🇿 " + u }, { t:"show", s:'[data-k="r"]' }, { t:"say", l:"ru", x:r, pitch:1.12 }, { t:"wait", ms:500 }] });
+  });
+  sc.push(vEnd({ msg:`«${esc(d.t)}» suhbatini oʻzlashtirdingiz.`, say:"Ajoyib! Endi bu suhbatni rolda oʻynab mustahkamlang.",
+    btns:`<button class="bt pri" data-x="role">🎤 Rolda gapirish</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
+    bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); openDialog(i, { hideTr:false, role:1, said:{} }); }) }));
+  return sc;
+}
+function videoDialog(i, back){ videoPlayer(dialogScenes(i), { key:"d" + i, title:DIALOGS[i].t, back: back || videoHub, teacher:"🎭" }); }
+
+/* ---------- Matn videosi ---------- */
+function textScenes(i){
+  const t = TEXTS[i], sc = [];
+  sc.push({ ch:"🎬 Kirish", bg:1, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">${t.i}</div><div class="v-lv vi" data-k="v">${t.lv} · Video oʻqish</div><h2 class="v-t vi" data-k="t">${esc(t.t)}</h2></div>`,
+    steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"ru", x:t.t }, { t:"say", l:"uz", x:"Matnni gapma-gap oʻqiymiz. Har bir gapni tinglang va tarjimasiga qarang." }] });
+  t.s.forEach(([r, u], k) => {
+    sc.push({ ch:"📖 Oʻqish", bg:1 + k % 4, html:`<div class="v-ex">${k ? `<div style="opacity:.35;font-size:15px;margin-bottom:14px">${esc(t.s[k - 1][0])}</div>` : ""}<div class="v-ru" style="font-size:23px">${r.split(" ").map(x => `<span class="vw">${esc(x)}</span>`).join(" ")}</div>
+      <div class="v-tr2 vi" data-k="tr">[${esc(tr(r))}]</div><div class="v-uz vi" data-k="u">${esc(u)}</div><div style="margin-top:10px;font-size:12px;opacity:.6">${k + 1}/${t.s.length}</div></div>`,
+      steps:[{ t:"words" }, { t:"say", l:"ru", x:r, kar:1 }, { t:"show", s:'[data-k="tr"]', ms:200 }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:u, cap:u }] });
+  });
+  sc.push({ ch:"🎧 Toʻliq tinglash", bg:5, html:`<div class="v-card v-sm vi" data-k="c" style="font-size:16px">${t.s.map(([r], k) => `<span class="ru" data-n="t${k}" style="color:#fff;font-weight:600">${esc(r)}</span> `).join("")}</div>`,
+    steps:[{ t:"show", s:'[data-k="c"]' }, { t:"say", l:"uz", x:"Endi matnni toʻliq, tarjimasiz tinglang." }, ...t.s.map(([r], k) => ({ t:"say", l:"ru", x:r, hl:`[data-n="t${k}"]` }))] });
+  sc.push(vEnd({ msg:`«${esc(t.t)}» matnini oʻqidingiz.`, say:"Zoʻr! Endi matn boʻyicha savollarga javob bering.",
+    btns:`<button class="bt pri" data-x="q">❓ Savollarga javob berish</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
+    bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); openText(i); setTimeout(() => { const q = $("#tq"); if (q) q.click(); }, 50); }) }));
+  return sc;
+}
+function videoText(i, back){ videoPlayer(textScenes(i), { key:"t" + i, title:TEXTS[i].t, back: back || videoHub, teacher:"📖" }); }
+
+/* ---------- Alifbo videosi ---------- */
+function abcScenes(){
+  const sc = [], tag = { same:"✅ Lotin harfi bilan bir xil", new:"🆕 Yangi harf", false:"⚠️ Aldamchi harf!" };
+  sc.push({ ch:"🎬 Kirish", bg:0, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">🔤</div><h2 class="v-t vi" data-k="t">Rus alifbosi — 33 harf</h2><div class="v-s vi" data-k="s">Har bir harf: talaffuzi, misol soʻz va tarjimasi</div></div>`,
+    steps:[{ t:"show", s:'[data-k="i"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"uz", x:"Rus alifbosida 33 ta harf bor. Ularning bir qismi lotin harflariga oʻxshaydi, bir qismi yangi, ayrimlari esa aldamchi. Keling, birma-bir koʻrib chiqamiz." }, { t:"show", s:'[data-k="s"]' }] });
+  ABC.forEach(([L, snd, w, uz, ty], k) => {
+    const ch = k < 11 ? "🔤 А — Ж" : k < 22 ? "🔤 З — Т" : "🔤 У — Я";
+    sc.push({ ch, bg:k % 6, html:`<div class="v-let"><div class="L">${L}</div><div class="tag ${ty} vi" data-k="g">${tag[ty] || ""}</div>
+      <div class="vi" data-k="s" style="font-size:18px">Talaffuzi: <b>[${esc(snd)}]</b></div><div class="w vi" data-k="w" style="margin-top:12px">${esc(w)}</div><div class="v-uz vi" data-k="u">${esc(uz)}</div></div>`,
+      steps:[{ t:"wait", ms:500 }, { t:"say", l:"ru", x:L.split(" ")[1] }, { t:"show", s:'[data-k="g"]' }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"uz", x:`Talaffuzi: ${snd}`, cap:`Talaffuzi: [${snd}]` }, { t:"show", s:'[data-k="w"]' }, { t:"say", l:"ru", x:w }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"ru", x:w, slow:1 }] });
+  });
+  sc.push(vEnd({ msg:"Rus alifbosining barcha 33 harfini koʻrdingiz!", say:"Barakalla! Endi harflarni mashqda mustahkamlang.",
+    btns:`<button class="bt pri" data-x="abc">🔤 Harflar jadvali</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
+    bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); abcView(videoHub); }) }));
+  return sc;
+}
+function videoAbc(back){ videoPlayer(abcScenes(), { key:"abc", title:"Rus alifbosi", back: back || videoHub, teacher:"🔤" }); }
+
+/* ============================================================
+   🎬 VIDEO KUTUBXONA
+   ============================================================ */
+let vTab = "l";
+const vDurCache = {};
+function vDurOf(key, mk){ if (vDurCache[key] == null) { try { vDurCache[key] = vDur(mk()); } catch(e) { vDurCache[key] = 0; } } return vDurCache[key]; }
+function videoHub(back){
+  back = typeof back === "function" ? back : home;
+  S.vid = S.vid || {};
+  const all = LESSONS.length + DIALOGS.length + TEXTS.length + 1, seen = Object.keys(S.vid).length;
+  const nextL = ORDER.find(i => !S.vid["l" + i]);
+  const item = (key, ic, t, sub, dur) => `<button class="item" data-v="${key}"><div class="ico">${S.vid[key] ? "✅" : ic}</div><div class="grow"><div class="t">${esc(t)}</div><div class="s">${sub}${dur ? ` · ⏱ ${fmtT(dur)}` : ""}</div></div><span style="font-size:20px">▶</span></button>`;
+  let list = "";
+  if (vTab === "l") list = ["A1","A2","B1","B2","C1"].map(lv => { const ids = ORDER.filter(i => LESSON_LV[i] === lv); if (!ids.length) return ""; const [ic, nm] = LEVEL_INFO[lv];
+    return `<div class="sec-t">${ic} ${esc(nm)} · ${ids.filter(i => S.vid["l" + i]).length}/${ids.length}</div>` + ids.map(i => item("l" + i, LESSONS[i].i, LESSONS[i].t, esc(LESSONS[i].s), vDurOf("l" + i, () => lessonScenes(i)))).join(""); }).join("");
+  if (vTab === "d") list = DIALOGS.map((d, i) => item("d" + i, d.i, d.t, `${d.lv} · ${d.l.length} replika`, vDurOf("d" + i, () => dialogScenes(i)))).join("");
+  if (vTab === "t") list = TEXTS.map((t, i) => item("t" + i, t.i, t.t, `${t.lv} · ${t.s.length} gap`, vDurOf("t" + i, () => textScenes(i)))).join("");
+  if (vTab === "a") list = item("abc", "🔤", "Rus alifbosi — 33 harf", "Har bir harf alohida: talaffuz, soʻz, tarjima", vDurOf("abc", abcScenes));
+  page("🎬 Video darslar", `
+  <div class="vhero"><div class="big">🎬</div><h2>Video darsliklar</h2><p>Har bir mavzu — animatsiya, ovoz, subtitr, misollar va mini-test bilan. Internetsiz ishlaydi.</p>
+    <div class="pb"><i style="width:${seen / all * 100}%"></i></div><div class="small" style="margin-top:6px">Koʻrildi: ${seen} / ${all}</div></div>
+  ${nextL !== undefined ? `<button class="vbtn" id="vgo"><div class="pl">▶</div><div class="grow"><small>Keyingi video dars</small><b>${esc(LESSONS[nextL].i + " " + LESSONS[nextL].t)}</b></div></button>` : ""}
+  <div class="seg" id="vtab"><button class="${vTab === "l" ? "on" : ""}" data-t="l">📘 Darslar</button><button class="${vTab === "d" ? "on" : ""}" data-t="d">🎭 Suhbat</button><button class="${vTab === "t" ? "on" : ""}" data-t="t">📖 Matn</button><button class="${vTab === "a" ? "on" : ""}" data-t="a">🔤 Alifbo</button></div>
+  <div class="vlist">${list}</div>`, back);
+  const g = $("#vgo"); if (g) g.onclick = () => videoLesson(nextL, () => videoHub(back));
+  $("#vtab").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; vTab = b.dataset.t; videoHub(back); };
+  $$("[data-v]").forEach(b => b.onclick = () => { const k = b.dataset.v, n = +k.slice(1), bk = () => videoHub(back);
+    if (k === "abc") return videoAbc(bk);
+    if (k[0] === "l") return videoLesson(n, bk);
+    if (k[0] === "d") return videoDialog(n, bk);
+    videoText(n, bk); });
+}
+const vBtn = (id, sub) => `<button class="vbtn" id="${id}"><div class="pl">▶</div><div class="grow"><b>🎬 Video darsni koʻrish</b><small>${sub}</small></div></button>`;
+
+ACH.push(["vid10","🎬","Kinoman","10 ta video dars koʻrildi", s => Object.keys(s.vid || {}).length >= 10]);
+ACH.push(["vid50","🎞","Video ustasi","50 ta video dars koʻrildi", s => Object.keys(s.vid || {}).length >= 50]);
