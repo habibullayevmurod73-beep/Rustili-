@@ -1,0 +1,47 @@
+"use strict";
+/* ============================================================
+   🧬 SIFATDOSH VA RAVISHDOSH TRENAJYORI (40 savol)
+   [gap ___, toʻgʻri, xato, xato, tarjima, izoh]
+   ============================================================ */
+const PARTIC = [
+ ["Студент, ___ книгу, — мой брат.","читающий","читаемый","прочитанный","Kitob oʻqiyotgan talaba — akam.","Hozirgi aniq: -ющ-/-ущ- (bajaruvchi)"],
+ ["Книга, ___ студентом, очень интересная.","прочитанная","прочитавшая","читающая","Talaba oʻqigan kitob juda qiziqarli.","Oʻtgan majhul: -нн-/-т- (ustida ish bajarilgan)"],
+ ["Девушка, ___ песню, — моя сестра.","поющая","поемая","спетая","Qoʻshiq aytayotgan qiz — singlim.","Hozirgi aniq: петь → поющий"],
+ ["Мальчик, ___ окно, убежал.","разбивший","разбитый","разбивающийся","Derazani sindirgan bola qochib ketdi.","Oʻtgan aniq: -вш-/-ш-"],
+ ["___ окно нужно заменить.","Разбитое","Разбившее","Разбивающее","Singan derazani almashtirish kerak.","Oʻtgan majhul: разбить → разбитый"],
+ ["Письмо, ___ вчера, лежит на столе.","полученное","получившее","получающее","Kecha olingan xat stol ustida yotibdi.","Oʻtgan majhul: -енн-"],
+ ["Люди, ___ в этом доме, очень дружные.","живущие","живомые","жившиеся","Bu uyda yashovchi odamlar juda inoq.","Hozirgi aniq: жить → живущий"],
+ ["Это проблема, ___ всеми.","обсуждаемая","обсуждающая","обсудившая","Bu hamma tomonidan muhokama qilinayotgan muammo.","Hozirgi majhul: -ем-/-им-"],
+ ["Я встретил друга, ___ из Москвы.","приехавшего","приехавший","приехавшему","Moskvadan kelgan doʻstimni uchratdim.","Sifatdosh ot bilan kelishikda moslashadi (Вин. = Род. — jonli)"],
+ ["Мы говорили о фильме, ___ в Каннах.","показанном","показанный","показавшем","Kannda koʻrsatilgan film haqida gaplashdik.","Предложный: о фильме → о показанном"],
+ ["___ домой, я сразу лёг спать.","Придя","Приходя","Пришедший","Uyga kelib, darhol uxlashga yotdim.","Сов. ravishdosh: -я/-в (harakat tugagan)"],
+ ["___ по улице, я встретил учителя.","Идя","Пойдя","Шедший","Koʻchada ketayotib, oʻqituvchini uchratdim.","Несов. ravishdosh: -я/-а (bir vaqtda)"],
+ ["___ письмо, она заплакала.","Прочитав","Читая всегда","Прочитанный","Xatni oʻqib boʻlib, u yigʻlab yubordi.","Сов.: прочитать → прочитав"],
+ ["Он говорил, ___ в окно.","глядя","поглядев","глядящий","U derazaga qarab gapirardi.","Несов.: глядеть → глядя (bir vaqtda)"],
+ ["___ ответа, он молчал.","Не зная","Не знав","Не знающий","Javobni bilmay, u jim turardi.","Несов. inkor: не + знать → не зная"],
+ ["___ всё, мы ушли.","Сделав","Делая","Сделанный","Hammasini qilib boʻlib, ketdik.","Сов.: сделать → сделав"],
+ ["___, он вошёл в класс.","Улыбаясь","Улыбнувшийся","Улыбающийся","Jilmayib, u sinfga kirdi.","-ся feʼllar: улыбаться → улыбаясь"],
+ ["___ в Ташкент, позвони мне.","Вернувшись","Возвращаясь бы","Вернувшийся","Toshkentga qaytgach, menga qoʻngʻiroq qil.","Сов. -ся: вернуться → вернувшись"],
+ ["Магазин ___ на обед.","закрыт","закрытый","закрывший","Doʻkon tushlikka yopiq.","Qisqa majhul sifatdosh (kesim)"],
+ ["Работа ___.","закончена","законченная","закончившая","Ish tugallangan.","Qisqa: ayol jinsi -а"],
+ ["Все билеты ___.","проданы","проданные","продавшие","Hamma chiptalar sotilgan.","Qisqa: koʻplik -ы"],
+ ["Окно ___.","открыто","открытое","открывшее","Deraza ochiq.","Qisqa: oʻrta jins -о"],
+ ["Город, ___ в XV веке, сохранил старые улицы.","основанный","основавший","основывающий","XV asrda asos solingan shahar eski koʻchalarini saqlab qolgan.","Oʻtgan majhul: основать → основанный"],
+ ["Учёный, ___ этот закон, получил премию.","открывший","открытый","открываемый","Bu qonunni kashf etgan olim mukofot oldi.","Oʻtgan aniq: открыть → открывший"],
+ ["Это ___ всеми писатель.","любимый","любящий","любивший","Bu hamma sevadigan yozuvchi.","Hozirgi majhul: любить → любимый"],
+ ["Я видел ___ поезд.","уходящий","уходимый","ушедшийся","Ketayotgan poyezdni koʻrdim.","Hozirgi aniq: уходить → уходящий"],
+ ["Нам нужен человек, ___ английский.","знающий","знаемый","знавшийся","Bizga ingliz tilini biladigan odam kerak.","Hozirgi aniq: знать → знающий"],
+ ["Мы купили ___ машину.","подержанную","подержавшую","держащую","Biz ishlatilgan mashina sotib oldik.","Majhul: подержать → подержанный (ishlatilgan)"],
+ ["___ на вопрос, он сел.","Ответив","Отвечая всегда","Ответивший","Savolga javob berib, u oʻtirdi.","Сов.: ответить → ответив"],
+ ["___ музыку, она готовила ужин.","Слушая","Послушав","Слушающая","Musiqa tinglab, u kechki ovqat tayyorlardi.","Несов. — bir vaqtdagi harakat"],
+ ["Дети, ___ в парке, громко смеялись.","игравшие","игранные","играемые","Parkda oʻynagan bolalar baland kulishardi.","Oʻtgan aniq: играть → игравший"],
+ ["Это ___ вопрос.","решённый","решивший","решающийся","Bu hal qilingan masala.","Oʻtgan majhul: решить → решённый"],
+ ["Я нашёл ___ ключи.","потерянные","потерявшие","теряющие","Yoʻqotilgan kalitlarni topdim.","Oʻtgan majhul: потерять → потерянный"],
+ ["___ устал, он продолжал работать.","Несмотря на то что","Хотя бы","Будучи бы","Charchaganiga qaramay, u ishlashda davom etdi.","Toʻsiqsiz: несмотря на то что"],
+ ["___ студентом, он работал по ночам.","Будучи","Был","Бывший","Talaba boʻlgan paytida u tunlari ishlardi.","быть → будучи (kitobiy ravishdosh)"],
+ ["Солнце, ___ из-за туч, осветило поле.","выглянувшее","выглянутое","выглядывающееся","Bulutlar ortidan chiqqan quyosh dalani yoritdi.","Oʻtgan aniq: выглянуть → выглянувший"],
+ ["___ в Москве, я часто вспоминаю дом.","Живя","Пожив бы","Живущий","Moskvada yashab, uyni tez-tez eslayman.","Несов.: жить → живя"],
+ ["Статья, ___ в журнале, вызвала споры.","опубликованная","опубликовавшая","публикующая","Jurnalda chop etilgan maqola bahslarga sabab boʻldi.","Oʻtgan majhul: -ованн-"],
+ ["___ в комнату, он включил свет.","Войдя","Входя бы","Вошедший","Xonaga kirib, u chiroqni yoqdi.","Сов.: войти → войдя"],
+ ["Это ___ книга.","интересующая меня","интересованная мной","интересовавшаяся мне","Bu meni qiziqtirayotgan kitob.","Hozirgi aniq: интересовать → интересующий"]
+];

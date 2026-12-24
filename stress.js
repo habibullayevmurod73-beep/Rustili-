@@ -113,6 +113,13 @@ STRESS_RAW.split(/\s+/).forEach(w => {
   const lo = w.toLowerCase(); if ((lo.match(/[аеиоуыэюя]/g) || []).length < 2) return;
   if (!STRESS.has(lo)) STRESS.set(lo, { i:m });
 });
+if (typeof STRESS_EXTRA === "string") STRESS_EXTRA.split(/\s+/).forEach(w => {
+  if (!w || /ё/i.test(w)) return;
+  const m = w.search(/[АЕИОУЫЭЮЯ]/); if (m < 0) return;
+  const lo = w.toLowerCase(); if ((lo.match(/[аеиоуыэюя]/g) || []).length < 2 || STRESS.has(lo)) return;
+  if ((w.slice(m + 1).match(/[АЕИОУЫЭЮЯ]/g) || []).length) return;
+  STRESS.set(lo, { i:m });
+});
 const ACC = "\u0301";
 function stressIdx(low){ if (/ё/.test(low)) return low.indexOf("ё"); const e = STRESS.get(low); return e ? e.i : -1; }
 function stressWord(w){

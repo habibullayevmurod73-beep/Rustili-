@@ -1,0 +1,83 @@
+"use strict";
+/* ============================================================
+   📚 LUGʻAT KENGAYTMASI (1-qism) — B1–C1 soʻzlari
+   Katta harf = urgʻuli unli (молокО). Ular lugʻatga kichik
+   harf bilan tushadi, urgʻu esa STRESS lugʻatiga qoʻshiladi.
+   ============================================================ */
+let STRESS_EXTRA = "";
+function VX(cat, raw){
+  const out = [];
+  raw.trim().split(/\s*;\s*/).forEach(p => {
+    const [ru, uz] = p.split("|"); if (!ru || !uz) return;
+    STRESS_EXTRA += " " + ru.replace(/[^А-Яа-яЁё\s-]/g, " ");
+    out.push(ru.toLowerCase().trim() + "|" + uz.trim());
+  });
+  VOCAB_RAW[cat] = (VOCAB_RAW[cat] ? VOCAB_RAW[cat] + ";" : "") + out.join(";");
+}
+
+VX("🩺 Tibbiyot", `
+больнИца|kasalxona;поликлИника|poliklinika;врач|shifokor;медсестрА|hamshira;хирУрг|jarroh;зубнОй врач|tish shifokori;рецЕпт|retsept;лекАрство|dori;таблЕтка|tabletka;укОл|ukol;прИвивка|emlash;анАлиз|tahlil;диагнОз|tashxis;симптОм|simptom;лечЕние|davolash;лечИть|davolamoq;болЕзнь|kasallik;простУда|shamollash;грипп|gripp;кАшель|yoʻtal;нАсморк|tumov;температУра|harorat, isitma;давлЕние|qon bosimi;боль|ogʻriq;рАна|yara;перелОм|sinish (suyak);ожОг|kuyish;аллергИя|allergiya;аптЕка|dorixona;здорОвье|salomatlik;выздОроветь|tuzalmoq;заболЕть|kasal boʻlib qolmoq;кАшлять|yoʻtalmoq;чихАть|aksirmoq;осмотрЕть|koʻrikdan oʻtkazmoq;жАловаться|shikoyat qilmoq;скОрая пОмощь|tez yordam;оперАция|operatsiya;пациЕнт|bemor;иммунитЕт|immunitet;витамИны|vitaminlar;профилАктика|profilaktika
+`);
+VX("🎓 Universitet", `
+факультЕт|fakultet;кАфедра|kafedra;лЕкция|maʼruza;семинАр|seminar;зачЁт|sinov (zachyot);экзАмен|imtihon;сЕссия|sessiya;стипЕндия|stipendiya;общежИтие|yotoqxona;декАн|dekan;преподавАтель|oʻqituvchi (OTM);профЕссор|professor;аспирАнт|aspirant;диплОм|diplom;диссертАция|dissertatsiya;курсовАя рабОта|kurs ishi;расписАние|dars jadvali;поступИть|oʻqishga kirmoq;окОнчить|tamomlamoq;сдать экзАмен|imtihon topshirmoq;провалИть|yiqilmoq (imtihondan);конспЕкт|konspekt;учЕбник|darslik;библиотЕка|kutubxona;оцЕнка|baho;бАлл|ball;специАльность|mutaxassislik;бакалАвр|bakalavr;магистрАтура|magistratura;зАочно|sirtqi;Очно|kunduzgi;грант|grant;абитуриЕнт|abituriyent;выпускнИк|bitiruvchi;однокУрсник|kursdosh;пропустИть зАнятие|darsni qoldirmoq;спИсывать|koʻchirmoq (imtihonda);готОвиться|tayyorlanmoq
+`);
+VX("🗂 Ofis va karyera", `
+офИс|ofis;коллЕга|hamkasb;начАльник|boshliq;подчинЁнный|qoʻl ostidagi xodim;сотрУдник|xodim;отдЕл|boʻlim;совещАние|yigʻilish;отчЁт|hisobot;докумЕнт|hujjat;догОвор|shartnoma;зарплАта|maosh;прЕмия|mukofot puli;отпУск|taʼtil;больнИчный|kasallik varaqasi;увОлиться|ishdan boʻshamoq;увОлить|ishdan boʻshatmoq;нанЯть|ishga olmoq;резюмЕ|rezyume;вакАнсия|boʻsh ish oʻrni;собесЕдование|ish suhbati;опЫт рабОты|ish tajribasi;карьЕра|martaba;повышЕние|lavozim oshishi;дОлжность|lavozim;обЯзанности|vazifalar;срок|muddat;дедлАйн|oxirgi muddat;клиЕнт|mijoz;презентАция|taqdimot;перегОворы|muzokaralar;командирОвка|xizmat safari;грАфик рабОты|ish jadvali;удалЁнная рабОта|masofaviy ish;стАж|ish staji;руковОдство|rahbariyat;пОдпись|imzo;печАть|muhr;прИнтер|printer;зарабАтывать|pul topmoq
+`);
+VX("🌍 Geografiya", `
+матерИк|materik;океАн|okean;мОре|dengiz;Остров|orol;полуОстров|yarim orol;пустЫня|choʻl;степь|dasht;горА|togʻ;хребЕт|togʻ tizmasi;вершИна|choʻqqi;долИна|vodiy;ущЕлье|dara;равнИна|tekislik;рекА|daryo;Озеро|koʻl;водопАд|sharshara;бЕрег|qirgʻoq;залИв|qoʻltiq;пролИв|boʻgʻoz;вулкАн|vulqon;климАт|iqlim;экватОр|ekvator;пОлюс|qutb;сЕвер|shimol;юг|janub;зАпад|gʻarb;востОк|sharq;столИца|poytaxt;границА|chegara;насЕление|aholi;региОн|mintaqa;Область|viloyat;райОн|tuman;кАрта|xarita;оазИс|voha;леднИк|muzlik;землетрясЕние|zilzila;навОднение|toshqin;засУха|qurgʻoqchilik
+`);
+VX("🦁 Hayvonot olami", `
+живОтное|hayvon;звЕрь|yirtqich hayvon;хИщник|yirtqich;волк|boʻri;лисА|tulki;медвЕдь|ayiq;зАяц|quyon;бЕлка|olmaxon;олЕнь|bugʻu;тИгр|yoʻlbars;лЕв|sher;слОн|fil;жирАф|jirafa;обезьЯна|maymun;верблЮд|tuya;кабАн|toʻngʻiz;ёж|tipratikan;змеЯ|ilon;черепАха|toshbaqa;лЯгушка|qurbaqa;Ящерица|kaltakesak;орЁл|burgut;сОкол|lochin;совА|boyqush;ворОна|qargʻa;воробЕй|chumchuq;голУбь|kaptar;аИст|laylak;лЕбедь|oqqush;пчелА|ari;муравЕй|chumoli;бАбочка|kapalak;комАр|chivin;мУха|pashsha;паУк|oʻrgimchak;стАдо|poda;гнездО|uya;хвост|dum;крылО|qanot;когтИ|tirnoqlar;шЕрсть|jun;рогА|shoxlar
+`);
+VX("🌾 Qishloq va oʻsimlik", `
+дерЕвня|qishloq;пОле|dala;огорОд|tomorqa;сад|bogʻ;урожАй|hosil;фЕрмер|fermer;трАктор|traktor;сЕять|ekmoq;сажАть|oʻtqazmoq;полИвать|sugʻormoq;собирАть урожАй|hosil yigʻmoq;пшенИца|bugʻdoy;хлОпок|paxta;рис|guruch;кукурУза|makkajoʻxori;картОфель|kartoshka;моркОвь|sabzi;лУк|piyoz;чеснОк|sarimsoq;огурЕц|bodring;помидОр|pomidor;капУста|karam;тЫква|qovoq;арбУз|tarvuz;дЫня|qovun;виногрАд|uzum;абрикОс|oʻrik;гранАт|anor;инжИр|anjir;Орех|yongʻoq;дЕрево|daraxt;кОрень|ildiz;вЕтка|shox;лист|barg;цветОк|gul;травА|oʻt;семенА|urugʻlar;удобрЕние|oʻgʻit;орошЕние|sugʻorish;скот|chorva
+`);
+VX("🏗 Qurilish va shahar", `
+стрОйка|qurilish maydoni;строИтель|quruvchi;архитЕктор|meʼmor;здАние|bino;фундАмент|poydevor;кирпИч|gʻisht;бетОн|beton;цемЕнт|sement;крЫша|tom;лЕстница|zina;мост|koʻprik;тоннЕль|tunnel;дорОга|yoʻl;тротуАр|piyodalar yoʻlagi;плОщадь|maydon;проспЕкт|shohkoʻcha;квартАл|mavze, kvartal;окрАина|chekka;центр|markaz;небоскрЁб|osmonoʻpar;ремОнт|taʼmirlash;снестИ|buzib tashlamoq;пострОить|qurmoq;инфраструктУра|infratuzilma;канализАция|kanalizatsiya;водопровОд|suv quvuri;электрИчество|elektr;отоплЕние|isitish tizimi;паркОвка|avtoturargoh;фонАрь|chiroq (koʻcha);скамЕйка|oʻrindiq;фонтАн|favvora;пАмятник|haykal;нАбережная|sohil boʻyi;рЫнок|bozor;торгОвый центр|savdo markazi;жилОй дом|turar-joy binosi;новострОйка|yangi qurilgan uy
+`);
+VX("🖥 IT va internet", `
+компьЮтер|kompyuter;ноутбУк|noutbuk;планшЕт|planshet;смартфОн|smartfon;экрАн|ekran;клавиатУра|klaviatura;мЫшка|sichqoncha;прогрАмма|dastur;приложЕние|ilova;парОль|parol;логИн|login;сайт|sayt;ссЫлка|havola;скачАть|yuklab olmoq;загрузИть|yuklamoq;сохранИть|saqlamoq;удалИть|oʻchirmoq;обновИть|yangilamoq;устанАвливать|oʻrnatmoq;файл|fayl;пАпка|papka;браУзер|brauzer;поискОвик|qidiruv tizimi;сеть|tarmoq;сЕрвер|server;бАза дАнных|maʼlumotlar bazasi;прогрАммист|dasturchi;код|kod;ошИбка|xato;вИрус|virus;взлОм|buzib kirish;безопАсность|xavfsizlik;аккАунт|akkaunt;подпИсчик|obunachi;лАйк|layk;соцсЕти|ijtimoiy tarmoqlar;зарЯдка|quvvatlagich;батарЕя|batareya;искУсственный интеллЕкт|sunʼiy intellekt;цифровОй|raqamli
+`);
+VX("💭 Fikr va his-tuygʻu", `
+дУмать|oʻylamoq;считАть|hisoblamoq (fikrda);полагАть|taxmin qilmoq;сомневАться|shubhalanmoq;надЕяться|umid qilmoq;боЯться|qoʻrqmoq;волновАться|xavotirlanmoq;переживАть|qaygʻurmoq;рАдоваться|quvonmoq;гордИться|faxrlanmoq;стыдИться|uyalmoq;обИжаться|xafa boʻlmoq;скучАть|sogʻinmoq, zerikmoq;завИдовать|hasad qilmoq;доверЯть|ishonmoq;уважАть|hurmat qilmoq;ненавИдеть|nafratlanmoq;восхищАться|qoyil qolmoq;удивлЯться|hayron qolmoq;сочУвствовать|hamdard boʻlmoq;разочаровАние|hafsala pir boʻlishi;вдохновЕние|ilhom;тревОга|tashvish;облегчЕние|yengil tortish;увЕренность|ishonch;одинОчество|yolgʻizlik;счАстье|baxt;гОре|qaygʻu;страх|qoʻrquv;гнев|gʻazab;злость|jahl;надЕжда|umid;сОвесть|vijdon;терпЕние|sabr;любопЫтство|qiziqish;равнодУшие|befarqlik;винА|ayb;благодАрность|minnatdorlik;смущЕние|xijolat
+`);
+VX("🗣 Nutq feʼllari", `
+сообщИть|xabar qilmoq;заЯвить|bayonot bermoq;подчеркнУть|taʼkidlamoq;упомянУть|eslatib oʻtmoq;объяснИть|tushuntirmoq;описАть|tasvirlamoq;обсудИть|muhokama qilmoq;возразИть|eʼtiroz bildirmoq;согласИться|rozi boʻlmoq;отказАться|rad etmoq;предложИть|taklif qilmoq;посовЕтовать|maslahat bermoq;убедИть|ishontirmoq;попросИть|soʻramoq;потрЕбовать|talab qilmoq;пообещАть|vaʼda bermoq;признАться|tan olmoq;извинИться|kechirim soʻramoq;пожАловаться|shikoyat qilmoq;поблагодарИть|minnatdorchilik bildirmoq;поздрАвить|tabriklamoq;похвалИть|maqtamoq;критиковАть|tanqid qilmoq;упрекнУть|taʼna qilmoq;намекнУть|ishora qilmoq;уточнИть|aniqlashtirmoq;перебИть|gapni boʻlmoq;шептАть|shivirlamoq;кричАть|baqirmoq;спОрить|bahslashmoq;болтАть|vaysamoq;отвЕтить|javob bermoq;спросИть|soʻramoq;повторИть|takrorlamoq;перевестИ|tarjima qilmoq;произнестИ|talaffuz qilmoq
+`);
+VX("⚙️ Muhim feʼllar B2", `
+достИчь|erishmoq;добИться|erishmoq (harakat bilan);влиЯть|taʼsir qilmoq;зАвисеть|bogʻliq boʻlmoq;состоЯть|iborat boʻlmoq;отличАться|farq qilmoq;сравнИть|solishtirmoq;учИтывать|hisobga olmoq;принимАть|qabul qilmoq;обеспЕчить|taʼminlamoq;предотвратИть|oldini olmoq;сокращАть|qisqartirmoq;увелИчивать|oshirmoq;уменьшАть|kamaytirmoq;развивАть|rivojlantirmoq;поддЕрживать|qoʻllab-quvvatlamoq;привлекАть|jalb qilmoq;вызывАть|keltirib chiqarmoq;избегАть|qochmoq, chetlamoq;спрАвиться|uddalamoq;стремИться|intilmoq;пытАться|urinmoq;удАться|muvaffaq boʻlmoq;оказАться|boʻlib chiqmoq;явлЯться|hisoblanmoq;происходИть|sodir boʻlmoq;возникАть|paydo boʻlmoq;исчезАть|yoʻqolmoq;сохранЯть|saqlamoq;трАтить|sarflamoq;эконОмить|tejamoq;огранИчивать|cheklamoq;разрешАть|ruxsat bermoq;запрещАть|taqiqlamoq;оценИть|baholamoq;определИть|aniqlamoq;превратИться|aylanmoq;привЫкнуть|koʻnikmoq;отнОситься|munosabatda boʻlmoq;обращАть внимАние|eʼtibor bermoq
+`);
+VX("🎨 Sifatlar B2", `
+вАжный|muhim;значИтельный|sezilarli;необходИмый|zarur;очевИдный|aniq-ravshan;слОжный|murakkab;простОй|oddiy;обЫчный|odatiy;рЕдкий|kamyob;постОянный|doimiy;врЕменный|vaqtinchalik;соврЕменный|zamonaviy;дрЕвний|qadimiy;полЕзный|foydali;врЕдный|zararli;опАсный|xavfli;безопАсный|xavfsiz;удОбный|qulay;надЁжный|ishonchli;слАбый|zaif;сИльный|kuchli;бЫстрый|tez;медлЕнный|sekin;тОчный|aniq;срОчный|shoshilinch;случАйный|tasodifiy;Общий|umumiy;лИчный|shaxsiy;официАльный|rasmiy;практИчный|amaliy;эффектИвный|samarali;справедлИвый|adolatli;честолюбИвый|shuhratparast;увЕренный|ishonchli (oʻziga);разнообрАзный|xilma-xil;подрОбный|batafsil;крАткий|qisqa;Явный|yaqqol;скрЫтый|yashirin;прозрАчный|shaffof;знаменИтый|mashhur
+`);
+VX("🏛 Siyosat va jamiyat", `
+госудАрство|davlat;правИтельство|hukumat;президЕнт|prezident;минИстр|vazir;министЕрство|vazirlik;парлАмент|parlament;депутАт|deputat;вЫборы|saylov;голосовАть|ovoz bermoq;пАртия|partiya;полИтика|siyosat;демокрАтия|demokratiya;конститУция|konstitutsiya;закОн|qonun;рефОрма|islohot;гражданИн|fuqaro;грАжданство|fuqarolik;Общество|jamiyat;прАва человЕка|inson huquqlari;свобОда|erkinlik;равЕнство|tenglik;митИнг|miting;протЕст|norozilik;переговоры|muzokaralar;дипломАтия|diplomatiya;посОльство|elchixona;посОл|elchi;соглашЕние|kelishuv;сАнкции|sanksiyalar;конфлИкт|nizo;мир|tinchlik;войнА|urush;безопАсность|xavfsizlik;Армия|armiya;оппозИция|muxolifat;коррУпция|korrupsiya;бюджЕт|byudjet;налОг|soliq;пЕнсия|nafaqa;социАльный|ijtimoiy
+`);
+VX("🚨 Jinoyat va sud", `
+преступлЕние|jinoyat;престУпник|jinoyatchi;кражА|oʻgʻirlik;вор|oʻgʻri;мошЕнник|firibgar;мошЕнничество|firibgarlik;ограблЕние|talonchilik;убИйство|qotillik;полИция|politsiya;полицЕйский|politsiyachi;следОватель|tergovchi;расслЕдование|tergov;свидЕтель|guvoh;доказАтельство|dalil;улИка|ashyoviy dalil;суд|sud;судьЯ|sudya;адвокАт|advokat;прокурОр|prokuror;обвинЯемый|ayblanuvchi;пригОвор|hukm;штраф|jarima;тюрьмА|qamoqxona;арестОвать|hibsga olmoq;задержАть|ushlamoq;нарУшить закОн|qonunni buzmoq;невинОвный|aybsiz;винОвный|aybdor;оправдАть|oqlamoq;наказАние|jazo;жАлоба|shikoyat;заЯвление|ariza;потерпЕвший|jabrlanuvchi;алИби|alibi;взЯтка|pora;угрОза|tahdid
+`);
+VX("🏦 Bank va moliya", `
+банк|bank;счЁт|hisob raqam;вклад|omonat;кредИт|kredit;ипОтека|ipoteka;процЕнт|foiz;долг|qarz;занЯть дЕньги|qarz olmoq;одолжИть|qarz bermoq;вернУть долг|qarzni qaytarmoq;перевОд|pul oʻtkazmasi;банкОмат|bankomat;валЮта|valyuta;курс|kurs;обмЕн|ayirboshlash;дохОд|daromad;расхОд|xarajat;прИбыль|foyda;убЫток|zarar;инвестИции|investitsiyalar;Акция|aksiya;бИржа|birja;инфлЯция|inflyatsiya;бюджЕт|byudjet;сбережЕния|jamgʻarma;кошелЁк|hamyon;налИчные|naqd pul;безналИчный|naqdsiz;комИссия|komissiya;кЭшбэк|keshbek;страхОвка|sugʻurta;платёж|toʻlov;квитАнция|kvitansiya;копИть|jamgʻarmoq;разорИться|kasod boʻlmoq;богАтый|boy;бЕдный|kambagʻal
+`);
+VX("📖 Adabiyot va sanʼat", `
+литератУра|adabiyot;писАтель|yozuvchi;поЭт|shoir;ромАн|roman;пОвесть|qissa;расскАз|hikoya;стихотворЕние|sheʼr;стихИ|sheʼrlar;сюжЕт|syujet;герОй|qahramon;персонАж|personaj;Автор|muallif;главА|bob;цитАта|iqtibos;метАфора|metafora;жанр|janr;прОза|nasr;поЭзия|sheʼriyat;худОжник|rassom;картИна|rasm (asar);вЫставка|koʻrgazma;скульптУра|haykaltaroshlik;галерЕя|galereya;шедЕвр|durdona;талАнт|isteʼdod;вдохновлЯть|ilhomlantirmoq;изобразИть|tasvirlamoq;крИтик|tanqidchi;рецЕнзия|taqriz;издАтельство|nashriyot;тирАж|tiraj;перевОдчик|tarjimon;клАссика|klassika;совремЕнник|zamondosh;пьЕса|pyesa;трагЕдия|tragediya;комЕдия|komediya
+`);
+VX("🎬 Kino va musiqa", `
+фильм|film;кинотеАтр|kinoteatr;режиссЁр|rejissor;актЁр|aktyor;актрИса|aktrisa;роль|rol;сценАрий|ssenariy;съЁмки|suratga olish;премьЕра|premyera;сериАл|serial;мультфИльм|multfilm;трЕйлер|treyler;субтИтры|subtitrlar;зрИтель|tomoshabin;аплодисмЕнты|qarsaklar;пЕсня|qoʻshiq;певЕц|xonanda;певИца|xonanda (ayol);музыкАнт|musiqachi;композИтор|bastakor;оркЕстр|orkestr;дирижЁр|dirijyor;концЕрт|konsert;гитАра|gitara;пианИно|pianino;скрИпка|skripka;барабАн|baraban;мелОдия|kuy;ритм|ritm;гОлос|ovoz;слух|eshitish qobiliyati;альбОм|albom;хит|xit;исполнЯть|ijro etmoq;снимАть фильм|film suratga olmoq;сцЕна|sahna;дублЯж|dublyaj
+`);
+VX("🧳 Turizm", `
+турИзм|turizm;турИст|sayyoh;путЁвка|yoʻllanma;экскУрсия|ekskursiya;экскурсовОд|gid;достопримечАтельность|diqqatga sazovor joy;путевОдитель|yoʻlboshlovchi kitob;гостИница|mehmonxona;хОстел|hostel;брОнь|bron;заселЕние|joylashish;вЫселение|chiqib ketish;багАж|bagaj;ручнАя кладь|qoʻl yuki;чемодАн|chamadon;рюкзАк|ryukzak;вИза|viza;загранпАспорт|xorijiy pasport;тамОжня|bojxona;регистрАция|roʻyxatdan oʻtish;пОсадка|samolyotga chiqish;вЫлет|uchib ketish;прилЁт|uchib kelish;задЕржка рЕйса|reys kechikishi;пересАдка|oʻtish (reys);сувенИр|esdalik sovgʻa;отдыхАть|dam olmoq;пляж|plyaj;загорАть|quyoshda toblanmoq;похОд|piyoda sayohat;палАтка|chodir;впечатлЕние|taassurot;маршрУт|marshrut;путешЕственник|sayohatchi;заблудИться|adashib qolmoq
+`);
+VX("🍽 Restoran", `
+ресторАн|restoran;кафЕ|kafe;столОвая|oshxona (umumiy);официАнт|ofitsiant;пОвар|oshpaz;менЮ|menyu;закАз|buyurtma;заказАть|buyurtma bermoq;блЮдо|taom;закУска|gazak;суп|shoʻrva;горЯчее|issiq taom;десЕрт|desert;напИток|ichimlik;сок|sharbat;вОда без гАза|gazsiz suv;счёт|hisob;чаевЫе|choychaqa;столИк|stolcha;забронИровать столИк|stol band qilmoq;вегетариАнский|vegetarian;острЫй|achchiq;солЁный|shoʻr;слАдкий|shirin;кИслый|nordon;гОрький|achchiq (taʼm);свЕжий|yangi;жАреный|qovurilgan;варЁный|qaynatilgan;запечЁнный|pishirilgan;пОрция|porsiya;приЯтного аппетИта|yoqimli ishtaha;на вЫнос|olib ketish uchun;достАвка|yetkazib berish;вкус|taʼm;аромАт|xushboʻy hid
+`);
+VX("👗 Moda va kiyim", `
+мОда|moda;стиль|uslub;мОдный|modali;одЕжда|kiyim;костЮм|kostyum;плАтье|koʻylak (ayollar);рубАшка|koʻylak (erkaklar);футбОлка|futbolka;брЮки|shim;джИнсы|jinsi;Юбка|yubka;кУртка|kurtka;пальтО|palto;свИтер|sviter;шАрф|sharf;перчАтки|qoʻlqop;шАпка|shapka;обУвь|poyabzal;кроссОвки|krossovka;сапОги|etik;тУфли|tufli;ремЕнь|kamar;сУмка|sumka;украшЕния|taqinchoqlar;кольцО|uzuk;сЕрьги|sirgʻalar;часЫ|soat;размЕр|oʻlcham;примЕрочная|kiyib koʻrish xonasi;идтИ|yarashmoq (kiyim);подходИть|toʻgʻri kelmoq;надЕть|kiymoq;снЯть|yechmoq;переодЕться|kiyim almashtirmoq;глАдить|dazmollamoq;стИрать|kir yuvmoq;шЁлк|ipak;шерсть|jun
+`);
+VX("💒 Marosim va bayram", `
+прАздник|bayram;свАдьба|toʻy;невЕста|kelin;женИх|kuyov;помОлвка|unashtiruv;брак|nikoh;развОд|ajralish;годовщИна|yilligi;юбилЕй|yubiley;день рождЕния|tugʻilgan kun;поздравлЕние|tabrik;подАрок|sovgʻa;гОсти|mehmonlar;приглашЕние|taklifnoma;тОст|qadah soʻzi;торт|tort;свЕчи|shamlar;традИция|anʼana;обЫчай|odat;обрЯд|marosim;пОхороны|dafn marosimi;соболЕзнование|taʼziya;рождЕние|tugʻilish;крестИны|chaqaloq marosimi;НаврУз|Navroʻz;Новый год|Yangi yil;фейервЕрк|mushakbozlik;поздравлЯть|tabriklamoq;отмечАть|nishonlamoq;прАздновать|bayram qilmoq;угощЕние|mehmon qilish taomi;застОлье|ziyofat;хозЯйка|mezbon (ayol);гостеприИмство|mehmondoʻstlik
+`);
+VX("🧪 Fan atamalari", `
+наУка|fan;учёный|olim;исслЕдование|tadqiqot;исслЕдовать|tadqiq qilmoq;открЫтие|kashfiyot;изобретЕние|ixtiro;теОрия|nazariya;гипОтеза|gipoteza;эксперимЕнт|tajriba;результАт|natija;вЫвод|xulosa;мЕтод|usul;анАлиз|tahlil;дАнные|maʼlumotlar;статИстика|statistika;фИзика|fizika;хИмия|kimyo;биолОгия|biologiya;математИка|matematika;астронОмия|astronomiya;планЕта|sayyora;звездА|yulduz;вселЕнная|koinot;энЕргия|energiya;атОм|atom;молЕкула|molekula;клЕтка|hujayra;ген|gen;эволЮция|evolyutsiya;лаборатОрия|laboratoriya;микроскОп|mikroskop;фОрмула|фОрмула;доказАть|isbotlamoq;измЕрить|oʻlchamoq;вычислИть|hisoblamoq;явлЕние|hodisa;закономЕрность|qonuniyat
+`);

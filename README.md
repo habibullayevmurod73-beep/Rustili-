@@ -3,14 +3,14 @@
 Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (92 dars + 21 suhbat + 19 matn + alifbo, jami ~17 soat, har bir dars ~9 daqiqa): qoida qismlarga boʻlinib koʻrsatiladi, barcha misollar karaoke uslubida, soʻzma-soʻz tahlil, oʻzbekchadan ruschaga tarjima mashqi, tezkor takrorlash, xulosa va 10 savollik video-test. Suhbat videolarida iboralar mashqi va suhbat testi, matn videolarida shadowing va tushunish testi bor. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
+- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (112 dars + 41 suhbat + 39 matn + alifbo, jami ~24 soat, har bir dars ~9 daqiqa): qoida qismlarga boʻlinib koʻrsatiladi, barcha misollar karaoke uslubida, soʻzma-soʻz tahlil, oʻzbekchadan ruschaga tarjima mashqi, tezkor takrorlash, xulosa va 10 savollik video-test. Suhbat videolarida iboralar mashqi va suhbat testi, matn videolarida shadowing va tushunish testi bor. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
 - 🎯 **Urgʻu belgilari** (молоко́) — ~1900 soʻz shakli; lotincha oʻqilishi ham haqiqiy talaffuzni koʻrsatadi: [malakó]
 - 🗣 **Gapirish murabbiyi** — 24 ta suhbat vaziyati (A0 → C1): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
-- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **12 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → C1 → C1+), 186 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
-- 📘 **92 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 17 · C1: 12), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
-- 🎭 **21 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
-- 📖 **19 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
-- 🃏 **944 soʻz, 45 mavzu**, aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
+- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **14 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → B2+ → C1 → C1 → C1+), 259 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
+- 📘 **112 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 27 · C1: 22), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
+- 🎭 **41 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
+- 📖 **39 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
+- 🃏 **2010 soʻz, 82 mavzu** (urgʻu belgilari bilan), aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
 - 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash (54 feʼl), kelishiklar, 🏃 harakat feʼllari, 🔄 feʼl turi (читал/прочитал), harflar
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
@@ -32,6 +32,10 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
 | `lessons4.js`, `lessons5.js` | A1–C1 qoʻshimcha darslar, suhbatlar, matnlar, lugʻat, trenajyorlar |
 | `video.js` | Video darslar pleyeri |
 | `extra1-3.js` | Har bir darsga qoʻshimcha misollar va savollar (jami 887 misol, 922 savol) |
+| `lessons6.js`, `lessons7.js` | B2 va C1 uchun 20 ta yangi dars |
+| `dialogs6.js`, `texts6.js` | 20 ta suhbat va 20 ta matn |
+| `vocab6.js`, `vocab7.js` | ~1070 ta yangi soʻz, 37 mavzu, urgʻulari bilan |
+| `partic.js` | Sifatdosh va ravishdosh trenajyori (40 savol) |
 | `quizplus.js` | Kengaytirilgan testlar: dars ~20, suhbat 12, matn ~13, imtihon ~25 savol |
 | `stress.js` | Urgʻu belgilari lugʻati |
 | `lessons3.js` | Chuqurlashtirilgan darslar: kelishiklar, muloqot, B2, C1 |

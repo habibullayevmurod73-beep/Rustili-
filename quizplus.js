@@ -81,6 +81,7 @@ function examItems(st){
   if (dl.length) pick(dl, 2).forEach(x => items.push(replyItem(DIALOGS[x.i])));
   const lv = st.lv;
   if (/^A2/.test(lv)) items.push(caseItem(), caseItem());
+  if (/^(B2|C1)/.test(lv) && typeof PARTIC !== "undefined") { const c = rnd(PARTIC); items.push(Object.assign(caseItem(c), { note:"💡 " + c[5] })); }
   if (/^(B1|B2|C1)/.test(lv)) [rnd(MOTION), rnd(ASPECT)].forEach(c => items.push(Object.assign(caseItem(c), { note:"💡 " + c[5] })));
   return shuffle(items);
 }

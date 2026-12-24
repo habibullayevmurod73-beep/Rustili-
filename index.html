@@ -314,6 +314,13 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="extra1.js"></script>
 <script src="extra2.js"></script>
 <script src="extra3.js"></script>
+<script src="lessons6.js"></script>
+<script src="lessons7.js"></script>
+<script src="dialogs6.js"></script>
+<script src="texts6.js"></script>
+<script src="vocab6.js"></script>
+<script src="vocab7.js"></script>
+<script src="partic.js"></script>
 <script src="quizplus.js"></script>
 <script src="kids.js"></script>
 <script src="duel.js"></script>
@@ -353,6 +360,7 @@ function loadState(raw){ const o = JSON.parse(raw); const s = Object.assign(defS
 try { const raw = localStorage.getItem(KEY); if (raw) S = loadState(raw); } catch(e) {}
 /* Oʻquv yoʻli 12 bosqichga kengaygani uchun eski natijalarni koʻchirish (B2+ bosqichi 9-oʻringa qoʻshildi) */
 if ((S.pathV || 1) < 2) { const np = {}; for (const k in (S.path || {})) { const m = k.match(/^ex(\d+)$/), m2 = k.match(/^(\d+)-(\d+)$/); if (m && +m[1] >= 9) np["ex" + (+m[1] + 1)] = S.path[k]; else if (m2 && +m2[1] >= 9) np[(+m2[1] + 1) + "-" + m2[2]] = S.path[k]; else np[k] = S.path[k]; } S.path = np; S.pathV = 2; }
+if ((S.pathV || 1) < 3) { const mp = n => n >= 11 ? n + 2 : n >= 10 ? n + 1 : n, np = {}; for (const k in (S.path || {})) { const a = k.match(/^ex(\d+)$/), b = k.match(/^(\d+)-(\d+)$/); if (a) np["ex" + mp(+a[1])] = S.path[k]; else if (b) np[mp(+b[1]) + "-" + b[2]] = S.path[k]; else np[k] = S.path[k]; } S.path = np; S.pathV = 3; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 function rollDay(){
   const t = today();
@@ -644,23 +652,27 @@ const PATH = [
  { n:"Ilk qadamlar", i:"🌿", lv:"A1.1", d:"Jins, koʻplik, sonlar va oila", can:["Oilangiz haqida gapira olasiz","1 dan 1000 gacha sanay olasiz","«Menda bor / yoʻq» deya olasiz"],
    s:[{t:"lesson",i:3},{t:"cards",c:"Oila"},{t:"lesson",i:4},{t:"lesson",i:5},{t:"cards",c:"Sonlar"},{t:"lesson",i:16},{t:"text",i:0},{t:"quiz",m:"listen",c:"Oila"},{t:"exam"}] },
  { n:"Kundalik hayot", i:"☀️", lv:"A1.2", d:"Feʼllar, savollar, ovqat va kun tartibi", can:["Nima qilayotganingizni ayta olasiz","Savol bera olasiz","Kafeda buyurtma bera olasiz"],
-   s:[{t:"lesson",i:6},{t:"cards",c:"Feʼllar"},{t:"quiz",m:"conj"},{t:"lesson",i:7},{t:"lesson",i:8},{t:"lesson",i:17},{t:"cards",c:"Ovqat"},{t:"dialog",i:1},{t:"lesson",i:18},{t:"text",i:1},{t:"lesson",i:L4},{t:"lesson",i:L4 + 1},{t:"dialog",i:D4},{t:"text",i:T4},{t:"exam"}] },
+   s:[{t:"lesson",i:6},{t:"cards",c:"Feʼllar"},{t:"quiz",m:"conj"},{t:"lesson",i:7},{t:"lesson",i:8},{t:"lesson",i:17},{t:"cards",c:"Ovqat"},{t:"dialog",i:1},{t:"lesson",i:18},{t:"text",i:1},{t:"lesson",i:L4},{t:"lesson",i:L4 + 1},{t:"dialog",i:D4},{t:"text",i:T4},{t:"dialog",i:D6},{t:"dialog",i:D6 + 1},{t:"exam"}] },
  { n:"Shaharda", i:"🏙", lv:"A2.1", d:"Kelishiklar, predloglar, doʻkon va yoʻl", can:["Yoʻl soʻray olasiz","Doʻkonda xarid qila olasiz","Kelishiklarni toʻgʻri ishlatasiz"],
-   s:[{t:"lesson",i:9},{t:"quiz",m:"cases"},{t:"lesson",i:20},{t:"cards",c:"Shahar"},{t:"lesson",i:14},{t:"dialog",i:3},{t:"lesson",i:13},{t:"dialog",i:2},{t:"text",i:2},{t:"lesson",i:L3},{t:"lesson",i:L3 + 1},{t:"lesson",i:L3 + 2},{t:"lesson",i:L3 + 3},{t:"lesson",i:L3 + 4},{t:"lesson",i:L4 + 2},{t:"quiz",m:"motion"},{t:"dialog",i:D4 + 1},{t:"text",i:T4 + 1},{t:"exam"}] },
+   s:[{t:"lesson",i:9},{t:"quiz",m:"cases"},{t:"lesson",i:20},{t:"cards",c:"Shahar"},{t:"lesson",i:14},{t:"dialog",i:3},{t:"lesson",i:13},{t:"dialog",i:2},{t:"text",i:2},{t:"lesson",i:L3},{t:"lesson",i:L3 + 1},{t:"lesson",i:L3 + 2},{t:"lesson",i:L3 + 3},{t:"lesson",i:L3 + 4},{t:"lesson",i:L4 + 2},{t:"quiz",m:"motion"},{t:"dialog",i:D4 + 1},{t:"text",i:T4 + 1},{t:"dialog",i:D6 + 2},{t:"dialog",i:D6 + 4},{t:"text",i:T6 + 2},{t:"exam"}] },
  { n:"Zamonlar", i:"⏳", lv:"A2.2", d:"Oʻtgan va kelasi zamon, vaqt, sifatlar", can:["Kecha nima qilganingizni aytib bera olasiz","Rejalaringiz haqida gapira olasiz","Narsa va odamlarni tasvirlay olasiz"],
-   s:[{t:"lesson",i:10},{t:"lesson",i:11},{t:"lesson",i:15},{t:"cards",c:"Vaqt"},{t:"lesson",i:19},{t:"lesson",i:12},{t:"cards",c:"Sifatlar"},{t:"quiz",m:"build"},{t:"text",i:4},{t:"lesson",i:L3 + 5},{t:"lesson",i:L4 + 3},{t:"lesson",i:L4 + 4},{t:"cards",c:"Transport"},{t:"exam"}] },
+   s:[{t:"lesson",i:10},{t:"lesson",i:11},{t:"lesson",i:15},{t:"cards",c:"Vaqt"},{t:"lesson",i:19},{t:"lesson",i:12},{t:"cards",c:"Sifatlar"},{t:"quiz",m:"build"},{t:"text",i:4},{t:"lesson",i:L3 + 5},{t:"lesson",i:L4 + 3},{t:"lesson",i:L4 + 4},{t:"cards",c:"Transport"},{t:"text",i:T6},{t:"text",i:T6 + 1},{t:"exam"}] },
  { n:"Mustaqil hayot", i:"🧳", lv:"A2+", d:"Kerak / mumkin, buyruq, sayohat va salomatlik", can:["Shifokorga muammoingizni tushuntira olasiz","Mehmonxona va taksida gaplasha olasiz","Iltimos va maslahat bera olasiz"],
-   s:[{t:"lesson",i:21},{t:"lesson",i:22},{t:"lesson",i:23},{t:"lesson",i:24},{t:"dialog",i:5},{t:"lesson",i:25},{t:"dialog",i:4},{t:"dialog",i:6},{t:"text",i:3},{t:"quiz",m:"reply"},{t:"lesson",i:L2},{t:"lesson",i:L2 + 1},{t:"lesson",i:L2 + 2},{t:"cards",c:"Xarid va pul"},{t:"cards",c:"Uy-roʻzgʻor"},{t:"exam"}] },
+   s:[{t:"lesson",i:21},{t:"lesson",i:22},{t:"lesson",i:23},{t:"lesson",i:24},{t:"dialog",i:5},{t:"lesson",i:25},{t:"dialog",i:4},{t:"dialog",i:6},{t:"text",i:3},{t:"quiz",m:"reply"},{t:"lesson",i:L2},{t:"lesson",i:L2 + 1},{t:"lesson",i:L2 + 2},{t:"cards",c:"Xarid va pul"},{t:"cards",c:"Uy-roʻzgʻor"},{t:"dialog",i:D6 + 3},{t:"dialog",i:D6 + 5},{t:"exam"}] },
  { n:"Erkin nutq", i:"🚀", lv:"B1", d:"Murakkab grammatika va erkin suhbat", can:["Murakkab gaplar tuza olasiz","Ish suhbatidan oʻta olasiz","Rus tilida erkin fikr bildirasiz"],
-   s:[{t:"lesson",i:26},{t:"lesson",i:27},{t:"lesson",i:28},{t:"lesson",i:29},{t:"quiz",m:"gapfill"},{t:"lesson",i:30},{t:"lesson",i:31},{t:"dialog",i:7},{t:"dialog",i:8},{t:"text",i:5},{t:"quiz",m:"speak"},{t:"lesson",i:L4 + 5},{t:"lesson",i:L4 + 6},{t:"lesson",i:L4 + 7},{t:"quiz",m:"aspect"},{t:"dialog",i:D4 + 2},{t:"text",i:T4 + 2},{t:"exam"}] },
+   s:[{t:"lesson",i:26},{t:"lesson",i:27},{t:"lesson",i:28},{t:"lesson",i:29},{t:"quiz",m:"gapfill"},{t:"lesson",i:30},{t:"lesson",i:31},{t:"dialog",i:7},{t:"dialog",i:8},{t:"text",i:5},{t:"quiz",m:"speak"},{t:"lesson",i:L4 + 5},{t:"lesson",i:L4 + 6},{t:"lesson",i:L4 + 7},{t:"quiz",m:"aspect"},{t:"dialog",i:D4 + 2},{t:"text",i:T4 + 2},{t:"dialog",i:D6 + 6},{t:"dialog",i:D6 + 7},{t:"text",i:T6 + 3},{t:"text",i:T6 + 4},{t:"exam"}] },
  { n:"Muloqot ustasi", i:"🗣", lv:"B1+", d:"Fikr bildirish, muloyim muloqot va jonli soʻzlashuv", can:["Fikringizni asoslab ayta olasiz","Muloyim rozi boʻlasiz va eʼtiroz bildirasiz","Doʻstlar bilan jonli, tabiiy gaplashasiz"],
-   s:[{t:"lesson",i:L2 + 3},{t:"lesson",i:L2 + 4},{t:"lesson",i:L2 + 5},{t:"cards",c:"Muloqot"},{t:"lesson",i:L2 + 6},{t:"lesson",i:L2 + 7},{t:"lesson",i:L2 + 8},{t:"dialog",i:D2},{t:"dialog",i:D2 + 1},{t:"lesson",i:L2 + 9},{t:"lesson",i:L2 + 10},{t:"lesson",i:L2 + 11},{t:"dialog",i:D2 + 2},{t:"text",i:T2},{t:"text",i:T2 + 1},{t:"quiz",m:"reply"},{t:"lesson",i:L3 + 6},{t:"lesson",i:L3 + 7},{t:"lesson",i:L3 + 8},{t:"lesson",i:L3 + 9},{t:"lesson",i:L3 + 10},{t:"cards",c:"Xarakter"},{t:"quiz",m:"motion"},{t:"text",i:T4 + 3},{t:"exam"}] },
+   s:[{t:"lesson",i:L2 + 3},{t:"lesson",i:L2 + 4},{t:"lesson",i:L2 + 5},{t:"cards",c:"Muloqot"},{t:"lesson",i:L2 + 6},{t:"lesson",i:L2 + 7},{t:"lesson",i:L2 + 8},{t:"dialog",i:D2},{t:"dialog",i:D2 + 1},{t:"lesson",i:L2 + 9},{t:"lesson",i:L2 + 10},{t:"lesson",i:L2 + 11},{t:"dialog",i:D2 + 2},{t:"text",i:T2},{t:"text",i:T2 + 1},{t:"quiz",m:"reply"},{t:"lesson",i:L3 + 6},{t:"lesson",i:L3 + 7},{t:"lesson",i:L3 + 8},{t:"lesson",i:L3 + 9},{t:"lesson",i:L3 + 10},{t:"cards",c:"Xarakter"},{t:"quiz",m:"motion"},{t:"text",i:T4 + 3},{t:"dialog",i:D6 + 8},{t:"dialog",i:D6 + 9},{t:"dialog",i:D6 + 10},{t:"text",i:T6 + 5},{t:"text",i:T6 + 6},{t:"text",i:T6 + 7},{t:"cards",c:"Hobbi"},{t:"exam"}] },
  { n:"Ravon nutq", i:"💎", lv:"B2", d:"Murakkab grammatika, rasmiy uslub, maqollar va bahs", can:["Murakkab va boy gaplar tuzasiz","Rasmiy xat va ariza yoza olasiz","Bahsda fikringizni himoya qila olasiz"],
-   s:[{t:"lesson",i:L2 + 12},{t:"lesson",i:L2 + 13},{t:"cards",c:"Mavhum"},{t:"lesson",i:L2 + 14},{t:"lesson",i:L2 + 15},{t:"quiz",m:"gapfill"},{t:"cards",c:"Ish va jamiyat"},{t:"lesson",i:L2 + 16},{t:"dialog",i:D2 + 3},{t:"dialog",i:D2 + 4},{t:"lesson",i:L2 + 17},{t:"text",i:T2 + 2},{t:"quiz",m:"sent2uz"},{t:"quiz",m:"speak"},{t:"lesson",i:L3 + 11},{t:"lesson",i:L3 + 12},{t:"lesson",i:L4 + 8},{t:"lesson",i:L4 + 9},{t:"lesson",i:L4 + 10},{t:"lesson",i:L4 + 11},{t:"dialog",i:D4 + 3},{t:"text",i:T4 + 4},{t:"exam"}] },
+   s:[{t:"lesson",i:L2 + 12},{t:"lesson",i:L2 + 13},{t:"cards",c:"Mavhum"},{t:"lesson",i:L2 + 14},{t:"lesson",i:L2 + 15},{t:"quiz",m:"gapfill"},{t:"cards",c:"Ish va jamiyat"},{t:"lesson",i:L2 + 16},{t:"dialog",i:D2 + 3},{t:"dialog",i:D2 + 4},{t:"lesson",i:L2 + 17},{t:"text",i:T2 + 2},{t:"quiz",m:"sent2uz"},{t:"quiz",m:"speak"},{t:"lesson",i:L3 + 11},{t:"lesson",i:L3 + 12},{t:"lesson",i:L4 + 8},{t:"lesson",i:L4 + 9},{t:"lesson",i:L4 + 10},{t:"lesson",i:L4 + 11},{t:"dialog",i:D4 + 3},{t:"text",i:T4 + 4},{t:"dialog",i:D6 + 11},{t:"dialog",i:D6 + 12},{t:"text",i:T6 + 8},{t:"text",i:T6 + 9},{t:"cards",c:"Tibbiyot"},{t:"exam"}] },
  { n:"Bahs ustasi", i:"⚔️", lv:"B2+", d:"Dalil, OAV tili, iboralar va akademik yozuv", can:["Bahsda dalil bilan gapira olasiz","Yangiliklarni tushunasiz","Insho va rasmiy matn yoza olasiz"],
-   s:[{t:"lesson",i:L4 + 12},{t:"lesson",i:L4 + 13},{t:"cards",c:"OAV"},{t:"lesson",i:L4 + 14},{t:"lesson",i:L4 + 15},{t:"cards",c:"Bogʻlovchi"},{t:"lesson",i:L4 + 16},{t:"text",i:T4 + 5},{t:"quiz",m:"aspect"},{t:"cards",c:"Iqtisod"},{t:"exam"}] },
+   s:[{t:"lesson",i:L4 + 12},{t:"lesson",i:L4 + 13},{t:"cards",c:"OAV"},{t:"lesson",i:L4 + 14},{t:"lesson",i:L4 + 15},{t:"cards",c:"Bogʻlovchi"},{t:"lesson",i:L4 + 16},{t:"text",i:T4 + 5},{t:"quiz",m:"aspect"},{t:"cards",c:"Iqtisod"},{t:"dialog",i:D6 + 13},{t:"text",i:T6 + 10},{t:"text",i:T6 + 11},{t:"cards",c:"Siyosat"},{t:"exam"}] },
+ { n:"Professional nutq", i:"🏢", lv:"B2+", d:"Ish, rasmiy yozishma, taxmin va qiyoslash", can:["Rasmiy email va ish yozishmasini olib borasiz","Ish suhbatida oʻzingizni ishonchli taqdim etasiz","Taxmin, qiyos va sababni nozik ifodalaysiz"],
+    s:[{t:"lesson",i:L6},{t:"lesson",i:L6 + 1},{t:"cards",c:"Ofis"},{t:"lesson",i:L6 + 2},{t:"lesson",i:L6 + 3},{t:"dialog",i:D6 + 14},{t:"lesson",i:L6 + 4},{t:"lesson",i:L6 + 5},{t:"quiz",m:"partic"},{t:"cards",c:"Bank"},{t:"lesson",i:L6 + 6},{t:"lesson",i:L6 + 7},{t:"text",i:T6 + 12},{t:"lesson",i:L6 + 8},{t:"cards",c:"Murakkab bogʻlovchilar"},{t:"lesson",i:L6 + 9},{t:"dialog",i:D6 + 15},{t:"text",i:T6 + 13},{t:"exam"}] },
  { n:"Mahorat choʻqqisi", i:"🏔", lv:"C1", d:"Ona tili egasidek nozik va boy nutq", can:["Prefikslar orqali feʼllarning nozik maʼnolarini tushunasiz","Yuklamalar bilan nutqingiz jonli va tabiiy boʻladi","Biznes uchrashuv va murakkab matnlarni tushunasiz"],
-   s:[{t:"lesson",i:L3 + 13},{t:"lesson",i:L3 + 14},{t:"lesson",i:L3 + 15},{t:"cards",c:"Mavhum"},{t:"dialog",i:D3},{t:"text",i:T3},{t:"quiz",m:"gapfill"},{t:"quiz",m:"sent2uz"},{t:"lesson",i:L5},{t:"lesson",i:L5 + 1},{t:"lesson",i:L5 + 2},{t:"lesson",i:L5 + 3},{t:"dialog",i:D4 + 4},{t:"text",i:T4 + 6},{t:"exam"}] },
+   s:[{t:"lesson",i:L3 + 13},{t:"lesson",i:L3 + 14},{t:"lesson",i:L3 + 15},{t:"cards",c:"Mavhum"},{t:"dialog",i:D3},{t:"text",i:T3},{t:"quiz",m:"gapfill"},{t:"quiz",m:"sent2uz"},{t:"lesson",i:L5},{t:"lesson",i:L5 + 1},{t:"lesson",i:L5 + 2},{t:"lesson",i:L5 + 3},{t:"dialog",i:D4 + 4},{t:"text",i:T4 + 6},{t:"dialog",i:D6 + 16},{t:"text",i:T6 + 14},{t:"cards",c:"C1 iboralar"},{t:"exam"}] },
+ { n:"Ekspert", i:"🎓", lv:"C1", d:"Ilmiy uslub, ritorika, kollokatsiya va madaniyat", can:["Ilmiy va rasmiy matnni toʻgʻri uslubda yozasiz","Bahsda fikrni yumshatib, muloyim eʼtiroz bildirasiz","Rus muloqot madaniyati va tarixiy iboralarni bilasiz"],
+    s:[{t:"lesson",i:L7},{t:"lesson",i:L7 + 1},{t:"cards",c:"Mavhum otlar"},{t:"lesson",i:L7 + 2},{t:"lesson",i:L7 + 3},{t:"text",i:T6 + 15},{t:"lesson",i:L7 + 4},{t:"dialog",i:D6 + 17},{t:"lesson",i:L7 + 5},{t:"quiz",m:"partic"},{t:"lesson",i:L7 + 6},{t:"text",i:T6 + 16},{t:"cards",c:"Xalqaro"},{t:"lesson",i:L7 + 7},{t:"dialog",i:D6 + 18},{t:"lesson",i:L7 + 8},{t:"text",i:T6 + 17},{t:"lesson",i:L7 + 9},{t:"dialog",i:D6 + 19},{t:"text",i:T6 + 18},{t:"text",i:T6 + 19},{t:"exam"}] },
  { n:"Ona tili darajasi", i:"👑", lv:"C1+", d:"Kinoya, diplomatiya, adabiyot va jonli nutq", can:["Kinoya va hazilni tushunasiz","Diplomatik va muloyim muzokara olib borasiz","Adabiy iqtibos va zamonaviy soʻzlashuvni bilasiz"],
    s:[{t:"lesson",i:L5 + 4},{t:"lesson",i:L5 + 5},{t:"cards",c:"Akademik"},{t:"lesson",i:L5 + 6},{t:"dialog",i:D4 + 5},{t:"lesson",i:L5 + 7},{t:"text",i:T4 + 7},{t:"lesson",i:L5 + 8},{t:"cards",c:"Soʻzlashuv"},{t:"text",i:T4 + 8},{t:"quiz",m:"sent2uz"},{t:"quiz",m:"aspect"},{t:"exam"}] }
 ];
@@ -1153,6 +1165,7 @@ const MODES = [
   ["cases","📐","Kelishiklar","в Москве, маму, с другом…", 0],
   ["motion","🏃","Harakat feʼllari","идти/ходить, прийти/уйти, нести/везти…", 0],
   ["aspect","🔄","Feʼl turi","читал или прочитал? звони или позвони?", 0],
+  ["partic","🧬","Sifatdosh va ravishdosh","читающий, прочитанный, прочитав", 0],
   ["abc","🔤","Harflar","Kirill harflarini tanish", 0]
 ];
 function practice(){
@@ -1210,7 +1223,7 @@ function startQuiz(mode, cat, back, after){
   if (mode === "abc") items = pick(ABC, N).map(l => ({ kind:"choice", q:l[0], sub:"Bu harf qanday oʻqiladi?", a:l[1], opts:shuffle([l[1], ...pick(ABC.filter(x => x !== l), 3).map(x => x[1])]), note:`${l[2]} — ${l[3]}` }));
   else if (mode === "conj") for (let i = 0; i < N; i++) items.push(conjItem());
   else if (mode === "cases") items = pick(CASES, N).map(caseItem);
-  else if (mode === "motion" || mode === "aspect") items = pick(mode === "motion" ? MOTION : ASPECT, N).map(c => Object.assign(caseItem(c), { note:"💡 " + c[5] }));
+  else if (mode === "motion" || mode === "aspect" || mode === "partic") items = pick(mode === "motion" ? MOTION : mode === "partic" ? PARTIC : ASPECT, N).map(c => Object.assign(caseItem(c), { note:"💡 " + c[5] }));
   else if (mode === "reply") for (let i = 0; i < N; i++) items.push(replyItem());
   else if (mode === "gapfill") for (let i = 0; i < N; i++) items.push(gapItem());
   else if (mode === "sent2uz") for (let i = 0; i < N; i++) items.push(sentTrItem());
