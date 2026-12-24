@@ -5,7 +5,7 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
 ## Imkoniyatlar
 - 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (92 dars + 21 suhbat + 19 matn + alifbo, jami ~6 soat): qoida qismlarga boʻlinib koʻrsatiladi, ruscha soʻzlar ovoz bilan aytiladi, misollar karaoke uslubida, «Endi siz takrorlang!» pauzalari va mini-test bilan. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
 - 🎯 **Urgʻu belgilari** (молоко́) — ~1900 soʻz shakli; lotincha oʻqilishi ham haqiqiy talaffuzni koʻrsatadi: [malakó]
-- 🗣 **Gapirish murabbiyi** — 20 ta suhbat vaziyati (A0 → B2): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
+- 🗣 **Gapirish murabbiyi** — 24 ta suhbat vaziyati (A0 → C1): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
 - 🧭 **Oʻquv yoʻli** — noldan C1 gacha **12 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → C1 → C1+), 186 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
 - 📘 **92 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 17 · C1: 12), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
 - 🎭 **21 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)

@@ -117,7 +117,27 @@ const COACH = [
   ["Я хочу выучить русский, но не знаю, с чего начать.","Rus tilini oʻrganmoqchiman, lekin nimadan boshlashni bilmayman.","«Birinchidan, har kuni shugʻullanish kerak» deng",["Во-первых, нужно заниматься каждый день.","Во-первых, надо заниматься каждый день."]],
   ["А сколько времени?","Qancha vaqt?","«Kuniga oʻn besh daqiqa yetarli» deng",["Пятнадцати минут в день достаточно.","Достаточно пятнадцати минут в день.","Хватит пятнадцати минут в день."]],
   ["А что ещё?","Yana nima?","«Ikkinchidan, xatolardan qoʻrqmaslik kerak»",["Во-вторых, не нужно бояться ошибок.","Во-вторых, не надо бояться ошибок."]],
-  ["Спасибо за совет!","Maslahat uchun rahmat!","«Arzimaydi! Omad!» deng",["Не за что! Удачи!","Пожалуйста! Удачи!"]]]}
+  ["Спасибо за совет!","Maslahat uchun rahmat!","«Arzimaydi! Omad!» deng",["Не за что! Удачи!","Пожалуйста! Удачи!"]]]},
+ { id:"present", lv:"C1", i:"🎤", t:"Taqdimot va savollar", p:"Tinglovchi", turns:[
+  ["Мы готовы. Можете начинать.","Biz tayyormiz. Boshlashingiz mumkin.","«Hurmatli hamkasblar, boshlashga ijozat bering» deng",["Уважаемые коллеги, позвольте начать.","Уважаемые коллеги, разрешите начать.","Дорогие коллеги, позвольте начать."]],
+  ["О чём ваш доклад?","Maʼruzangiz nima haqida?","«Maʼruzamning mavzusi — turizmning rivojlanishi» deng",["Тема моего доклада — развитие туризма.","Мой доклад о развитии туризма.","Тема доклада — развитие туризма."]],
+  ["А какие у вас данные?","Qanday maʼlumotlaringiz bor?","«Jadvaldan koʻrinib turibdiki, sayyohlar soni oʻsmoqda» deng",["Как видно из таблицы, число туристов растёт.","Как видно из таблицы, количество туристов растёт."]],
+  ["Интересно. Спасибо за доклад!","Qiziq. Maʼruza uchun rahmat!","«Eʼtiboringiz uchun rahmat! Savollarga tayyorman» deng",["Спасибо за внимание! Я готов ответить на вопросы.","Спасибо за внимание! Я готова ответить на вопросы.","Спасибо за внимание! Готов ответить на ваши вопросы."]]]},
+ { id:"negotiate", lv:"C1", i:"🤝", t:"Muzokara", p:"Hamkor", turns:[
+  ["Наша цена — сто долларов за единицу.","Bizning narx — dona uchun yuz dollar.","«Bu bizga unchalik toʻgʻri kelmaydi» deng",["Это нас не совсем устраивает.","Нас это не совсем устраивает.","Это нам не совсем подходит."]],
+  ["А какая цена вас устроит?","Qanday narx sizni qoniqtiradi?","«Biz sakson dollarni taklif qilamiz» deng",["Мы предлагаем восемьдесят долларов.","Мы предлагаем восемьдесят."]],
+  ["Это слишком мало для нас.","Bu biz uchun juda kam.","«Keling, murosaga kelaylik» deng",["Давайте найдём компромисс.","Давайте найдём компромисс!"]],
+  ["Девяносто, если вы подпишете договор на год.","Agar bir yilga shartnoma imzolasangiz, toʻqson.","«Kelishdik! Shartnoma loyihasini yuboring» deng",["Договорились! Пришлите проект договора.","Договорились! Пришлите, пожалуйста, проект договора."]]]},
+ { id:"refuse", lv:"C1", i:"🕊", t:"Muloyim rad etish", p:"Boshliq", turns:[
+  ["Можете закончить проект к пятнице?","Loyihani jumagacha tugata olasizmi?","«Afsuski, bu imkonsiz boʻlsa kerak» deng",["К сожалению, это вряд ли возможно.","К сожалению, это вряд ли получится."]],
+  ["Почему?","Nega?","«Gap shundaki, bizda odam yetishmayapti» deng",["Дело в том, что нам не хватает людей.","Дело в том, что у нас не хватает людей."]],
+  ["А что вы предлагаете?","Siz nima taklif qilasiz?","«Men boshqa variantni taklif qilgan boʻlardim: dushanbagacha» deng",["Я бы предложил другой вариант: до понедельника.","Я бы предложила другой вариант: до понедельника."]],
+  ["Хорошо, договорились.","Yaxshi, kelishdik.","«Tushunganingiz uchun rahmat» deng",["Спасибо за понимание.","Спасибо вам за понимание."]]]},
+ { id:"irony", lv:"C1", i:"😏", t:"Doʻst bilan jonli suhbat", p:"Doʻst", turns:[
+  ["Ты рад, что скоро отпуск?","Taʼtil yaqinlashganidan xursandmisan?","«Boʻlmasam-chi!» deng",["Ещё бы!","Ещё бы! Конечно!"]],
+  ["А я выиграл в лотерею миллион!","Men lotereyada million yutdim!","«Rostdanmi?! Boʻlishi mumkin emas!» deng",["Да ладно! Не может быть!","Да ладно! Не может быть."]],
+  ["Шучу. Но тысячу правда выиграл.","Hazillashdim. Lekin mingtasini rostdan yutdim.","«Voy, qoyil! Nishonlaymiz?» deng",["Ну ты даёшь! Отметим?","Ну ты даёшь! Отпразднуем?"]],
+  ["Конечно! Сегодня я угощаю.","Albatta! Bugun men mehmon qilaman.","«Zoʻr, kelishdik!» deng",["Класс, договорились!","Отлично, договорились!","Супер, договорились!"]]]}
 ];
 
 /* ---------- Ism: lotinchadan kirillchaga (Aziz → Азиз) ---------- */
@@ -168,12 +188,12 @@ function diffHTML(r){
 /* ---------- Murabbiy bosh sahifasi ---------- */
 function coachHub(back){
   back = back || home;
-  const best = S.coach || {}, lvls = ["A0","A1","A2","B1","B2"], done = COACH.filter(c => best[c.id] >= 70).length;
+  const best = S.coach || {}, lvls = ["A0","A1","A2","B1","B2","C1"], done = COACH.filter(c => best[c.id] >= 70).length;
   page("🗣 Gapirish", `
   <div class="phero" style="background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6)">
     <b>🗣 Gapirish murabbiyi</b><div class="small" style="opacity:.92;margin-top:4px">Suhbatdosh gapiradi — siz ovoz chiqarib (yoki yozib) javob berasiz. Ilova har bir soʻzingizni tekshiradi va xatoni tushuntiradi.</div>
     <div class="bar" style="margin-top:12px"><i style="width:${done / COACH.length * 100}%"></i></div><div class="small" style="margin-top:6px">${done}/${COACH.length} vaziyat oʻzlashtirildi</div></div>
-  ${lvls.map(lv => `<div class="sec-t">${lv === "A0" ? "🌱 A0 — Ilk soʻzlar" : lv === "A1" ? "🌿 A1 — Oddiy suhbat" : lv === "A2" ? "🌳 A2 — Kundalik vaziyatlar" : lv === "B1" ? "🗣 B1 — Fikr va muloqot" : "💎 B2 — Ravon nutq"}</div>
+  ${lvls.map(lv => `<div class="sec-t">${lv === "A0" ? "🌱 A0 — Ilk soʻzlar" : lv === "A1" ? "🌿 A1 — Oddiy suhbat" : lv === "A2" ? "🌳 A2 — Kundalik vaziyatlar" : lv === "B1" ? "🗣 B1 — Fikr va muloqot" : lv === "B2" ? "💎 B2 — Ravon nutq" : "🏔 C1 — Mahorat"}</div>
     ${COACH.filter(c => c.lv === lv).map(c => { const b = best[c.id]; return `<button class="item" data-cs="${c.id}"><div class="ico">${c.i}</div><div class="grow"><div class="t">${esc(c.t)}</div><div class="s">${c.turns.length} ta javob · suhbatdosh: ${esc(c.p)}</div></div>${b !== undefined ? `<span class="badge" style="${b >= 70 ? "background:var(--okSoft);color:var(--ok)" : ""}">${b}%</span>` : `<span class="muted">›</span>`}</button>`; }).join("")}`).join("")}
   <div class="tip small">💡 <b>Maslahat:</b> avval 🔊 bilan tinglang, keyin ovoz chiqarib takrorlang. Xato qilishdan qoʻrqmang — har bir xato tuzatiladi va eslab qolinadi!</div>`, back);
   $$("[data-cs]").forEach(b => b.onclick = () => coachRun(COACH.find(c => c.id === b.dataset.cs), () => coachHub(back)));
