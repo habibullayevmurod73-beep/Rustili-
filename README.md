@@ -3,7 +3,7 @@
 Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (92 dars + 21 suhbat + 19 matn + alifbo, jami ~6 soat): qoida qismlarga boʻlinib koʻrsatiladi, ruscha soʻzlar ovoz bilan aytiladi, misollar karaoke uslubida, «Endi siz takrorlang!» pauzalari va mini-test bilan. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
+- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (92 dars + 21 suhbat + 19 matn + alifbo, jami ~17 soat, har bir dars ~9 daqiqa): qoida qismlarga boʻlinib koʻrsatiladi, barcha misollar karaoke uslubida, soʻzma-soʻz tahlil, oʻzbekchadan ruschaga tarjima mashqi, tezkor takrorlash, xulosa va 10 savollik video-test. Suhbat videolarida iboralar mashqi va suhbat testi, matn videolarida shadowing va tushunish testi bor. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
 - 🎯 **Urgʻu belgilari** (молоко́) — ~1900 soʻz shakli; lotincha oʻqilishi ham haqiqiy talaffuzni koʻrsatadi: [malakó]
 - 🗣 **Gapirish murabbiyi** — 24 ta suhbat vaziyati (A0 → C1): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
 - 🧭 **Oʻquv yoʻli** — noldan C1 gacha **12 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → C1 → C1+), 186 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
@@ -31,6 +31,8 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
 | `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
 | `lessons4.js`, `lessons5.js` | A1–C1 qoʻshimcha darslar, suhbatlar, matnlar, lugʻat, trenajyorlar |
 | `video.js` | Video darslar pleyeri |
+| `extra1-3.js` | Har bir darsga qoʻshimcha misollar va savollar (jami 887 misol, 922 savol) |
+| `quizplus.js` | Kengaytirilgan testlar: dars ~20, suhbat 12, matn ~13, imtihon ~25 savol |
 | `stress.js` | Urgʻu belgilari lugʻati |
 | `lessons3.js` | Chuqurlashtirilgan darslar: kelishiklar, muloqot, B2, C1 |
 | `lessons2.js` | Qoʻshimcha A2–B2 darslari, suhbatlar va matnlar |

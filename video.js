@@ -82,6 +82,7 @@
 .v-box .bi{font-size:30px;margin-bottom:4px}
 .v-box .ln{margin:6px 0}
 .v-ex{text-align:center}
+.v-gl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 4px}.v-gl>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 9px;display:flex;flex-direction:column;align-items:center;min-width:54px}.v-gl b{font-size:15px;color:#fff}.v-gl small{font-size:11px;color:#fde68a;margin-top:2px}
 .v-ru{font-size:27px;font-weight:800;line-height:1.35}
 .vw{display:inline-block;opacity:0;transform:translateY(18px) scale(.8);transition:opacity .35s,transform .35s cubic-bezier(.2,1.4,.4,1),color .15s}
 .vw.in{opacity:1;transform:none}
@@ -404,6 +405,32 @@ const vEnd = (o) => ({ ch:"🏁 Yakun", bg:5, html:`<div class="v-end">
   bind:o.bind });
 
 /* ---------- Dars videosi ---------- */
+function vHead(ch, bg, n, t, say){
+  return { ch, bg, html:`<div class="v-h"><div class="n vi" data-k="n">${n}</div><div class="t vi" data-k="t">${esc(t)}</div><div class="ln" data-k="l"></div></div>`,
+    steps:[{ t:"show", s:'[data-k="n"]' }, { t:"show", s:'[data-k="t"], [data-k="l"]', ms:600 }, { t:"say", l:"uz", x:say }] };
+}
+function vQuizScene(q, a, o, k, n, ch, sayQ){
+  const opts = shuffle([a, ...o]);
+  return { ch: ch || "✅ Mini-test", bg:4, html:`<div class="v-q"><div class="center"><span class="qbadge">Savol ${k + 1}/${n}</span></div><div class="qq vi" data-k="q">${esc(q)}</div>
+      ${opts.map((x, j) => `<button class="qo vi" data-k="o${j}" data-a="${x === a ? 1 : 0}">${esc(x)}</button>`).join("")}</div>`,
+    steps:[{ t:"show", s:'[data-k="q"]' }, sayQ ? { t:"say", l:"ru", x:sayQ } : { t:"say", l:"mix", x:q.replace(/[«»_]/g, "") }, ...opts.map((_, j) => ({ t:"show", s:`[data-k="o${j}"]`, ms:180 })), { t:"quiz", a }] };
+}
+/* Soʻzning maʼnosi: lugʻatdan yoki feʼl jadvalidan */
+let vGlossMap = null;
+function vGloss(w){
+  if (!vGlossMap) { vGlossMap = new Map();
+    VOCAB.forEach(v => { const k = v.ru.toLowerCase().replace(/\u0301/g, ""); if (!k.includes(" ") && !vGlossMap.has(k)) vGlossMap.set(k, v.uz); });
+    (typeof VERBS !== "undefined" ? VERBS : []).forEach(v => { try { const inf = String(v[0]).toLowerCase(), uz = String(v[1]); vGlossMap.set(inf, uz); String(v[2] || "").split("|").forEach(f => f && !vGlossMap.has(f.toLowerCase()) && vGlossMap.set(f.toLowerCase(), uz)); } catch(e) {} });
+    Object.entries(VGL).forEach(([k, v]) => vGlossMap.set(k, v));
+  }
+  const c = clean(w).toLowerCase(); if (!c) return "";
+  if (vGlossMap.has(c)) return vGlossMap.get(c);
+  for (const cut of [1, 2, 3]) { if (c.length - cut < 3) break; const st = c.slice(0, -cut); for (const end of ["", "а", "ь", "ть", "й", "я", "о"]) if (vGlossMap.has(st + end)) return vGlossMap.get(st + end) + " (shakl)"; }
+  return "";
+}
+const VGL = { "я":"men","ты":"sen","он":"u (erkak)","она":"u (ayol)","оно":"u (narsa)","мы":"biz","вы":"siz","они":"ular","меня":"meni / menda","тебя":"seni","его":"uni / uning","её":"uni / uning (ayol)","нас":"bizni","вас":"sizni","их":"ularni / ularning","мне":"menga","тебе":"senga","ему":"unga","ей":"unga (ayol)","нам":"bizga","вам":"sizga","им":"ularga",
+ "в":"…da / …ga","на":"ustida / …ga","с":"bilan / …dan","к":"…ga (tomon)","у":"…da (yonida)","о":"haqida","об":"haqida","из":"…dan (ichidan)","от":"…dan","до":"…gacha","для":"uchun","без":"…siz","по":"boʻylab / boʻyicha","за":"orqasida / uchun","под":"tagida","над":"ustida","перед":"oldida","через":"orqali / …dan keyin","после":"keyin","при":"…da (huzurida)",
+ "и":"va","а":"esa / va","но":"lekin","или":"yoki","что":"nima / …ki","как":"qanday / kabi","где":"qayerda","куда":"qayerga","когда":"qachon","почему":"nega","кто":"kim","это":"bu","этот":"bu","эта":"bu","эти":"bular","тот":"u / oʻsha","не":"emas / -ma","ни":"hech","да":"ha","нет":"yoʻq","уже":"allaqachon","ещё":"yana / hali","очень":"juda","тоже":"ham","только":"faqat","даже":"hatto","бы":"…ar edi (shart)","ли":"…mi (savol)","же":"axir / -ku","вот":"mana","всё":"hammasi","все":"hamma","мой":"mening","моя":"mening","моё":"mening","мои":"mening","твой":"sening","твоя":"sening","наш":"bizning","ваш":"sizning","свой":"oʻzining","свою":"oʻzining","своей":"oʻzining","чтобы":"…ish uchun","потому":"shuning","если":"agar","хотя":"…sa ham","который":"…gan (qaysiki)","которая":"…gan (qaysiki)","которое":"…gan (qaysiki)","которые":"…gan (qaysiki)","есть":"bor","был":"edi","была":"edi","было":"edi","были":"edi","буду":"boʻlaman","будет":"boʻladi","будем":"boʻlamiz","можно":"mumkin","нельзя":"mumkin emas","нужно":"kerak","надо":"kerak","сегодня":"bugun","завтра":"ertaga","вчера":"kecha","здесь":"bu yerda","там":"u yerda","сейчас":"hozir","потом":"keyin","всегда":"doim","никогда":"hech qachon","пожалуйста":"iltimos","спасибо":"rahmat" };
 function lessonScenes(i){
   const l = LESSONS[i], lv = LESSON_LV[i], sc = [];
   const tmp = document.createElement("div"); tmp.innerHTML = l.body; vTag(tmp);
@@ -411,7 +438,7 @@ function lessonScenes(i){
   const plan = (heads.length ? heads : ["Qoida", "Misollar"]).slice(0, 5);
   sc.push({ ch:"🎬 Kirish", bg:0, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">${l.i}</div><div class="v-lv vi" data-k="v">${lv} · ${ORDER.indexOf(i) + 1}-dars</div>
     <h2 class="v-t vi" data-k="t">${esc(l.t)}</h2><div class="v-s vi" data-k="s">${esc(l.s)}</div>
-    <ul class="v-plan">${plan.map((h, k) => `<li class="vi" data-k="p${k}">${k + 1}. ${esc(h)}</li>`).join("")}<li class="vi" data-k="px">${plan.length + 1}. Misollar va mini-test</li></ul></div>`,
+    <ul class="v-plan">${plan.map((h, k) => `<li class="vi" data-k="p${k}">${k + 1}. ${esc(h)}</li>`).join("")}<li class="vi" data-k="px">${plan.length + 1}. Misollar · tahlil · tarjima mashqi · test</li></ul></div>`,
     steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"mix", x:`Assalomu alaykum! Bugungi video darsimiz mavzusi: ${l.t}.` }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"mix", x:l.s },
       ...plan.map((_, k) => ({ t:"show", s:`[data-k="p${k}"]`, ms:260 })), { t:"show", s:'[data-k="px"]' }, { t:"say", l:"uz", x:"Darsni diqqat bilan koʻring, keyin oʻzingizni sinab koʻrasiz. Boshladik!" }] });
   let ch = "📘 Qoida", bg = 1, sec = 0, pbuf = [];
@@ -452,26 +479,51 @@ function lessonScenes(i){
     pbuf.push(n);
   });
   flushP();
-  /* Misollar */
-  const exs = l.ex.slice(0, 8);
-  sc.push({ ch:"🗣 Misollar", bg:3, html:`<div class="v-h"><div class="n vi" data-k="n">AMALIYOT</div><div class="t vi" data-k="t">Misollar bilan mustahkamlaymiz</div><div class="ln" data-k="l"></div></div>`,
-    steps:[{ t:"show", s:'[data-k="n"]' }, { t:"show", s:'[data-k="t"], [data-k="l"]', ms:600 }, { t:"say", l:"uz", x:"Endi qoidani misollarda koʻramiz. Tinglang va takrorlang." }] });
+  /* Misollar — barchasi */
+  const exs = l.ex;
+  sc.push(vHead("🗣 Misollar", 3, "AMALIYOT", "Misollar bilan mustahkamlaymiz", "Endi qoidani misollarda koʻramiz. Har bir gapni tinglang, tarjimasini koʻring va takrorlang."));
   exs.forEach(([r, u], k) => {
     const ws = r.split(" ");
-    const steps = [{ t:"words" }, { t:"say", l:"ru", x:r, kar:1 }, { t:"show", s:'[data-k="tr"]', ms:200 }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:u, cap:u }, { t:"say", l:"ru", x:r, slow:1, kar:1 }];
-    if (k % 2 === 0 || k === exs.length - 1) steps.push({ t:"rep", x:r });
+    const steps = [{ t:"words" }, { t:"say", l:"ru", x:r, kar:1 }, { t:"show", s:'[data-k="tr"]', ms:200 }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:u, cap:u }, { t:"say", l:"ru", x:r, slow:1, kar:1 }, { t:"rep", x:r }];
     sc.push({ ch:"🗣 Misollar", bg:3, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">Misol ${k + 1}/${exs.length}</div>
       <div class="v-ru">${ws.map(w => `<span class="vw">${esc(w)}</span>`).join(" ")}</div>
       <div class="v-tr2 vi" data-k="tr">[${esc(tr(r))}]</div><div class="v-uz vi" data-k="u">${esc(u)}</div></div>`, steps });
   });
-  /* Mini-test */
-  const qs = l.q.slice(0, 3);
-  qs.forEach(([q, a, ...o], k) => {
-    const opts = shuffle([a, ...o]);
-    sc.push({ ch:"✅ Mini-test", bg:4, html:`<div class="v-q"><div class="center"><span class="qbadge">Savol ${k + 1}/${qs.length}</span></div><div class="qq vi" data-k="q">${esc(q)}</div>
-      ${opts.map((x, j) => `<button class="qo vi" data-k="o${j}" data-a="${x === a ? 1 : 0}">${esc(x)}</button>`).join("")}</div>`,
-      steps:[{ t:"show", s:'[data-k="q"]' }, { t:"say", l:"mix", x:q.replace(/[«»]/g, "") }, ...opts.map((_, j) => ({ t:"show", s:`[data-k="o${j}"]`, ms:180 })), { t:"quiz", a }] });
-  });
+  /* Soʻzma-soʻz tahlil */
+  const an = exs.filter(e => { const n = e[0].split(" ").length; return n >= 3 && n <= 9; }).slice(0, 5);
+  if (an.length) {
+    sc.push(vHead("🔍 Soʻzma-soʻz tahlil", 2, "TAHLIL", "Gapni soʻzma-soʻz koʻramiz", "Endi gaplarni soʻzma-soʻz tahlil qilamiz. Har bir soʻzning maʼnosi va shakliga eʼtibor bering."));
+    an.forEach(([r, u], k) => {
+      const ws = r.split(" ");
+      const gl = ws.map(w => vGloss(w));
+      sc.push({ ch:"🔍 Soʻzma-soʻz tahlil", bg:2, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">Tahlil ${k + 1}/${an.length}</div>
+        <div class="v-ru">${ws.map(w => `<span class="vw">${esc(w)}</span>`).join(" ")}</div>
+        <div class="v-gl">${ws.map((w, j) => `<div class="vi" data-k="g${j}"><b>${esc(clean(w))}</b><small>${esc(gl[j] || "—")}</small></div>`).join("")}</div>
+        <div class="v-uz vi" data-k="u">${esc(u)}</div></div>`,
+        steps:[{ t:"words" }, { t:"say", l:"ru", x:r, kar:1 }, ...ws.flatMap((w, j) => [{ t:"show", s:`[data-k="g${j}"]`, ms:150 }, { t:"say", l:"ru", x:clean(w), slow:1, hl:`.vw:nth-child(${j + 1})` }, ...(gl[j] ? [{ t:"say", l:"uz", x:gl[j], cap:`${clean(w)} — ${gl[j]}` }] : [])]),
+          { t:"show", s:'[data-k="u"]' }, { t:"say", l:"uz", x:"Butun gap: " + u, cap:u }, { t:"say", l:"ru", x:r, kar:1 }] });
+    });
+  }
+  /* Tarjima mashqi: oʻzbekchadan ruschaga */
+  const trx = shuffle(exs.filter(e => e[0].split(" ").length <= 9)).slice(0, 6);
+  if (trx.length) {
+    sc.push(vHead("🧩 Tarjima mashqi", 5, "OʻZINGIZ AYTING", "Oʻzbekchadan ruschaga", "Endi oʻzbekcha gapni koʻrasiz. Pauza paytida uni ruschaga tarjima qilib, ovoz chiqarib ayting. Soʻng toʻgʻri javobni eshitasiz."));
+    trx.forEach(([r, u], k) => sc.push({ ch:"🧩 Tarjima mashqi", bg:5, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">Mashq ${k + 1}/${trx.length}</div>
+      <div class="v-uz" style="font-size:22px;opacity:1">🇺🇿 ${esc(u)}</div><div class="v-ru vi" data-k="r" style="margin-top:14px">${esc(r)}</div><div class="v-tr2 vi" data-k="tr">[${esc(tr(r))}]</div></div>`,
+      steps:[{ t:"say", l:"uz", x:u, cap:u }, { t:"rep", x:"🇺🇿 " + u }, { t:"show", s:'[data-k="r"]' }, { t:"show", s:'[data-k="tr"]', ms:150 }, { t:"say", l:"ru", x:r }, { t:"say", l:"ru", x:r, slow:1 }, { t:"wait", ms:400 }] }));
+  }
+  /* Tezkor takrorlash */
+  const rv = exs.slice(0, 12);
+  sc.push({ ch:"🎧 Tezkor takrorlash", bg:4, html:`<div class="v-card v-sm vi" data-k="c" style="font-size:15px;text-align:left">${rv.map(([r, u], k) => `<div style="margin:5px 0"><span class="ru" data-n="rv${k}" style="color:#fff;font-weight:700">${esc(r)}</span> <span style="opacity:.6;font-size:13px">— ${esc(u)}</span></div>`).join("")}</div>`,
+    steps:[{ t:"show", s:'[data-k="c"]' }, { t:"say", l:"uz", x:"Endi barcha misollarni ketma-ket tinglaymiz. Diktor bilan birga pichirlab takrorlang." }, ...rv.map(([r], k) => ({ t:"say", l:"ru", x:r, hl:`[data-n="rv${k}"]` }))] });
+  /* Xulosa */
+  sc.push({ ch:"📝 Xulosa", bg:0, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">📝</div><h2 class="v-t vi" data-k="t">Xulosa</h2>
+    <ul class="v-plan">${plan.map((h, k) => `<li class="vi" data-k="p${k}">✓ ${esc(h)}</li>`).join("")}<li class="vi" data-k="px">✓ ${exs.length} ta misol, ${an.length} ta tahlil, ${trx.length} ta tarjima mashqi</li></ul></div>`,
+    steps:[{ t:"show", s:'[data-k="i"], [data-k="t"]' }, { t:"say", l:"uz", x:"Keling, bugungi darsni xulosa qilamiz. Biz quyidagilarni oʻrgandik:" },
+      ...plan.flatMap((h, k) => [{ t:"show", s:`[data-k="p${k}"]`, ms:200 }, { t:"say", l:"mix", x:h }]), { t:"show", s:'[data-k="px"]' }, { t:"say", l:"uz", x:"Endi bilimingizni testda sinab koʻramiz." }] });
+  /* Mini-test — barcha savollar */
+  const qs = l.q.slice(0, 10);
+  qs.forEach(([q, a, ...o], k) => sc.push(vQuizScene(q, a, o, k, qs.length)));
   const pos = ORDER.indexOf(i), nx = ORDER[pos + 1];
   sc.push(vEnd({ msg:`<b>${esc(l.t)}</b> mavzusini koʻrib chiqdingiz.`, list:plan, say:"Barakalla! Video dars tugadi. Endi mustahkamlash testini ishlang yoki keyingi videoga oʻting.",
     btns:`<button class="bt pri" data-x="test">✍️ Mustahkamlash testi</button>${nx !== undefined ? `<button class="bt" data-x="next">▶ Keyingi video: ${esc(LESSONS[nx].t)}</button>` : ""}<button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
@@ -507,6 +559,18 @@ function dialogScenes(i){
       <div class="v-bub me vi" data-k="b"><div class="who">${av[1]} Siz</div><div class="u" style="font-size:17px;opacity:1">🇺🇿 ${esc(u)}</div><div class="r vi" data-k="r" style="margin-top:6px">${esc(r)}</div></div></div>`,
       steps:[...(p ? [{ t:"show", s:'[data-k="p"]' }, { t:"say", l:"ru", x:p[1], pitch:0.88 }] : []), { t:"show", s:'[data-k="b"]' }, { t:"rep", x:"🇺🇿 " + u }, { t:"show", s:'[data-k="r"]' }, { t:"say", l:"ru", x:r, pitch:1.12 }, { t:"wait", ms:500 }] });
   });
+  /* Muhim iboralar: har bir replika sekin + takrorlash */
+  sc.push(vHead("🔑 Muhim iboralar", 3, "IBORALAR", "Har bir replikani sekin takrorlaymiz", "Endi suhbatdagi har bir iborani sekin tinglab, ortimdan takrorlang."));
+  d.l.forEach(([w, r, u], k) => sc.push({ ch:"🔑 Muhim iboralar", bg:3, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">${esc(d.roles[w])} · ${k + 1}/${d.l.length}</div>
+    <div class="v-ru">${r.split(" ").map(x => `<span class="vw">${esc(x)}</span>`).join(" ")}</div><div class="v-tr2 vi" data-k="tr">[${esc(tr(r))}]</div><div class="v-uz vi" data-k="u">${esc(u)}</div></div>`,
+    steps:[{ t:"words" }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"ru", x:r, slow:1, kar:1 }, { t:"show", s:'[data-k="tr"]', ms:150 }, { t:"rep", x:r }, { t:"say", l:"ru", x:r, kar:1 }] }));
+  /* Tarjimasiz toʻliq tinglash */
+  sc.push({ ch:"🎧 Tarjimasiz tinglash", bg:5, html:`<div class="v-dl">${d.l.map(([w, r], k) => `<div class="v-bub ${w === 1 ? "me" : "you"}"><div class="who">${av[w]} ${esc(d.roles[w])}</div><div class="r" data-n="dl${k}">${esc(r)}</div></div>`).join("")}</div>`,
+    steps:[{ t:"say", l:"uz", x:"Endi suhbatni tarjimasiz, tabiiy tezlikda tinglang. Hammasini tushunyapsizmi?" }, ...d.l.map(([w, r], k) => ({ t:"say", l:"ru", x:r, pitch:w ? 1.12 : 0.88, hl:`[data-n="dl${k}"]` }))] });
+  /* Video-test: keyingi replikani toping */
+  const dq = shuffle(d.l.slice(0, -1).map((x, k) => k)).slice(0, 5);
+  dq.forEach((k, n) => { const q = d.l[k], a = d.l[k + 1][1]; const o = pick(uniq(d.l.filter((_, j) => j !== k + 1 && j !== k).map(x => x[1])).filter(x => x !== a), 2);
+    sc.push(vQuizScene(`${d.roles[q[0]]}: «${q[1]}» — javob qaysi?`, a, o, n, dq.length, "✅ Suhbat testi", q[1])); });
   sc.push(vEnd({ msg:`«${esc(d.t)}» suhbatini oʻzlashtirdingiz.`, say:"Ajoyib! Endi bu suhbatni rolda oʻynab mustahkamlang.",
     btns:`<button class="bt pri" data-x="role">🎤 Rolda gapirish</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
     bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); openDialog(i, { hideTr:false, role:1, said:{} }); }) }));
@@ -526,6 +590,14 @@ function textScenes(i){
   });
   sc.push({ ch:"🎧 Toʻliq tinglash", bg:5, html:`<div class="v-card v-sm vi" data-k="c" style="font-size:16px">${t.s.map(([r], k) => `<span class="ru" data-n="t${k}" style="color:#fff;font-weight:600">${esc(r)}</span> `).join("")}</div>`,
     steps:[{ t:"show", s:'[data-k="c"]' }, { t:"say", l:"uz", x:"Endi matnni toʻliq, tarjimasiz tinglang." }, ...t.s.map(([r], k) => ({ t:"say", l:"ru", x:r, hl:`[data-n="t${k}"]` }))] });
+  /* Diktor bilan takrorlash */
+  const tsh = t.s.filter(e => e[0].split(" ").length <= 12);
+  sc.push(vHead("🎤 Takrorlash", 3, "SHADOWING", "Diktor ortidan takrorlang", "Endi har bir gapni sekin tinglab, pauzada ovoz chiqarib takrorlang. Bu talaffuz va ravonlik uchun eng samarali mashq."));
+  tsh.forEach(([r, u], k) => sc.push({ ch:"🎤 Takrorlash", bg:3, html:`<div class="v-ex"><div class="muted small" style="color:rgba(255,255,255,.6);margin-bottom:8px">${k + 1}/${tsh.length}</div><div class="v-ru">${r.split(" ").map(x => `<span class="vw">${esc(x)}</span>`).join(" ")}</div><div class="v-uz vi" data-k="u">${esc(u)}</div></div>`,
+    steps:[{ t:"words" }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"ru", x:r, slow:1, kar:1 }, { t:"rep", x:r }] }));
+  /* Tushunish testi */
+  const tq = (t.q || []).slice(0, 8);
+  tq.forEach(([q, a, ...o], k) => sc.push(vQuizScene(q, a, o, k, tq.length, "✅ Tushunish testi")));
   sc.push(vEnd({ msg:`«${esc(t.t)}» matnini oʻqidingiz.`, say:"Zoʻr! Endi matn boʻyicha savollarga javob bering.",
     btns:`<button class="bt pri" data-x="q">❓ Savollarga javob berish</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
     bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); openText(i); setTimeout(() => { const q = $("#tq"); if (q) q.click(); }, 50); }) }));
@@ -544,6 +616,14 @@ function abcScenes(){
       <div class="vi" data-k="s" style="font-size:18px">Talaffuzi: <b>[${esc(snd)}]</b></div><div class="w vi" data-k="w" style="margin-top:12px">${esc(w)}</div><div class="v-uz vi" data-k="u">${esc(uz)}</div></div>`,
       steps:[{ t:"wait", ms:500 }, { t:"say", l:"ru", x:L.split(" ")[1] }, { t:"show", s:'[data-k="g"]' }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"uz", x:`Talaffuzi: ${snd}`, cap:`Talaffuzi: [${snd}]` }, { t:"show", s:'[data-k="w"]' }, { t:"say", l:"ru", x:w }, { t:"show", s:'[data-k="u"]' }, { t:"say", l:"ru", x:w, slow:1 }] });
   });
+  /* Alifbo testi */
+  const aq = shuffle(ABC.filter(x => x[2] && x[2].length < 14)).slice(0, 10);
+  sc.push(vHead("✅ Alifbo testi", 4, "TEST", "Harfni taniysizmi?", "Endi oʻzingizni sinab koʻring. Soʻzni eshiting va uning maʼnosini tanlang."));
+  aq.forEach((x, k) => { const o = pick(ABC.filter(y => y !== x && y[3] !== x[3]).map(y => y[3]), 2); sc.push(vQuizScene(`🔊 ${x[2]} — maʼnosi?`, x[3], o, k, aq.length, "✅ Alifbo testi", x[2])); });
+  /* Aldamchi harflar takrori */
+  const fl = ABC.filter(x => x[4] === "false");
+  if (fl.length) sc.push({ ch:"⚠️ Aldamchi harflar", bg:2, html:`<div class="v-card vi" data-k="c" style="font-size:20px;text-align:center">${fl.map((x, k) => `<div class="vi" data-k="f${k}" style="margin:6px 0"><b style="font-size:28px">${esc(x[0])}</b> — [${esc(x[1])}] · <span class="ru">${esc(x[2])}</span></div>`).join("")}</div>`,
+    steps:[{ t:"show", s:'[data-k="c"]' }, { t:"say", l:"uz", x:"Eslab qoling: bu harflar lotin harflariga oʻxshaydi, lekin boshqacha oʻqiladi." }, ...fl.flatMap((x, k) => [{ t:"show", s:`[data-k="f${k}"]` }, { t:"say", l:"uz", x:`Talaffuzi: ${x[1]}`, cap:`${x[0]} — [${x[1]}]` }, { t:"say", l:"ru", x:x[2] }])] });
   sc.push(vEnd({ msg:"Rus alifbosining barcha 33 harfini koʻrdingiz!", say:"Barakalla! Endi harflarni mashqda mustahkamlang.",
     btns:`<button class="bt pri" data-x="abc">🔤 Harflar jadvali</button><button class="bt" data-x="again">🔁 Qayta koʻrish</button>`,
     bind: el => el.querySelectorAll("[data-x]").forEach(b => b.onclick = e => { e.stopPropagation(); vPause(); if (b.dataset.x === "again") return vGo(0); abcView(videoHub); }) }));

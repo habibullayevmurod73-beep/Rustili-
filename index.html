@@ -311,6 +311,10 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="lessons3.js"></script>
 <script src="lessons4.js"></script>
 <script src="lessons5.js"></script>
+<script src="extra1.js"></script>
+<script src="extra2.js"></script>
+<script src="extra3.js"></script>
+<script src="quizplus.js"></script>
 <script src="kids.js"></script>
 <script src="duel.js"></script>
 <script src="online.js"></script>
@@ -710,15 +714,7 @@ function runStep(si, k){
   startQuiz(st.m, st.c ? catKey(st.c) : "all", toPath, pct => { if (pct >= .6) { S.path[si + "-" + k] = 1; markToday("path"); save(); } });
 }
 function runExam(si){
-  const st = PATH[si], items = [];
-  pick(st.s.filter(x => x.t === "lesson").flatMap(x => LESSONS[x.i].q), 8).forEach(([q, ...o]) => items.push({ kind:"choice", q, a:o[0], opts:shuffle(o) }));
-  const cats = st.s.filter(x => x.t === "cards").map(x => catKey(x.c));
-  const ws = cats.length ? VOCAB.filter(w => cats.includes(w.cat)) : VOCAB;
-  pick(ws, 4).forEach(w => items.push(wordItem(rnd(["ru2uz","uz2ru","listen"]), w, ws)));
-  const ex = st.s.filter(x => x.t === "lesson").flatMap(x => LESSONS[x.i].ex).filter(e => { const n = e[0].split(" ").length; return n >= 3 && n <= 7 && !/[—…]/.test(e[0]); });
-  pick(ex, 2).forEach(e => items.push({ kind:"build", ru:e[0], uz:e[1] }));
-  const dl = st.s.filter(x => x.t === "dialog");
-  if (dl.length) items.push(replyItem(DIALOGS[rnd(dl).i]));
+  const st = PATH[si], items = examItems(st);
   runQuiz(shuffle(items), `🏁 ${st.n} — imtihon`, pct => {
     if (pct >= .7) { const first = !stagePassed(si); S.path["ex" + si] = Math.round(pct * 100); markToday("path"); addXp(first ? 50 : 10); save(); setTimeout(() => certificate(si, pct), 500); return `🎓 Imtihondan oʻtdingiz! ${Math.round(pct * 100)}%`; }
     return "Oʻtish uchun 70% kerak. Bosqich darslarini takrorlab, qayta urinib koʻring 💪";
@@ -813,11 +809,7 @@ function openLesson(i, back){
   $("#lal").onclick = () => autoListen(l.ex.map(([ru, uz]) => ({ ru, uz })), `🎧 ${l.t}`, () => openLesson(i, back));
   $("#la").onclick = () => { const rows = $$("#exs .ex"); speakSeq(l.ex.map(e => ({ text: e[0] })), k => rows.forEach((r, j) => r.style.background = j === k ? "var(--priSoft)" : "")); };
   $("#lq").onclick = () => {
-    const items = l.q.map(([q, ...o]) => ({ kind:"choice", q, a:o[0], opts:shuffle(o) }));
-    const ex = l.ex.filter(e => !/[—…]/.test(e[0]));
-    const b = ex.find(e => { const n = e[0].split(" ").length; return n >= 3 && n <= 8; });
-    if (b) items.push({ kind:"build", ru:b[0], uz:b[1] });
-    pick(l.ex.filter(e => e !== b), 2).forEach(e => { const others = uniq(l.ex.filter(x => x !== e).map(x => x[1])); if (others.length >= 2) items.push({ kind:"choice", q:"Tinglang va tarjimasini toping", say:e[0], a:e[1], opts:shuffle([e[1], ...pick(others, 2)]) }); });
+    const items = lessonItems(i);
     runQuiz(shuffle(items), `${l.i} ${l.t}`, pct => {
       if (pct >= 0.7) { const first = !S.lessons[i]; S.lessons[i] = 1; markToday("lesson"); addXp(first ? 25 : 5); return first ? "🎓 Dars tugatildi! +25 XP" : "Takrorlash uchun +5 XP"; }
       return "70% dan koʻp toʻplang — darsni yana bir koʻrib chiqing.";
@@ -856,6 +848,7 @@ function openDialog(i, mode){
       ${hide ? `<div style="font-weight:600">${esc(u)}</div><div class="r blur">${esc(r)}</div><div class="row" style="margin-top:6px"><button class="spk" data-mic="${k}">🎤</button><button class="spk" data-peek="${k}">👁</button></div><div data-out="${k}"></div>`
       : `<div class="r">${esc(r)}</div>${trHTML(r)}${mode.hideTr ? "" : `<div class="u">${esc(u)}</div>`}<div class="row" style="justify-content:flex-end;margin-top:2px"><button class="spk" style="width:34px;height:34px;font-size:15px" data-say="${esc(r)}">🔊</button></div>`}</div>`; }).join("")}</div>
   <div class="row mt"><button class="btn sec" id="dp">▶ Butun suhbat</button><button class="btn sec" id="dt">${mode.hideTr ? "👁 Tarjima" : "🙈 Tarjima"}</button></div>
+  <button class="btn sec mt" id="dq">❓ Suhbat testi (${d.l.length + 4} savol)</button>
   <button class="btn mt" id="df">✅ Suhbatni tugatdim</button>`, course);
   $("#dm").onclick = e => { const b = e.target.closest("[data-r]"); if (b) re({ role: +b.dataset.r, said: {} }); };
   $("#dt").onclick = () => re({ hideTr: !mode.hideTr });
@@ -865,6 +858,7 @@ function openDialog(i, mode){
   $$("[data-mic]").forEach(b => { const k = +b.dataset.mic; bindMic(b, d.l[k][1], $(`[data-out="${k}"]`), ok => {
     if (ok === null && !SR) { said[k] = 1; re({}); return; }
     if (ok) { S.st.speak++; addXp(2); said[k] = 1; setTimeout(() => { re({}); speak(d.l[k][1]); }, 1200); } }); });
+  $("#dq").onclick = () => runQuiz(dialogItems(d), `${d.i} ${d.t}`, pct => { if (pct >= .7) { const first = !S.st.dlg[i]; S.st.dlg[i] = 1; markToday("path"); addXp(first ? 15 : 3); return first ? "🎭 Suhbat oʻzlashtirildi! +15 XP" : "+3 XP"; } return "Suhbatni yana bir tinglab, qayta urinib koʻring."; }, () => openDialog(i));
   $("#df").onclick = () => { const first = !S.st.dlg[i]; S.st.dlg[i] = 1; markToday("path"); addXp(first ? 15 : 3); checkAch(); toast(first ? "🎭 Suhbat oʻzlashtirildi! +15 XP" : "+3 XP"); course(); };
 }
 
@@ -882,8 +876,7 @@ function openText(i, showAll){
   $("#tv").onclick = () => videoText(i, () => openText(i));
   $("#tp").onclick = () => { const ss = $$(".sent"); speakSeq(t.s.map(s => ({ text: s[0] })), k => ss.forEach((s, j) => s.classList.toggle("play", j === k))); };
   $("#tq").onclick = () => {
-    const items = t.q.map(([q, ...o]) => ({ kind:"choice", q, a:o[0], opts:shuffle(o) }));
-    pick(t.s.filter(s => s[0].split(" ").length <= 8 && !/[—…]/.test(s[0])), 2).forEach(s => items.push({ kind:"build", ru:s[0], uz:s[1] }));
+    const items = textItems(t);
     runQuiz(items, `${t.i} ${t.t}`, pct => { if (pct >= 0.6) { const first = !S.st.txt[i]; S.st.txt[i] = 1; markToday("path"); addXp(first ? 20 : 5); return first ? "📖 Matn oʻzlashtirildi! +20 XP" : "+5 XP"; } return "Matnni yana bir oʻqib chiqing."; }, () => openText(i));
   };
 }
