@@ -79,6 +79,20 @@ function examItems(st){
   pick(ex, 2).forEach(e => items.push(exTr(e, ex, true)));
   const dl = st.s.filter(x => x.t === "dialog");
   if (dl.length) pick(dl, 2).forEach(x => items.push(replyItem(DIALOGS[x.i])));
+  const tx = st.s.filter(x => x.t === "text").map(x => TEXTS[x.i]);
+  if (!les.length && tx.length) {
+    pick(tx.flatMap(t => t.q || []), 8).forEach(q => items.push(qItem(q)));
+    const ts = tx.flatMap(t => t.s);
+    pick(ts.filter(okSent), 3).forEach(e => { const g = exGap(e, ts); if (g) items.push(g); });
+    const gl = tx.filter(t => t.g).flatMap(t => t.g);
+    pick(gl, 3).forEach(([r, u]) => items.push({ kind:"choice", q:r, sayQ:r, sub:"Maʼnosi qaysi?", a:u, opts:shuffle([u, ...pick(uniq(gl.map(z => z[1])).filter(z => z !== u), 3)]) }));
+  }
+  const ls = st.s.filter(x => x.t === "listen").map(x => LISTEN[x.i]);
+  if (ls.length) {
+    pick(ls.flatMap(x => x.q), 5).forEach(q => items.push(Object.assign(qItem(q), { sub:"🎧 Tinglangan materiallar asosida" })));
+    const ll = ls.flatMap(x => x.l.map(z => [z[1], z[2]])).filter(e => e[0].split(" ").length <= 14);
+    pick(ll, 3).forEach(e => items.push(exTr(e, ll, true)));
+  }
   const lv = st.lv;
   if (/^A2/.test(lv)) items.push(caseItem(), caseItem());
   if (/^(B2|C1)/.test(lv) && typeof PARTIC !== "undefined") { const c = rnd(PARTIC); items.push(Object.assign(caseItem(c), { note:"💡 " + c[5] })); }

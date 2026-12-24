@@ -640,7 +640,7 @@ function vDurOf(key, mk){ if (vDurCache[key] == null) { try { vDurCache[key] = v
 function videoHub(back){
   back = typeof back === "function" ? back : home;
   S.vid = S.vid || {};
-  const all = LESSONS.length + DIALOGS.length + TEXTS.length + 1, seen = Object.keys(S.vid).length;
+  const all = LESSONS.length + DIALOGS.length + TEXTS.length + LISTEN.length + 1, seen = Object.keys(S.vid).length;
   const nextL = ORDER.find(i => !S.vid["l" + i]);
   const item = (key, ic, t, sub, dur) => `<button class="item" data-v="${key}"><div class="ico">${S.vid[key] ? "✅" : ic}</div><div class="grow"><div class="t">${esc(t)}</div><div class="s">${sub}${dur ? ` · ⏱ ${fmtT(dur)}` : ""}</div></div><span style="font-size:20px">▶</span></button>`;
   let list = "";
@@ -648,12 +648,13 @@ function videoHub(back){
     return `<div class="sec-t">${ic} ${esc(nm)} · ${ids.filter(i => S.vid["l" + i]).length}/${ids.length}</div>` + ids.map(i => item("l" + i, LESSONS[i].i, LESSONS[i].t, esc(LESSONS[i].s), vDurOf("l" + i, () => lessonScenes(i)))).join(""); }).join("");
   if (vTab === "d") list = DIALOGS.map((d, i) => item("d" + i, d.i, d.t, `${d.lv} · ${d.l.length} replika`, vDurOf("d" + i, () => dialogScenes(i)))).join("");
   if (vTab === "t") list = TEXTS.map((t, i) => item("t" + i, t.i, t.t, `${t.lv} · ${t.s.length} gap`, vDurOf("t" + i, () => textScenes(i)))).join("");
+  if (vTab === "s") list = LISTEN.map((x, i) => item("s" + i, x.i, x.t, `${x.lv} · ${esc(x.kind)} · ${x.sp.length} ovoz`, vDurOf("s" + i, () => listenScenes(i)))).join("");
   if (vTab === "a") list = item("abc", "🔤", "Rus alifbosi — 33 harf", "Har bir harf alohida: talaffuz, soʻz, tarjima", vDurOf("abc", abcScenes));
   page("🎬 Video darslar", `
   <div class="vhero"><div class="big">🎬</div><h2>Video darsliklar</h2><p>Har bir mavzu — animatsiya, ovoz, subtitr, misollar va mini-test bilan. Internetsiz ishlaydi.</p>
     <div class="pb"><i style="width:${seen / all * 100}%"></i></div><div class="small" style="margin-top:6px">Koʻrildi: ${seen} / ${all}</div></div>
   ${nextL !== undefined ? `<button class="vbtn" id="vgo"><div class="pl">▶</div><div class="grow"><small>Keyingi video dars</small><b>${esc(LESSONS[nextL].i + " " + LESSONS[nextL].t)}</b></div></button>` : ""}
-  <div class="seg" id="vtab"><button class="${vTab === "l" ? "on" : ""}" data-t="l">📘 Darslar</button><button class="${vTab === "d" ? "on" : ""}" data-t="d">🎭 Suhbat</button><button class="${vTab === "t" ? "on" : ""}" data-t="t">📖 Matn</button><button class="${vTab === "a" ? "on" : ""}" data-t="a">🔤 Alifbo</button></div>
+  <div class="seg" id="vtab"><button class="${vTab === "l" ? "on" : ""}" data-t="l">📘 Darslar</button><button class="${vTab === "d" ? "on" : ""}" data-t="d">🎭 Suhbat</button><button class="${vTab === "t" ? "on" : ""}" data-t="t">📖 Matn</button><button class="${vTab === "s" ? "on" : ""}" data-t="s">🎧 Jonli</button><button class="${vTab === "a" ? "on" : ""}" data-t="a">🔤 Alifbo</button></div>
   <div class="vlist">${list}</div>`, back);
   const g = $("#vgo"); if (g) g.onclick = () => videoLesson(nextL, () => videoHub(back));
   $("#vtab").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; vTab = b.dataset.t; videoHub(back); };
@@ -661,6 +662,7 @@ function videoHub(back){
     if (k === "abc") return videoAbc(bk);
     if (k[0] === "l") return videoLesson(n, bk);
     if (k[0] === "d") return videoDialog(n, bk);
+    if (k[0] === "s") return videoListen(n, bk);
     videoText(n, bk); });
 }
 const vBtn = (id, sub) => `<button class="vbtn" id="${id}"><div class="pl">▶</div><div class="grow"><b>🎬 Video darsni koʻrish</b><small>${sub}</small></div></button>`;

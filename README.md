@@ -3,14 +3,15 @@
 Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
-- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (112 dars + 41 suhbat + 39 matn + alifbo, jami ~24 soat, har bir dars ~9 daqiqa): qoida qismlarga boʻlinib koʻrsatiladi, barcha misollar karaoke uslubida, soʻzma-soʻz tahlil, oʻzbekchadan ruschaga tarjima mashqi, tezkor takrorlash, xulosa va 10 savollik video-test. Suhbat videolarida iboralar mashqi va suhbat testi, matn videolarida shadowing va tushunish testi bor. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
+- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (112 dars + 41 suhbat + 56 matn + 14 jonli tinglash + alifbo, jami ~26 soat, har bir dars ~9 daqiqa): qoida qismlarga boʻlinib koʻrsatiladi, barcha misollar karaoke uslubida, soʻzma-soʻz tahlil, oʻzbekchadan ruschaga tarjima mashqi, tezkor takrorlash, xulosa va 10 savollik video-test. Suhbat videolarida iboralar mashqi va suhbat testi, matn videolarida shadowing va tushunish testi bor. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
 - 🎯 **Urgʻu belgilari** (молоко́) — ~1900 soʻz shakli; lotincha oʻqilishi ham haqiqiy talaffuzni koʻrsatadi: [malakó]
 - 🗣 **Gapirish murabbiyi** — 24 ta suhbat vaziyati (A0 → C1): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
-- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **14 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → B2+ → C1 → C1 → C1+), 259 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
+- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **15 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → B2+ → C1 → C1 → C1+ → C1+), 298 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
 - 📘 **112 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 27 · C1: 22), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
 - 🎭 **41 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
-- 📖 **39 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
-- 🃏 **2010 soʻz, 82 mavzu** (urgʻu belgilari bilan), aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
+- 📖 **56 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor. Ular orasida **11 ta rus klassikasining asl matni** (Pushkin, Lermontov, Turgenev, Tolstoy, Tyutchev, Yesenin, Blok, Krilov — jamoat mulki, lugʻat bilan) va **6 ta uzun C1 maqola** (15–20 gap, 6 savol)
+- 🎧 **Tinglab tushunish (jonli nutq)** — 14 ta material: radio yangiliklar, intervyu, maʼruza, podkast, teledebat, ish yigʻilishi, vokzal eʼlonlari, ovozli xabar. Matn yashirin, 2–3 xil ovoz, 0.8×/1×/1.15× tezlik, keyin transkript va tarjima, test va video versiyasi. Ovozlar — brauzer sintezatori (TTS), jonli yozuv emas
+- 🃏 **2212 soʻz, 90 mavzu** (shu jumladan kitobiy feʼl/sifatlar, adabiyotshunoslik, falsafa, publitsistika, huquq, sanʼat, C1 nutq iboralari) (urgʻu belgilari bilan), aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
 - 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash (54 feʼl), kelishiklar, 🏃 harakat feʼllari, 🔄 feʼl turi (читал/прочитал), harflar
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
@@ -36,6 +37,10 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
 | `dialogs6.js`, `texts6.js` | 20 ta suhbat va 20 ta matn |
 | `vocab6.js`, `vocab7.js` | ~1070 ta yangi soʻz, 37 mavzu, urgʻulari bilan |
 | `partic.js` | Sifatdosh va ravishdosh trenajyori (40 savol) |
+| `texts7.js` | Rus klassikasi — asl matnlar (muallif, yil, lugʻat) |
+| `texts8.js` | Uzun C1 matnlar (publitsistika, ilmiy-ommabop) |
+| `vocab8.js` | C1 lugʻat: kitobiy, adabiy, publitsistik soʻzlar |
+| `listen.js` | Tinglab tushunish: jonli nutq materiallari, pleyer, test va video |
 | `quizplus.js` | Kengaytirilgan testlar: dars ~20, suhbat 12, matn ~13, imtihon ~25 savol |
 | `stress.js` | Urgʻu belgilari lugʻati |
 | `lessons3.js` | Chuqurlashtirilgan darslar: kelishiklar, muloqot, B2, C1 |
