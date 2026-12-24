@@ -458,7 +458,8 @@ let ruVoices = [], ruVoice = null, seqToken = 0;
 function loadVoices(){
   if (!("speechSynthesis" in window)) return;
   ruVoices = speechSynthesis.getVoices().filter(x => /^ru/i.test(x.lang));
-  ruVoice = ruVoices.find(v => v.name === S.voice) || ruVoices.find(x => /google/i.test(x.name)) || ruVoices.find(x => /milena|yuri|katya|irina/i.test(x.name)) || ruVoices[0] || null;
+  if (typeof vRank === "function") ruVoices.sort((a, b) => vRank(b) - vRank(a));
+  ruVoice = ruVoices.find(v => v.name === S.voice) || ruVoices[0] || null;
 }
 if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function utter(text, slow, pitch){

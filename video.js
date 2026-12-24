@@ -186,21 +186,53 @@ body.vfull-on{overflow:hidden}
 .vctl #vfs{font-size:22px;background:rgba(255,255,255,.1)}
 .vctl .uz{font-size:12px;font-weight:800}
 .vbig{touch-action:manipulation}
+.v-set{position:absolute;inset:0;z-index:8;background:rgba(8,9,24,.96);padding:14px 14px 20px;overflow:auto;animation:vin .3s;font-size:14px}
+.v-set .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:17px}
+.v-set .hd button{color:#fff;font-size:20px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1)}
+.v-set .lb{margin:14px 0 6px;font-weight:700;opacity:.9}
+.v-set .vv{display:flex;align-items:center;gap:8px;padding:9px 10px;margin:5px 0;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.v-set .vv.on{background:rgba(129,140,248,.35);border-color:#a5b4fc}
+.v-set .vv .nm{flex:1}
+.v-set .vv button{color:#fff;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);flex:none}
+.v-set input[type=range]{width:100%;accent-color:#a78bfa}
+.v-set .nt{font-size:12.5px;opacity:.8;line-height:1.5;margin-top:12px;background:rgba(255,255,255,.06);padding:10px;border-radius:10px}
 `;
   document.head.appendChild(st);
 })();
 
 /* ---------- Ovozlar ---------- */
 /* Oʻzbekcha ovoz: haqiqiy uz ovozi boʻlmasa — turkcha ovoz (lotin yozuvini yaxshi oʻqiydi) */
-let uzVoice = null, uzIsTr = false, vRuVoice = null;
+let uzVoice = null, uzIsTr = false, vRuVoice = null, vRuList = [];
+/* Ovoz sifati reytingi: Natural/Neural/Enhanced ovozlar odamga eng oʻxshash */
+function vRank(v){
+  const n = v.name || ""; let s = 0;
+  if (/natural|neural|online|premium|enhanced|wavenet|studio|siri/i.test(n)) s += 60;
+  if (/google/i.test(n)) s += 25;
+  if (/milena|katya|yuri|svetlana|dariya|dmitry|pavel|irina|alyona|ekaterina/i.test(n)) s += 12;
+  if (/compact|espeak|eloquence|robot/i.test(n)) s -= 50;
+  if (v.localService) s += 4;
+  return s;
+}
+const vUzOn = () => !!uzVoice && (uzIsTr ? S.vUz === true : S.vUz !== false);
+const vRate = () => S.vRate || 0.95;
+/* Matndan ovozga xalaqit beradigan belgilarni tozalash */
+const vClean = t => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, " ").replace(/[→⇒←↔]/g, ", ").replace(/[=+]/g, " ").replace(/\s\/\s|\//g, ", ").replace(/[·•|_*#]/g, " ").replace(/\b([A-Z]{4,})\b/g, w => w[0] + w.slice(1).toLowerCase()).replace(/\s+/g, " ").trim();
+/* Rollar uchun ovoz: pitch oʻzgartirish oʻrniga boshqa (haqiqiy) ovoz, pitch esa juda yengil */
+function vVoiceFor(p){
+  const main = vRuVoice;
+  if (!p || Math.abs(p - 1) < 0.03) return { v:main, p:1 };
+  const alt = vRuList.find(v => v !== main && v.name !== (main && main.name) && vRank(v) >= vRank(main || {}) - 30);
+  const soft = Math.max(0.92, Math.min(1.08, 1 + (p - 1) * 0.35));
+  if (p < 1 && alt) return { v:alt, p:1 };
+  return { v:main, p: alt ? 1 : soft };
+}
 function vLoadUz(){
   try {
     const vs = speechSynthesis.getVoices();
     const uz = vs.find(v => /^uz/i.test(v.lang)), tr = vs.find(v => /^tr/i.test(v.lang) && v.localService) || vs.find(v => /^tr/i.test(v.lang)) || vs.find(v => /^(az|kk)/i.test(v.lang));
     uzVoice = uz || tr || null; uzIsTr = !uz && !!tr;
-    const ru = vs.filter(v => /^ru/i.test(v.lang));
-    /* Video uchun mahalliy (internetsiz) ovoz afzal — kechikish va uzilish boʻlmaydi */
-    vRuVoice = (typeof S !== "undefined" && S.voice && ru.find(v => v.name === S.voice)) || ru.find(v => v.localService && /google/i.test(v.name)) || ru.find(v => v.localService) || ru[0] || null;
+    vRuList = vs.filter(v => /^ru/i.test(v.lang)).sort((a, b) => vRank(b) - vRank(a));
+    vRuVoice = (typeof S !== "undefined" && S.voice && vRuList.find(v => v.name === S.voice)) || vRuList[0] || null;
   } catch(e) {}
 }
 if ("speechSynthesis" in window) { vLoadUz(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", vLoadUz); }
@@ -240,7 +272,7 @@ function vCap(segs){
   const c = $("#vcap"); if (!c) return;
   c.innerHTML = VP.subs && segs ? segs.map(s => `<b class="${s.l === "ru" ? "ru" : ""}">${esc(s.x)}</b>`).join(" ") : "";
 }
-function vTalk(on){ const t = $("#vtc"); if (t) t.classList.toggle("talk", !!on); const w = $("#vwv"); if (w) w.classList.toggle("on", !!on); }
+function vTalk(on){ const t = $("#vtc"); if (t) t.classList.toggle("talk", !!on); const w = $("#vwv"); if (w) w.classList.toggle("on", !!on); if (typeof vMusicDuck === "function") vMusicDuck(!!on); }
 
 /* ---------- Ishonchli nutq dvigateli ---------- */
 const vUtts = [];          /* havolalarni saqlaymiz — aks holda Chrome onend chaqirmay qoʻyadi */
@@ -266,8 +298,8 @@ function vUtter(text, lang, o, onB){
     const tok = VP.tok;
     let u;
     try {
-      if (lang === "ru") { u = utter(text, o.slow, o.pitch); if (vRuVoice) u.voice = vRuVoice; u.rate = Math.min(2, (o.slow ? 0.6 : S.rate) * VP.speed); }
-      else { u = new SpeechSynthesisUtterance(uzIsTr ? uzForTr(text) : text); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, (uzIsTr ? 0.9 : 0.95) * VP.speed); }
+      if (lang === "ru") { const pv = vVoiceFor(o.pitch); u = utter(vClean(text), o.slow); if (pv.v) { u.voice = pv.v; u.lang = pv.v.lang; } u.pitch = pv.p; u.rate = Math.min(2, (o.slow ? 0.65 : vRate()) * VP.speed); }
+      else { u = new SpeechSynthesisUtterance(vClean(uzIsTr ? uzForTr(text) : text)); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, (uzIsTr ? 0.92 : 1) * VP.speed); }
     } catch(e) { return res("fail"); }
     const est = Math.max(700, text.length * 72 / (u.rate || 1));
     let started = false, ended = false, sw = null, ew = null;
@@ -291,7 +323,7 @@ function vUtter(text, lang, o, onB){
 async function vSayOne(text, lang, o){
   o = o || {};
   const tok = VP.tok;
-  const voiced = "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && uzVoice && S.vUz !== false));
+  const voiced = "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && vUzOn()));
   const estAll = Math.max(650, text.length * (lang === "ru" ? 80 : 58) / (o.slow ? 0.6 : 1));
   /* Karaoke: soʻzlarni ovoz bilan sinxron yoritish */
   const ws = o.words || null; let cur = -1, timer = null;
@@ -299,6 +331,7 @@ async function vSayOne(text, lang, o){
   const total = ws ? ws.reduce((a, w) => a + w.textContent.length + 1, 0) : 0;
   const runTimer = (from, to, dur) => { if (!ws) return; clearInterval(timer); const t0 = Date.now(); timer = setInterval(() => { if (tok !== VP.tok) return clearInterval(timer); const el = from + Math.min(1, (Date.now() - t0) / dur) * (to - from); let acc = 0, k = 0; for (; k < ws.length; k++) { acc += (ws[k].textContent.length + 1) / total; if (acc >= el) break; } mark(Math.min(k, ws.length - 1)); }, 80); };
   const stopAll = r => { clearInterval(timer); mark(-1); return r; };
+  vTalk(voiced);
   if (!voiced) { runTimer(0, 1, estAll / VP.speed); const ok = await vWait(estAll); return stopAll(ok && tok === VP.tok); }
   const chunks = vChunks(text); let off = 0, gotB = false;
   for (const ch of chunks) {
@@ -406,7 +439,7 @@ function vUI(){
 async function vRun(){
   if (VP.playing) return;
   const tok = ++VP.tok; VP.playing = true; vUI();
-  vUnlock(); vDead = 0;            /* bosish (gesture) ichida — darhol */
+  vUnlock(); vDead = 0; vMusicStart();   /* bosish (gesture) ichida — darhol */
   await vVoicesReady();
   if (tok !== VP.tok) return;
   while (VP.idx < VP.sc.length) {
@@ -421,10 +454,10 @@ async function vRun(){
     if (!(await vWait(450)) || tok !== VP.tok) return;
     VP.idx++; VP.step = 0; VP.rendered = false;
   }
-  VP.playing = false; VP.ended = true; vUI(); vFinish();
+  VP.playing = false; VP.ended = true; vMusicStop(); vUI(); vFinish();
 }
 function vPause(){
-  VP.tok++; VP.playing = false; seqToken++; vCancel(); vTalk(false);
+  VP.tok++; VP.playing = false; seqToken++; vCancel(); vTalk(false); vMusicStop();
   if (VP._quizCancel) VP._quizCancel();
   $$(".v-rep").forEach(e => e.remove());
   $$("#vsc .vw.on").forEach(w => w.classList.remove("on"));
@@ -481,10 +514,10 @@ function videoPlayer(scenes, o){
     <div class="vctl">
       <button id="vpv" title="Oldingi">⏮</button><button id="vpp" title="Ijro / pauza">▶</button><button id="vnx" title="Keyingi">⏭</button>
       <span class="vtime" id="vtime"></span><span class="gr"></span>
-      <button class="sp" id="vsp">${VP.speed}×</button>${uzVoice ? `<button class="uz ${S.vUz !== false ? "on" : ""}" id="vuz" title="Oʻzbekcha ovoz">🗣UZ</button>` : ""}<button id="vcc" class="${VP.subs ? "on" : ""}" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
+      <button class="sp" id="vsp">${VP.speed}×</button><button id="vset" title="Ovoz sozlamalari">⚙️</button><button id="vcc" class="${VP.subs ? "on" : ""}" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
     </div>
   </div>
-  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha soʻzlar ovoz bilan aytiladi, tushuntirish subtitrda chiqadi${uzVoice ? (uzIsTr ? " va oʻqib beriladi (telefonda oʻzbek ovozi yoʻq — turkcha ovoz ishlatiladi; 🗣UZ tugmasi bilan oʻchirish mumkin)" : " va oʻzbekcha ovozda oʻqiladi") : " (telefonda oʻzbek ovozi topilmadi — tushuntirishni subtitrdan oʻqing)"}.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
+  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha gaplar ovoz bilan aytiladi, oʻzbekcha tushuntirish subtitrda chiqadi. ⚙️ tugmasida eng chiroyli ovozni tanlang va tezlikni sozlang.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
   <div class="sec-t">📑 Video boblari</div>
   <div id="vch"></div>`, () => { vPause(); vFull(false); (o.back || home)(); });
   vRender();
@@ -495,7 +528,7 @@ function videoPlayer(scenes, o){
   $("#vsp").onclick = e => { const sp = [1, 1.25, 0.75], k = (sp.indexOf(VP.speed) + 1) % sp.length; VP.speed = sp[k]; e.target.textContent = VP.speed + "×"; };
   $("#vcc").onclick = e => { VP.subs = !VP.subs; e.target.classList.toggle("on", VP.subs); if (!VP.subs) vCap(null); };
   $("#vfs").onclick = e => { e.stopPropagation(); vFull(); };
-  const uzb = $("#vuz"); if (uzb) uzb.onclick = () => { S.vUz = S.vUz === false; uzb.classList.toggle("on", S.vUz !== false); save(); toast(S.vUz !== false ? "🗣 Oʻzbekcha ovoz yoqildi" : "🔇 Oʻzbekcha ovoz oʻchirildi (faqat subtitr)"); };
+  $("#vset").onclick = e => { e.stopPropagation(); vSettings(); };
   $("#vbar").onclick = e => { const r = $("#vbar .tr").getBoundingClientRect(); vGo(Math.floor(Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * VP.sc.length)); };
   /* Bosish: 1 marta — pauza/ijro; 2 marta chap/oʻng — oldingi/keyingi sahna, oʻrtasi — toʻliq ekran; surish — sahna almashtirish */
   let tapT = null, tapX = 0, sx = null, sy = 0;
@@ -518,6 +551,77 @@ function videoPlayer(scenes, o){
     tapX = x;
     tapT = setTimeout(() => { tapT = null; if (VP.playing && !VP.sc[VP.idx].steps.some(s => s.t === "quiz")) { vPause(); seekFx("c", "⏸"); } else if (!VP.playing) { vRun(); seekFx("c", "▶"); } }, 260);
   });
+}
+/* ---------- 🎵 Yengil fon musiqasi (WebAudio, internetsiz) — diktor gapirganda pasayadi ---------- */
+const VM = { ctx:null, out:null, on:false, timer:null, k:0 };
+const vMusicOn = () => S.vMusic !== false;
+function vMusicStart(){
+  if (!vMusicOn() || VM.on) return;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    VM.ctx = VM.ctx || new C(); if (VM.ctx.state === "suspended") VM.ctx.resume();
+    const c = VM.ctx;
+    if (!VM.out) {
+      VM.out = c.createGain(); VM.out.gain.value = 0;
+      const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+      const dl = c.createDelay(); dl.delayTime.value = 0.33; const fb = c.createGain(); fb.gain.value = 0.28;
+      VM.out.connect(lp); lp.connect(c.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(c.destination);
+    }
+    VM.on = true; VM.out.gain.cancelScheduledValues(c.currentTime); VM.out.gain.setTargetAtTime(vDuckLevel(), c.currentTime, 0.8);
+    /* Cmaj7 – Am7 – Fmaj7 – G6: yumshoq, tinch akkordlar */
+    const CH = [[261.6, 329.6, 392, 493.9], [220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 329.6]];
+    const play = () => {
+      if (!VM.on) return; const t = c.currentTime + 0.05, ch = CH[VM.k++ % CH.length];
+      ch.forEach((f, j) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = j ? "sine" : "triangle"; o.frequency.value = f / (j ? 1 : 2);
+        o.detune.value = (j - 1.5) * 4; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(j ? 0.16 : 0.22, t + 1.4); g.gain.linearRampToValueAtTime(0, t + 4.6);
+        o.connect(g); g.connect(VM.out); o.start(t); o.stop(t + 4.8);
+      });
+      /* yengil “qoʻngʻiroqcha” ohangi */
+      const b = c.createOscillator(), bg = c.createGain(); b.type = "sine"; b.frequency.value = ch[(VM.k * 3) % 4] * 2;
+      bg.gain.setValueAtTime(0, t + 1); bg.gain.linearRampToValueAtTime(0.05, t + 1.05); bg.gain.exponentialRampToValueAtTime(0.0001, t + 3);
+      b.connect(bg); bg.connect(VM.out); b.start(t + 1); b.stop(t + 3.1);
+    };
+    play(); VM.timer = setInterval(play, 4000);
+  } catch(e) {}
+}
+function vDuckLevel(){ return VP.talking ? 0.05 : 0.16; }
+function vMusicDuck(talk){ VP.talking = talk; if (!VM.on || !VM.ctx) return; try { VM.out.gain.setTargetAtTime(vDuckLevel(), VM.ctx.currentTime, talk ? 0.12 : 0.6); } catch(e) {} }
+function vMusicStop(){ if (!VM.on) return; VM.on = false; clearInterval(VM.timer); try { VM.out.gain.setTargetAtTime(0, VM.ctx.currentTime, 0.25); } catch(e) {} }
+
+/* ---------- ⚙️ Ovoz sozlamalari (pleyer ichida, toʻliq ekranda ham) ---------- */
+function vSettings(){
+  vPause(); vLoadUz();
+  const st = $("#vst"); if (!st) return; $$(".v-set").forEach(e => e.remove());
+  const d = document.createElement("div"); d.className = "v-set";
+  const sample = "Здравствуйте! Давайте вместе учить русский язык. Это очень интересно!";
+  const draw = () => {
+    const lv = vRuList;
+    d.innerHTML = `<div class="hd"><b>⚙️ Ovoz sozlamalari</b><button data-x="close">✕</button></div>
+    <div class="lb">🇷🇺 Ruscha ovoz — tinglab, eng yoqqanini tanlang</div>
+    ${lv.length ? lv.map((v, k) => `<div class="vv ${vRuVoice && v.name === vRuVoice.name ? "on" : ""}" data-v="${k}"><span class="nm">${vRank(v) >= 60 ? "⭐ " : ""}${esc(v.name.replace(/^(Microsoft|Google)\s*/i, "$1 "))}${v.localService ? "" : " ☁️"}</span><button data-p="${k}">▶</button></div>`).join("") : `<div class="nt">Telefonda rus ovozi topilmadi.</div>`}
+    <div class="lb">🐢 Tezlik: <b id="vrv">${vRate().toFixed(2)}×</b></div>
+    <input type="range" id="vrr" min="0.7" max="1.2" step="0.05" value="${vRate()}">
+    <div class="lb">🎵 Fon musiqasi (diktor gapirganda pasayadi)</div>
+    <div class="vv ${vMusicOn() ? "on" : ""}" data-x="mu"><span class="nm">${vMusicOn() ? "✅ Yoqilgan" : "⬜ Oʻchirilgan"}</span></div>
+    <div class="lb">🇺🇿 Oʻzbekcha tushuntirishni ovozda oʻqish</div>
+    ${uzVoice ? `<div class="vv ${vUzOn() ? "on" : ""}" data-x="uz"><span class="nm">${vUzOn() ? "✅ Yoqilgan" : "⬜ Oʻchirilgan (faqat subtitr)"}${uzIsTr ? " · turkcha ovoz bilan — talaffuz gʻalati boʻlishi mumkin" : ""}</span></div>` : `<div class="nt">Telefonda oʻzbek ovozi yoʻq — tushuntirish subtitrda chiqadi.</div>`}
+    <div class="nt">💡 <b>Ovozni yanada chiroyli qilish:</b> Android: Sozlamalar → Maxsus imkoniyatlar → Matnni nutqqa aylantirish → <b>Google</b> → ⚙️ → Ovoz maʼlumotlarini oʻrnatish → <b>Русский</b> → yuqori sifatli ovozni yuklab oling. iPhone: Sozlamalar → Universal kirish → Oʻqib berish → Ovozlar → Русский → <b>Milena (Enhanced)</b>. Kompyuterda Edge brauzerining «Natural» ovozlari eng tabiiy.</div>`;
+  };
+  draw(); st.appendChild(d);
+  const test = v => { vCancel(); setTimeout(() => { const u = utter(sample); if (v) { u.voice = v; u.lang = v.lang; } u.rate = vRate(); vUtts.push(u); try { speechSynthesis.speak(u); } catch(e) {} }, 160); };
+  d.addEventListener("click", e => {
+    e.stopPropagation();
+    const p = e.target.closest("[data-p]"); if (p) return test(vRuList[+p.dataset.p]);
+    const v = e.target.closest("[data-v]"); if (v) { const vo = vRuList[+v.dataset.v]; S.voice = vo.name; save(); try { loadVoices(); } catch(er) {} vLoadUz(); draw(); test(vo); return; }
+    const x = e.target.closest("[data-x]"); if (!x) return;
+    if (x.dataset.x === "close") { vCancel(); d.remove(); return; }
+    if (x.dataset.x === "uz") { S.vUz = !vUzOn(); save(); draw(); }
+    if (x.dataset.x === "mu") { S.vMusic = !vMusicOn(); save(); draw(); }
+  });
+  d.addEventListener("input", e => { if (e.target.id === "vrr") { S.vRate = +e.target.value; $("#vrv").textContent = S.vRate.toFixed(2) + "×"; } });
+  d.addEventListener("change", e => { if (e.target.id === "vrr") { save(); test(vRuVoice); } });
+  ["touchstart", "touchend"].forEach(ev => d.addEventListener(ev, e => e.stopPropagation(), { passive:true }));
 }
 /* Toʻliq ekran: CSS orqali (har qanday telefonda, ilova rejimida ham) + imkon boʻlsa tizim toʻliq ekrani */
 function vFull(force){
@@ -599,7 +703,7 @@ function lessonScenes(i){
   sc.push({ ch:"🎬 Kirish", bg:0, html:`<div class="v-intro"><div class="v-ic vi" data-k="i">${l.i}</div><div class="v-lv vi" data-k="v">${lv} · ${ORDER.indexOf(i) + 1}-dars</div>
     <h2 class="v-t vi" data-k="t">${esc(l.t)}</h2><div class="v-s vi" data-k="s">${esc(l.s)}</div>
     <ul class="v-plan">${plan.map((h, k) => `<li class="vi" data-k="p${k}">${k + 1}. ${esc(h)}</li>`).join("")}<li class="vi" data-k="px">${plan.length + 1}. Misollar · tahlil · tarjima mashqi · test</li></ul></div>`,
-    steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"mix", x:`Assalomu alaykum! Bugungi video darsimiz mavzusi: ${l.t}.` }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"mix", x:l.s },
+    steps:[{ t:"show", s:'[data-k="i"], [data-k="v"]' }, { t:"show", s:'[data-k="t"]' }, { t:"say", l:"ru", x:"Здравствуйте! Начинаем урок." }, { t:"say", l:"mix", x:`Assalomu alaykum! Bugungi video darsimiz mavzusi: ${l.t}.` }, { t:"show", s:'[data-k="s"]' }, { t:"say", l:"mix", x:l.s },
       ...plan.map((_, k) => ({ t:"show", s:`[data-k="p${k}"]`, ms:260 })), { t:"show", s:'[data-k="px"]' }, { t:"say", l:"uz", x:"Darsni diqqat bilan koʻring, keyin oʻzingizni sinab koʻrasiz. Boshladik!" }] });
   let ch = "📘 Qoida", bg = 1, sec = 0, pbuf = [];
   const pushCard = nodes => {

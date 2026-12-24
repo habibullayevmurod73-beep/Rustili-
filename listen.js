@@ -167,7 +167,9 @@ function lsSay(text, sp, rate){
     const est = 700 + text.length * 65 / rate;
     if (!("speechSynthesis" in window)) return setTimeout(res, est);
     let done = false; const fin = () => { if (!done) { done = true; clearTimeout(tm); res(); } };
-    const u = utter(text, false, sp[2]); u.rate = Math.min(1.6, rate * sp[3]); u.onend = fin; u.onerror = fin;
+    const u = utter(typeof vClean === "function" ? vClean(text) : text, false);
+    const pv = typeof vVoiceFor === "function" ? vVoiceFor(sp[2]) : { v:null, p:1 }; if (pv.v) { u.voice = pv.v; u.lang = pv.v.lang; } u.pitch = pv.p;
+    u.rate = Math.min(1.6, rate * sp[3] * (typeof vRate === "function" ? vRate() : 0.95)); u.onend = fin; u.onerror = fin;
     const tm = setTimeout(fin, est * 1.8 + 1500);
     try { keepU.push(u); if (keepU.length > 20) keepU.splice(0, 10); speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) { fin(); }
   });
