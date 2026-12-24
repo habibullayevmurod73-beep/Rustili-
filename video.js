@@ -202,7 +202,7 @@ body.vfull-on{overflow:hidden}
 
 /* ---------- Ovozlar ---------- */
 /* Oʻzbekcha ovoz: haqiqiy uz ovozi boʻlmasa — turkcha ovoz (lotin yozuvini yaxshi oʻqiydi) */
-let uzVoice = null, uzIsTr = false, vRuVoice = null, vRuList = [];
+let uzVoice = null, uzIsTr = false, uzMode = "off", vUzList = [], vRuVoice = null, vRuList = [];
 /* Ovoz sifati reytingi: Natural/Neural/Enhanced ovozlar odamga eng oʻxshash */
 function vRank(v){
   const n = v.name || ""; let s = 0;
@@ -213,7 +213,7 @@ function vRank(v){
   if (v.localService) s += 4;
   return s;
 }
-const vUzOn = () => !!uzVoice && (uzIsTr ? S.vUz === true : S.vUz !== false);
+const vUzOn = () => uzMode !== "off" && !!uzVoice;
 const vRate = () => S.vRate || 0.95;
 /* Matndan ovozga xalaqit beradigan belgilarni tozalash */
 const vClean = t => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, " ").replace(/[→⇒←↔]/g, ", ").replace(/[=+]/g, " ").replace(/\s\/\s|\//g, ", ").replace(/[·•|_*#]/g, " ").replace(/\b([A-Z]{4,})\b/g, w => w[0] + w.slice(1).toLowerCase()).replace(/\s+/g, " ").trim();
@@ -229,16 +229,61 @@ function vVoiceFor(p){
 function vLoadUz(){
   try {
     const vs = speechSynthesis.getVoices();
-    const uz = vs.find(v => /^uz/i.test(v.lang)), tr = vs.find(v => /^tr/i.test(v.lang) && v.localService) || vs.find(v => /^tr/i.test(v.lang)) || vs.find(v => /^(az|kk)/i.test(v.lang));
-    uzVoice = uz || tr || null; uzIsTr = !uz && !!tr;
     vRuList = vs.filter(v => /^ru/i.test(v.lang)).sort((a, b) => vRank(b) - vRank(a));
-    vRuVoice = (typeof S !== "undefined" && S.voice && vRuList.find(v => v.name === S.voice)) || vRuList[0] || null;
+    const SS = typeof S !== "undefined" ? S : {};
+    vRuVoice = (SS.voice && vRuList.find(v => v.name === SS.voice)) || vRuList[0] || null;
+    /* Oʻzbekcha uchun: haqiqiy uz ovozi → turkiy (tr/az/kk) ovoz → rus ovozi (kirill yozuvida) */
+    vUzList = vs.filter(v => /^(uz|tr|az|kk)/i.test(v.lang)).sort((a, b) => (/^uz/i.test(b.lang) - /^uz/i.test(a.lang)) * 100 + (/^tr/i.test(b.lang) - /^tr/i.test(a.lang)) * 10 + vRank(b) - vRank(a));
+    const pref = SS.vUzV;
+    if (pref === "off") { uzVoice = null; uzMode = "off"; }
+    else if (pref === "ru" && vRuVoice) { uzVoice = vRuVoice; uzMode = "ru"; }
+    else {
+      const v = (pref && vUzList.find(x => x.name === pref)) || vUzList[0];
+      if (v) { uzVoice = v; uzMode = /^uz/i.test(v.lang) ? "uz" : "tr"; }
+      else if (vRuVoice) { uzVoice = vRuVoice; uzMode = "ru"; }
+      else { uzVoice = null; uzMode = "off"; }
+    }
+    uzIsTr = uzMode === "tr";
   } catch(e) {}
 }
 if ("speechSynthesis" in window) { vLoadUz(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", vLoadUz); }
-const uzForTr = s => s.replace(/([oO])[ʻ'‘`ʼ]/g, "$1").replace(/([gG])[ʻ'‘`ʼ]/g, "$1").replace(/[ʼ’]/g, "")
-  .replace(/j/g, "c").replace(/J/g, "C").replace(/sh/g, "ş").replace(/S[hH]/g, "Ş").replace(/ch/g, "ç").replace(/C[hH]/g, "Ç")
+/* ---------- Oʻzbekcha matnni ovozga tayyorlash ---------- */
+const UZ1 = ["nol","bir","ikki","uch","toʻrt","besh","olti","yetti","sakkiz","toʻqqiz"], UZ10 = ["","oʻn","yigirma","oʻttiz","qirq","ellik","oltmish","yetmish","sakson","toʻqson"];
+function uzNum(n){
+  n = +n; if (!isFinite(n)) return String(n);
+  if (n < 10) return UZ1[n];
+  if (n < 100) return UZ10[Math.floor(n / 10)] + (n % 10 ? " " + UZ1[n % 10] : "");
+  if (n < 1000) return (n >= 200 ? UZ1[Math.floor(n / 100)] + " " : "") + "yuz" + (n % 100 ? " " + uzNum(n % 100) : "");
+  if (n < 1e6) return (n >= 2000 ? uzNum(Math.floor(n / 1000)) + " " : "") + "ming" + (n % 1000 ? " " + uzNum(n % 1000) : "");
+  return String(n);
+}
+const uzOrd = n => { const w = uzNum(n); return w + (/[aeiouʻ]$/.test(w) ? "nchi" : "inchi"); };
+const uzNumText = s => s.replace(/\b([ABC])([12])\b/g, (m, a, b) => a + " " + uzNum(b))
+  .replace(/(\d+)\s*-\s*(?=[A-Za-zʻ])/g, (m, n) => uzOrd(n) + " ")
+  .replace(/(\d+)\s*%/g, (m, n) => uzNum(n) + " foiz")
+  .replace(/\d+/g, n => n.length > 6 ? n : uzNum(n));
+/* Turkcha ovoz oʻzbekchaga yaqin oʻqishi uchun imlo moslash */
+const uzForTr = s => s.replace(/([oO])[ʻ'‘`ʼ’]/g, (m, o) => o === "o" ? "ö" : "Ö").replace(/([gG])[ʻ'‘`ʼ’]/g, "$1").replace(/[ʻʼ’'`]/g, "")
+  .replace(/I/g, "İ").replace(/j/g, "c").replace(/J/g, "C").replace(/sh/g, "ş").replace(/S[hH]/g, "Ş").replace(/ch/g, "ç").replace(/C[hH]/g, "Ç")
   .replace(/q/g, "k").replace(/Q/g, "K").replace(/x/g, "h").replace(/X/g, "H");
+/* Rus ovozi uchun: oʻzbek lotin → kirill */
+const UZC = [["oʻ","о"],["gʻ","г"],["sh","ш"],["ch","ч"],["ya","я"],["yo","ё"],["yu","ю"],["ye","е"],["ʻ",""],["a","а"],["b","б"],["c","с"],["d","д"],["e","е"],["f","ф"],["g","г"],["h","ҳ"],["i","и"],["j","дж"],["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["q","к"],["r","р"],["s","с"],["t","т"],["u","у"],["v","в"],["w","в"],["x","х"],["y","й"],["z","з"]];
+function uzToCyr(s){
+  return s.replace(/[ʻ'‘`ʼ’]/g, "ʻ").replace(/[A-Za-zʻ]+/g, w => {
+    const cap = /^[A-Z]/.test(w); let x = w.toLowerCase(), out = "";
+    if (x[0] === "e") { out = "э"; x = x.slice(1); }
+    for (let i = 0; i < x.length;) { const m = UZC.find(([a]) => x.startsWith(a, i)); if (m) { out += m[1]; i += m[0].length; } else { out += x[i]; i++; } }
+    out = out.replace(/ҳ/g, "х");
+    return cap ? out[0].toUpperCase() + out.slice(1) : out;
+  });
+}
+function vUzUtter(text, mode, voice){
+  let t = uzNumText(vClean(text));
+  if (mode === "tr") t = uzForTr(t); else if (mode === "ru") t = uzToCyr(t);
+  const u = new SpeechSynthesisUtterance(t); if (voice) { u.voice = voice; u.lang = voice.lang; }
+  u.rate = Math.min(2, vRate() * (mode === "tr" ? 0.97 : 1) * VP.speed);
+  return u;
+}
 
 const CYR = /[А-Яа-яЁё]/, LAT = /[A-Za-zʻʼ']/;
 /* Matnni rus va oʻzbek boʻlaklarga ajratish */
@@ -299,7 +344,7 @@ function vUtter(text, lang, o, onB){
     let u;
     try {
       if (lang === "ru") { const pv = vVoiceFor(o.pitch); u = utter(vClean(text), o.slow); if (pv.v) { u.voice = pv.v; u.lang = pv.v.lang; } u.pitch = pv.p; u.rate = Math.min(2, (o.slow ? 0.65 : vRate()) * VP.speed); }
-      else { u = new SpeechSynthesisUtterance(vClean(uzIsTr ? uzForTr(text) : text)); u.voice = uzVoice; u.lang = uzVoice.lang; u.rate = Math.min(2, (uzIsTr ? 0.92 : 1) * VP.speed); }
+      else u = vUzUtter(text, uzMode, uzVoice);
     } catch(e) { return res("fail"); }
     const est = Math.max(700, text.length * 72 / (u.rate || 1));
     let started = false, ended = false, sw = null, ew = null;
@@ -517,7 +562,7 @@ function videoPlayer(scenes, o){
       <button class="sp" id="vsp">${VP.speed}×</button><button id="vset" title="Ovoz sozlamalari">⚙️</button><button id="vcc" class="${VP.subs ? "on" : ""}" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
     </div>
   </div>
-  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha gaplar ovoz bilan aytiladi, oʻzbekcha tushuntirish subtitrda chiqadi. ⚙️ tugmasida eng chiroyli ovozni tanlang va tezlikni sozlang.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
+  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha gaplarni rus diktor, oʻzbekcha tushuntirishni esa oʻzbekchaga moslangan ovoz oʻqiydi va subtitrda ham chiqadi. ⚙️ tugmasida ovozlarni tinglab tanlang va tezlikni sozlang.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
   <div class="sec-t">📑 Video boblari</div>
   <div id="vch"></div>`, () => { vPause(); vFull(false); (o.back || home)(); });
   vRender();
@@ -595,6 +640,7 @@ function vSettings(){
   const st = $("#vst"); if (!st) return; $$(".v-set").forEach(e => e.remove());
   const d = document.createElement("div"); d.className = "v-set";
   const sample = "Здравствуйте! Давайте вместе учить русский язык. Это очень интересно!";
+  const uzSample = "Assalomu alaykum! Bugun 3-darsda oʻqish qoidalarini oʻrganamiz. Diqqat bilan tinglang va takrorlang.";
   const draw = () => {
     const lv = vRuList;
     d.innerHTML = `<div class="hd"><b>⚙️ Ovoz sozlamalari</b><button data-x="close">✕</button></div>
@@ -604,9 +650,12 @@ function vSettings(){
     <input type="range" id="vrr" min="0.7" max="1.2" step="0.05" value="${vRate()}">
     <div class="lb">🎵 Fon musiqasi (diktor gapirganda pasayadi)</div>
     <div class="vv ${vMusicOn() ? "on" : ""}" data-x="mu"><span class="nm">${vMusicOn() ? "✅ Yoqilgan" : "⬜ Oʻchirilgan"}</span></div>
-    <div class="lb">🇺🇿 Oʻzbekcha tushuntirishni ovozda oʻqish</div>
-    ${uzVoice ? `<div class="vv ${vUzOn() ? "on" : ""}" data-x="uz"><span class="nm">${vUzOn() ? "✅ Yoqilgan" : "⬜ Oʻchirilgan (faqat subtitr)"}${uzIsTr ? " · turkcha ovoz bilan — talaffuz gʻalati boʻlishi mumkin" : ""}</span></div>` : `<div class="nt">Telefonda oʻzbek ovozi yoʻq — tushuntirish subtitrda chiqadi.</div>`}
-    <div class="nt">💡 <b>Ovozni yanada chiroyli qilish:</b> Android: Sozlamalar → Maxsus imkoniyatlar → Matnni nutqqa aylantirish → <b>Google</b> → ⚙️ → Ovoz maʼlumotlarini oʻrnatish → <b>Русский</b> → yuqori sifatli ovozni yuklab oling. iPhone: Sozlamalar → Universal kirish → Oʻqib berish → Ovozlar → Русский → <b>Milena (Enhanced)</b>. Kompyuterda Edge brauzerining «Natural» ovozlari eng tabiiy.</div>`;
+    <div class="lb">🇺🇿 Oʻzbekcha tushuntirishni qaysi ovoz oʻqisin?</div>
+    <div class="nt" style="margin-top:0">Telefonlarda (iPhone va Android) oʻzbek tilidagi ovoz yoʻq. Shuning uchun tushuntirish oʻzbekchaga eng yaqin ovoz bilan, imlosi moslangan holda oʻqiladi. ▶ bosib tinglab, eng tushunarlisini tanlang.</div>
+    ${vUzList.map((v, k) => `<div class="vv ${uzMode !== "off" && uzMode !== "ru" && uzVoice && uzVoice.name === v.name ? "on" : ""}" data-u="${k}"><span class="nm">${/^uz/i.test(v.lang) ? "🇺🇿 " : /^tr/i.test(v.lang) ? "🇹🇷 " : "🌐 "}${esc(v.name)}${/^uz/i.test(v.lang) ? " — oʻzbekcha" : /^tr/i.test(v.lang) ? " — turkcha ovoz, oʻzbekchaga moslangan" : ""}</span><button data-up="${k}">▶</button></div>`).join("")}
+    ${vRuVoice ? `<div class="vv ${uzMode === "ru" ? "on" : ""}" data-u="ru"><span class="nm">🇷🇺 Rus ovozida (diktor bitta boʻladi)</span><button data-up="ru">▶</button></div>` : ""}
+    <div class="vv ${uzMode === "off" ? "on" : ""}" data-u="off"><span class="nm">🔇 Oʻqimasin — faqat subtitr</span></div>
+    <div class="nt">💡 <b>Ovozni yanada chiroyli qilish:</b> Android: Sozlamalar → Maxsus imkoniyatlar → Matnni nutqqa aylantirish → <b>Google</b> → ⚙️ → Ovoz maʼlumotlarini oʻrnatish → <b>Русский</b> → yuqori sifatli ovozni yuklab oling. <b>iPhone:</b> Settings (Sozlamalar) → Accessibility → <b>Spoken Content</b> → <b>Voices</b> → Russian → <b>Milena (Enhanced)</b> ni yuklab oling; oʻzbekcha uchun shu yerda Turkish → <b>Yelda (Enhanced)</b> ni ham yuklang. (Dictionary boʻlimi — lugʻat, ovoz emas.) Kompyuterda Edge brauzerining «Natural» ovozlari eng tabiiy.</div>`;
   };
   draw(); st.appendChild(d);
   const test = v => { vCancel(); setTimeout(() => { const u = utter(sample); if (v) { u.voice = v; u.lang = v.lang; } u.rate = vRate(); vUtts.push(u); try { speechSynthesis.speak(u); } catch(e) {} }, 160); };
@@ -614,9 +663,10 @@ function vSettings(){
     e.stopPropagation();
     const p = e.target.closest("[data-p]"); if (p) return test(vRuList[+p.dataset.p]);
     const v = e.target.closest("[data-v]"); if (v) { const vo = vRuList[+v.dataset.v]; S.voice = vo.name; save(); try { loadVoices(); } catch(er) {} vLoadUz(); draw(); test(vo); return; }
+    const up = e.target.closest("[data-up]"); if (up) { const k = up.dataset.up, v = k === "ru" ? vRuVoice : vUzList[+k], m = k === "ru" ? "ru" : /^uz/i.test(v.lang) ? "uz" : "tr"; vCancel(); setTimeout(() => { const u = vUzUtter(uzSample, m, v); vUtts.push(u); try { speechSynthesis.speak(u); } catch(er) {} }, 160); return; }
+    const uu = e.target.closest("[data-u]"); if (uu) { const k = uu.dataset.u; S.vUzV = k === "ru" || k === "off" ? k : vUzList[+k].name; save(); vLoadUz(); draw(); if (k !== "off") { vCancel(); setTimeout(() => { const u = vUzUtter(uzSample, uzMode, uzVoice); vUtts.push(u); try { speechSynthesis.speak(u); } catch(er) {} }, 160); } return; }
     const x = e.target.closest("[data-x]"); if (!x) return;
     if (x.dataset.x === "close") { vCancel(); d.remove(); return; }
-    if (x.dataset.x === "uz") { S.vUz = !vUzOn(); save(); draw(); }
     if (x.dataset.x === "mu") { S.vMusic = !vMusicOn(); save(); draw(); }
   });
   d.addEventListener("input", e => { if (e.target.id === "vrr") { S.vRate = +e.target.value; $("#vrv").textContent = S.vRate.toFixed(2) + "×"; } });
