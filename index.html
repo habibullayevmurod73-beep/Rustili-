@@ -314,6 +314,7 @@ select{font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px sol
 <script src="kids.js"></script>
 <script src="duel.js"></script>
 <script src="online.js"></script>
+<script src="stress.js"></script>
 <script src="speak.js"></script>
 <script src="video.js"></script>
 <script>
@@ -425,8 +426,11 @@ function tr(s){
     const low = w.toLowerCase(); let o = TRX[low];
     if (!o) {
       o = "";
-      for (let i = 0; i < low.length; i++) { const c = low[i]; o += c === "е" ? (i === 0 || VOW.includes(low[i - 1]) ? "ye" : "e") : (TRM[c] ?? c); }
-      if (low.length > 4) o = o.replace(/(o|e)go$/, "$1vo");
+      const si = S.stress !== false && typeof stressIdx === "function" ? stressIdx(low) : -1, gv = low.length > 4 && /[ое]го$/.test(low);
+      for (let i = 0; i < low.length; i++) { const c = low[i]; let t = c === "е" ? (i === 0 || VOW.includes(low[i - 1]) ? "ye" : "e") : (TRM[c] ?? c);
+        if (gv && i === low.length - 2) t = "v";
+        if (si >= 0) { if (c === "о" && i !== si) t = "a"; if (i === si) t += "\u0301"; }
+        o += t; }
     }
     return w[0] !== low[0] ? o.charAt(0).toUpperCase() + o.slice(1) : o;
   });
@@ -442,7 +446,7 @@ function loadVoices(){
 }
 if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function utter(text, slow, pitch){
-  const u = new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g, "").replace(/[…—]/g, " "));
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\u0301/g, "").replace(/\(.*?\)/g, "").replace(/[…—]/g, " "));
   u.lang = "ru-RU"; if (ruVoice) u.voice = ruVoice; u.rate = slow ? 0.55 : S.rate; if (pitch) u.pitch = pitch;
   return u;
 }
@@ -825,16 +829,16 @@ function openLesson(i, back){
 
 /* ---------- Darajani aniqlash testi ---------- */
 function placement(){
-  const items = [];
-  ["A1","A2","B1"].forEach(lv => pick(LESSONS.flatMap((l, i) => LESSON_LV[i] === lv ? l.q : []), 5).forEach(([q, ...o]) => items.push({ kind:"choice", q, a:o[0], opts:shuffle(o), lv })));
+  const LV = ["A1","A2","B1","B2","C1"], items = [];
+  LV.forEach(lv => pick(LESSONS.flatMap((l, i) => LESSON_LV[i] === lv ? l.q : []), 4).forEach(([q, ...o]) => items.push({ kind:"choice", q, a:o[0], opts:shuffle(o), lv })));
   runQuiz(items, "🎯 Daraja testi", () => {
-    const res = {}; ["A1","A2","B1"].forEach(lv => res[lv] = items.filter(x => x.lv === lv && x._ok).length);
-    const rec = res.A1 < 4 ? "A1" : res.A2 < 4 ? "A2" : res.B1 < 4 ? "B1" : "B1+";
+    const res = {}; LV.forEach(lv => res[lv] = items.filter(x => x.lv === lv && x._ok).length);
+    const rec = LV.find(lv => res[lv] < 3) || "C1+";
     setTimeout(() => {
-      const g = $("#plGo"); if (g) g.onclick = () => { if (rec === "B1+") { courseTab = "txt"; return course(); } const ids = ORDER.filter(i => LESSON_LV[i] === rec); openLesson(ids.find(i => !S.lessons[i]) ?? ids[0], course); };
-      const m = $("#plMark"); if (m) m.onclick = () => { const lower = rec === "A2" ? ["A1"] : ["A1","A2"]; LESSONS.forEach((_, i) => { if (lower.includes(LESSON_LV[i])) S.lessons[i] = 1; }); save(); checkAch(); toast("✓ Belgilandi"); course(); };
+      const g = $("#plGo"); if (g) g.onclick = () => { if (rec === "C1+") { courseTab = "txt"; return course(); } const ids = ORDER.filter(i => LESSON_LV[i] === rec); openLesson(ids.find(i => !S.lessons[i]) ?? ids[0], course); };
+      const m = $("#plMark"); if (m) m.onclick = () => { const lower = LV.slice(0, rec === "C1+" ? 5 : LV.indexOf(rec)); LESSONS.forEach((_, i) => { if (lower.includes(LESSON_LV[i])) S.lessons[i] = 1; }); save(); checkAch(); toast("✓ Belgilandi"); course(); };
     }, 0);
-    return `A1: ${res.A1}/5 · A2: ${res.A2}/5 · B1: ${res.B1}/5<br><br>${rec === "B1+" ? "🏆 Siz B1 darajasidasiz! Matnlar va suhbatlar bilan mashq qiling." : `Tavsiya: <b>${LEVEL_INFO[rec][1]}</b> darajasidan boshlang.`}<button class="btn mt" id="plGo">▶ Boshlash</button>${rec !== "A1" ? `<button class="btn sec mt" id="plMark">✓ Oldingi darajalarni oʻtilgan deb belgilash</button>` : ""}`;
+    return `${LV.map(lv => `${lv}: ${res[lv]}/4`).join(" · ")}<br><br>${rec === "C1+" ? "🏆 Ajoyib! Siz C1 darajasidasiz. Matnlar, suhbatlar va video darslar bilan mahoratingizni oshiring." : `Tavsiya: <b>${LEVEL_INFO[rec][1]}</b> darajasidan boshlang.`}<button class="btn mt" id="plGo">▶ Boshlash</button>${rec !== "A1" ? `<button class="btn sec mt" id="plMark">✓ Oldingi darajalarni oʻtilgan deb belgilash</button>` : ""}`;
   }, course);
 }
 
@@ -1383,6 +1387,7 @@ function profile(){
     <div class="set"><span>🌗 Mavzu</span><select id="th"><option value="auto">Avtomatik</option><option value="light">Yorugʻ</option><option value="dark">Qorongʻi</option></select></div>
     <div class="set"><span>🎯 Kunlik maqsad</span><select id="gl"><option value="30">30 XP — yengil</option><option value="50">50 XP — oddiy</option><option value="100">100 XP — jiddiy</option><option value="200">200 XP — kuchli</option></select></div>
     <div class="set"><span>🔤 Lotincha oʻqilishi</span><select id="tl"><option value="1">Koʻrsatish</option><option value="0">Yashirish</option></select></div>
+    <div class="set"><span>🎯 Urgʻu belgilari (молоко́)</span><select id="stz"><option value="1">Koʻrsatish</option><option value="0">Yashirish</option></select></div>
     <div class="set"><span>🗣 Ovoz tezligi</span><select id="rt"><option value="0.6">Sekin</option><option value="0.85">Oʻrtacha</option><option value="1">Tabiiy</option></select></div>
     ${ruVoices.length > 1 ? `<div class="set"><span>🎙 Ovoz</span><select id="vc">${ruVoices.map(v => `<option value="${esc(v.name)}">${esc(v.name)}</option>`).join("")}</select></div>` : ""}
     <div class="set"><span>🔔 Effekt ovozlari</span><select id="sn"><option value="1">Yoqilgan</option><option value="0">Oʻchirilgan</option></select></div>
@@ -1401,6 +1406,7 @@ function profile(){
   $("#md").value = S.mode === "kids" ? "kids" : "both"; $("#md").onchange = e => { S.mode = e.target.value; save(); };
   $("#th").value = S.theme; $("#th").onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
   $("#gl").value = String(S.goal); $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
+  $("#stz").value = S.stress === false ? "0" : "1"; $("#stz").onchange = e => { S.stress = e.target.value === "1"; save(); toast(S.stress ? "Urgʻu belgilari yoqildi" : "Urgʻu belgilari oʻchirildi"); };
   $("#tl").value = S.translit ? "1" : "0"; $("#tl").onchange = e => { S.translit = e.target.value === "1"; save(); };
   $("#rt").value = String(S.rate); $("#rt").onchange = e => { S.rate = +e.target.value; save(); speak("Привет! Как дела?"); };
   const vc = $("#vc"); if (vc) { vc.value = ruVoice ? ruVoice.name : ""; vc.onchange = e => { S.voice = e.target.value; save(); loadVoices(); speak("Здравствуйте! Я ваш учитель."); }; }

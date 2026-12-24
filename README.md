@@ -1,15 +1,17 @@
 # Rus tili — Oʻrganamiz 🇷🇺
 
-Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
+Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilovasi (PWA). Internetsiz ham ishlaydi.
 
 ## Imkoniyatlar
+- 🎬 **Video darslar** — har bir mavzu boʻyicha animatsiyali, ovozli va subtitrli video-darslik (92 dars + 21 suhbat + 19 matn + alifbo, jami ~6 soat): qoida qismlarga boʻlinib koʻrsatiladi, ruscha soʻzlar ovoz bilan aytiladi, misollar karaoke uslubida, «Endi siz takrorlang!» pauzalari va mini-test bilan. Boblar, tezlik (0.75×–1.25×), subtitr, toʻliq ekran
+- 🎯 **Urgʻu belgilari** (молоко́) — ~1900 soʻz shakli; lotincha oʻqilishi ham haqiqiy talaffuzni koʻrsatadi: [malakó]
 - 🗣 **Gapirish murabbiyi** — 20 ta suhbat vaziyati (A0 → B2): suhbatdosh gapiradi, siz ovoz chiqarib yoki yozib javob berasiz, ilova javobni soʻzma-soʻz tekshirib, xatoni oʻzbekcha tushuntiradi (internetsiz)
-- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **10 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → C1): har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
-- 📘 **66 ta dars** (A1 → A2 → B1 → B2 → C1), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
-- 🎭 **15 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
-- 📖 **10 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
-- 🃏 **~490 soʻz, 24 mavzu**, aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
-- 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash, kelishiklar, harflar
+- 🧭 **Oʻquv yoʻli** — noldan C1 gacha **12 bosqich** (A0 → A1.1 → A1.2 → A2.1 → A2.2 → A2+ → B1 → B1+ → B2 → B2+ → C1 → C1+), 186 qadam: har bosqichda darslar, soʻzlar, suhbatlar, matnlar va mashqlar toʻgʻri tartibda; bosqich oxirida imtihon va 🎓 sertifikat
+- 📘 **92 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 17 · C1: 12), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
+- 🎭 **21 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
+- 📖 **19 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor
+- 🃏 **944 soʻz, 45 mavzu**, aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
+- 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash (54 feʼl), kelishiklar, 🏃 harakat feʼllari, 🔄 feʼl turi (читал/прочитал), harflar
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
 - 🔤 Har bir ruscha soʻz ostida **lotincha oʻqilishi** (sozlamalardan oʻchirsa boʻladi)
 - 🔥 Seriya, XP, darajalar, kunlik reja va maqsad, haftalik grafik, **20 ta yutuq**
@@ -27,6 +29,9 @@ Rus tilini oʻzbek tilida **noldan B1 darajagacha** oʻrganish uchun telefon ilo
 | Fayl | Vazifasi |
 |---|---|
 | `index.html` | Ilovaning oʻzi (dizayn va mantiq) |
+| `lessons4.js`, `lessons5.js` | A1–C1 qoʻshimcha darslar, suhbatlar, matnlar, lugʻat, trenajyorlar |
+| `video.js` | Video darslar pleyeri |
+| `stress.js` | Urgʻu belgilari lugʻati |
 | `lessons3.js` | Chuqurlashtirilgan darslar: kelishiklar, muloqot, B2, C1 |
 | `lessons2.js` | Qoʻshimcha A2–B2 darslari, suhbatlar va matnlar |
 | `data.js` | Darslar, lugʻat, suhbatlar, matnlar, jadvallar |
