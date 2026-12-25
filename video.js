@@ -368,7 +368,8 @@ function vUtter(text, lang, o, onB){
 async function vSayOne(text, lang, o){
   o = o || {};
   const tok = VP.tok;
-  const voiced = "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && vUzOn()));
+  const hit = lang === "uz" && uzMode === "off" && S.vUzV === "off" ? null : vaFind(text, lang, o.pitch);
+  const voiced = !!hit || "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && vUzOn()));
   const estAll = Math.max(650, text.length * (lang === "ru" ? 80 : 58) / (o.slow ? 0.6 : 1));
   /* Karaoke: soʻzlarni ovoz bilan sinxron yoritish */
   const ws = o.words || null; let cur = -1, timer = null;
@@ -378,6 +379,7 @@ async function vSayOne(text, lang, o){
   const stopAll = r => { clearInterval(timer); mark(-1); return r; };
   vTalk(voiced);
   if (!voiced) { runTimer(0, 1, estAll / VP.speed); const ok = await vWait(estAll); return stopAll(ok && tok === VP.tok); }
+  if (hit) { const ok = await vaPlay(hit, Math.max(.5, Math.min(1.6, vRate() / 0.95 * VP.speed * (o.slow ? 0.75 : 1))), ms => runTimer(0, 1, ms)); return stopAll(ok && tok === VP.tok) && vWait(90); }
   const chunks = vChunks(text); let off = 0, gotB = false;
   for (const ch of chunks) {
     const base = off, frac0 = text.length ? base / text.length : 0, fracN = text.length ? Math.min(1, (base + ch.length) / text.length) : 1;
@@ -484,7 +486,8 @@ function vUI(){
 async function vRun(){
   if (VP.playing) return;
   const tok = ++VP.tok; VP.playing = true; vUI();
-  vUnlock(); vDead = 0; vMusicStart();   /* bosish (gesture) ichida — darhol */
+  vUnlock(); vDead = 0; vaCtx(); vMusicStart();   /* bosish (gesture) ichida — darhol */
+  if (vaOn() && !(VA.packs[VP.key] || {}).buf) { vCap([{ l:"uz", x:"🎙 Diktor ovozi yuklanmoqda…" }]); await vaReady(VP.key, 15000); if (tok !== VP.tok) return; vCap(null); }
   await vVoicesReady();
   if (tok !== VP.tok) return;
   while (VP.idx < VP.sc.length) {
@@ -502,7 +505,7 @@ async function vRun(){
   VP.playing = false; VP.ended = true; vMusicStop(); vUI(); vFinish();
 }
 function vPause(){
-  VP.tok++; VP.playing = false; seqToken++; vCancel(); vTalk(false); vMusicStop();
+  VP.tok++; VP.playing = false; seqToken++; vCancel(); vaStop(); vTalk(false); vMusicStop();
   if (VP._quizCancel) VP._quizCancel();
   $$(".v-rep").forEach(e => e.remove());
   $$("#vsc .vw.on").forEach(w => w.classList.remove("on"));
@@ -543,7 +546,7 @@ function vDur(sc){
 function videoPlayer(scenes, o){
   seqToken++; vCancel();
   Object.assign(VP, { sc:scenes, idx:0, step:0, playing:false, rendered:false, key:o.key, title:o.title, next:o.next || null, back:o.back, score:0, total:0, done:false, ended:false });
-  VP.tok++; VP.dur = vDur(scenes); VP._last = null;
+  VP.tok++; VP.dur = vDur(scenes); VP._last = null; vaLoad(o.key);
   const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ";
   const fl = Array.from({ length:14 }, (_, k) => `<span style="left:${(k * 7.3) % 100}%;font-size:${28 + (k * 13) % 50}px;animation-duration:${14 + (k * 5) % 16}s;animation-delay:-${(k * 3.1) % 14}s">${letters[(k * 7) % letters.length]}</span>`).join("");
   page(`🎬 ${esc(o.title)}`, `
@@ -644,6 +647,8 @@ function vSettings(){
   const draw = () => {
     const lv = vRuList;
     d.innerHTML = `<div class="hd"><b>⚙️ Ovoz sozlamalari</b><button data-x="close">✕</button></div>
+    <div class="lb">🎙 Yozib olingan diktor</div>
+    <div class="vv ${vaOn() ? "on" : ""}" data-x="rec"><span class="nm">${vaOn() ? "✅ Yoqilgan — quyidagi telefon ovozlari faqat yozuv yoʻq joyda ishlaydi" : "⬜ Oʻchirilgan — telefon ovozi oʻqiydi"}</span></div>
     <div class="lb">🇷🇺 Ruscha ovoz — tinglab, eng yoqqanini tanlang</div>
     ${lv.length ? lv.map((v, k) => `<div class="vv ${vRuVoice && v.name === vRuVoice.name ? "on" : ""}" data-v="${k}"><span class="nm">${vRank(v) >= 60 ? "⭐ " : ""}${esc(v.name.replace(/^(Microsoft|Google)\s*/i, "$1 "))}${v.localService ? "" : " ☁️"}</span><button data-p="${k}">▶</button></div>`).join("") : `<div class="nt">Telefonda rus ovozi topilmadi.</div>`}
     <div class="lb">🐢 Tezlik: <b id="vrv">${vRate().toFixed(2)}×</b></div>
@@ -667,6 +672,7 @@ function vSettings(){
     const uu = e.target.closest("[data-u]"); if (uu) { const k = uu.dataset.u; S.vUzV = k === "ru" || k === "off" ? k : vUzList[+k].name; save(); vLoadUz(); draw(); if (k !== "off") { vCancel(); setTimeout(() => { const u = vUzUtter(uzSample, uzMode, uzVoice); vUtts.push(u); try { speechSynthesis.speak(u); } catch(er) {} }, 160); } return; }
     const x = e.target.closest("[data-x]"); if (!x) return;
     if (x.dataset.x === "close") { vCancel(); d.remove(); return; }
+    if (x.dataset.x === "rec") { S.vRec = !vaOn(); save(); vaLoad(VP.key); draw(); }
     if (x.dataset.x === "mu") { S.vMusic = !vMusicOn(); save(); draw(); }
   });
   d.addEventListener("input", e => { if (e.target.id === "vrr") { S.vRate = +e.target.value; $("#vrv").textContent = S.vRate.toFixed(2) + "×"; } });
