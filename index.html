@@ -477,22 +477,27 @@ function speakNow(u){
   else { try { speechSynthesis.speak(u); speechSynthesis.resume(); } catch(e) {} }
 }
 function speak(text, slow){
+  const w = vaWord(text);
+  if (w) { const tk = ++seqToken; vaWordPlay(w, slow ? 0.72 : 1).then(x => { if (x === null && tk === seqToken && "speechSynthesis" in window) speakNow(utter(text, slow)); }); return; }
+  vaWordStop();
   if (!("speechSynthesis" in window)) { toast("Bu brauzerda ovoz yoʻq"); return; }
   seqToken++; speakNow(utter(text, slow));
 }
 function speakSeq(items, onItem){
-  if (!("speechSynthesis" in window)) return;
   const tok = ++seqToken; let i = 0, first = true;
   const next = () => {
     if (tok !== seqToken) return;
     if (i >= items.length) { onItem && onItem(-1); return; }
     onItem && onItem(i);
+    const w = vaWord(items[i].text, items[i].pitch), nx = () => { i++; setTimeout(next, 300); };
+    if (w) { vaWordPlay(w, items[i].slow ? 0.72 : 1).then(x => { if (x !== false && tok === seqToken) nx(); }); return; }
+    if (!("speechSynthesis" in window)) return nx();
     const u = utter(items[i].text, items[i].slow, items[i].pitch); u.onend = () => { i++; setTimeout(next, 300); }; u.onerror = u.onend;
     if (first) { first = false; speakNow(u); } else { keepU.push(u); speechSynthesis.speak(u); }
   };
   next();
 }
-function stopSpeak(){ seqToken++; if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function stopSpeak(){ seqToken++; vaWordStop(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 
 /* ---------- Nutqni tanish (talaffuz tekshiruvi) ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

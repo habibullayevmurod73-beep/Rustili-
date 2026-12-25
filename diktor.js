@@ -20,7 +20,7 @@ function vaCtx(){
 }
 /* Paketni yuklash (faqat bitta — joriy video xotirada turadi) */
 function vaLoad(key){
-  if (!vaOn() || !window.fetch) return Promise.resolve(null);
+  if (!vaOn() || !window.fetch || location.protocol === "file:") return Promise.resolve(null);
   if (VA.packs[key]) return VA.packs[key].p;
   const e = VA.packs[key] = { map:null, raw:null, buf:null };
   Object.keys(VA.packs).forEach(k => { if (k !== key) delete VA.packs[k]; });
@@ -79,3 +79,34 @@ function vaPlay(hit, rate, onStart){
     src.start(); onStart && onStart(x.length / sr * 1000);
   });
 }
+
+/* ---------- 🔊 tugmalari: har soʻz/gap uchun alohida kichik fayl (audio/w) ---------- */
+const VW = { set:null, buf:new Map(), tok:0 };
+function vaHash(s){   /* FNV-1a ×2 → 11 belgi; tools/diktor/pack.py bilan bir xil boʻlishi shart */
+  let a = 0x811c9dc5, b = 0x1234567;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ c, 0x01000193) >>> 0; b = (b ^ (b >>> 13)) >>> 0; }
+  return (a.toString(36).padStart(7, "0") + b.toString(36).padStart(7, "0")).slice(0, 11);
+}
+if (window.fetch && location.protocol !== "file:") fetch(`audio/w/index.json?v=${VA.v}`).then(r => r.ok ? r.json() : null).then(l => { if (l) VW.set = new Set(l); }).catch(() => {});
+/* Yozuv bormi? → fayl nomi yoki null */
+function vaWord(text, pitch){
+  if (!VW.set || !vaOn()) return null;
+  for (const k of [vaKey(text, "ru", pitch), vaKey(text, "ru")]) { const h = vaHash(k); if (VW.set.has(h)) return h; }
+  return null;
+}
+async function vaWordBuf(h){
+  if (VW.buf.has(h)) return VW.buf.get(h);
+  const c = vaCtx(), r = await fetch(`audio/w/${h}.mp3?v=${VA.v}`); if (!r.ok) throw 0;
+  const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => { const p = c.decodeAudioData(raw, ok, no); if (p && p.catch) p.catch(no); });
+  VW.buf.set(h, b); if (VW.buf.size > 60) VW.buf.delete(VW.buf.keys().next().value);
+  return b;
+}
+/* → true (tugadi) | false (toʻxtatildi) | null (yozuv ochilmadi — telefon ovozi oʻqisin) */
+async function vaWordPlay(h, rate){
+  const tok = ++VW.tok; vaCtx(); vaStop();
+  try { speechSynthesis.cancel(); } catch(e) {}
+  let b; try { b = await vaWordBuf(h); } catch(e) { return tok === VW.tok ? null : false; }
+  if (tok !== VW.tok) return false;
+  return vaPlay({ e:{ buf:b }, at:[0, b.duration] }, rate || 1);
+}
+function vaWordStop(){ VW.tok++; vaStop(); }

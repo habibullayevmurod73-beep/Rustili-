@@ -369,6 +369,7 @@ async function vSayOne(text, lang, o){
   o = o || {};
   const tok = VP.tok;
   const hit = lang === "uz" && uzMode === "off" && S.vUzV === "off" ? null : vaFind(text, lang, o.pitch);
+  if (!hit && !/[a-zа-яёʻ0-9]/i.test(text.replace(/\[[^\]]*\]?/g, ""))) return vWait(250);   /* faqat belgi/transkripsiya — oʻqilmaydi */
   const voiced = !!hit || "speechSynthesis" in window && vDead < 3 && (lang === "ru" || (lang === "uz" && vUzOn()));
   const estAll = Math.max(650, text.length * (lang === "ru" ? 80 : 58) / (o.slow ? 0.6 : 1));
   /* Karaoke: soʻzlarni ovoz bilan sinxron yoritish */
@@ -488,7 +489,7 @@ async function vRun(){
   const tok = ++VP.tok; VP.playing = true; vUI();
   vUnlock(); vDead = 0; vaCtx(); vMusicStart();   /* bosish (gesture) ichida — darhol */
   if (vaOn() && !(VA.packs[VP.key] || {}).buf) { vCap([{ l:"uz", x:"🎙 Diktor ovozi yuklanmoqda…" }]); await vaReady(VP.key, 15000); if (tok !== VP.tok) return; vCap(null); }
-  await vVoicesReady();
+  if (!(vaOn() && (VA.packs[VP.key] || {}).buf)) await vVoicesReady();   /* yozuv boʻlsa telefon ovozlarini kutmaymiz */
   if (tok !== VP.tok) return;
   while (VP.idx < VP.sc.length) {
     if (!VP.rendered) vRender();
@@ -565,7 +566,7 @@ function videoPlayer(scenes, o){
       <button class="sp" id="vsp">${VP.speed}×</button><button id="vset" title="Ovoz sozlamalari">⚙️</button><button id="vcc" class="${VP.subs ? "on" : ""}" title="Subtitr">CC</button><button id="vfs" title="Toʻliq ekran">⛶</button>
     </div>
   </div>
-  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha gaplarni rus diktor, oʻzbekcha tushuntirishni esa oʻzbekchaga moslangan ovoz oʻqiydi va subtitrda ham chiqadi. ⚙️ tugmasida ovozlarni tinglab tanlang va tezlikni sozlang.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
+  <div class="card small muted" style="margin-top:10px">🎧 Quloqchin bilan koʻring. Ruscha gaplarni rus diktor, tushuntirishni oʻzbek diktor oʻqiydi — telefonga ovoz yuklash shart emas. Bir marta koʻrilgan video internetsiz ham gapiradi. ⚙️ — tezlik va musiqa.<br>👆 Bir marta bosish — pauza · ⏪⏩ chap/oʻng chetni ikki marta bosish yoki surish — oldingi/keyingi sahna · ⛶ — toʻliq ekran.</div>
   <div class="sec-t">📑 Video boblari</div>
   <div id="vch"></div>`, () => { vPause(); vFull(false); (o.back || home)(); });
   vRender();

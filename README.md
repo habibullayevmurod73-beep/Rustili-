@@ -10,7 +10,7 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
 - 📘 **112 ta dars** (A1: 14 · A2: 26 · B1: 23 · B2: 27 · C1: 22), jumladan har bir kelishik boʻyicha chuqur darslar: oʻqish qoidalari, olmoshlar, jins, koʻplik, sonlar, feʼllar, 6 kelishik, zamonlar, feʼl turlari, harakat feʼllari, shart mayli, bogʻlovchilar va kundalik vaziyatlar
 - 🎭 **41 ta suhbat** — tinglash va **rol oʻynash** (mikrofon orqali talaffuz tekshiriladi)
 - 📖 **56 ta oʻqish matni** — gapni bossangiz tarjimasi chiqadi, oxirida savollar bor. Ular orasida **11 ta rus klassikasining asl matni** (Pushkin, Lermontov, Turgenev, Tolstoy, Tyutchev, Yesenin, Blok, Krilov — jamoat mulki, lugʻat bilan) va **6 ta uzun C1 maqola** (15–20 gap, 6 savol)
-- 🎧 **Tinglab tushunish (jonli nutq)** — 14 ta material: radio yangiliklar, intervyu, maʼruza, podkast, teledebat, ish yigʻilishi, vokzal eʼlonlari, ovozli xabar. Matn yashirin, 2–3 xil ovoz, 0.8×/1×/1.15× tezlik, keyin transkript va tarjima, test va video versiyasi. Ovozlar — brauzer sintezatori (TTS), jonli yozuv emas
+- 🎧 **Tinglab tushunish (jonli nutq)** — 14 ta material: radio yangiliklar, intervyu, maʼruza, podkast, teledebat, ish yigʻilishi, vokzal eʼlonlari, ovozli xabar. Matn yashirin, 2–3 xil ovoz, 0.8×/1×/1.15× tezlik, keyin transkript va tarjima, test va video versiyasi. Ovozlar — neyron diktor (sunʼiy ovoz), jonli yozuv emas
 - 🃏 **2212 soʻz, 90 mavzu** (shu jumladan kitobiy feʼl/sifatlar, adabiyotshunoslik, falsafa, publitsistika, huquq, sanʼat, C1 nutq iboralari) (urgʻu belgilari bilan), aqlli takrorlash tizimi (SRS), saralangan soʻzlar, xatolar daftari
 - 🎯 **12 xil mashq**: aqlli mashq, talaffuz 🎤, gap tuzish, diktant, juftlash oʻyini, tarjima, tinglash, yozish (ichki rus klaviaturasi bilan), feʼl tuslash (54 feʼl), kelishiklar, 🏃 harakat feʼllari, 🔄 feʼl turi (читал/прочитал), harflar
 - 📋 **Grammatika jadvallari** — kelishiklar, olmoshlar, sifatlar, feʼllar, predloglar, imlo
@@ -59,5 +59,7 @@ Rus tilini oʻzbek tilida **noldan C1 darajagacha** oʻrganish uchun telefon ilo
    - **Android (Chrome):** ⋮ menyu → «Ilovani oʻrnatish» / «Bosh ekranga qoʻshish»
    - **iPhone (Safari):** Ulashish ⬆️ → «На экран Домой / Add to Home Screen»
 
-> 🔊 Ovoz chiqmasa — telefon sozlamalaridagi «Matnni nutqqa aylantirish» (Text-to-speech) boʻlimidan rus tilini yuklab oling.
+> 🎙 **Diktor ovozi.** Videolar va 🔊 tugmalari oldindan yozilgan neyron ovozda gapiradi (`audio/`), telefonga ovoz yuklash shart emas. Ruscha: Silero `v5_6_ru` (xenia, eugene) — **CC BY-NC 4.0, faqat notijorat foydalanish**. Oʻzbekcha: Silero `v5_cis_base_nostress` (uzb_saida) — MIT. © [Silero](https://github.com/snakers4/silero-models). Qayta yaratish: `tools/diktor/`.
+>
+> 🔊 Yozuvi yoʻq gapni telefon ovozi oʻqiydi. U chiqmasa — telefon sozlamalaridagi «Matnni nutqqa aylantirish» (Text-to-speech) boʻlimidan rus tilini yuklab oling.
 > 🎤 Talaffuz tekshiruvi Android'da Chrome, iPhone'da Safari brauzerida ishlaydi.

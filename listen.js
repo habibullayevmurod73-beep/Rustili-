@@ -162,7 +162,12 @@ const LISTEN = [
 
 /* ---------- Ovoz ---------- */
 let lsTok = 0;
-function lsSay(text, sp, rate){
+async function lsSay(text, sp, rate){
+  const w = vaWord(text, sp && sp[2]);
+  if (w) { const ok = await vaWordPlay(w, (rate || 1)); if (ok !== null) return; }
+  return lsTts(text, sp, rate);
+}
+function lsTts(text, sp, rate){
   return new Promise(res => {
     const est = 700 + text.length * 65 / rate;
     if (!("speechSynthesis" in window)) return setTimeout(res, est);
@@ -185,7 +190,7 @@ async function lsPlay(x, from, rate, onLine){
   }
   onLine && onLine(-1); return true;
 }
-function lsStop(){ lsTok++; try { speechSynthesis.cancel(); } catch(e) {} }
+function lsStop(){ lsTok++; vaWordStop(); try { speechSynthesis.cancel(); } catch(e) {} }
 
 /* ---------- Test ---------- */
 function listenItems(x){
